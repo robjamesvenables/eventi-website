@@ -197,6 +197,10 @@ body{background:var(--navy)}
 }
 @media (min-width:821px) and (max-height:900px){.phone{transform:scale(.78);margin:-66px 0}}
 @media (min-width:821px) and (max-height:760px){.phone{transform:scale(.68);margin:-96px 0}}
+.more{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);z-index:7;width:46px;height:46px;border-radius:50%;border:0;background:rgba(15,30,46,.55);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .25s}
+.more.on{opacity:1;pointer-events:auto;animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,5px)}}
+@media print{.more{display:none}}
 </style>
 </head>
 <body>
@@ -208,6 +212,7 @@ body{background:var(--navy)}
 <div class="wrap" id="wrap"></div>
 
 
+<button class="more" id="more" aria-label="Scroll for more"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
 <div class="nav"><div class="nav-in">
   <button class="b back" id="back">Back</button>
   <span class="cnt" id="cnt"></span>
@@ -374,6 +379,7 @@ function render(){
   document.getElementById('next').textContent = i === S.length - 1 ? 'Start again' : 'Next';
   document.getElementById('parts').innerHTML = Object.keys(P).map(k => `<button class="${S[i].p === k ? 'on' : ''}" onclick="jump('${k}')">${P[k]}</button>`).join('');
   try { history.replaceState(null, '', '#' + (i + 1)); } catch(e){}
+  setTimeout(() => window.moreCheck && moreCheck(), 350);
 }
 window.toggleDone = n => { st[n] = !st[n]; save(); render(); };
 window.jump = k => { i = S.findIndex(s => s.p === k); render(); };
@@ -396,6 +402,13 @@ window.addEventListener('beforeprint', () => { document.getElementById('wrap').i
 window.addEventListener('afterprint', render);
 const h = parseInt(location.hash.slice(1), 10); if(h >= 1 && h <= S.length) i = h - 1;
 try { history.scrollRestoration = 'manual'; } catch(e){}
+// little see-through arrow when there's more below (Robbie 1 Dec)
+const moreBtn = document.getElementById('more');
+window.moreCheck = moreCheck;
+function moreCheck(){ moreBtn.classList.toggle('on', window.scrollY + innerHeight < document.documentElement.scrollHeight - 60); }
+moreBtn.onclick = () => window.scrollBy({ top: innerHeight * .7, behavior: 'smooth' });
+addEventListener('scroll', moreCheck, { passive: true }); addEventListener('resize', moreCheck);
+addEventListener('load', moreCheck);
 render();
 // load every screen in the background so Next is instant (no pop-in)
 (function(){
