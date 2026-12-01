@@ -343,6 +343,12 @@ const S = [
    dev: `<div class="big"><div class="tr"><div class="ic t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><b>Front desk</b><span>13 short steps. Every Staff login.</span></div><div class="tr"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><b>Back office</b><span>6 steps. Super Admin, once.</span></div></div>` }
 ];
 
+// Staff link from the app (?only=fd): just log in + the front desk steps
+if(/[?&]only=fd\b/.test(location.search)){
+  const keep = S.filter(x => x.p === 'fd' || x.t === 'Log in and save the app').map(x => Object.assign({}, x, { p: 'fd' }));
+  S.length = 0; keep.forEach(x => S.push(x));
+  for(const k in P) if(k !== 'fd') delete P[k];
+}
 // ---- engine ----
 let i = 0;
 const st = (() => { try { return JSON.parse(localStorage.getItem('mvGuideDone') || '{}'); } catch(e){ return {}; } })();
