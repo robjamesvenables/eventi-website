@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mavis Membership · Setup guide</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0F1E2E;--teal:#0D9488;--gold:#C4973B;--gold2:#E8C887;--cream:#FAF7F2;--ink:#1C1A19;--ink2:#6B645E;--line:#ECE6DE}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);font-family:Inter,system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+button{font:inherit;cursor:pointer}
+/* top bar */
+.top{position:sticky;top:0;z-index:5;background:rgba(250,247,242,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.top-in{max-width:1080px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;gap:12px}
+.brand{font-weight:900;font-size:19px;color:var(--navy)}.brand i{font-style:normal;color:var(--gold)}
+.brand small{display:block;font-weight:600;font-size:11px;letter-spacing:1.6px;color:var(--gold);text-transform:uppercase}
+.parts{display:flex;gap:6px;margin-left:auto}
+.parts button{border:0;border-radius:99px;padding:8px 12px;font-size:13px;font-weight:700;background:#fff;color:var(--ink2);box-shadow:0 0 0 1px var(--line) inset}
+.parts button.on{background:var(--navy);color:#fff;box-shadow:none}
+.bar{height:4px;background:var(--line)}.bar i{display:block;height:100%;background:var(--teal);transition:width .3s}
+/* step */
+.wrap{max-width:1080px;margin:0 auto;padding:22px 18px 120px}
+.step{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:34px;align-items:center;min-height:calc(100vh - 230px)}
+.txt .kick{font-size:12px;font-weight:800;letter-spacing:1.8px;color:var(--gold);text-transform:uppercase}
+.txt h1{font-size:34px;line-height:1.1;letter-spacing:-.6px;margin:8px 0 12px;color:var(--navy)}
+.txt p{font-size:17px;line-height:1.5;color:var(--ink2);margin:0 0 14px}
+.txt ol{margin:0 0 14px;padding:0;list-style:none;counter-reset:s}
+.txt ol li{counter-increment:s;display:flex;gap:10px;font-size:16px;line-height:1.45;padding:8px 0;border-top:1px solid var(--line)}
+.txt ol li:before{content:counter(s);flex:none;width:24px;height:24px;border-radius:50%;background:var(--teal);color:#fff;font-size:12.5px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.tip{background:#fff;border-radius:12px;padding:12px 14px;font-size:14.5px;line-height:1.45;color:var(--ink2);box-shadow:0 0 0 1px var(--line) inset}
+.tip b{color:var(--navy)}
+.who{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;border-radius:99px;padding:5px 11px;margin-bottom:6px}
+.who.fd{background:#E6F6F4;color:#0B6B63}.who.bo{background:#EEF1F5;color:var(--navy)}.who.all{background:#FBF1DC;color:#7A5A16}
+.done{margin-top:14px;border:0;border-radius:12px;padding:12px 16px;font-weight:800;font-size:15px;background:#fff;color:var(--navy);box-shadow:0 0 0 1.5px var(--line) inset}
+.done.on{background:#E6F6F4;color:#0B6B63;box-shadow:0 0 0 1.5px #9ED9D2 inset}
+/* devices */
+.dev{display:flex;justify-content:center}
+.phone{width:300px;height:600px;border-radius:44px;background:#111;padding:12px;box-shadow:0 24px 60px rgba(15,30,46,.25);position:relative}
+.scr{width:100%;height:100%;border-radius:33px;background:#F6F5F1;overflow:hidden;position:relative;display:flex;flex-direction:column}
+.notch{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:90px;height:22px;border-radius:14px;background:#111;z-index:3}
+.lap{width:100%;max-width:560px}
+.lap .lid{background:#111;border-radius:16px 16px 0 0;padding:10px}
+.lap .lscr{background:#F6F5F1;border-radius:6px;height:330px;overflow:hidden;position:relative;display:flex}
+.lap .base{height:14px;background:#cfd3d9;border-radius:0 0 18px 18px;margin:0 -22px}
+/* app bits */
+.ah{padding:40px 16px 10px;font-weight:800;font-size:15px;color:var(--navy);display:flex;align-items:center;gap:8px}
+.ah small{display:block;font-weight:600;font-size:11px;color:#94A3B8}
+.pay{margin:6px 14px 10px;border-radius:20px;background:var(--gold2);padding:22px 18px;display:flex;gap:14px;align-items:center;color:#1d1405}
+.pay b{font-size:24px;display:block}.pay small{font-size:12px;font-weight:600}
+.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 14px}
+.t3{border-radius:16px;padding:16px 6px;text-align:center;font-weight:800;font-size:12.5px;color:#fff}
+.t3 .i{font-size:22px;display:block;margin-bottom:6px}
+.qrb{margin:10px 14px;border-radius:16px;background:#fff;padding:14px;display:flex;gap:10px;align-items:center;box-shadow:0 0 0 1px #E2E8F0 inset;font-size:12.5px}
+.qrb b{display:block;font-size:13.5px;color:var(--navy)}
+.fld{margin:0 16px 10px}.fld span{display:block;font-size:11px;font-weight:800;letter-spacing:1px;color:#94A3B8;margin-bottom:5px}
+.fld div{background:#fff;border-radius:12px;padding:13px;font-size:15px;box-shadow:0 0 0 1.5px #E2E8F0 inset;color:var(--navy)}
+.fld div.ph{color:#A0AEC0}
+.btn{margin:8px 16px;border-radius:14px;padding:15px;text-align:center;font-weight:800;font-size:15px;color:#fff;background:var(--navy)}
+.btn.t{background:var(--teal)}.btn.g{background:var(--gold2);color:#1d1405}.btn.w{background:#fff;color:var(--navy);box-shadow:0 0 0 1.5px #E2E8F0 inset}
+.qtitle{padding:0 16px;font-weight:900;font-size:22px;color:var(--navy);margin:6px 0 6px}
+.qsub{padding:0 16px;font-size:13px;color:#64748B;margin-bottom:14px}
+.cam{margin:8px 16px;flex:1;border-radius:18px;background:#1e2733;position:relative;display:flex;align-items:center;justify-content:center}
+.cam .fr{width:150px;height:150px;border:3px solid #fff;border-radius:16px;opacity:.9}
+.cam .k{position:absolute;width:70px;height:96px;border-radius:10px;background:#D7B58A;box-shadow:inset 0 0 0 3px #b48a5c}
+.cam .k:after{content:'';position:absolute;left:15px;top:30px;width:40px;height:40px;background:repeating-linear-gradient(90deg,#3a2a18 0 4px,transparent 4px 8px),repeating-linear-gradient(0deg,#3a2a18 0 4px,transparent 4px 8px);opacity:.7}
+.okc{margin:14px 16px;border-radius:18px;background:#fff;padding:18px;text-align:center;box-shadow:0 0 0 1px #E2E8F0 inset}
+.okc .tk{width:54px;height:54px;border-radius:50%;background:#E6F6F4;color:var(--teal);font-size:28px;font-weight:900;display:flex;align-items:center;justify-content:center;margin:0 auto 8px}
+.dots{display:flex;gap:6px;justify-content:center;margin:10px 0}.dots i{width:14px;height:14px;border-radius:50%;background:#E2E8F0}.dots i.f{background:var(--gold)}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:22px 22px 0 0;padding:20px 0 14px;box-shadow:0 -10px 30px rgba(0,0,0,.18)}
+.dim{position:absolute;inset:0;background:rgba(15,30,46,.45)}
+.seg{display:flex;margin:4px 16px 10px;background:#E9EDF2;border-radius:12px;padding:4px}.seg b{flex:1;text-align:center;padding:9px;font-size:13px;border-radius:9px;color:#64748B}.seg b.on{background:#fff;color:var(--navy)}
+.li{display:flex;gap:10px;align-items:center;margin:0 16px 8px;background:#fff;border-radius:14px;padding:11px;box-shadow:0 0 0 1px #E2E8F0 inset;font-size:13.5px}
+.av{width:36px;height:36px;border-radius:50%;background:#FBF1DC;color:#7A5A16;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none}
+.li small{display:block;color:#94A3B8;font-size:11.5px}
+.mini{font-size:12px;font-weight:700;border-radius:9px;padding:7px 9px;margin-left:auto}
+/* back office */
+.side{width:120px;background:var(--navy);color:#cbd5e1;font-size:11px;padding:14px 10px;flex:none}
+.side b{display:block;color:#fff;font-size:14px;margin-bottom:12px}.side div{padding:7px 8px;border-radius:7px;margin-bottom:2px}.side div.on{background:rgba(13,148,136,.25);color:#fff;font-weight:700}
+.main{flex:1;padding:14px;font-size:11.5px;color:#475569;overflow:hidden}
+.main h4{margin:0 0 10px;font-size:15px;color:var(--navy)}
+.card{background:#fff;border-radius:10px;padding:10px;margin-bottom:8px;box-shadow:0 0 0 1px #E2E8F0 inset}
+.card b{color:var(--navy);font-size:12px;display:block;margin-bottom:3px}
+.prev{width:120px;flex:none;padding:12px 10px 12px 0;display:flex;align-items:center}
+.mp{width:100%;height:230px;border-radius:18px;background:#111;padding:5px}.mp div{width:100%;height:100%;border-radius:14px;background:#fff;overflow:hidden}
+.pill{display:inline-block;border-radius:99px;padding:5px 10px;font-weight:700;font-size:11px;margin:2px 4px 2px 0;background:#F1F5F9;color:var(--navy)}
+.pill.on{background:var(--teal);color:#fff}
+/* tap dot */
+.tap{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:rgba(196,151,59,.9);z-index:4;pointer-events:none}
+.tap:after{content:'';position:absolute;inset:-10px;border-radius:50%;border:3px solid var(--gold);animation:pulse 1.5s ease-out infinite}
+@keyframes pulse{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.6);opacity:0}}
+.arrowlbl{position:absolute;z-index:4;background:var(--navy);color:#fff;font-size:12px;font-weight:800;border-radius:9px;padding:6px 9px;white-space:nowrap;pointer-events:none}
+/* nav */
+.nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);z-index:6}
+.nav-in{max-width:1080px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;gap:10px}
+.nav .b{border:0;border-radius:14px;padding:14px 22px;font-weight:800;font-size:16px}
+.nav .back{background:#F1F5F9;color:var(--navy)}.nav .next{background:var(--teal);color:#fff;margin-left:auto}
+.nav .cnt{font-size:13.5px;color:var(--ink2);font-weight:600}
+.wa{position:fixed;right:18px;bottom:86px;z-index:7;background:#25D366;color:#fff;border-radius:99px;padding:11px 15px;font-weight:800;font-size:14px;text-decoration:none;box-shadow:0 8px 20px rgba(0,0,0,.2)}
+.big{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:6px}
+.tr{background:#fff;border-radius:18px;padding:20px;box-shadow:0 0 0 1px var(--line) inset}
+.tr .ic{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:10px}
+.tr b{font-size:18px;color:var(--navy);display:block}.tr span{font-size:14px;color:var(--ink2);line-height:1.45;display:block;margin-top:4px}
+@media (max-width:820px){
+ .step{grid-template-columns:1fr;gap:18px;min-height:0}
+ .dev{order:-1}
+ .dev{height:440px;align-items:flex-start}
+ .phone{transform:scale(.72);transform-origin:top center}
+ .wa{bottom:auto;top:70px;right:10px;padding:8px 11px;font-size:12px}
+ .txt h1{font-size:27px}
+ .parts button span{display:none}
+ .lap .lscr{height:250px}.side{width:84px}.prev{width:86px}.mp{height:170px}
+ .big{grid-template-columns:1fr}
+}
+/* print = the PDF: every step, one per page */
+@media print{
+ @page{size:A4 landscape;margin:12mm}
+ .top,.nav,.wa,.done{display:none!important}
+ body{background:#fff}.wrap{padding:0}
+ .step{display:grid!important;page-break-after:always;min-height:0;height:175mm}
+ .tap:after{animation:none;opacity:.6;transform:scale(1.2)}
+}
+</style>
+</head>
+<body>
+<div class="top"><div class="top-in">
+  <div class="brand">Mavis<i>.</i><small>Setup guide</small></div>
+  <div class="parts" id="parts"></div>
+</div><div class="bar"><i id="bar"></i></div></div>
+
+<div class="wrap" id="wrap"></div>
+
+<a class="wa" href="https://wa.me/6282145328784?text=Hi%20Mavis%2C%20I%27m%20using%20the%20setup%20guide%20and%20have%20a%20question" target="_blank" rel="noopener">Stuck? WhatsApp us</a>
+
+<div class="nav"><div class="nav-in">
+  <button class="b back" id="back">Back</button>
+  <span class="cnt" id="cnt"></span>
+  <button class="b next" id="next">Next</button>
+</div></div>
+
+<script>
+// ---- little drawing helpers (the screens are drawn, so they never go out of date with a photo) ----
+const tap = (x, y, label, lx, ly) => `<span class="tap" style="left:${x}%;top:${y}%"></span>` + (label ? `<span class="arrowlbl" style="left:${lx}%;top:${ly}%">${label}</span>` : '');
+const phone = inner => `<div class="dev"><div class="phone"><div class="notch"></div><div class="scr">${inner}</div></div></div>`;
+const lap = (menu, main, preview) => `<div class="dev"><div class="lap"><div class="lid"><div class="lscr">
+  <div class="side"><b>Mavis<span style="color:var(--gold)">.</span></b>${['Members Club', 'Design your page', 'People', 'Members', 'Reports'].map(m => `<div class="${m === menu ? 'on' : ''}">${m}</div>`).join('')}</div>
+  <div class="main">${main}</div>${preview ? `<div class="prev"><div class="mp"><div>${preview}</div></div></div>` : ''}</div></div><div class="base"></div></div></div>`;
+const head = (t, s) => `<div class="ah"><div>${t}${s ? `<small>${s}</small>` : ''}</div></div>`;
+const desk = `${head('Front desk', 'The Trans Surabaya')}
+  <div class="pay"><span style="font-size:40px">💳</span><span><b>Paying</b><small>Scan · counts a visit</small></span></div>
+  <div class="row3"><div class="t3" style="background:#7C5CBF"><span class="i">🎁</span>Check card</div><div class="t3" style="background:var(--teal)"><span class="i">＋</span>New member</div><div class="t3" style="background:#fff;color:var(--navy);box-shadow:0 0 0 1px #E2E8F0 inset"><span class="i">🔍</span>Search</div></div>
+  <div class="qrb"><span style="font-size:26px">▦</span><span><b>Show QR to guest</b>No keyring? They scan this to open their card</span></div>`;
+const camera = t => `${head(t, 'Scan their keyring, card or app')}<div class="cam"><div class="fr"></div><div class="k"></div></div><div class="btn w">Can't scan? Search</div>`;
+const prevApp = `<div style="height:60px;background:var(--navy)"></div><div style="padding:6px"><div style="height:34px;border-radius:7px;background:var(--gold2);margin-bottom:5px"></div><div style="height:46px;border-radius:7px;background:#E2E8F0;margin-bottom:5px"></div><div style="height:30px;border-radius:7px;background:#E2E8F0;margin-bottom:5px"></div><div style="height:30px;border-radius:7px;background:#E2E8F0"></div></div>`;
+
+// ---- the steps ----
+const P = { start: 'Start', fd: 'Front desk', bo: 'Back office' };
+const S = [
+ { p:'start', who:'all', k:'Start here', t:'How Mavis training works',
+   body:`<p>Mavis trains <b>two people</b> at your venue. They then train everyone else. Same as every good booking system.</p>`,
+   tip:`<b>Small venue?</b> One person can be both trainers.`,
+   dev:`<div class="big">
+     <div class="tr"><div class="ic" style="background:#EEF1F5">🖥️</div><b>Back office trainer</b><span>Your <b>Super Admin</b>. Usually marketing or the manager. Sets up the page, perks and who can log in.</span></div>
+     <div class="tr"><div class="ic" style="background:#E6F6F4">📱</div><b>Front desk trainer</b><span>A <b>Manager</b> who is on the floor. Teaches reception, tills and waiters how to scan.</span></div></div>` },
+ { p:'start', who:'all', k:'Start here', t:'Three kinds of login',
+   body:`<ol><li><span><b>Super Admin</b> runs everything: the page, perks, who can log in.</span></li><li><span><b>Manager</b> sees members and stats, gets the 3-star alerts.</span></li><li><span><b>Staff</b> only sees the front desk. Scans keyrings and counts visits.</span></li></ol>`,
+   tip:`Reception, tills and waiters are <b>Staff</b>. They can't change anything by mistake.`,
+   dev: lap('People', `<h4>People</h4><div class="card"><b>Ayu Lestari</b><span class="pill on">Super Admin</span></div><div class="card"><b>Budi Santoso</b><span class="pill on">Manager</span></div><div class="card"><b>Dewi · Front office</b><span class="pill on">Staff</span></div><div class="card"><b>Made · Reception</b><span class="pill on">Staff</span></div>`) },
+
+ // ---- FRONT DESK ----
+ { p:'fd', who:'fd', k:'Front desk · 1', t:'Log in and save the app',
+   body:`<ol><li><span>Open <b>app.getmavis.co</b> on the front desk phone or tablet.</span></li><li><span>Type the <b>username</b> and <b>password</b> your Super Admin gave you.</span></li><li><span>Tap <b>Add to phone</b>. The <b>Mavis Club</b> icon sits on the home screen, like any app.</span></li></ol>`,
+   tip:`Forgot your password? Ask your Super Admin to reset it.`,
+   dev: phone(`<div style="padding:70px 0 0"><div style="text-align:center;font-weight:900;font-size:26px;color:var(--navy);margin-bottom:26px">Mavis<span style="color:var(--gold)">.</span></div>
+     <div class="fld"><span>USERNAME</span><div>TRANS-DEWI-PUTRI</div></div><div class="fld"><span>PASSWORD</span><div>••••••••</div></div><div class="btn t">Sign in</div></div>
+     ${tap(50, 66, 'Sign in', 12, 72)}`) },
+ { p:'fd', who:'fd', k:'Front desk · 2', t:'Your front desk screen',
+   body:`<ol><li><span><b>Paying</b>: the big gold button. Use it every time a member pays.</span></li><li><span><b>Check card</b>: look at their card and perks without counting a visit.</span></li><li><span><b>New member</b>: sign up a guest.</span></li><li><span><b>Search</b>: their keyring won't scan? Find them by phone, code or surname.</span></li></ol>`,
+   tip:`<b>Show QR to guest</b> at the bottom is for guests with no keyring or a lost app.`,
+   dev: phone(desk + tap(22, 26, 'Use this most', 50, 13)) },
+ { p:'fd', who:'fd', k:'Front desk · 3', t:'Member paying? Tap Paying, scan',
+   body:`<ol><li><span>Tap <b>Paying</b>.</span></li><li><span>Hold their <b>keyring</b>, card or app up to the camera.</span></li><li><span>Done. The visit is counted and you see their perks.</span></li></ol>`,
+   tip:`Scan at the bill, not on arrival, so the visit counts once.`,
+   dev: phone(camera('Paying') + tap(50, 52)) },
+ { p:'fd', who:'fd', k:'Front desk · 4', t:'Visit counted',
+   body:`<p>You see their <b>first name</b>, their <b>perks</b> and how many visits they have.</p><p>Give the perk on the bill, e.g. <b>Members 15% off</b>.</p>`,
+   tip:`Say their name. "Thanks Sarah, that's visit 7!" Members love it.`,
+   dev: phone(`${head('Paying')}<div class="okc"><div class="tk">✓</div><b style="font-size:20px;color:var(--navy)">Sarah</b><div style="font-size:13px;color:#64748B">Visit counted · 7 of 10</div><div class="dots">${'<i class="f"></i>'.repeat(7)}${'<i></i>'.repeat(3)}</div></div>
+     <div class="okc" style="text-align:left"><b style="color:var(--navy)">Perks</b><div style="font-size:13px;color:#64748B;margin-top:4px">Members 15% off food<br>Free welcome drink</div></div><div class="btn">Done</div>${tap(50, 90)}`) },
+ { p:'fd', who:'fd', k:'Front desk · 5', t:'Reward waiting? Give it now',
+   body:`<p>When a member fills their card, Mavis asks you:</p><ol><li><span><b>Given</b>: you gave the reward now.</span></li><li><span><b>Next time</b>: they'd rather keep it for their next visit.</span></li></ol>`,
+   tip:`Never guess. Ask the guest: "Your reward is ready, want it today?"`,
+   dev: phone(`${head('Paying')}<div class="okc"><div class="tk">✓</div><b style="font-size:20px;color:var(--navy)">Sarah</b><div class="dots">${'<i class="f"></i>'.repeat(10)}</div></div><div class="dim"></div>
+     <div class="sheet"><div class="qtitle">Sarah's reward is waiting</div><div class="qsub">Give it now?</div><div class="btn t">Given</div><div class="btn w">Next time</div></div>${tap(50, 81, 'Ask the guest', 8, 70)}`) },
+ { p:'fd', who:'fd', k:'Front desk · 6', t:'New member: start',
+   body:`<ol><li><span>Tap <b>New member</b>.</span></li><li><span><b>New keyring</b>: scan the keyring you're giving them.</span></li><li><span>No keyrings left? Tap <b>Digital card</b>. Their card goes to their WhatsApp.</span></li></ol>`,
+   tip:`Out of keyrings? New members still get their card on WhatsApp.`,
+   dev: phone(`${head('New member')}<div class="qtitle">How are they joining?</div><div class="qsub">Pick one</div><div class="btn g" style="padding:26px">🔑 New keyring</div><div class="btn w" style="padding:26px">📱 Digital card</div>${tap(50, 38)}`) },
+ { p:'fd', who:'fd', k:'Front desk · 7', t:'New member: name and WhatsApp',
+   body:`<ol><li><span>Type their <b>first name</b>. Tap Next.</span></li><li><span>Type their <b>WhatsApp number</b>. Their card goes to this number.</span></li></ol>`,
+   tip:`Check the number with them. A wrong number means no card.`,
+   dev: phone(`${head('New member', 'Step 2 of 4')}<div class="qtitle">Their WhatsApp</div><div class="qsub">Their card goes to this number.</div><div class="fld"><span>WHATSAPP</span><div>+62 812 3456 7890</div></div><div class="btn t">Next</div>${tap(50, 48)}`) },
+ { p:'fd', who:'fd', k:'Front desk · 8', t:'New member: offers, birthday, done',
+   body:`<ol><li><span><b>Offers?</b> Ask if they'd like your offers on WhatsApp. Yes or No.</span></li><li><span><b>Birthday</b>: day and month, or tap Skip.</span></li><li><span>Tap <b>Sign up &amp; check in</b>. Their welcome WhatsApp is sent.</span></li></ol>`,
+   tip:`Before they leave, check the WhatsApp arrived and their card shows their name.`,
+   dev: phone(`${head('New member', 'Step 4 of 4')}<div class="qtitle">Their birthday</div><div class="qsub">Pick the day and the month, or tap Skip</div><div class="fld"><span>BIRTHDAY</span><div class="ph">Day · Month</div></div><div class="btn w">Skip</div><div class="btn t">Sign up &amp; check in</div>${tap(50, 64)}`) },
+ { p:'fd', who:'fd', k:'Front desk · 9', t:"Keyring won't scan? Search",
+   body:`<ol><li><span>Tap <b>Search</b>.</span></li><li><span>Pick <b>Phone</b>, <b>Code</b> or <b>Surname</b> and type.</span></li><li><span>Ask their name, tap the right person, then <b>Paying</b>.</span></li></ol>`,
+   tip:`Phone numbers show only the last digits, so ask the guest to confirm.`,
+   dev: phone(`${head('Search')}<div class="seg"><b class="on">Phone</b><b>Code</b><b>Surname</b></div><div class="fld"><div>7890</div></div>
+     <div class="li"><div class="av">S</div><span><b>Sarah</b><small>•••• 7890 · 7 visits</small></span><span class="mini" style="background:var(--gold2)">Paying</span></div>
+     <div class="li"><div class="av">S</div><span><b>Sam</b><small>•••• 7890 · 2 visits</small></span><span class="mini" style="background:var(--gold2)">Paying</span></div>${tap(84, 47)}`) },
+ { p:'fd', who:'fd', k:'Front desk · 10', t:'No keyring or lost their app?',
+   body:`<ol><li><span>Tap <b>Show QR to guest</b>.</span></li><li><span>The guest scans it with their phone camera.</span></li><li><span>They type the <b>last 4 digits</b> of their WhatsApp. Their card opens.</span></li></ol>`,
+   tip:`The 4 digits keep it safe. Nobody else can open their card.`,
+   dev: phone(`${head('Show QR to guest')}<div style="margin:16px auto;width:190px;height:190px;border-radius:18px;background:#fff;box-shadow:0 0 0 1px #E2E8F0 inset;display:flex;align-items:center;justify-content:center;font-size:120px;color:var(--navy)">▦</div><div class="qsub" style="text-align:center">Members: scan to open your card</div><div class="btn w">Close</div>${tap(50, 38, 'Guest scans', 58, 25)}`) },
+ { p:'fd', who:'fd', k:'Front desk · 11', t:'Practise once, together',
+   body:`<ol><li><span>The front desk trainer signs up a <b>pretend member</b> (e.g. "Test Ayu") with their own WhatsApp.</span></li><li><span>Scan them with <b>Paying</b>. Check the visit counts.</span></li><li><span>Each new staff member does it once, then taps <b>Done</b> below.</span></li></ol>`,
+   tip:`Ask your Super Admin to delete pretend members afterwards.`,
+   dev: phone(desk + tap(50, 46, 'New member', 56, 55)) },
+
+ // ---- BACK OFFICE ----
+ { p:'bo', who:'bo', k:'Back office · 1', t:"What's in your app",
+   body:`<p>Every part of the guest app is something you change in the back office: logo, colours, photos, places, menus, events, perks.</p><p>See it all, screen by screen: <a href="/app/" target="_blank" style="color:var(--teal);font-weight:800">What's in your app →</a></p>`,
+   tip:`Do the back office on a <b>laptop</b>. The live phone on the right shows every change.`,
+   dev: lap('Design your page', `<h4>Design your page</h4><div class="card"><b>Every change shows on the phone →</b>Nothing goes live until you tap Save.</div><div class="card"><b>Your brand</b>Logo · colours · hello</div><div class="card"><b>Photo slides</b>Up to 5</div>`, prevApp) },
+ { p:'bo', who:'bo', k:'Back office · 2', t:'Add your team',
+   body:`<ol><li><span>Open <b>People</b>, tap <b>Add person</b>.</span></li><li><span>Type their name and pick <b>Super Admin</b>, <b>Manager</b> or <b>Staff</b>.</span></li><li><span>Send them their login. They set their own password.</span></li></ol>`,
+   tip:`Only give Super Admin to 1 or 2 people.`,
+   dev: lap('People', `<h4>People <span class="pill on" style="float:right">+ Add person</span></h4><div class="card"><b>Name</b>Dewi Putri</div><div class="card"><b>Role</b><span class="pill">Super Admin</span><span class="pill">Manager</span><span class="pill on">Staff</span></div><div class="card"><b>Login</b>TRANS-DEWI-PUTRI</div>`) + `<div style="display:none"></div>` },
+ { p:'bo', who:'bo', k:'Back office · 3', t:'Your look: logo, colours, photos',
+   body:`<ol><li><span>Open <b>Design your page</b>.</span></li><li><span>Add your <b>logo</b>, pick <b>your colours</b>, add up to 5 <b>photos</b>.</span></li><li><span>Watch the phone on the right, then tap <b>Save</b>.</span></li></ol>`,
+   tip:`Use wide photos (landscape), not screenshots. They look sharper.`,
+   dev: lap('Design your page', `<h4>Your brand</h4><div class="card"><b>Logo</b>logo.png ✓</div><div class="card"><b>Colours</b><span class="pill on">Your own colours</span><span class="pill">Mavis</span></div><div class="card"><b>Photo slides</b>5 of 5</div>`, prevApp) },
+ { p:'bo', who:'bo', k:'Back office · 4', t:'Inside: your places and menus',
+   body:`<ol><li><span>Each part of your venue gets its own tile: restaurant, bar, spa, pool.</span></li><li><span>Add a <b>top photo</b>, then <b>Move &amp; zoom</b> so the best part sits above the name.</span></li><li><span>Add <b>menus</b> as photos or PDF pages.</span></li></ol>`,
+   tip:`Name menus nicely, e.g. "À la Carte" and "Beverages", not "Food 1".`,
+   dev: lap('Design your page', `<h4>Inside · Grand Restaurant</h4><div class="card"><b>Top photo</b><span class="pill on">Move &amp; zoom</span><span class="pill">Change photo</span></div><div class="card"><b>Menus</b>À la Carte · Chinese Specialties · Beverages</div><div class="card"><b>Hours</b>06:00 to 22:30</div>`, prevApp) },
+ { p:'bo', who:'bo', k:'Back office · 5', t:'Events and daily deals',
+   body:`<ol><li><span><b>Coming up</b>: add an event with a photo, date and a booking link or WhatsApp.</span></li><li><span><b>Daily deals</b>: happy hours and offers with their times.</span></li></ol>`,
+   tip:`Events delete themselves after the day. Nothing to tidy up.`,
+   dev: lap('Design your page', `<h4>Coming up <span class="pill on" style="float:right">+ Add event</span></h4><div class="card"><b>New Year's Eve Gala</b>31 Dec · Book on WhatsApp</div><div class="card"><b>Daily deal</b>2-for-1 cocktails · 17:00 to 19:00</div>`, prevApp) },
+ { p:'bo', who:'bo', k:'Back office · 6', t:'Perks and reward',
+   body:`<ol><li><span><b>Perks</b>: what members get every visit, e.g. Members 15% off.</span></li><li><span><b>Reward</b>: what they get after 10 visits.</span></li></ol>`,
+   tip:`Keep perks simple. One line each. Staff need to remember them.`,
+   dev: lap('Members Club', `<h4>Perks and reward</h4><div class="card"><b>Perks</b>Members 15% off food · Free welcome drink</div><div class="card"><b>Reward after 10 visits</b>Free dinner for two</div>`, prevApp) },
+ { p:'bo', who:'bo', k:'Back office · 7', t:'Members, reports and keyrings',
+   body:`<ol><li><span><b>Members</b>: everyone by name, and who's in today.</span></li><li><span><b>Weekly report</b>: visits, top members, busiest nights. PDF or spreadsheet.</span></li><li><span>At <b>15 keyrings left</b> you see a yellow box. Tap <b>Order more keyrings</b>.</span></li></ol>`,
+   tip:`New keyrings take 1 to 2 weeks, so order when the yellow box shows.`,
+   dev: lap('Reports', `<h4>This week</h4><div class="card"><b>142 visits · 38 new members</b>Busiest: Saturday</div><div class="card" style="background:#FFFBEB;box-shadow:0 0 0 1px #FDE68A inset"><b>Only 15 keyrings left</b><span class="pill on" style="background:var(--gold)">Order more keyrings</span></div>`) },
+ { p:'bo', who:'all', k:'All done', t:"You're ready",
+   body:`<p>That's it. Your trainers know the front desk and the back office, and your team has practised once.</p><p>Anything you want changed, just message us. We'll do it for you.</p>`,
+   tip:`Bookmark this page. New staff can do <b>Front desk</b> on their own in 5 minutes.`,
+   dev: `<div class="big"><div class="tr"><div class="ic" style="background:#E6F6F4">✓</div><b>Front desk</b><span>11 short steps. Every Staff login.</span></div><div class="tr"><div class="ic" style="background:#EEF1F5">✓</div><b>Back office</b><span>7 steps. Super Admin, once.</span></div></div>` }
+];
+
+// ---- engine ----
+let i = 0;
+const st = (() => { try { return JSON.parse(localStorage.getItem('mvGuideDone') || '{}'); } catch(e){ return {}; } })();
+const save = () => { try { localStorage.setItem('mvGuideDone', JSON.stringify(st)); } catch(e){} };
+const isPrint = matchMedia('print').matches;
+function stepHTML(s, n){
+  const who = s.who === 'fd' ? '📱 Front desk · Staff' : s.who === 'bo' ? '🖥️ Back office · Super Admin' : '★ Everyone';
+  return `<section class="step"><div class="txt"><span class="who ${s.who}">${who}</span><div class="kick">${s.k}</div><h1>${s.t}</h1>${s.body}${s.tip ? `<div class="tip">${s.tip}</div>` : ''}
+    <button class="done ${st[n] ? 'on' : ''}" onclick="toggleDone(${n})">${st[n] ? '✓ Done' : 'Mark as done'}</button></div>${s.dev}</section>`;
+}
+function render(){
+  document.getElementById('wrap').innerHTML = stepHTML(S[i], i);
+  document.getElementById('bar').style.width = ((i + 1) / S.length * 100) + '%';
+  document.getElementById('cnt').textContent = (i + 1) + ' of ' + S.length;
+  document.getElementById('back').style.visibility = i ? 'visible' : 'hidden';
+  document.getElementById('next').textContent = i === S.length - 1 ? 'Start again' : 'Next';
+  document.getElementById('parts').innerHTML = Object.keys(P).map(k => `<button class="${S[i].p === k ? 'on' : ''}" onclick="jump('${k}')">${P[k]}</button>`).join('');
+  try { history.replaceState(null, '', '#' + (i + 1)); } catch(e){}
+  window.scrollTo(0, 0);
+}
+window.toggleDone = n => { st[n] = !st[n]; save(); render(); };
+window.jump = k => { i = S.findIndex(s => s.p === k); render(); };
+document.getElementById('next').onclick = () => { i = i === S.length - 1 ? 0 : i + 1; render(); };
+document.getElementById('back').onclick = () => { if(i){ i--; render(); } };
+document.addEventListener('keydown', e => { if(e.key === 'ArrowRight') document.getElementById('next').click(); if(e.key === 'ArrowLeft') document.getElementById('back').click(); });
+let tx = null; document.addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive: true });
+document.addEventListener('touchend', e => { if(tx === null) return; const d = e.changedTouches[0].clientX - tx; if(Math.abs(d) > 70 && !e.target.closest('.phone,.lap')) (d < 0 ? document.getElementById('next') : document.getElementById('back')).click(); tx = null; });
+// print / PDF: every step on its own page
+window.addEventListener('beforeprint', () => { document.getElementById('wrap').innerHTML = S.map(stepHTML).join(''); });
+window.addEventListener('afterprint', render);
+const h = parseInt(location.hash.slice(1), 10); if(h >= 1 && h <= S.length) i = h - 1;
+render();
+</script>
+</body>
+</html>
