@@ -41,9 +41,9 @@ button{font:inherit;cursor:pointer}
 .phone{width:300px;height:600px;border-radius:44px;background:#111;padding:12px;box-shadow:0 24px 60px rgba(15,30,46,.25);position:relative}
 .scr{width:100%;height:100%;border-radius:33px;background:#F6F5F1;overflow:hidden;position:relative;display:flex;flex-direction:column}
 .notch{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:90px;height:22px;border-radius:14px;background:#111;z-index:3}
-.lap{width:100%;max-width:560px}
+.lap{width:100%;max-width:640px}
 .lap .lid{background:#111;border-radius:16px 16px 0 0;padding:10px}
-.lap .lscr{background:#F6F5F1;border-radius:6px;height:330px;overflow:hidden;position:relative;display:flex}
+.lap .lscr{background:#F6F5F1;border-radius:6px;aspect-ratio:16/10;height:auto;overflow:hidden;position:relative;display:flex}
 .lap .base{height:14px;background:#cfd3d9;border-radius:0 0 18px 18px;margin:0 -22px}
 /* app bits */
 .ah{padding:40px 16px 10px;font-weight:800;font-size:15px;color:var(--navy);display:flex;align-items:center;gap:8px}
@@ -111,7 +111,7 @@ button{font:inherit;cursor:pointer}
  .wa{bottom:auto;top:70px;right:10px;padding:8px 11px;font-size:12px}
  .txt h1{font-size:27px}
  .parts button span{display:none}
- .lap .lscr{height:250px}.side{width:84px}.prev{width:86px}.mp{height:170px}
+ .lap .lscr{height:auto}.side{width:84px}.prev{width:86px}.mp{height:170px}
  .big{grid-template-columns:1fr}
 }
 /* print = the PDF: every step, one per page */
@@ -157,6 +157,9 @@ const prevApp = `<div style="height:60px;background:var(--navy)"></div><div styl
 
 // ---- the steps ----
 const P = { start: 'Start', fd: 'Front desk', bo: 'Back office' };
+const shot = (f, pos) => `<img src="/img/${f}" alt="" style="width:100%;height:100%;object-fit:cover;object-position:${pos || 'top'};display:block">`;
+const ph = (f, x, y, lbl, lx, ly) => phone(shot(f) + (x != null ? tap(x, y, lbl, lx, ly) : ''));
+const lp = f => `<div class="dev"><div class="lap"><div class="lid"><div class="lscr">${shot(f, 'top left')}</div></div><div class="base"></div></div></div>`;
 const S = [
  { p:'start', who:'all', k:'Start here', t:'How Mavis training works',
    body:`<p>Mavis trains <b>two people</b> at your venue. They then train everyone else. Same as every good booking system.</p>`,
@@ -167,93 +170,97 @@ const S = [
  { p:'start', who:'all', k:'Start here', t:'Three kinds of login',
    body:`<ol><li><span><b>Super Admin</b> runs everything: the page, perks, who can log in.</span></li><li><span><b>Manager</b> sees members and stats, gets the 3-star alerts.</span></li><li><span><b>Staff</b> only sees the front desk. Scans keyrings and counts visits.</span></li></ol>`,
    tip:`Reception, tills and waiters are <b>Staff</b>. They can't change anything by mistake.`,
-   dev: lap('People', `<h4>People</h4><div class="card"><b>Ayu Lestari</b><span class="pill on">Super Admin</span></div><div class="card"><b>Budi Santoso</b><span class="pill on">Manager</span></div><div class="card"><b>Dewi · Front office</b><span class="pill on">Staff</span></div><div class="card"><b>Made · Reception</b><span class="pill on">Staff</span></div>`) },
+   dev: lp('mem2/b-members.jpg') },
 
- // ---- FRONT DESK ----
+ // ---- FRONT DESK (real screens) ----
  { p:'fd', who:'fd', k:'Front desk · 1', t:'Log in and save the app',
-   body:`<ol><li><span>Open <b>app.getmavis.co</b> on the front desk phone or tablet.</span></li><li><span>Type the <b>username</b> and <b>password</b> your Super Admin gave you.</span></li><li><span>Tap <b>Add to phone</b>. The <b>Mavis Club</b> icon sits on the home screen, like any app.</span></li></ol>`,
+   body:`<ol><li><span>Open <b>app.getmavis.co</b> on the front desk phone or tablet.</span></li><li><span>Type the <b>username</b> and <b>password</b> your Super Admin gave you.</span></li><li><span>Tap <b>Add</b> on "Save to your phone". The <b>Mavis Club</b> icon sits on the home screen, like any app.</span></li></ol>`,
    tip:`Forgot your password? Ask your Super Admin to reset it.`,
    dev: phone(`<div style="padding:70px 0 0"><div style="text-align:center;font-weight:900;font-size:26px;color:var(--navy);margin-bottom:26px">Mavis<span style="color:var(--gold)">.</span></div>
-     <div class="fld"><span>USERNAME</span><div>TRANS-DEWI-PUTRI</div></div><div class="fld"><span>PASSWORD</span><div>••••••••</div></div><div class="btn t">Sign in</div></div>
-     ${tap(50, 66, 'Sign in', 12, 72)}`) },
+     <div class="fld"><span>USERNAME</span><div>TRANS-DEWI-PUTRI</div></div><div class="fld"><span>PASSWORD</span><div>••••••••</div></div><div class="btn t">Sign in</div>
+     <div style="margin:22px 12px 0">${shot('app/addhome.jpg')}</div></div>${tap(84, 64, 'Then tap Add', 40, 71)}`) },
  { p:'fd', who:'fd', k:'Front desk · 2', t:'Your front desk screen',
-   body:`<ol><li><span><b>Paying</b>: the big gold button. Use it every time a member pays.</span></li><li><span><b>Check card</b>: look at their card and perks without counting a visit.</span></li><li><span><b>New member</b>: sign up a guest.</span></li><li><span><b>Search</b>: their keyring won't scan? Find them by phone, code or surname.</span></li></ol>`,
-   tip:`<b>Show QR to guest</b> at the bottom is for guests with no keyring or a lost app.`,
-   dev: phone(desk + tap(22, 26, 'Use this most', 50, 13)) },
- { p:'fd', who:'fd', k:'Front desk · 3', t:'Member paying? Tap Paying, scan',
-   body:`<ol><li><span>Tap <b>Paying</b>.</span></li><li><span>Hold their <b>keyring</b>, card or app up to the camera.</span></li><li><span>Done. The visit is counted and you see their perks.</span></li></ol>`,
+   body:`<ol><li><span><b>Paying</b>: the big gold button. Use it every time a member pays.</span></li><li><span><b>Check card</b>: see their card and perks without counting a visit.</span></li><li><span><b>New member</b>: sign up a guest.</span></li><li><span><b>Search</b>: find a member by phone, code or surname.</span></li></ol>`,
+   tip:`<b>Show QR to guest</b> is for guests with no keyring or a lost app.`,
+   dev: ph('mem2/f-home.jpg', 22, 37, 'Use this most', 46, 26) },
+ { p:'fd', who:'fd', k:'Front desk · 3', t:'Paying: scan their keyring',
+   body:`<ol><li><span>Tap <b>Paying</b>.</span></li><li><span>Hold their <b>keyring</b>, card or app up to the camera.</span></li><li><span>Won't scan? Tap <b>Nothing to scan?</b> and type the last 4 digits of their phone.</span></li></ol>`,
    tip:`Scan at the bill, not on arrival, so the visit counts once.`,
-   dev: phone(camera('Paying') + tap(50, 52)) },
- { p:'fd', who:'fd', k:'Front desk · 4', t:'Visit counted',
-   body:`<p>You see their <b>first name</b>, their <b>perks</b> and how many visits they have.</p><p>Give the perk on the bill, e.g. <b>Members 15% off</b>.</p>`,
-   tip:`Say their name. "Thanks Sarah, that's visit 7!" Members love it.`,
-   dev: phone(`${head('Paying')}<div class="okc"><div class="tk">✓</div><b style="font-size:20px;color:var(--navy)">Sarah</b><div style="font-size:13px;color:#64748B">Visit counted · 7 of 10</div><div class="dots">${'<i class="f"></i>'.repeat(7)}${'<i></i>'.repeat(3)}</div></div>
-     <div class="okc" style="text-align:left"><b style="color:var(--navy)">Perks</b><div style="font-size:13px;color:#64748B;margin-top:4px">Members 15% off food<br>Free welcome drink</div></div><div class="btn">Done</div>${tap(50, 90)}`) },
- { p:'fd', who:'fd', k:'Front desk · 5', t:'Reward waiting? Give it now',
-   body:`<p>When a member fills their card, Mavis asks you:</p><ol><li><span><b>Given</b>: you gave the reward now.</span></li><li><span><b>Next time</b>: they'd rather keep it for their next visit.</span></li></ol>`,
-   tip:`Never guess. Ask the guest: "Your reward is ready, want it today?"`,
-   dev: phone(`${head('Paying')}<div class="okc"><div class="tk">✓</div><b style="font-size:20px;color:var(--navy)">Sarah</b><div class="dots">${'<i class="f"></i>'.repeat(10)}</div></div><div class="dim"></div>
-     <div class="sheet"><div class="qtitle">Sarah's reward is waiting</div><div class="qsub">Give it now?</div><div class="btn t">Given</div><div class="btn w">Next time</div></div>${tap(50, 81, 'Ask the guest', 8, 70)}`) },
- { p:'fd', who:'fd', k:'Front desk · 6', t:'New member: start',
-   body:`<ol><li><span>Tap <b>New member</b>.</span></li><li><span><b>New keyring</b>: scan the keyring you're giving them.</span></li><li><span>No keyrings left? Tap <b>Digital card</b>. Their card goes to their WhatsApp.</span></li></ol>`,
-   tip:`Out of keyrings? New members still get their card on WhatsApp.`,
-   dev: phone(`${head('New member')}<div class="qtitle">How are they joining?</div><div class="qsub">Pick one</div><div class="btn g" style="padding:26px">🔑 New keyring</div><div class="btn w" style="padding:26px">📱 Digital card</div>${tap(50, 38)}`) },
- { p:'fd', who:'fd', k:'Front desk · 7', t:'New member: name and WhatsApp',
-   body:`<ol><li><span>Type their <b>first name</b>. Tap Next.</span></li><li><span>Type their <b>WhatsApp number</b>. Their card goes to this number.</span></li></ol>`,
-   tip:`Check the number with them. A wrong number means no card.`,
-   dev: phone(`${head('New member', 'Step 2 of 4')}<div class="qtitle">Their WhatsApp</div><div class="qsub">Their card goes to this number.</div><div class="fld"><span>WHATSAPP</span><div>+62 812 3456 7890</div></div><div class="btn t">Next</div>${tap(50, 48)}`) },
- { p:'fd', who:'fd', k:'Front desk · 8', t:'New member: offers, birthday, done',
-   body:`<ol><li><span><b>Offers?</b> Ask if they'd like your offers on WhatsApp. Yes or No.</span></li><li><span><b>Birthday</b>: day and month, or tap Skip.</span></li><li><span>Tap <b>Sign up &amp; check in</b>. Their welcome WhatsApp is sent.</span></li></ol>`,
-   tip:`Before they leave, check the WhatsApp arrived and their card shows their name.`,
-   dev: phone(`${head('New member', 'Step 4 of 4')}<div class="qtitle">Their birthday</div><div class="qsub">Pick the day and the month, or tap Skip</div><div class="fld"><span>BIRTHDAY</span><div class="ph">Day · Month</div></div><div class="btn w">Skip</div><div class="btn t">Sign up &amp; check in</div>${tap(50, 64)}`) },
- { p:'fd', who:'fd', k:'Front desk · 9', t:"Keyring won't scan? Search",
-   body:`<ol><li><span>Tap <b>Search</b>.</span></li><li><span>Pick <b>Phone</b>, <b>Code</b> or <b>Surname</b> and type.</span></li><li><span>Ask their name, tap the right person, then <b>Paying</b>.</span></li></ol>`,
-   tip:`Phone numbers show only the last digits, so ask the guest to confirm.`,
-   dev: phone(`${head('Search')}<div class="seg"><b class="on">Phone</b><b>Code</b><b>Surname</b></div><div class="fld"><div>7890</div></div>
-     <div class="li"><div class="av">S</div><span><b>Sarah</b><small>•••• 7890 · 7 visits</small></span><span class="mini" style="background:var(--gold2)">Paying</span></div>
-     <div class="li"><div class="av">S</div><span><b>Sam</b><small>•••• 7890 · 2 visits</small></span><span class="mini" style="background:var(--gold2)">Paying</span></div>${tap(84, 47)}`) },
- { p:'fd', who:'fd', k:'Front desk · 10', t:'No keyring or lost their app?',
-   body:`<ol><li><span>Tap <b>Show QR to guest</b>.</span></li><li><span>The guest scans it with their phone camera.</span></li><li><span>They type the <b>last 4 digits</b> of their WhatsApp. Their card opens.</span></li></ol>`,
+   dev: ph('mem2/f-scan.jpg', 50, 46) },
+ { p:'fd', who:'fd', k:'Front desk · 4', t:'See what they get',
+   body:`<p>Their name and their <b>perks</b> show straight away. Give the perk on the bill.</p><p>Then tap <b>Count this visit?</b></p>`,
+   tip:`Say their name. "Thanks Sam!" Members love it.`,
+   dev: ph('mem2/f-flow1.jpg', 50, 89) },
+ { p:'fd', who:'fd', k:'Front desk · 5', t:'Add the visit',
+   body:`<p>Mavis shows which visit this is. Tap <b>Yes, add</b>.</p><p>Not paying after all? Tap <b>No</b>.</p>`,
+   tip:`One visit per bill. Mavis stops double counts on the same day.`,
+   dev: ph('mem2/f-ask.jpg', 77, 62) },
+ { p:'fd', who:'fd', k:'Front desk · 6', t:'Visit counted',
+   body:`<p>Green means done. Their card shows the new dot and how many visits to their reward.</p><p>Tap <b>Done</b>.</p>`,
+   tip:`When their card is full, Mavis asks <b>"Reward is waiting, give it now?"</b> Ask the guest, then tap <b>Given</b> or <b>Next time</b>.`,
+   dev: ph('mem2/f-done.jpg', 50, 92) },
+ { p:'fd', who:'fd', k:'Front desk · 7', t:'New member: their name',
+   body:`<ol><li><span>Tap <b>New member</b>, then scan the new keyring you're giving them.</span></li><li><span>Type their <b>first name</b> and <b>surname</b>. Tap <b>Next</b>.</span></li></ol>`,
+   tip:`Out of keyrings? Pick <b>Digital card</b>. Their card goes to their WhatsApp.`,
+   dev: ph('mem2/n-0f.jpg', 50, 91) },
+ { p:'fd', who:'fd', k:'Front desk · 8', t:'Turn the screen to the guest',
+   body:`<p>Type their WhatsApp, then <b>turn the screen to the guest</b> so they check it.</p><p>They tap <b>Yes, it's right</b>.</p>`,
+   tip:`The last 4 digits are their key. Next time they just say them, e.g. "7766".`,
+   dev: ph('mem2/n-4.jpg', 50, 82) },
+ { p:'fd', who:'fd', k:'Front desk · 9', t:'Ask about offers',
+   body:`<p>Read it out: <b>"Would you like our member offers?"</b></p><p>Tap <b>Yes please</b> or <b>No thanks</b>. Birthday is next, they can skip it.</p>`,
+   tip:`They can change this any time in their app.`,
+   dev: ph('mem2/n-6.jpg', 33, 60) },
+ { p:'fd', who:'fd', k:'Front desk · 10', t:'Read it back, sign up',
+   body:`<p>Read the details back to the guest. Tap a line to fix it.</p><p>Tap <b>Sign up &amp; send their app</b>.</p>`,
+   tip:`Their app arrives on WhatsApp in a few seconds.`,
+   dev: ph('mem2/n-7.jpg', 50, 91) },
+ { p:'fd', who:'fd', k:'Front desk · 11', t:"They're a member",
+   body:`<p>Green screen: they're in. Their perks show so you can tell them.</p><p>Check the <b>WhatsApp arrived</b> before they leave.</p>`,
+   tip:`WhatsApp didn't arrive? Tap <b>Show their QR</b> and they scan it.`,
+   dev: ph('mem2/n-20.jpg', 50, 87) },
+ { p:'fd', who:'fd', k:'Front desk · 12', t:'No keyring? Last 4 digits',
+   body:`<p>Member forgot their keyring? Ask for the <b>last 4 digits</b> of their phone and type them in.</p><p>Pick the right name and carry on as normal.</p>`,
+   tip:`More than one match? Ask their name.`,
+   dev: ph('mem2/f-keypad.jpg', 50, 62) },
+ { p:'fd', who:'fd', k:'Front desk · 13', t:'Lost their app? Show your QR',
+   body:`<ol><li><span>Tap <b>Show QR to guest</b>.</span></li><li><span>The guest scans it with their phone camera.</span></li><li><span>They type the last 4 digits of their WhatsApp. Their app opens again.</span></li></ol>`,
    tip:`The 4 digits keep it safe. Nobody else can open their card.`,
-   dev: phone(`${head('Show QR to guest')}<div style="margin:16px auto;width:190px;height:190px;border-radius:18px;background:#fff;box-shadow:0 0 0 1px #E2E8F0 inset;display:flex;align-items:center;justify-content:center;font-size:120px;color:var(--navy)">▦</div><div class="qsub" style="text-align:center">Members: scan to open your card</div><div class="btn w">Close</div>${tap(50, 38, 'Guest scans', 58, 25)}`) },
- { p:'fd', who:'fd', k:'Front desk · 11', t:'Practise once, together',
-   body:`<ol><li><span>The front desk trainer signs up a <b>pretend member</b> (e.g. "Test Ayu") with their own WhatsApp.</span></li><li><span>Scan them with <b>Paying</b>. Check the visit counts.</span></li><li><span>Each new staff member does it once, then taps <b>Done</b> below.</span></li></ol>`,
+   dev: ph('mem2/f-qr.jpg', 50, 54, 'Guest scans', 56, 38) },
+ { p:'fd', who:'fd', k:'Front desk · 14', t:'Practise once, together',
+   body:`<ol><li><span>The front desk trainer signs up a <b>pretend member</b> with their own WhatsApp.</span></li><li><span>Scan them with <b>Paying</b> and count a visit.</span></li><li><span>Each new staff member does it once, then taps <b>Mark as done</b>.</span></li></ol>`,
    tip:`Ask your Super Admin to delete pretend members afterwards.`,
-   dev: phone(desk + tap(50, 46, 'New member', 56, 55)) },
+   dev: ph('mem2/f-home.jpg', 60, 54, 'New member', 44, 63) },
 
- // ---- BACK OFFICE ----
- { p:'bo', who:'bo', k:'Back office · 1', t:"What's in your app",
-   body:`<p>Every part of the guest app is something you change in the back office: logo, colours, photos, places, menus, events, perks.</p><p>See it all, screen by screen: <a href="/app/" target="_blank" style="color:var(--teal);font-weight:800">What's in your app →</a></p>`,
-   tip:`Do the back office on a <b>laptop</b>. The live phone on the right shows every change.`,
-   dev: lap('Design your page', `<h4>Design your page</h4><div class="card"><b>Every change shows on the phone →</b>Nothing goes live until you tap Save.</div><div class="card"><b>Your brand</b>Logo · colours · hello</div><div class="card"><b>Photo slides</b>Up to 5</div>`, prevApp) },
- { p:'bo', who:'bo', k:'Back office · 2', t:'Add your team',
-   body:`<ol><li><span>Open <b>People</b>, tap <b>Add person</b>.</span></li><li><span>Type their name and pick <b>Super Admin</b>, <b>Manager</b> or <b>Staff</b>.</span></li><li><span>Send them their login. They set their own password.</span></li></ol>`,
-   tip:`Only give Super Admin to 1 or 2 people.`,
-   dev: lap('People', `<h4>People <span class="pill on" style="float:right">+ Add person</span></h4><div class="card"><b>Name</b>Dewi Putri</div><div class="card"><b>Role</b><span class="pill">Super Admin</span><span class="pill">Manager</span><span class="pill on">Staff</span></div><div class="card"><b>Login</b>TRANS-DEWI-PUTRI</div>`) + `<div style="display:none"></div>` },
- { p:'bo', who:'bo', k:'Back office · 3', t:'Your look: logo, colours, photos',
-   body:`<ol><li><span>Open <b>Design your page</b>.</span></li><li><span>Add your <b>logo</b>, pick <b>your colours</b>, add up to 5 <b>photos</b>.</span></li><li><span>Watch the phone on the right, then tap <b>Save</b>.</span></li></ol>`,
+ // ---- BACK OFFICE (real screens) ----
+ { p:'bo', who:'bo', k:'Back office · 1', t:'Design your page',
+   body:`<p>Everything guests see is edited here, on a <b>laptop</b>. The phone on the right shows every change as you type.</p><p>See every section, screen by screen: <a href="/app/" target="_blank" style="color:var(--teal);font-weight:800">What's in your app →</a></p>`,
+   tip:`Nothing goes live until you tap <b>Save</b>.`,
+   dev: lp('mem2/b-editor.jpg') },
+ { p:'bo', who:'bo', k:'Back office · 2', t:'Your colours and logo',
+   body:`<ol><li><span>Pick <b>your colours</b> with one tap, or keep Mavis colours.</span></li><li><span>Add your <b>logo</b> and up to 5 <b>photo slides</b>.</span></li></ol>`,
    tip:`Use wide photos (landscape), not screenshots. They look sharper.`,
-   dev: lap('Design your page', `<h4>Your brand</h4><div class="card"><b>Logo</b>logo.png ✓</div><div class="card"><b>Colours</b><span class="pill on">Your own colours</span><span class="pill">Mavis</span></div><div class="card"><b>Photo slides</b>5 of 5</div>`, prevApp) },
- { p:'bo', who:'bo', k:'Back office · 4', t:'Inside: your places and menus',
-   body:`<ol><li><span>Each part of your venue gets its own tile: restaurant, bar, spa, pool.</span></li><li><span>Add a <b>top photo</b>, then <b>Move &amp; zoom</b> so the best part sits above the name.</span></li><li><span>Add <b>menus</b> as photos or PDF pages.</span></li></ol>`,
-   tip:`Name menus nicely, e.g. "À la Carte" and "Beverages", not "Food 1".`,
-   dev: lap('Design your page', `<h4>Inside · Grand Restaurant</h4><div class="card"><b>Top photo</b><span class="pill on">Move &amp; zoom</span><span class="pill">Change photo</span></div><div class="card"><b>Menus</b>À la Carte · Chinese Specialties · Beverages</div><div class="card"><b>Hours</b>06:00 to 22:30</div>`, prevApp) },
- { p:'bo', who:'bo', k:'Back office · 5', t:'Events and daily deals',
-   body:`<ol><li><span><b>Coming up</b>: add an event with a photo, date and a booking link or WhatsApp.</span></li><li><span><b>Daily deals</b>: happy hours and offers with their times.</span></li></ol>`,
-   tip:`Events delete themselves after the day. Nothing to tidy up.`,
-   dev: lap('Design your page', `<h4>Coming up <span class="pill on" style="float:right">+ Add event</span></h4><div class="card"><b>New Year's Eve Gala</b>31 Dec · Book on WhatsApp</div><div class="card"><b>Daily deal</b>2-for-1 cocktails · 17:00 to 19:00</div>`, prevApp) },
- { p:'bo', who:'bo', k:'Back office · 6', t:'Perks and reward',
-   body:`<ol><li><span><b>Perks</b>: what members get every visit, e.g. Members 15% off.</span></li><li><span><b>Reward</b>: what they get after 10 visits.</span></li></ol>`,
-   tip:`Keep perks simple. One line each. Staff need to remember them.`,
-   dev: lap('Members Club', `<h4>Perks and reward</h4><div class="card"><b>Perks</b>Members 15% off food · Free welcome drink</div><div class="card"><b>Reward after 10 visits</b>Free dinner for two</div>`, prevApp) },
- { p:'bo', who:'bo', k:'Back office · 7', t:'Members, reports and keyrings',
-   body:`<ol><li><span><b>Members</b>: everyone by name, and who's in today.</span></li><li><span><b>Weekly report</b>: visits, top members, busiest nights. PDF or spreadsheet.</span></li><li><span>At <b>15 keyrings left</b> you see a yellow box. Tap <b>Order more keyrings</b>.</span></li></ol>`,
+   dev: lp('mem2/b-colours.jpg') },
+ { p:'bo', who:'bo', k:'Back office · 3', t:'Add an event',
+   body:`<ol><li><span>Tap <b>Add event</b>: photo, name, date and time.</span></li><li><span>Add a booking link or your WhatsApp.</span></li></ol>`,
+   tip:`Events disappear by themselves after the day. Nothing to tidy up.`,
+   dev: lp('mem2/b-event.jpg') },
+ { p:'bo', who:'bo', k:'Back office · 4', t:'Perks and reward',
+   body:`<ol><li><span><b>Perks</b>: what members get every visit, e.g. 15% off food and drinks.</span></li><li><span><b>Reward</b>: what they get after 10 visits.</span></li></ol>`,
+   tip:`One short line per perk. Staff need to remember them.`,
+   dev: lp('mem2/b-perks.jpg') },
+ { p:'bo', who:'bo', k:'Back office · 5', t:'Your members and report',
+   body:`<ol><li><span><b>Members</b>: everyone by name, and who's in today.</span></li><li><span><b>Report</b>: visits, new members, top members, busiest nights.</span></li></ol>`,
+   tip:`Download the weekly report as a PDF or spreadsheet.`,
+   dev: lp('mem2/b-stats.jpg') },
+ { p:'bo', who:'bo', k:'Back office · 6', t:'Running low on keyrings',
+   body:`<p>At <b>15 keyrings left</b> a yellow box shows. Tap <b>Order more keyrings</b>, pick how many, send.</p><p>When they arrive, tap <b>They've arrived</b>.</p>`,
    tip:`New keyrings take 1 to 2 weeks, so order when the yellow box shows.`,
-   dev: lap('Reports', `<h4>This week</h4><div class="card"><b>142 visits · 38 new members</b>Busiest: Saturday</div><div class="card" style="background:#FFFBEB;box-shadow:0 0 0 1px #FDE68A inset"><b>Only 15 keyrings left</b><span class="pill on" style="background:var(--gold)">Order more keyrings</span></div>`) },
+   dev: `<div class="dev"><div style="width:100%;max-width:460px;display:grid;gap:12px">${['club/k-low.jpg','club/k-order.jpg','club/k-way.jpg'].map(f => `<img src="/img/${f}" alt="" style="width:100%;border-radius:14px;box-shadow:0 8px 24px rgba(15,30,46,.15)">`).join('')}</div></div>` },
  { p:'bo', who:'all', k:'All done', t:"You're ready",
    body:`<p>That's it. Your trainers know the front desk and the back office, and your team has practised once.</p><p>Anything you want changed, just message us. We'll do it for you.</p>`,
    tip:`Bookmark this page. New staff can do <b>Front desk</b> on their own in 5 minutes.`,
-   dev: `<div class="big"><div class="tr"><div class="ic" style="background:#E6F6F4">✓</div><b>Front desk</b><span>11 short steps. Every Staff login.</span></div><div class="tr"><div class="ic" style="background:#EEF1F5">✓</div><b>Back office</b><span>7 steps. Super Admin, once.</span></div></div>` }
+   dev: `<div class="big"><div class="tr"><div class="ic" style="background:#E6F6F4">✓</div><b>Front desk</b><span>14 short steps. Every Staff login.</span></div><div class="tr"><div class="ic" style="background:#EEF1F5">✓</div><b>Back office</b><span>6 steps. Super Admin, once.</span></div></div>` }
 ];
 
 // ---- engine ----
