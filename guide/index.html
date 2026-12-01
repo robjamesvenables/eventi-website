@@ -23,7 +23,7 @@ button{font:inherit;cursor:pointer}
 .bar{height:4px;background:var(--line)}.bar i{display:block;height:100%;background:var(--teal);transition:width .3s}
 /* step */
 .wrap{max-width:1080px;margin:0 auto;padding:22px 18px 120px}
-.step{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:34px;align-items:center;min-height:calc(100vh - 230px)}
+.step{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:34px;align-items:center;min-height:calc(100vh - 230px)}
 .txt .kick{font-size:12px;font-weight:800;letter-spacing:1.8px;color:var(--gold);text-transform:uppercase}
 .txt h1{font-size:34px;line-height:1.1;letter-spacing:-.6px;margin:8px 0 12px;color:var(--navy)}
 .txt p{font-size:17px;line-height:1.5;color:var(--ink2);margin:0 0 14px}
@@ -92,6 +92,14 @@ button{font:inherit;cursor:pointer}
 .tap:after{content:'';position:absolute;inset:-10px;border-radius:50%;border:3px solid var(--gold);animation:pulse 1.5s ease-out infinite}
 @keyframes pulse{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.6);opacity:0}}
 .arrowlbl{position:absolute;z-index:4;background:var(--navy);color:#fff;font-size:12px;font-weight:800;border-radius:9px;padding:6px 9px;white-space:nowrap;pointer-events:none}
+/* plain screenshots */
+.sp{max-height:calc(100vh - 190px);max-width:100%;border-radius:22px;box-shadow:0 14px 40px rgba(15,30,46,.22);display:block}
+.sl{width:100%;border-radius:12px;box-shadow:0 14px 40px rgba(15,30,46,.22);display:block}
+.zoom{cursor:zoom-in}
+.lb{position:fixed;inset:0;z-index:20;background:rgba(15,30,46,.92);overflow:auto;display:flex;align-items:flex-start;justify-content:center;padding:16px}
+.lb img{max-width:none;width:min(1600px,220vw);border-radius:10px}.lb img.tall{width:min(780px,100vw)}
+.lb b{position:fixed;top:12px;right:14px;background:#fff;color:var(--navy);border-radius:99px;padding:8px 14px;font-weight:800;font-size:14px}
+.zhint{font-size:12.5px;color:var(--ink2);text-align:center;margin-top:8px}
 /* What's in your app map */
 .step.wide{display:block;min-height:0}.step.wide .txt{max-width:760px;margin-bottom:18px}
 .amap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
@@ -114,8 +122,10 @@ button{font:inherit;cursor:pointer}
 @media (max-width:820px){
  .step{grid-template-columns:1fr;gap:18px;min-height:0}
  .dev{order:-1}
- .dev{height:440px;align-items:flex-start}
- .phone{transform:scale(.72);transform-origin:top center}
+ .dev{flex-direction:column;align-items:center}
+ .phone{transform:scale(.8);transform-origin:top center;margin-bottom:-120px}
+ .sp{max-height:72vh;max-width:86vw}
+ .step{gap:12px}
  .wa{bottom:auto;top:70px;right:10px;padding:8px 11px;font-size:12px}
  .txt h1{font-size:27px}
  .parts button span{display:none}
@@ -166,8 +176,8 @@ const prevApp = `<div style="height:60px;background:var(--navy)"></div><div styl
 // ---- the steps ----
 const P = { start: 'Start', app: 'Your app', fd: 'Front desk', bo: 'Back office' };
 const shot = (f, pos) => `<img src="/img/${f}" alt="" style="width:100%;height:100%;object-fit:cover;object-position:${pos || 'top'};display:block">`;
-const ph = (f, x, y, lbl, lx, ly) => phone(shot(f) + (x != null ? tap(x, y, lbl, lx, ly) : ''));
-const lp = f => `<div class="dev"><div class="lap"><div class="lid"><div class="lscr">${shot(f, 'top left')}</div></div><div class="base"></div></div></div>`;
+const ph = f => `<div class="dev"><img class="sp zoom" src="/img/${f}" alt=""></div>`;   // plain screen, no frame (Robbie 1 Dec)
+const lp = f => `<div class="dev" style="flex-direction:column;width:100%"><img class="sl zoom" src="/img/${f}" alt=""><div class="zhint">Tap the screen to see it bigger</div></div>`;   // plain laptop screen, as big as it fits
 const S = [
  { p:'start', who:'all', k:'Start here', t:'How Mavis training works',
    body:`<p>Mavis trains <b>two people</b> at your venue. They then train everyone else. Same as every good booking system.</p>`,
@@ -305,6 +315,13 @@ document.getElementById('back').onclick = () => { if(i){ i--; render(); } };
 document.addEventListener('keydown', e => { if(e.key === 'ArrowRight') document.getElementById('next').click(); if(e.key === 'ArrowLeft') document.getElementById('back').click(); });
 let tx = null; document.addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive: true });
 document.addEventListener('touchend', e => { if(tx === null) return; const d = e.changedTouches[0].clientX - tx; if(Math.abs(d) > 70 && !e.target.closest('.phone,.lap')) (d < 0 ? document.getElementById('next') : document.getElementById('back')).click(); tx = null; });
+// tap a screenshot to see it full size (pinch to zoom on a phone)
+document.addEventListener('click', e => {
+  const im = e.target.closest('.zoom'); if(!im) return;
+  const lb = document.createElement('div'); lb.className = 'lb';
+  lb.innerHTML = `<b>Close ✕</b><img class="${im.classList.contains('sp') ? 'tall' : ''}" src="${im.getAttribute('src')}" alt="">`;
+  lb.onclick = () => lb.remove(); document.body.appendChild(lb);
+});
 // print / PDF: every step on its own page
 window.addEventListener('beforeprint', () => { document.getElementById('wrap').innerHTML = S.map(stepHTML).join(''); });
 window.addEventListener('afterprint', render);
