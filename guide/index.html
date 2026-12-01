@@ -92,6 +92,14 @@ button{font:inherit;cursor:pointer}
 .tap:after{content:'';position:absolute;inset:-10px;border-radius:50%;border:3px solid var(--gold);animation:pulse 1.5s ease-out infinite}
 @keyframes pulse{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.6);opacity:0}}
 .arrowlbl{position:absolute;z-index:4;background:var(--navy);color:#fff;font-size:12px;font-weight:800;border-radius:9px;padding:6px 9px;white-space:nowrap;pointer-events:none}
+/* What's in your app map */
+.step.wide{display:block;min-height:0}.step.wide .txt{max-width:760px;margin-bottom:18px}
+.amap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.ac{background:#fff;border-radius:16px;padding:12px;box-shadow:0 0 0 1px var(--line) inset;display:flex;flex-direction:column;gap:10px}
+.ah2{display:flex;gap:10px;align-items:flex-start}.ah2 b{display:block;font-size:15.5px;color:var(--navy)}.ah2 small{display:block;font-size:13.5px;line-height:1.4;color:var(--ink2);margin-top:2px}
+.aic{width:32px;height:32px;flex:none;border-radius:50%;background:var(--gold);color:#fff;display:flex;align-items:center;justify-content:center}.aic svg{width:17px;height:17px}
+.ac img{width:100%;border-radius:10px;display:block;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+@media (max-width:820px){.amap{grid-template-columns:1fr}}
 /* nav */
 .nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);z-index:6}
 .nav-in{max-width:1080px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;gap:10px}
@@ -142,7 +150,7 @@ button{font:inherit;cursor:pointer}
 
 <script>
 // ---- little drawing helpers (the screens are drawn, so they never go out of date with a photo) ----
-const tap = (x, y, label, lx, ly) => `<span class="tap" style="left:${x}%;top:${y}%"></span>` + (label ? `<span class="arrowlbl" style="left:${lx}%;top:${ly}%">${label}</span>` : '');
+const tap = () => '';   // no tap dots (Robbie 1 Dec: they can see what to tap)
 const phone = inner => `<div class="dev"><div class="phone"><div class="notch"></div><div class="scr">${inner}</div></div></div>`;
 const lap = (menu, main, preview) => `<div class="dev"><div class="lap"><div class="lid"><div class="lscr">
   <div class="side"><b>Mavis<span style="color:var(--gold)">.</span></b>${['Members Club', 'Design your page', 'People', 'Members', 'Reports'].map(m => `<div class="${m === menu ? 'on' : ''}">${m}</div>`).join('')}</div>
@@ -156,7 +164,7 @@ const camera = t => `${head(t, 'Scan their keyring, card or app')}<div class="ca
 const prevApp = `<div style="height:60px;background:var(--navy)"></div><div style="padding:6px"><div style="height:34px;border-radius:7px;background:var(--gold2);margin-bottom:5px"></div><div style="height:46px;border-radius:7px;background:#E2E8F0;margin-bottom:5px"></div><div style="height:30px;border-radius:7px;background:#E2E8F0;margin-bottom:5px"></div><div style="height:30px;border-radius:7px;background:#E2E8F0"></div></div>`;
 
 // ---- the steps ----
-const P = { start: 'Start', fd: 'Front desk', bo: 'Back office' };
+const P = { start: 'Start', app: 'Your app', fd: 'Front desk', bo: 'Back office' };
 const shot = (f, pos) => `<img src="/img/${f}" alt="" style="width:100%;height:100%;object-fit:cover;object-position:${pos || 'top'};display:block">`;
 const ph = (f, x, y, lbl, lx, ly) => phone(shot(f) + (x != null ? tap(x, y, lbl, lx, ly) : ''));
 const lp = f => `<div class="dev"><div class="lap"><div class="lid"><div class="lscr">${shot(f, 'top left')}</div></div><div class="base"></div></div></div>`;
@@ -172,62 +180,69 @@ const S = [
    tip:`Reception, tills and waiters are <b>Staff</b>. They can't change anything by mistake.`,
    dev: lp('mem2/b-members.jpg') },
 
- // ---- FRONT DESK (real screens) ----
- { p:'fd', who:'fd', k:'Front desk · 1', t:'Log in and save the app',
+ { p:'start', who:'all', k:'Start here · 3', t:'Log in and save the app',
    body:`<ol><li><span>Open <b>app.getmavis.co</b> on the front desk phone or tablet.</span></li><li><span>Type the <b>username</b> and <b>password</b> your Super Admin gave you.</span></li><li><span>Tap <b>Add</b> on "Save to your phone". The <b>Mavis Club</b> icon sits on the home screen, like any app.</span></li></ol>`,
    tip:`Forgot your password? Ask your Super Admin to reset it.`,
    dev: phone(`<div style="padding:70px 0 0"><div style="text-align:center;font-weight:900;font-size:26px;color:var(--navy);margin-bottom:26px">Mavis<span style="color:var(--gold)">.</span></div>
      <div class="fld"><span>USERNAME</span><div>TRANS-DEWI-PUTRI</div></div><div class="fld"><span>PASSWORD</span><div>••••••••</div></div><div class="btn t">Sign in</div>
      <div style="margin:22px 12px 0">${shot('app/addhome.jpg')}</div></div>${tap(84, 64, 'Then tap Add', 40, 71)}`) },
- { p:'fd', who:'fd', k:'Front desk · 2', t:'Your front desk screen',
+ { p:'app', who:'all', k:'Your app · 1', t:'What guests see: the home page', wide:true,
+   body:`<p>This is the members' app, top to bottom. <b>Every section is changed by you</b> in the back office. Staff should know it too, so they can show guests.</p>`,
+   dev:`<div class="amap"><div class="ac"><div class="ah2"><span class="aic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.5 5 5.5.8-4 3.9.9 5.5L12 15.6 7.1 18.2 8 12.7 4 8.8l5.5-.8z"/></svg></span><span><b>Your brand</b><small>Your logo, colours and a hello by name.</small></span></div><img loading="lazy" src="/img/app/brand.jpg?v=2" alt=""></div><div class="ac"><div class="ah2"><span class="aic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/></svg></span><span><b>Top video</b><small>Your reel plays first.</small></span></div><img loading="lazy" src="/img/app/video.jpg?v=2" alt=""></div><div class="ac"><div class="ah2"><span class="aic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg></span><span><b>Member card</b><small>Their name and visits. They show it to staff.</small></span></div><img loading="lazy" src="/img/app/card.jpg?v=2" alt=""></div><div class="ac"><div class="ah2"><span class="aic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M2 8v8M22 8v8"/></svg></span><span><b>Photo slides</b><small>Swipe through what's on. Tap to book.</small></span></div><img loading="lazy" src="/img/app/slides.jpg?v=2" alt=""></div><div class="ac"><div class="ah2"><span class="aic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7C9 7 7.5 3 10 3s2 4 2 4 0-4 2-4 1 4-2 4"/></svg></span><span><b>Rewards</b><small>Every visit fills a dot. 10 visits, a treat.</small></span></div><img loading="lazy" src="/img/app/reward.jpg?v=2" alt=""></div><div class="ac"><div class="ah2"><span class="aic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span><b>Perks</b><small>What members get, every visit.</small></span></div><img loading="lazy" src="/img/app/perks.jpg?v=2" alt=""></div><div class="ac"><div class="ah2"><span class="aic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 13h18"/></svg></span><span><b>Gift vouchers</b><small>Guests buy a gift for a friend.</small></span></div><img loading="lazy" src="/img/app/gift.jpg?v=2" alt=""></div><div class="ac"><div class="ah2"><span class="aic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4L13.4 20.6a2 2 0 01-2.8 0L3 13V3h10l7.6 7.6a2 2 0 010 2.8z"/><circle cx="7.5" cy="7.5" r="1"/></svg></span><span><b>Members' offers</b><small>They say yes to your WhatsApp and email.</small></span></div><img loading="lazy" src="/img/app/offers.jpg?v=2" alt=""></div><div class="ac"><div class="ah2"><span class="aic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.3-7-11a7 7 0 0114 0c0 4.7-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span><b>Inside</b><small>Each part of your venue, with its own page.</small></span></div><img loading="lazy" src="/img/app/places.jpg?v=2" alt=""></div><div class="ac"><div class="ah2"><span class="aic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V8l6-4 6 4v13M15 21V11h6v10M7 12h4M7 16h4"/></svg></span><span><b>Other venues</b><small>Sister brands. Same membership.</small></span></div><img loading="lazy" src="/img/app/others.jpg?v=2" alt=""></div><div class="ac"><div class="ah2"><span class="aic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg></span><span><b>Gallery</b><small>Your best photos.</small></span></div><img loading="lazy" src="/img/app/gallery.jpg?v=2" alt=""></div><div class="ac"><div class="ah2"><span class="aic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M12 8v6M9 11h6"/></svg></span><span><b>Save to phone</b><small>Sits on their home screen like an app.</small></span></div><img loading="lazy" src="/img/app/addhome.jpg?v=2" alt=""></div></div>` },
+ { p:'app', who:'all', k:'Your app · 2', t:'What guests see: each place', wide:true,
+   body:`<p>Under <b>Inside</b>, each part of your venue has its own page: restaurant, bar, spa, pool.</p>`,
+   dev:`<div class="amap"><div class="ac"><div class="ah2"><span class="aic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 2v20M4 2v6a3 3 0 006 0V2M17 2c-2 0-3 3-3 7h3v13"/></svg></span><span><b>Menus</b><small>Food and drinks, one tap.</small></span></div><img loading="lazy" src="/img/app/menus.jpg?v=2" alt=""></div><div class="ac"><div class="ah2"><span class="aic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span><span><b>This week</b><small>Your regular nights.</small></span></div><img loading="lazy" src="/img/app/week.jpg?v=2" alt=""></div><div class="ac"><div class="ah2"><span class="aic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span><b>Daily deals</b><small>Happy hours and offers.</small></span></div><img loading="lazy" src="/img/app/deals.jpg?v=2" alt=""></div><div class="ac"><div class="ah2"><span class="aic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span><span><b>Coming up</b><small>Events. Tap for the details.</small></span></div><img loading="lazy" src="/img/app/coming.jpg?v=2" alt=""></div><div class="ac"><div class="ah2"><span class="aic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 01-12.5 7.4L3 21l2-5.3A8.5 8.5 0 1121 11.5z"/></svg></span><span><b>Book & contact</b><small>Straight to your WhatsApp.</small></span></div><img loading="lazy" src="/img/app/bookbar.jpg?v=2" alt=""></div></div>` },
+
+ // ---- FRONT DESK (real screens) ----
+ { p:'fd', who:'fd', k:'Front desk · 1', t:'Your front desk screen',
    body:`<ol><li><span><b>Paying</b>: the big gold button. Use it every time a member pays.</span></li><li><span><b>Check card</b>: see their card and perks without counting a visit.</span></li><li><span><b>New member</b>: sign up a guest.</span></li><li><span><b>Search</b>: find a member by phone, code or surname.</span></li></ol>`,
    tip:`<b>Show QR to guest</b> is for guests with no keyring or a lost app.`,
    dev: ph('mem2/f-home.jpg', 22, 37, 'Use this most', 46, 26) },
- { p:'fd', who:'fd', k:'Front desk · 3', t:'Paying: scan their keyring',
+ { p:'fd', who:'fd', k:'Front desk · 2', t:'Paying: scan their keyring',
    body:`<ol><li><span>Tap <b>Paying</b>.</span></li><li><span>Hold their <b>keyring</b>, card or app up to the camera.</span></li><li><span>Won't scan? Tap <b>Nothing to scan?</b> and type the last 4 digits of their phone.</span></li></ol>`,
    tip:`Scan at the bill, not on arrival, so the visit counts once.`,
    dev: ph('mem2/f-scan.jpg', 50, 46) },
- { p:'fd', who:'fd', k:'Front desk · 4', t:'See what they get',
+ { p:'fd', who:'fd', k:'Front desk · 3', t:'See what they get',
    body:`<p>Their name and their <b>perks</b> show straight away. Give the perk on the bill.</p><p>Then tap <b>Count this visit?</b></p>`,
    tip:`Say their name. "Thanks Sam!" Members love it.`,
    dev: ph('mem2/f-flow1.jpg', 50, 89) },
- { p:'fd', who:'fd', k:'Front desk · 5', t:'Add the visit',
+ { p:'fd', who:'fd', k:'Front desk · 4', t:'Add the visit',
    body:`<p>Mavis shows which visit this is. Tap <b>Yes, add</b>.</p><p>Not paying after all? Tap <b>No</b>.</p>`,
    tip:`One visit per bill. Mavis stops double counts on the same day.`,
    dev: ph('mem2/f-ask.jpg', 77, 62) },
- { p:'fd', who:'fd', k:'Front desk · 6', t:'Visit counted',
+ { p:'fd', who:'fd', k:'Front desk · 5', t:'Visit counted',
    body:`<p>Green means done. Their card shows the new dot and how many visits to their reward.</p><p>Tap <b>Done</b>.</p>`,
    tip:`When their card is full, Mavis asks <b>"Reward is waiting, give it now?"</b> Ask the guest, then tap <b>Given</b> or <b>Next time</b>.`,
    dev: ph('mem2/f-done.jpg', 50, 92) },
- { p:'fd', who:'fd', k:'Front desk · 7', t:'New member: their name',
+ { p:'fd', who:'fd', k:'Front desk · 6', t:'New member: their name',
    body:`<ol><li><span>Tap <b>New member</b>, then scan the new keyring you're giving them.</span></li><li><span>Type their <b>first name</b> and <b>surname</b>. Tap <b>Next</b>.</span></li></ol>`,
    tip:`Out of keyrings? Pick <b>Digital card</b>. Their card goes to their WhatsApp.`,
    dev: ph('mem2/n-0f.jpg', 50, 91) },
- { p:'fd', who:'fd', k:'Front desk · 8', t:'Turn the screen to the guest',
+ { p:'fd', who:'fd', k:'Front desk · 7', t:'Turn the screen to the guest',
    body:`<p>Type their WhatsApp, then <b>turn the screen to the guest</b> so they check it.</p><p>They tap <b>Yes, it's right</b>.</p>`,
    tip:`The last 4 digits are their key. Next time they just say them, e.g. "7766".`,
    dev: ph('mem2/n-4.jpg', 50, 82) },
- { p:'fd', who:'fd', k:'Front desk · 9', t:'Ask about offers',
+ { p:'fd', who:'fd', k:'Front desk · 8', t:'Ask about offers',
    body:`<p>Read it out: <b>"Would you like our member offers?"</b></p><p>Tap <b>Yes please</b> or <b>No thanks</b>. Birthday is next, they can skip it.</p>`,
    tip:`They can change this any time in their app.`,
    dev: ph('mem2/n-6.jpg', 33, 60) },
- { p:'fd', who:'fd', k:'Front desk · 10', t:'Read it back, sign up',
+ { p:'fd', who:'fd', k:'Front desk · 9', t:'Read it back, sign up',
    body:`<p>Read the details back to the guest. Tap a line to fix it.</p><p>Tap <b>Sign up &amp; send their app</b>.</p>`,
    tip:`Their app arrives on WhatsApp in a few seconds.`,
    dev: ph('mem2/n-7.jpg', 50, 91) },
- { p:'fd', who:'fd', k:'Front desk · 11', t:"They're a member",
+ { p:'fd', who:'fd', k:'Front desk · 10', t:"They're a member",
    body:`<p>Green screen: they're in. Their perks show so you can tell them.</p><p>Check the <b>WhatsApp arrived</b> before they leave.</p>`,
    tip:`WhatsApp didn't arrive? Tap <b>Show their QR</b> and they scan it.`,
    dev: ph('mem2/n-20.jpg', 50, 87) },
- { p:'fd', who:'fd', k:'Front desk · 12', t:'No keyring? Last 4 digits',
+ { p:'fd', who:'fd', k:'Front desk · 11', t:'No keyring? Last 4 digits',
    body:`<p>Member forgot their keyring? Ask for the <b>last 4 digits</b> of their phone and type them in.</p><p>Pick the right name and carry on as normal.</p>`,
    tip:`More than one match? Ask their name.`,
    dev: ph('mem2/f-keypad.jpg', 50, 62) },
- { p:'fd', who:'fd', k:'Front desk · 13', t:'Lost their app? Show your QR',
+ { p:'fd', who:'fd', k:'Front desk · 12', t:'Lost their app? Show your QR',
    body:`<ol><li><span>Tap <b>Show QR to guest</b>.</span></li><li><span>The guest scans it with their phone camera.</span></li><li><span>They type the last 4 digits of their WhatsApp. Their app opens again.</span></li></ol>`,
    tip:`The 4 digits keep it safe. Nobody else can open their card.`,
    dev: ph('mem2/f-qr.jpg', 50, 54, 'Guest scans', 56, 38) },
- { p:'fd', who:'fd', k:'Front desk · 14', t:'Practise once, together',
+ { p:'fd', who:'fd', k:'Front desk · 13', t:'Practise once, together',
    body:`<ol><li><span>The front desk trainer signs up a <b>pretend member</b> with their own WhatsApp.</span></li><li><span>Scan them with <b>Paying</b> and count a visit.</span></li><li><span>Each new staff member does it once, then taps <b>Mark as done</b>.</span></li></ol>`,
    tip:`Ask your Super Admin to delete pretend members afterwards.`,
    dev: ph('mem2/f-home.jpg', 60, 54, 'New member', 44, 63) },
@@ -260,7 +275,7 @@ const S = [
  { p:'bo', who:'all', k:'All done', t:"You're ready",
    body:`<p>That's it. Your trainers know the front desk and the back office, and your team has practised once.</p><p>Anything you want changed, just message us. We'll do it for you.</p>`,
    tip:`Bookmark this page. New staff can do <b>Front desk</b> on their own in 5 minutes.`,
-   dev: `<div class="big"><div class="tr"><div class="ic" style="background:#E6F6F4">✓</div><b>Front desk</b><span>14 short steps. Every Staff login.</span></div><div class="tr"><div class="ic" style="background:#EEF1F5">✓</div><b>Back office</b><span>6 steps. Super Admin, once.</span></div></div>` }
+   dev: `<div class="big"><div class="tr"><div class="ic" style="background:#E6F6F4">✓</div><b>Front desk</b><span>13 short steps. Every Staff login.</span></div><div class="tr"><div class="ic" style="background:#EEF1F5">✓</div><b>Back office</b><span>6 steps. Super Admin, once.</span></div></div>` }
 ];
 
 // ---- engine ----
@@ -270,7 +285,7 @@ const save = () => { try { localStorage.setItem('mvGuideDone', JSON.stringify(st
 const isPrint = matchMedia('print').matches;
 function stepHTML(s, n){
   const who = s.who === 'fd' ? '📱 Front desk · Staff' : s.who === 'bo' ? '🖥️ Back office · Super Admin' : '★ Everyone';
-  return `<section class="step"><div class="txt"><span class="who ${s.who}">${who}</span><div class="kick">${s.k}</div><h1>${s.t}</h1>${s.body}${s.tip ? `<div class="tip">${s.tip}</div>` : ''}
+  return `<section class="step${s.wide ? ' wide' : ''}"><div class="txt"><span class="who ${s.who}">${who}</span><div class="kick">${s.k}</div><h1>${s.t}</h1>${s.body}${s.tip ? `<div class="tip">${s.tip}</div>` : ''}
     <button class="done ${st[n] ? 'on' : ''}" onclick="toggleDone(${n})">${st[n] ? '✓ Done' : 'Mark as done'}</button></div>${s.dev}</section>`;
 }
 function render(){
