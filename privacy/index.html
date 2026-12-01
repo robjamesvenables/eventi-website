@@ -1,0 +1,53 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Privacy · Mavis Membership</title><meta name="theme-color" content="#F7F5F0">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;box-sizing:border-box}
+body{font-family:Inter,system-ui,sans-serif;background:#F7F5F0;color:#0F1E2E;-webkit-font-smoothing:antialiased}
+.w{max-width:560px;margin:0 auto;padding:24px 20px 40px}
+.top{display:flex;align-items:center;justify-content:space-between}
+.logo{font-weight:900;font-size:22px;letter-spacing:-.3px}.logo span{color:#0D9488}.logo em{color:#C4973B;font-style:normal}
+.lang{display:flex;background:#E9E5DB;border-radius:99px;padding:3px}
+.lang button{border:0;background:none;font:800 13px Inter,sans-serif;color:#64748B;padding:7px 13px;border-radius:99px;cursor:pointer}
+.lang button.on{background:#0F1E2E;color:#fff}
+h1{font-size:28px;font-weight:900;letter-spacing:-.4px;margin-top:26px}
+.sub{color:#64748B;font-size:14.5px;margin-top:4px}
+.c{background:#fff;border-radius:18px;padding:16px 18px;margin-top:12px;box-shadow:0 1px 2px rgba(15,30,46,.05)}
+h2{font-size:15.5px;font-weight:800;color:#0D9488;margin-bottom:6px}
+p,li{font-size:15px;line-height:1.55;color:#334155}
+ul{padding-left:20px}li{margin:2px 0}
+a{color:#0D9488;font-weight:700}
+.law{font-size:13px;color:#64748B;margin-top:16px;text-align:center;line-height:1.5}
+[data-l="id"]{display:none}body.id [data-l="en"]{display:none}body.id [data-l="id"]{display:block}
+</style></head><body>
+<div class="w">
+  <div class="top"><div class="logo"><span>M</span>avis<em>.</em></div>
+    <div class="lang"><button id="b-en" class="on" onclick="L('en')">English</button><button id="b-id" onclick="L('id')">Indonesia</button></div></div>
+
+  <div data-l="en">
+    <h1>Privacy</h1><div class="sub">Your membership details</div>
+    <div class="c"><h2>Who we are</h2><p>This membership app is run for the venue by PT Mavis Digital Solutions (Mavis). The venue decides how your details are used, and Mavis keeps them safe for them.</p></div>
+    <div class="c"><h2>What we keep</h2><ul><li>Your name and WhatsApp number</li><li>Your birthday and email, only if you give them</li><li>Your visits and the perks you've used</li><li>Whether you said yes to offers</li></ul></div>
+    <div class="c"><h2>Why</h2><ul><li>To know you're a member and give you your perks</li><li>To send you offers, only if you said yes. You can say stop at any time.</li></ul></div>
+    <div class="c"><h2>Who can see it</h2><p>Only the venue's own staff. We never sell your details or share them with other companies.</p></div>
+    <div class="c"><h2>Where it's kept</h2><p>On secure cloud servers. Only Mavis and the venue can get in.</p></div>
+    <div class="c"><h2>Your choice</h2><p>Ask the venue, or email <a href="mailto:admin@getmavis.co">admin@getmavis.co</a>, to see, change or delete your details. We'll do it within 14 days.</p></div>
+    <div class="law">This follows Indonesia's Personal Data Protection Law (UU PDP No. 27/2022).</div>
+  </div>
+
+  <div data-l="id">
+    <h1>Privasi</h1><div class="sub">Data keanggotaan Anda</div>
+    <div class="c"><h2>Siapa kami</h2><p>Aplikasi keanggotaan ini dijalankan untuk venue oleh PT Mavis Digital Solutions (Mavis). Venue menentukan bagaimana data Anda digunakan, dan Mavis menjaganya tetap aman untuk mereka.</p></div>
+    <div class="c"><h2>Data yang kami simpan</h2><ul><li>Nama dan nomor WhatsApp Anda</li><li>Tanggal lahir dan email, hanya jika Anda memberikannya</li><li>Kunjungan Anda dan keuntungan yang sudah dipakai</li><li>Apakah Anda setuju menerima penawaran</li></ul></div>
+    <div class="c"><h2>Untuk apa</h2><ul><li>Untuk mengenali Anda sebagai anggota dan memberikan keuntungan Anda</li><li>Untuk mengirim penawaran, hanya jika Anda setuju. Anda bisa berhenti kapan saja.</li></ul></div>
+    <div class="c"><h2>Siapa yang bisa melihat</h2><p>Hanya staf venue itu sendiri. Kami tidak pernah menjual data Anda atau membagikannya ke perusahaan lain.</p></div>
+    <div class="c"><h2>Di mana disimpan</h2><p>Di server cloud yang aman. Hanya Mavis dan venue yang bisa mengaksesnya.</p></div>
+    <div class="c"><h2>Pilihan Anda</h2><p>Hubungi venue, atau email <a href="mailto:admin@getmavis.co">admin@getmavis.co</a>, untuk melihat, mengubah, atau menghapus data Anda. Kami akan memprosesnya dalam 14 hari.</p></div>
+    <div class="law">Sesuai dengan Undang-Undang Pelindungan Data Pribadi Indonesia (UU PDP No. 27/2022).</div>
+  </div>
+</div>
+<script>
+function L(l){document.body.classList.toggle('id',l==='id');document.documentElement.lang=l;document.getElementById('b-en').classList.toggle('on',l==='en');document.getElementById('b-id').classList.toggle('on',l==='id');}
+if(/[?&]lang=id/.test(location.search)||(!/[?&]lang=en/.test(location.search)&&/^id/i.test(navigator.language||'')))L('id');
+</script>
+</body></html>
