@@ -239,18 +239,18 @@ const I_DESK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok
 const I_PHONE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg>';
 const I_CHART = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>';
 const S = [
- { p:'start', who:'all', k:'Start here', t:'How Mavis training works',
+ { p:'start', who:'all', k:'Start · 1', t:'How Mavis training works',
    body:`<p>Mavis trains <b>two people</b> at your venue. They then train everyone else. Same as every good booking system.</p>`,
    tip:`<b>Small venue?</b> One person can be both trainers.`,
    dev:`<div class="big">
      <div class="tr"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></div><b>Back office trainer</b><span>Your <b>Super Admin</b>. Usually marketing or the manager. Sets up the page, perks and who can log in.</span></div>
      <div class="tr"><div class="ic t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg></div><b>Front desk trainer</b><span>A <b>Manager</b> who is on the floor. Teaches reception, tills and waiters how to scan.</span></div></div>` },
- { p:'start', who:'all', k:'Start here', t:'Three kinds of login',
+ { p:'start', who:'all', k:'Start · 2', t:'Three kinds of login',
    body:`<ol><li><span><b>Super Admin</b> runs everything: the page, perks, who can log in.</span></li><li><span><b>Manager</b> sees members and stats, gets the 3-star alerts.</span></li><li><span><b>Staff</b> only sees the front desk. Scans keyrings and counts visits.</span></li></ol>`,
    tip:`Reception, tills and waiters are <b>Staff</b>. They can't change anything by mistake.`,
    dev:`<div class="big" style="grid-template-columns:1fr"><div class="tr"><div class="ic">${I_DESK}</div><b>Super Admin</b><span>Runs everything: the page, perks, who can log in. 1 or 2 people.</span></div><div class="tr"><div class="ic t">${I_CHART}</div><b>Manager</b><span>Sees members and stats. Gets the 3-star alerts.</span></div><div class="tr"><div class="ic t">${I_PHONE}</div><b>Staff</b><span>Only the front desk: scan keyrings, count visits, sign up members.</span></div></div>` },
 
- { p:'start', who:'all', k:'Start here · 3', t:'Log in and save the app',
+ { p:'start', who:'all', k:'Start · 3', t:'Log in and save the app',
    body:`<ol><li><span>Open <b>app.getmavis.co</b> on the front desk phone or tablet.</span></li><li><span>Type the <b>username</b> and <b>password</b> your Super Admin gave you.</span></li><li><span>Tap <b>Add</b> on "Save to your phone". The <b>Mavis Club</b> icon sits on the home screen, like any app.</span></li></ol>`,
    tip:`Forgot your password? Ask your Super Admin to reset it.`,
    dev: phone(`<div style="padding:70px 0 0"><div style="text-align:center;font-weight:900;font-size:26px;color:var(--navy);margin-bottom:26px">Mavis<span style="color:var(--gold)">.</span></div>
