@@ -144,6 +144,18 @@ footer .w{display:flex;gap:16px;align-items:center;flex-wrap:wrap}footer small{o
 .hgrid img{animation:kb 14s ease-in-out infinite alternate}.hgrid>div:nth-child(2) img{animation-delay:-5s}.hgrid>div:nth-child(3) img{animation-delay:-9s}
 .hgrid{overflow:hidden}.hgrid img{will-change:transform}
 @media(prefers-reduced-motion:reduce){.hgrid img{animation:none}}
+.cols{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;background:#111}
+.col{overflow:hidden;position:relative}
+.strip2{display:flex;flex-direction:column;gap:4px;will-change:transform}
+.strip2 img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;flex:none}
+.strip2.up{animation:sup 50s linear infinite}
+.strip2.down{animation:sdown 60s linear infinite}
+.col:nth-child(3) .strip2{animation-duration:44s}
+@keyframes sup{from{transform:translateY(0)}to{transform:translateY(calc(-50% - 2px))}}
+@keyframes sdown{from{transform:translateY(calc(-50% - 2px))}to{transform:translateY(0)}}
+@media(max-width:820px){.cols{gap:3px}.strip2{gap:3px}}
+@media(prefers-reduced-motion:reduce){.strip2{animation:none!important}}
+.hero:after{background:linear-gradient(180deg,rgba(0,0,0,.45),rgba(0,0,0,0) 22%,rgba(0,0,0,0) 55%,rgba(0,0,0,.8))!important}
 </style></head><body>
 <header class="hd" id="hd"><div class="w">
  <a class="lg" href="#top"><img src="https://app.getmavis.co/demo-guest/p-lolas-logo.png" alt="Lola's"></a>
@@ -153,7 +165,7 @@ footer .w{display:flex;gap:16px;align-items:center;flex-wrap:wrap}footer small{o
 
 <nav class="mnav" id="mnav" onclick="if(event.target.tagName==='A')this.classList.remove('on')"><button class="x" aria-label="Close" onclick="this.parentNode.classList.remove('on')">×</button><a href="#week">This week</a><a href="#party">Friday party</a><a href="#menu">Menu</a><a href="#find">Find us</a><a href="#lolitas">Lolita's</a></nav>
 <section class="hero" id="top">
- <div class="hgrid"><div><img src="https://app.getmavis.co/demo-guest/p-lolas-party.jpg" alt=""></div><div><img src="https://app.getmavis.co/demo-guest/p-lolas-tacos.jpg" alt=""></div><div><img src="https://app.getmavis.co/demo-guest/p-lolas-margaritas.jpg" alt=""></div></div>
+ <div class="cols"><div class="col"><div class="strip2 up"><img src="https://app.getmavis.co/demo-guest/p-lolas-party.jpg" alt=""><img src="https://app.getmavis.co/demo-guest/p-lolas-dj.jpg" alt=""><img src="https://app.getmavis.co/demo-guest/p-lolas-team.jpg" alt=""><img src="https://app.getmavis.co/demo-guest/p-lolita-bartender.jpg" alt=""><img src="https://app.getmavis.co/demo-guest/p-lolita-sunset.jpg" alt=""><img src="https://app.getmavis.co/demo-guest/p-lolas-party.jpg" alt=""><img src="https://app.getmavis.co/demo-guest/p-lolas-dj.jpg" alt=""><img src="https://app.getmavis.co/demo-guest/p-lolas-team.jpg" alt=""><img src="https://app.getmavis.co/demo-guest/p-lolita-bartender.jpg" alt=""><img src="https://app.getmavis.co/demo-guest/p-lolita-sunset.jpg" alt=""></div></div><div class="col"><div class="strip2 down"><img src="https://app.getmavis.co/demo-guest/p-lolas-tacos.jpg" alt=""><img src="https://app.getmavis.co/demo-guest/p-lolas-burrito.jpg" alt=""><img src="https://app.getmavis.co/demo-guest/p-lolas-taco3.jpg" alt=""><img src="https://app.getmavis.co/demo-guest/p-lolas-spread.jpg" alt=""><img src="https://app.getmavis.co/demo-guest/p-lolas-ribs.jpg" alt=""><img src="https://app.getmavis.co/demo-guest/p-lolas-quesadilla.jpg" alt=""><img src="https://app.getmavis.co/demo-guest/p-lolas-chicken.jpg" alt=""><img src="https://app.getmavis.co/demo-guest/p-lolas-prawns.jpg" alt=""><img src="https://app.getmavis.co/demo-guest/p-lolas-tacos2.jpg" alt=""><img src="https://app.getmavis.co/demo-guest/p-lolita-fish.jpg" alt=""><img src="https://app.getmavis.co/demo-guest/p-lolas-tacos.jpg" alt=""><img src="https://app.getmavis.co/demo-guest/p-lolas-burrito.jpg" alt=""><img src="https://app.getmavis.co/demo-guest/p-lolas-taco3.jpg" alt=""><img src="https://app.getmavis.co/demo-guest/p-lolas-spread.jpg" alt=""><img src="https://app.getmavis.co/demo-guest/p-lolas-ribs.jpg" alt=""><img src="https://app.getmavis.co/demo-guest/p-lolas-quesadilla.jpg" alt=""><img src="https://app.getmavis.co/demo-guest/p-lolas-chicken.jpg" alt=""><img src="https://app.getmavis.co/demo-guest/p-lolas-prawns.jpg" alt=""><img src="https://app.getmavis.co/demo-guest/p-lolas-tacos2.jpg" alt=""><img src="https://app.getmavis.co/demo-guest/p-lolita-fish.jpg" alt=""></div></div><div class="col"><div class="strip2 up"><img src="https://app.getmavis.co/demo-guest/p-lolas-margaritas.jpg" alt=""><img src="https://app.getmavis.co/demo-guest/p-lolita-margs.jpg" alt=""><img src="https://app.getmavis.co/demo-guest/p-lolita-tamarindo.jpg" alt=""><img src="https://app.getmavis.co/demo-guest/p-lolita-mule.jpg" alt=""><img src="https://app.getmavis.co/demo-guest/p-lolas-margaritas.jpg" alt=""><img src="https://app.getmavis.co/demo-guest/p-lolita-margs.jpg" alt=""><img src="https://app.getmavis.co/demo-guest/p-lolita-tamarindo.jpg" alt=""><img src="https://app.getmavis.co/demo-guest/p-lolita-mule.jpg" alt=""></div></div></div>
  <div class="hc"><div class="w">
   <h1>Tacos, tequila and good times.</h1>
  </div></div>
