@@ -390,9 +390,13 @@ Z.concat(R).forEach(function(e){io.observe(e)});})();
 <script>/* highlights glide to the right on their own, like the app; swipe pauses it */
 (function(){var r=document.getElementById('loved');if(!r)return;var n=r.children.length;[].slice.call(r.children).forEach(function(c){var k=c.cloneNode(true);k.classList.add('in');k.setAttribute('aria-hidden','true');r.appendChild(k)});
 var hold=0,stop=function(){hold=Date.now()+5000};['touchstart','pointerdown','wheel'].forEach(function(e){r.addEventListener(e,stop,{passive:true})});
-setInterval(function(){if(Date.now()<hold||document.hidden)return;var c=r.children,step=c[1].offsetLeft-c[0].offsetLeft,half=c[n].offsetLeft-c[0].offsetLeft;
- if(r.scrollLeft>=half-2){r.style.scrollSnapType='none';r.scrollLeft-=half;r.offsetWidth;r.style.scrollSnapType=''}
- r.scrollBy({left:step,behavior:'smooth'})},2200);})();
+var busy=false,rel=function(e){return e.getBoundingClientRect().left-r.getBoundingClientRect().left+r.scrollLeft};
+function glide(to,ms,done){busy=true;r.style.scrollSnapType='none';var from=r.scrollLeft,t0=performance.now();
+ (function f(t){var k=Math.min(1,(t-t0)/ms),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;r.scrollLeft=from+(to-from)*e;
+  if(k<1)requestAnimationFrame(f);else{busy=false;done&&done();setTimeout(function(){r.style.scrollSnapType=''},50)}})(t0);}
+setInterval(function(){if(busy||Date.now()<hold||document.hidden)return;var c=r.children,p0=rel(c[0]),step=rel(c[1])-p0,half=rel(c[n])-p0;
+ var i=Math.round((r.scrollLeft-p0)/step);if(i>=n){r.style.scrollSnapType='none';r.scrollLeft-=half;i-=n}
+ glide(p0+(i+1)*step,650);},2200);})();
 </script>
 <div class="mdim" id="mdim" onclick="mclose()"></div>
 <div class="msheet" id="msheet"><div class="mbar"><b id="mst"></b><button onclick="mclose()" aria-label="Close">×</button></div><div class="mscroll" id="mbody"></div></div>
