@@ -164,14 +164,17 @@ footer .w{display:flex;gap:16px;align-items:center;flex-wrap:wrap}footer small{o
  .strip2 img.on{opacity:1;animation:kz 1.2s ease-out forwards}
 }
 @keyframes kz{from{transform:scale(1.06)}to{transform:scale(1)}}
-/* slow zoom on section photos */
-@keyframes kb2{from{transform:scale(1)}to{transform:scale(1.08)}}
-.party .ph img,.ev .ph img,.dc .ph img,.lc .ph img,.sg img,.gal img,.rvb .bgi{animation:kb2 9s ease-in-out infinite alternate;will-change:transform}
-.ev:nth-child(2) .ph img,.dc:nth-child(2) .ph img,.lc:nth-child(2) .ph img,.sg div:nth-child(2n) img,.gal div:nth-child(2n) img{animation-delay:-3s}
-.ev:nth-child(3) .ph img,.dc:nth-child(3) .ph img,.sg div:nth-child(3n) img,.gal div:nth-child(3n) img{animation-delay:-6s}
-.dc:nth-child(4) .ph img{animation-delay:-4.5s}
-.dc .ph,.sg div,.gal div{overflow:hidden}
-@media(prefers-reduced-motion:reduce){.party .ph img,.ev .ph img,.dc .ph img,.lc .ph img,.sg img,.gal img,.rvb .bgi{animation:none}}
+/* zoom in on scroll, then keep breathing */
+@keyframes zin{from{transform:scale(1.22)}to{transform:scale(1)}}
+@keyframes br{from{transform:scale(1)}to{transform:scale(1.1)}}
+.zm{overflow:hidden}
+.zm img{transform:scale(1.22);will-change:transform}
+.zm.in img{animation:zin 1.3s cubic-bezier(.2,.7,.2,1) forwards,br 4s ease-in-out 1.3s infinite alternate}
+.zm.in:nth-child(2n) img{animation-delay:0s,1.6s}
+.zm.in:nth-child(3n) img{animation-delay:0s,2s}
+.rise{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.rise.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.zm img,.zm.in img{animation:none;transform:none}.rise{opacity:1;transform:none}}
 </style></head><body>
 <header class="hd" id="hd"><div class="w">
  <a class="lg" href="#top"><img src="https://app.getmavis.co/demo-guest/p-lolas-logo.png" alt="Lola's"></a>
@@ -301,4 +304,11 @@ var hd=document.getElementById('hd');addEventListener('scroll',function(){hd.cla
 (function(){if(!matchMedia('(max-width:600px)').matches)return;var S=[].slice.call(document.querySelectorAll('.strip2'));
 S.forEach(function(st,k){var im=st.querySelectorAll('img'),n=im.length/2,i=0;im[0].classList.add('on');
  setTimeout(function(){setInterval(function(){im[i].classList.remove('on');i=(i+1)%n;im[i].classList.add('on')},800)},k*270);});})();
+
+(function(){var Z=[].slice.call(document.querySelectorAll('.party .ph,.ev .ph,.dc .ph,.lc .ph,.sg div,.gal div,.rvb'));
+Z.forEach(function(e){e.classList.add('zm')});
+var R=[].slice.call(document.querySelectorAll('.sh,.wi,.ev,.dc,.lc,.party,.sis,.rvb,.mem,.faq div,.menus a'));R.forEach(function(e){e.classList.add('rise')});
+if(!('IntersectionObserver' in window)){Z.concat(R).forEach(function(e){e.classList.add('in')});return;}
+var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.15,rootMargin:'0px 0px -6% 0px'});
+Z.concat(R).forEach(function(e){io.observe(e)});})();
 </script></body></html>
