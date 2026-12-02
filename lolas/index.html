@@ -164,6 +164,14 @@ footer .w{display:flex;gap:16px;align-items:center;flex-wrap:wrap}footer small{o
  .strip2 img.on{opacity:1;animation:kz 1.2s ease-out forwards}
 }
 @keyframes kz{from{transform:scale(1.06)}to{transform:scale(1)}}
+/* slow zoom on section photos */
+@keyframes kb2{from{transform:scale(1)}to{transform:scale(1.08)}}
+.party .ph img,.ev .ph img,.dc .ph img,.lc .ph img,.sg img,.gal img,.rvb .bgi{animation:kb2 9s ease-in-out infinite alternate;will-change:transform}
+.ev:nth-child(2) .ph img,.dc:nth-child(2) .ph img,.lc:nth-child(2) .ph img,.sg div:nth-child(2n) img,.gal div:nth-child(2n) img{animation-delay:-3s}
+.ev:nth-child(3) .ph img,.dc:nth-child(3) .ph img,.sg div:nth-child(3n) img,.gal div:nth-child(3n) img{animation-delay:-6s}
+.dc:nth-child(4) .ph img{animation-delay:-4.5s}
+.dc .ph,.sg div,.gal div{overflow:hidden}
+@media(prefers-reduced-motion:reduce){.party .ph img,.ev .ph img,.dc .ph img,.lc .ph img,.sg img,.gal img,.rvb .bgi{animation:none}}
 </style></head><body>
 <header class="hd" id="hd"><div class="w">
  <a class="lg" href="#top"><img src="https://app.getmavis.co/demo-guest/p-lolas-logo.png" alt="Lola's"></a>
