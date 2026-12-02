@@ -102,13 +102,41 @@ footer{margin-top:72px;background:var(--ink);color:#fff;padding:34px 0}
 footer .w{display:flex;gap:16px;align-items:center;flex-wrap:wrap}footer small{opacity:.55;margin-left:auto}
 .fab{position:fixed;right:18px;bottom:18px;z-index:30;width:58px;height:58px;border-radius:50%;background:#16A34A;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 22px rgba(22,163,74,.45)}
 .lb{position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:50;display:none;align-items:center;justify-content:center;padding:20px}.lb.on{display:flex}.lb img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:10px}
+
+/* mobile polish */
+.mb{display:none}
+.burger{display:none;background:rgba(255,255,255,.14);border:0;border-radius:12px;width:44px;height:44px;align-items:center;justify-content:center;cursor:pointer}
+.mnav{position:fixed;inset:0;background:rgba(17,17,17,.97);z-index:40;display:none;flex-direction:column;padding:90px 28px 28px;gap:6px}
+.mnav.on{display:flex}.mnav a{color:#fff;font-size:28px;font-weight:900;letter-spacing:-.5px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.1)}
+.mnav .x{position:absolute;top:18px;right:22px;background:none;border:0;color:#fff;font-size:34px;cursor:pointer}
+.lb .x{position:absolute;top:16px;right:18px;width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.15);color:#fff;border:0;font-size:26px;cursor:pointer}
+.evrow{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.ftg{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:24px;padding-bottom:26px;border-bottom:1px solid rgba(255,255,255,.12);margin-bottom:20px}
+.ftg b{display:block;font-size:13px;letter-spacing:1px;color:var(--pk);margin-bottom:10px}.ftg p,.ftg a{display:block;opacity:.75;font-size:14px;line-height:1.7}
+@media(max-width:860px){.ftg{grid-template-columns:1fr 1fr}}
+@media(max-width:820px){
+ .burger{display:flex;margin-left:8px}.bk{display:none}
+ .mb{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:35;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(17,17,17,.96);backdrop-filter:blur(10px)}
+ .mb a{display:flex;align-items:center;justify-content:center;gap:7px;background:#16A34A;color:#fff;font-weight:900;font-size:15px;border-radius:13px;padding:14px 8px}
+ .mb a small{display:block;font-size:10.5px;font-weight:700;opacity:.85}
+ .fab{display:none}body{padding-bottom:78px}
+ .evrow{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 calc(-1*clamp(22px,4vw,64px));padding:0 clamp(22px,4vw,64px) 6px;scrollbar-width:none}
+ .evrow .ev{flex:0 0 82%;scroll-snap-align:start}
+ .hero{height:88svh;min-height:520px}.hc{bottom:34px}
+ .sec{padding-top:56px}.party .tx{padding:26px}.sis,.mem{border-radius:22px}
+ .cta .b1,.cta .b2{flex:1 1 auto;text-align:center}
+}
+@media(min-width:821px) and (max-width:1100px){.hgrid{grid-template-columns:1fr 1fr}.hgrid img:nth-child(3){display:none}.nav{gap:16px;font-size:13.5px}}
+.party .ph{position:relative;min-height:460px}.party .ph img{position:absolute;inset:0}
+@media(max-width:820px){.hero .cta .b1{display:none}}
 </style></head><body>
 <header class="hd" id="hd"><div class="w">
  <a class="lg" href="#top"><img src="https://app.getmavis.co/demo-guest/p-lolas-logo.png" alt="Lola's"></a>
  <nav class="nav"><a href="#week">This week</a><a href="#party">Friday party</a><a href="#menu">Menu</a><a href="#lolitas">Lolita's</a><a href="#find">Find us</a></nav>
- <a class="bk" href="#find">Book a table</a>
+ <a class="bk" href="#find">Book a table</a><button class="burger" aria-label="Menu" onclick="document.getElementById('mnav').classList.add('on')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </div></header>
 
+<nav class="mnav" id="mnav" onclick="if(event.target.tagName==='A')this.classList.remove('on')"><button class="x" aria-label="Close" onclick="this.parentNode.classList.remove('on')">×</button><a href="#week">This week</a><a href="#party">Friday party</a><a href="#menu">Menu</a><a href="#find">Find us</a><a href="#lolitas">Lolita's</a></nav>
 <section class="hero" id="top">
  <div class="hgrid"><img src="https://app.getmavis.co/demo-guest/p-lolas-party.jpg" alt=""><img src="https://app.getmavis.co/demo-guest/p-lolas-tacos.jpg" alt=""><img src="https://app.getmavis.co/demo-guest/p-lolas-margaritas.jpg" alt=""></div>
  <div class="hc"><div class="w">
@@ -139,7 +167,7 @@ footer .w{display:flex;gap:16px;align-items:center;flex-wrap:wrap}footer small{o
 
 <section class="sec"><div class="w">
  <div class="sh"><div><h2>Coming up</h2><p>Special nights at both cantinas.</p></div></div>
- <div class="grid3" id="evs"></div>
+ <div class="evrow" id="evs"></div>
 </div></section>
 
 <section class="sec" id="menu"><div class="w">
@@ -196,9 +224,18 @@ footer .w{display:flex;gap:16px;align-items:center;flex-wrap:wrap}footer small{o
  </div>
 </div></section>
 
-<footer><div class="w"><a class="lg" href="#top"><img src="https://app.getmavis.co/demo-guest/p-lolas-logo.png" alt=""></a><span style="font-weight:700;opacity:.8">Lola's Cantina Mexicana · Canggu & Uluwatu</span><small>Website mock-up by Mavis</small></div></footer>
+<footer><div class="w" style="display:block">
+ <div class="ftg">
+  <div><img src="https://app.getmavis.co/demo-guest/p-lolas-logo.png" alt="Lola's" style="width:64px;height:64px;border-radius:12px;margin-bottom:12px"><p>Tacos, tequila and good times in Canggu and Uluwatu since 2018.</p></div>
+  <div><b>CANGGU</b><p>Canggu Shortcut, Jl. Subak</p><p>Daily 8am – 12am</p><a href="https://wa.me/6287861686721">+62 878 6168 6721</a></div>
+  <div><b>ULUWATU</b><p>Jl. Labuansait No.10, Pecatu</p><p>Daily 12pm – 12am</p><a href="https://wa.me/6281573061887">+62 815 7306 1887</a></div>
+  <div><b>FOLLOW</b><a href="https://instagram.com/lolasbali" target="_blank" rel="noopener">Instagram @lolasbali</a><a href="#lolitas">Lolita's Uluwatu</a><a href="#menu">Menus</a></div>
+ </div>
+ <div style="display:flex;gap:16px;flex-wrap:wrap"><small style="opacity:.55">© Lola's Cantina Mexicana</small><small style="opacity:.55;margin-left:auto">Website mock-up by Mavis</small></div>
+</div></footer>
 <a class="fab" href="https://wa.me/6281573061887" aria-label="WhatsApp"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a8 8 0 0 1-11.7 7.1L4 20l1.4-4.1A8 8 0 1 1 20 11.5z"/></svg></a>
-<div class="lb" id="lb" onclick="this.classList.remove('on')"><img id="lbi" alt=""></div>
+<div class="lb" id="lb" onclick="this.classList.remove('on')"><button class="x" aria-label="Close">×</button><img id="lbi" alt=""></div>
+<div class="mb"><a href="https://wa.me/6287861686721?text=Hi%20Lola%27s%20Canggu%2C%20I%27d%20like%20to%20book%20a%20table"><span>Book Canggu</span></a><a href="https://wa.me/6281573061887?text=Hi%20Lola%27s%20Uluwatu%2C%20I%27d%20like%20to%20book%20a%20table"><span>Book Uluwatu</span></a></div>
 <script>
 var IMG='https://app.getmavis.co/demo-guest/';
 var C="Canggu",U="Uluwatu";
