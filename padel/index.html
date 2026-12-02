@@ -1,0 +1,159 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Bali Padel · book a court, the fun way</title><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,'Helvetica Neue',Arial,sans-serif;background:#EEF2EA;padding:36px 24px 60px;color:#0E1B2C;min-height:100vh}.wrap{max-width:1420px;margin:0 auto}
+h1{font-size:34px;font-weight:900;letter-spacing:-.5px}h1 b{color:#5C8A1E}
+.sub{font-size:17px;color:#4A5A50;margin:6px 0 26px}
+.row{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 6px;margin-bottom:34px}h1,.sub{text-align:center}@media(max-width:700px){.ar{display:none}.row{gap:28px}h1{font-size:26px}}
+.ar{font-size:40px;color:#7FA62B;font-weight:900;width:34px;text-align:center}
+.st{width:300px}
+.lbl{font-size:15px;font-weight:900;color:#0E1B2C;margin:0 0 8px 4px}.lbl i{font-style:normal;background:#C6F135;border-radius:99px;padding:2px 9px;margin-right:6px}
+.ph{width:300px;height:600px;border-radius:34px;background:#0E1B2C;padding:9px;box-shadow:0 10px 30px rgba(14,27,44,.18)}
+.sc{width:100%;height:100%;border-radius:26px;background:#F7F9F4;overflow:hidden;position:relative;font-size:12px}
+.top{background:#0E1B2C;color:#fff;padding:16px 16px 14px}.top small{color:#C6F135;font-weight:800;font-size:10px;letter-spacing:1.5px}.top b{display:block;font-size:19px;margin-top:3px}
+.pad{padding:12px 14px}
+.h{font-weight:900;font-size:13px;margin:10px 0 7px}
+.days{display:flex;gap:6px}.days div{flex:1;background:#fff;border-radius:12px;text-align:center;padding:7px 0;font-weight:800;font-size:11px;border:1.5px solid #E3E8DE}.days div span{display:block;font-size:16px}
+.on{background:#0E1B2C!important;color:#fff;border-color:#0E1B2C!important}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips div{background:#fff;border:1.5px solid #E3E8DE;border-radius:99px;padding:7px 11px;font-weight:800;font-size:11.5px}
+.lime{background:#C6F135!important;border-color:#C6F135!important;color:#0E1B2C}
+.btn{position:absolute;left:14px;right:14px;bottom:14px;background:#C6F135;color:#0E1B2C;text-align:center;font-weight:900;font-size:14px;border-radius:14px;padding:13px}
+.plan{background:#2E4A32;border-radius:16px;padding:10px;display:grid;grid-template-columns:1fr 1fr;gap:8px;position:relative}
+.ct{height:92px;border-radius:6px;border:2px solid rgba(255,255,255,.85);position:relative;display:flex;align-items:center;justify-content:center;font-weight:900;color:#fff;font-size:15px}
+.ct:after{content:'';position:absolute;left:0;right:0;top:50%;border-top:2px solid rgba(255,255,255,.85)}
+.bl{background:#2F6FD6}.gr{background:#3B9A52}.tk{background:#8A938C;opacity:.55}
+.ct em{position:absolute;bottom:4px;font-style:normal;font-size:9px;font-weight:800;background:rgba(0,0,0,.35);border-radius:6px;padding:1px 5px;z-index:2}
+.sel{outline:4px solid #C6F135;outline-offset:2px}
+.zone{grid-column:span 2;background:#E9DCC0;color:#5A4630;border-radius:8px;text-align:center;font-weight:900;font-size:10px;padding:7px}
+.ball{position:absolute;width:22px;height:22px;border-radius:50%;background:#D7EE38;border:2px solid #fff;right:-6px;top:-8px}
+.card{background:#fff;border-radius:14px;padding:10px;border:1.5px solid #E3E8DE;margin-bottom:8px;display:flex;gap:10px;align-items:center}
+.av{width:42px;height:42px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-weight:900;color:#fff;font-size:14px}
+.card b{font-size:12.5px;display:block}.card small{color:#5E6B62;font-size:10.5px}
+.card .r{margin-left:auto;font-weight:900;font-size:11.5px;text-align:right}
+.tick{width:22px;height:22px;border-radius:50%;background:#C6F135;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px;flex:none}
+.box{width:22px;height:22px;border-radius:7px;border:2px solid #CBD3C6;flex:none}
+.ic{width:44px;height:44px;border-radius:12px;flex:none;display:flex;align-items:center;justify-content:center;font-size:22px;background:#F1F5EA}
+.sum{background:#fff;border-radius:14px;border:1.5px solid #E3E8DE;padding:4px 12px}
+.sum div{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #EEF1EA;font-weight:700}.sum div:last-child{border:0}
+.tot{display:flex;justify-content:space-between;font-weight:900;font-size:16px;margin:10px 2px}
+.pay{display:flex;gap:6px}.pay div{flex:1;background:#fff;border:1.5px solid #E3E8DE;border-radius:12px;text-align:center;padding:10px 0;font-weight:900;font-size:11.5px}
+.ok{background:#0E1B2C;color:#fff;height:100%;padding:22px 18px;text-align:center}
+.ok .big{width:74px;height:74px;border-radius:50%;background:#C6F135;color:#0E1B2C;font-size:40px;font-weight:900;margin:18px auto 12px;display:flex;align-items:center;justify-content:center}
+.ok h2{font-size:21px}.ok p{color:#B9C4BD;font-size:12px;margin-top:4px}
+.tkt{background:#fff;color:#0E1B2C;border-radius:16px;margin-top:16px;text-align:left;padding:12px}
+.tkt div{display:flex;justify-content:space-between;padding:5px 0;font-weight:800;font-size:11.5px}.tkt span{color:#5E6B62;font-weight:700}
+.ob{background:#C6F135;color:#0E1B2C;border-radius:12px;padding:11px;font-weight:900;margin-top:10px;font-size:12.5px}
+.ob2{border:1.5px solid rgba(255,255,255,.35);border-radius:12px;padding:10px;font-weight:800;margin-top:8px;font-size:12px}
+.pw{text-align:center;font-size:9.5px;color:#8A968E;font-weight:800;letter-spacing:1px;margin-top:6px}
+.note{font-size:12.5px;color:#4A5A50;margin:9px 4px 0;line-height:1.35;width:300px}
+.pl{display:flex;gap:6px;margin-bottom:8px}.pl div{flex:1;background:#fff;border:1.5px solid #E3E8DE;border-radius:12px;padding:9px 4px;text-align:center;font-weight:800;font-size:10.5px}.pl div span{display:block;font-size:18px;margin-bottom:2px}
+</style></head><body><div class="wrap">
+<h1>Bali Padel <b>·</b> book a court, the fun way</h1>
+<div class="sub">Guest booking flow, A to Z · powered by NOX &amp; Bali Padel Academy</div>
+
+<div class="row">
+ <div class="st"><div class="lbl"><i>1</i>When</div><div class="ph"><div class="sc">
+  <div class="top"><small>BALI PADEL ACADEMY</small><b>Book a court</b></div>
+  <div class="pad">
+   <div class="h">Day</div>
+   <div class="days"><div>Wed<span>2</span></div><div class="on">Thu<span>3</span></div><div>Fri<span>4</span></div><div>Sat<span>5</span></div><div>Sun<span>6</span></div></div>
+   <div class="h">How long?</div>
+   <div class="chips"><div>60 min</div><div class="on">90 min</div><div>120 min</div></div>
+   <div class="h">Start time</div>
+   <div class="chips"><div>07:00</div><div>08:30</div><div>16:00</div><div class="on">17:30</div><div>19:00</div><div>20:30</div></div>
+   <div class="h">Players</div>
+   <div class="chips"><div class="on">Doubles · 4</div><div>Singles · 2</div><div>Just me + coach</div></div>
+  </div>
+  <div class="btn">See free courts →</div></div></div>
+  <div class="note">Day, length and time first, like Playtomic, but in big friendly buttons.</div></div>
+ <div class="ar">→</div>
+ <div class="st"><div class="lbl"><i>2</i>Pick your court</div><div class="ph"><div class="sc">
+  <div class="top"><small>THU 3 DEC · 17:30 · 90 MIN</small><b>Tap a court</b></div>
+  <div class="pad">
+   <div class="plan">
+    <div class="ct bl">1<em>Free</em></div><div class="ct tk">2<em>Taken</em></div>
+    <div class="ct gr sel">3<em>Free</em><div class="ball"></div></div><div class="ct bl">4<em>Free</em></div>
+    <div class="ct tk">5<em>Taken</em></div><div class="ct gr">6<em>Free</em></div>
+    <div class="zone">BANDEJA · BAR · PRO SHOP · RECEPTION</div>
+   </div>
+   <div class="card" style="margin-top:10px"><div class="ic" style="background:#3B9A52;color:#fff">3</div><div><b>Court 3 · Panoramic</b><small>Next to Bandeja · best for watching</small></div><div class="r">Rp 600k</div></div>
+  </div>
+  <div class="btn">Court 3 · Next →</div></div></div>
+  <div class="note">The real floor plan. Blue and green courts, taken ones greyed out. Pick the exact court you love.</div></div>
+ <div class="ar">→</div>
+ <div class="st"><div class="lbl"><i>3</i>Add a coach?</div><div class="ph"><div class="sc">
+  <div class="top"><small>COURT 3 · THU 17:30</small><b>Want a coach?</b></div>
+  <div class="pad">
+   <div class="card"><div class="av" style="background:#2F6FD6">JO</div><div><b>Jesus Olmo</b><small>Head coach · all levels</small></div><div class="r">+ Rp 450k<br><span class="tick" style="display:inline-flex;margin-top:3px">✓</span></div></div>
+   <div class="card"><div class="av" style="background:#3B9A52">AL</div><div><b>Albina</b><small>Ex-WTA pro · EN · RU</small></div><div class="r">+ Rp 500k<br><span class="box" style="display:inline-block;margin-top:3px"></span></div></div>
+   <div class="card"><div class="av" style="background:#E0702C">AJ</div><div><b>Ajo</b><small>Fun, all levels</small></div><div class="r">+ Rp 400k<br><span class="box" style="display:inline-block;margin-top:3px"></span></div></div>
+   <div class="card" style="opacity:.45"><div class="av" style="background:#8A938C">AP</div><div><b>Aleix Puchol</b><small>Not free at 17:30</small></div></div>
+   <div class="chips" style="margin-top:4px"><div class="lime">No coach, just play</div></div>
+  </div>
+  <div class="btn">Next →</div></div></div>
+  <div class="note">Only coaches free at that time show (from the weekly roster in the back office). No WhatsApp back and forth.</div></div>
+ <div class="ar">→</div>
+ <div class="st"><div class="lbl"><i>4</i>Make it a day</div><div class="ph"><div class="sc">
+  <div class="top"><small>ADD-ONS &amp; BUNDLES</small><b>Make it a day</b></div>
+  <div class="pad">
+   <div class="card" style="border-color:#C6F135;border-width:2.5px"><div class="ic">🍻</div><div><b>Boys' day out</b><small>4 Bintang in a bucket, courtside</small></div><div class="r">Rp 220k<br><span class="tick" style="display:inline-flex;margin-top:3px">✓</span></div></div>
+   <div class="card"><div class="ic">🥥</div><div><b>Recovery pack</b><small>4 coconuts + 4 towels</small></div><div class="r">Rp 160k<br><span class="box" style="display:inline-block;margin-top:3px"></span></div></div>
+   <div class="card"><div class="ic">🏓</div><div><b>Racket hire</b><small>NOX rackets · per racket</small></div><div class="r">Rp 75k<br><b style="display:inline-block;margin-top:3px">− 2 +</b></div></div>
+   <div class="card"><div class="ic">🎾</div><div><b>New balls</b><small>Tube of 3</small></div><div class="r">Rp 90k<br><span class="box" style="display:inline-block;margin-top:3px"></span></div></div>
+   <div class="card"><div class="ic">🧖</div><div><b>Sauna after</b><small>Recovery area · 4 people</small></div><div class="r">Rp 200k<br><span class="box" style="display:inline-block;margin-top:3px"></span></div></div>
+  </div>
+  <div class="btn">Next →</div></div></div>
+  <div class="note">The upsell Playtomic can't do. Bundles set by the club: beers, coconuts, towels, rackets, sauna.</div></div>
+</div>
+
+<div class="row">
+ <div class="st"><div class="lbl"><i>5</i>Who's playing?</div><div class="ph"><div class="sc">
+  <div class="top"><small>DOUBLES · 4 PLAYERS</small><b>Who's playing?</b></div>
+  <div class="pad">
+   <div class="card"><div class="av" style="background:#0E1B2C">ME</div><div><b>You</b><small>Member · keyring linked</small></div><div class="r"><span class="tick">✓</span></div></div>
+   <div class="card"><div class="av" style="background:#2F6FD6">TO</div><div><b>Tom</b><small>From your friends</small></div><div class="r"><span class="tick">✓</span></div></div>
+   <div class="h">2 spots left</div>
+   <div class="pl"><div><span>💬</span>Invite on WhatsApp</div><div><span>🔓</span>Open match · let others join</div></div>
+   <div class="card" style="background:#F4FBE2;border-color:#C6F135"><div class="ic" style="background:#C6F135">👋</div><div><b>Open match on</b><small>Shown to BPA players at your level. They join and pay their share.</small></div></div>
+   <div class="chips"><div class="lime">Split the bill 4 ways</div><div>I'll pay all</div></div>
+  </div>
+  <div class="btn">Next →</div></div></div>
+  <div class="note">The community bit: invite friends or open it up to other players. Everyone pays their own share.</div></div>
+ <div class="ar">→</div>
+ <div class="st"><div class="lbl"><i>6</i>Pay</div><div class="ph"><div class="sc">
+  <div class="top"><small>CHECK AND PAY</small><b>Your booking</b></div>
+  <div class="pad">
+   <div class="sum">
+    <div><span>Court 3 · Thu 17:30 · 90 min</span><span>600k</span></div>
+    <div><span>Coach · Jesus Olmo</span><span>450k</span></div>
+    <div><span>Boys' day out</span><span>220k</span></div>
+    <div><span>Racket hire × 2</span><span>150k</span></div>
+    <div style="color:#3B9A52"><span>Member 10% off</span><span>−142k</span></div>
+   </div>
+   <div class="tot"><span>Total</span><span>Rp 1,278k</span></div>
+   <div class="tot" style="font-size:12.5px;color:#5E6B62;margin-top:-4px"><span>Your share (÷4)</span><span>Rp 320k</span></div>
+   <div class="h">Pay with</div>
+   <div class="pay"><div class="on">QRIS</div><div>Card</div><div>GoPay</div></div>
+   <div class="h">Got a gift voucher?</div>
+   <div class="chips"><div>+ Add voucher code</div></div>
+  </div>
+  <div class="btn">Pay Rp 320k</div></div></div>
+  <div class="note">One payment for everything. Money goes straight to the club's own account. Members' discount on automatically.</div></div>
+ <div class="ar">→</div>
+ <div class="st"><div class="lbl"><i>7</i>Booked</div><div class="ph"><div class="sc"><div class="ok">
+  <div class="big">✓</div><h2>See you on court 3!</h2><p>Thursday 3 Dec · 17:30–19:00</p>
+  <div class="tkt"><div><span>Court</span>3 · Panoramic</div><div><span>Coach</span>Jesus Olmo</div><div><span>Courtside</span>Boys' day out at 18:30</div><div><span>Rackets</span>2, at reception</div><div><span>Players</span>2 of 4 · open match on</div></div>
+  <div class="ob">Add to calendar</div><div class="ob2">Share with your crew</div>
+  <div class="pw">SHOW YOUR KEYRING AT RECEPTION</div>
+ </div></div></div>
+  <div class="note">Confirmed in one go. Beers turn up at the time they chose, rackets wait at reception, the keyring checks them in.</div></div>
+ <div class="ar" style="visibility:hidden">→</div>
+ <div class="st" style="width:300px;align-self:flex-start;margin-top:30px">
+  <div style="background:#0E1B2C;color:#fff;border-radius:24px;padding:22px">
+   <div style="color:#C6F135;font-weight:900;font-size:12px;letter-spacing:1.5px">WHY IT BEATS PLAYTOMIC</div>
+   <div style="font-size:14px;line-height:1.55;margin-top:10px;font-weight:600">
+    ✓ Pick your exact court on the real floor plan<br>✓ Coach in the same booking<br>✓ Beers, coconuts, towels, rackets: one payment<br>✓ Open matches inside the BPA community<br>✓ Members' discount + keyring check-in<br>✓ Gift vouchers<br>✓ Looks and feels like padel
+   </div>
+  </div>
+ </div>
+</div>
+</div></body></html>
