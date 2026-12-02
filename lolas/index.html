@@ -176,7 +176,7 @@ footer .w{display:flex;gap:16px;align-items:center;flex-wrap:wrap}footer small{o
 .rise.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.zm img,.zm.in img{animation:none;transform:none}.rise{opacity:1;transform:none}}
 /* menu */
-.loved{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.loved{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.loved::-webkit-scrollbar{display:none}.loved .lv{flex:0 0 calc((100% - 48px)/4.5);scroll-snap-align:start}
 .lv{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:3/4;color:#fff;box-shadow:0 6px 20px rgba(0,0,0,.12)}
 .lv img{position:absolute;inset:0}
 .lv:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(0,0,0,.8))}
@@ -197,7 +197,7 @@ footer .w{display:flex;gap:16px;align-items:center;flex-wrap:wrap}footer small{o
 .mi .p{font-size:18px;font-weight:900;text-align:right;white-space:nowrap}
 .mi span{grid-column:1/2;color:var(--mut);font-size:14px;line-height:1.4}
 .mcols{columns:2;column-gap:40px}.mcols .mi{break-inside:avoid}.mcols h4{break-after:avoid}
-@media(max-width:860px){.loved{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(-1*clamp(22px,4vw,64px));padding:0 clamp(22px,4vw,64px) 6px;scrollbar-width:none}.lv{flex:0 0 58%;scroll-snap-align:start}.mcols{columns:1}.mtabs{top:62px}}
+@media(max-width:860px){.loved{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(-1*clamp(22px,4vw,64px));padding:0 clamp(22px,4vw,64px) 6px;scrollbar-width:none}.loved .lv{flex:0 0 58%}.mcols{columns:1}.mtabs{top:62px}}
 .mnote{color:var(--mut);font-size:12.5px;margin-top:12px;text-align:center}
 /* menu tiles + pop-up */
 .mtiles{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
@@ -387,6 +387,13 @@ if(!('IntersectionObserver' in window)){Z.concat(R).forEach(function(e){e.classL
 var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.15,rootMargin:'0px 0px -6% 0px'});
 Z.concat(R).forEach(function(e){io.observe(e)});})();
 </script><script>(function(){var d=new Date(),h=d.getHours(),t=document.getElementById('tnt');if(d.getDay()===5)t.textContent='Friday party at Uluwatu';else if(h>=19)t.textContent='Open till midnight, both cantinas';})();</script>
+<script>/* highlights glide to the right on their own, like the app; swipe pauses it */
+(function(){var r=document.getElementById('loved');if(!r)return;var n=r.children.length;[].slice.call(r.children).forEach(function(c){var k=c.cloneNode(true);k.classList.add('in');k.setAttribute('aria-hidden','true');r.appendChild(k)});
+var hold=0,stop=function(){hold=Date.now()+5000};['touchstart','pointerdown','wheel'].forEach(function(e){r.addEventListener(e,stop,{passive:true})});
+setInterval(function(){if(Date.now()<hold||document.hidden)return;var c=r.children,step=c[1].offsetLeft-c[0].offsetLeft,half=c[n].offsetLeft-c[0].offsetLeft;
+ if(r.scrollLeft>=half-2){r.style.scrollSnapType='none';r.scrollLeft-=half;r.offsetWidth;r.style.scrollSnapType=''}
+ r.scrollBy({left:step,behavior:'smooth'})},2200);})();
+</script>
 <div class="mdim" id="mdim" onclick="mclose()"></div>
 <div class="msheet" id="msheet"><div class="mbar"><b id="mst"></b><button onclick="mclose()" aria-label="Close">×</button></div><div class="mscroll" id="mbody"></div></div>
 <script>
