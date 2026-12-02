@@ -176,7 +176,7 @@ footer .w{display:flex;gap:16px;align-items:center;flex-wrap:wrap}footer small{o
 .rise.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.zm img,.zm.in img{animation:none;transform:none}.rise{opacity:1;transform:none}}
 /* menu */
-.loved{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.loved::-webkit-scrollbar{display:none}.loved .lv{flex:0 0 calc((100% - 48px)/4.5);scroll-snap-align:start}
+.loved{overflow:hidden;container-type:inline-size}.lvt{display:flex;width:max-content;animation:lvgo 15s infinite}.loved:active .lvt,.lvt.hold{animation-play-state:paused}.loved .lv{flex:none;width:calc((100cqw - 48px)/4.5);margin-right:12px}
 .lv{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:3/4;color:#fff;box-shadow:0 6px 20px rgba(0,0,0,.12)}
 .lv img{position:absolute;inset:0}
 .lv:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(0,0,0,.8))}
@@ -197,7 +197,7 @@ footer .w{display:flex;gap:16px;align-items:center;flex-wrap:wrap}footer small{o
 .mi .p{font-size:18px;font-weight:900;text-align:right;white-space:nowrap}
 .mi span{grid-column:1/2;color:var(--mut);font-size:14px;line-height:1.4}
 .mcols{columns:2;column-gap:40px}.mcols .mi{break-inside:avoid}.mcols h4{break-after:avoid}
-@media(max-width:860px){.loved{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(-1*clamp(22px,4vw,64px));padding:0 clamp(22px,4vw,64px) 6px;scrollbar-width:none}.loved .lv{flex:0 0 58%}.mcols{columns:1}.mtabs{top:62px}}
+@media(max-width:860px){.loved{overflow:hidden;margin:0 calc(-1*clamp(22px,4vw,64px));padding:0 clamp(22px,4vw,64px) 6px;scrollbar-width:none}.loved .lv{width:58cqw}.mcols{columns:1}.mtabs{top:62px}}
 .mnote{color:var(--mut);font-size:12.5px;margin-top:12px;text-align:center}
 /* menu tiles + pop-up */
 .mtiles{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
@@ -228,6 +228,8 @@ footer .w{display:flex;gap:16px;align-items:center;flex-wrap:wrap}footer small{o
 .tn .dot{width:9px;height:9px;border-radius:50%;background:#2ecc71;flex:none;box-shadow:0 0 0 0 rgba(46,204,113,.6);animation:tnp 1.6s infinite}
 @keyframes tnp{70%{box-shadow:0 0 0 9px rgba(46,204,113,0)}100%{box-shadow:0 0 0 0 rgba(46,204,113,0)}}
 @media(max-width:600px){.tn{justify-content:flex-start;font-size:14px;padding:13px 16px}}
+@keyframes lvgo{0.00%,11.67%{transform:translateX(0.0000%)}16.67%,28.33%{transform:translateX(-8.3333%)}33.33%,45.00%{transform:translateX(-16.6667%)}50.00%,61.67%{transform:translateX(-25.0000%)}66.67%,78.33%{transform:translateX(-33.3333%)}83.33%,95.00%{transform:translateX(-41.6667%)}100%{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.lvt{animation:none}}
 </style></head><body>
 <header class="hd" id="hd"><div class="w">
  <a class="lg" href="#top"><img src="https://app.getmavis.co/demo-guest/p-lolas-logo.png" alt="Lola's"></a>
@@ -387,16 +389,10 @@ if(!('IntersectionObserver' in window)){Z.concat(R).forEach(function(e){e.classL
 var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.15,rootMargin:'0px 0px -6% 0px'});
 Z.concat(R).forEach(function(e){io.observe(e)});})();
 </script><script>(function(){var d=new Date(),h=d.getHours(),t=document.getElementById('tnt');if(d.getDay()===5)t.textContent='Friday party at Uluwatu';else if(h>=19)t.textContent='Open till midnight, both cantinas';})();</script>
-<script>/* highlights glide to the right on their own, like the app; swipe pauses it */
-(function(){var r=document.getElementById('loved');if(!r)return;var n=r.children.length;[].slice.call(r.children).forEach(function(c){var k=c.cloneNode(true);k.classList.add('in');k.setAttribute('aria-hidden','true');r.appendChild(k)});
-var hold=0,stop=function(){hold=Date.now()+5000};['touchstart','pointerdown','wheel'].forEach(function(e){r.addEventListener(e,stop,{passive:true})});
-var busy=false,rel=function(e){return e.getBoundingClientRect().left-r.getBoundingClientRect().left+r.scrollLeft};
-function glide(to,ms,done){busy=true;r.style.scrollSnapType='none';var from=r.scrollLeft,t0=performance.now();
- (function f(t){var k=Math.min(1,(t-t0)/ms),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;r.scrollLeft=from+(to-from)*e;
-  if(k<1)requestAnimationFrame(f);else{busy=false;done&&done();setTimeout(function(){r.style.scrollSnapType=''},50)}})(t0);}
-setInterval(function(){if(busy||Date.now()<hold||document.hidden)return;var c=r.children,p0=rel(c[0]),step=rel(c[1])-p0,half=rel(c[n])-p0;
- var i=Math.round((r.scrollLeft-p0)/step);if(i>=n){r.style.scrollSnapType='none';r.scrollLeft-=half;i-=n}
- glide(p0+(i+1)*step,650);},2200);})();
+<script>/* highlights glide to the right on their own, like the app (pure CSS, works on every phone) */
+(function(){var r=document.getElementById('loved');if(!r)return;var t=document.createElement('div');t.className='lvt';
+[].slice.call(r.children).forEach(function(c){t.appendChild(c)});[].slice.call(t.children).forEach(function(c){var k=c.cloneNode(true);k.classList.add('in');k.setAttribute('aria-hidden','true');t.appendChild(k)});r.appendChild(t);
+r.addEventListener('touchstart',function(){t.classList.add('hold')},{passive:true});r.addEventListener('touchend',function(){setTimeout(function(){t.classList.remove('hold')},1500)});})();
 </script>
 <div class="mdim" id="mdim" onclick="mclose()"></div>
 <div class="msheet" id="msheet"><div class="mbar"><b id="mst"></b><button onclick="mclose()" aria-label="Close">×</button></div><div class="mscroll" id="mbody"></div></div>
