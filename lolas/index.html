@@ -157,13 +157,13 @@ footer .w{display:flex;gap:16px;align-items:center;flex-wrap:wrap}footer small{o
 @media(prefers-reduced-motion:reduce){.strip2{animation:none!important}}
 .hero:after{background:linear-gradient(180deg,rgba(0,0,0,.45),rgba(0,0,0,0) 22%,rgba(0,0,0,0) 55%,rgba(0,0,0,.8))!important}
 @media(max-width:600px){
- .cols{grid-template-columns:1fr;grid-template-rows:1fr 1fr 1fr;gap:3px}
- .strip2{flex-direction:row;height:100%;gap:3px}
- .strip2 img{height:100%;width:auto;aspect-ratio:4/5}
- .strip2.up{animation-name:sleft}.strip2.down{animation-name:sright}
+ .cols{grid-template-columns:1fr 1fr;grid-template-rows:56% 44%;gap:3px}
+ .col:first-child{grid-column:1/3}
+ .strip2{animation:none!important;position:absolute;inset:0;display:block;transform:none!important}
+ .strip2 img{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;opacity:0;transition:opacity 1.2s ease;transform:scale(1.06)}
+ .strip2 img.on{opacity:1;animation:kz 6s ease-out forwards}
 }
-@keyframes sleft{from{transform:translateX(0)}to{transform:translateX(calc(-50% - 1.5px))}}
-@keyframes sright{from{transform:translateX(calc(-50% - 1.5px))}to{transform:translateX(0)}}
+@keyframes kz{from{transform:scale(1.06)}to{transform:scale(1)}}
 </style></head><body>
 <header class="hd" id="hd"><div class="w">
  <a class="lg" href="#top"><img src="https://app.getmavis.co/demo-guest/p-lolas-logo.png" alt="Lola's"></a>
@@ -289,4 +289,8 @@ menus();
 document.getElementById('sg').innerHTML=['sunset','margarita','fish','bartender','tamale','prawns'].map(function(n){return '<div><img src="'+IMG+'p-lolita-'+n+'.jpg" alt="" loading="lazy"></div>'}).join('');
 document.getElementById('gal').innerHTML=['party','tacos','dj','spread','margaritas','team','chicken','prawns','quesadilla','plate','tacos2','tortillas','taco'].map(function(n){return '<div><img src="'+IMG+'p-lolas-'+n+'.jpg" alt="" loading="lazy"></div>'}).join('');
 var hd=document.getElementById('hd');addEventListener('scroll',function(){hd.classList.toggle('s',scrollY>40)});
+
+(function(){if(!matchMedia('(max-width:600px)').matches)return;var S=[].slice.call(document.querySelectorAll('.strip2'));
+S.forEach(function(st,k){var im=st.querySelectorAll('img'),n=im.length/2,i=0;im[0].classList.add('on');
+ setTimeout(function(){setInterval(function(){im[i].classList.remove('on');i=(i+1)%n;im[i].classList.add('on')},3600)},k*1200);});})();
 </script></body></html>
