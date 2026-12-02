@@ -199,6 +199,29 @@ footer .w{display:flex;gap:16px;align-items:center;flex-wrap:wrap}footer small{o
 .mcols{columns:2;column-gap:40px}.mcols .mi{break-inside:avoid}.mcols h4{break-after:avoid}
 @media(max-width:860px){.loved{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(-1*clamp(22px,4vw,64px));padding:0 clamp(22px,4vw,64px) 6px;scrollbar-width:none}.lv{flex:0 0 58%;scroll-snap-align:start}.mcols{columns:1}.mtabs{top:62px}}
 .mnote{color:var(--mut);font-size:12.5px;margin-top:12px;text-align:center}
+/* menu tiles + pop-up */
+.mtiles{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+@media(max-width:1100px){.mtiles{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:700px){.mtiles{grid-template-columns:1fr 1fr}}
+.mtile{position:relative;border:0;border-radius:22px;overflow:hidden;aspect-ratio:1;cursor:pointer;color:#fff;text-align:left;padding:0;font:inherit;transition:transform .2s}
+.mtile:active{transform:scale(.96)}
+@media(hover:hover){.mtile:hover{transform:rotate(-1.5deg) scale(1.03)}}
+.mtile img{position:absolute;inset:0}
+.mtile:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(0,0,0,.72))}
+.mtile.c:after{display:none}
+.mtile div{position:absolute;left:14px;right:12px;bottom:12px;z-index:2}
+.mtile b{display:block;font-size:clamp(20px,2.2vw,26px);font-weight:900;letter-spacing:-.5px;line-height:1}
+.mtile small{display:block;font-weight:700;font-size:12.5px;opacity:.9;margin-top:5px}
+.mtile .big{position:absolute;top:12px;left:14px;font-size:clamp(34px,4vw,48px);font-weight:900;letter-spacing:-1.5px;line-height:1;z-index:2}
+.msheet{position:fixed;inset:0;z-index:60;background:#fff;display:flex;flex-direction:column;transform:translateY(100%);transition:transform .35s cubic-bezier(.2,.8,.2,1);visibility:hidden}
+.msheet.on{transform:none;visibility:visible}
+@media(min-width:900px){.msheet{inset:5vh 50% 5vh auto;width:640px;transform:translate(50%,110%);border-radius:28px;box-shadow:0 30px 80px rgba(0,0,0,.4)}.msheet.on{transform:translate(50%,0)}}
+.mbar{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--line)}
+.mbar b{font-size:13px;letter-spacing:1.5px;text-transform:uppercase;color:var(--mut)}
+.mbar button{width:44px;height:44px;border-radius:50%;border:0;background:var(--ink);color:#fff;font-size:26px;cursor:pointer;line-height:1}
+.mscroll{overflow-y:auto;padding:20px 22px 40px;-webkit-overflow-scrolling:touch}
+.mscroll .mcols{columns:1}
+.mdim{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:55;display:none}.mdim.on{display:block}
 </style></head><body>
 <header class="hd" id="hd"><div class="w">
  <a class="lg" href="#top"><img src="https://app.getmavis.co/demo-guest/p-lolas-logo.png" alt="Lola's"></a>
@@ -240,10 +263,8 @@ footer .w{display:flex;gap:16px;align-items:center;flex-wrap:wrap}footer small{o
 <section class="sec" id="menu"><div class="w">
  <div class="sh"><div><h2>Tacos done properly.</h2><p>Tortillas pressed by hand every day, and a bar built around tequila and mezcal.</p></div></div>
  <div class="loved" id="loved"></div>
- <div class="mhead"><h2>The menu</h2><p>Prices in thousands of rupiah. Tap a section.</p></div>
- <div class="mtabs" id="mtabs"></div>
- <div class="mbody" id="mbody"></div>
- <p class="mnote">All prices in thousands (IDR), plus 10% government tax & 7% service. V vegetarian · VG vegan · GF gluten free · ★ chef's pick</p>
+ <div class="mhead"><h2>The menu</h2><p>Tap to open.</p></div>
+ <div class="mtiles" id="mtiles"></div>
 </div></section>
 
 <section class="sec" id="find"><div class="w">
@@ -343,15 +364,20 @@ var MENU2=[
 ];
 
 document.getElementById('loved').innerHTML=[['taco3','Birria tacos','90'],['burrito','The burrito','95'],['margaritas','Margaritas','from 120'],['ribs','Chipotle ribs','195'],['tacos','Any 3 tacos','110'],['quesadilla','Quesadilla','95']].map(function(d){return '<div class="lv zm"><img src="'+IMG+'p-lolas-'+d[0]+'.jpg" alt="" loading="lazy"><div><b>'+d[1]+'</b><span>'+d[2]+'</span></div></div>'}).join('');
-var mcur=0;
-function mrender(){document.getElementById('mtabs').innerHTML=MENU2.map(function(c,i){return '<button class="'+(i===mcur?'on':'')+'" onclick="mcur='+i+';mrender()">'+c.k+'</button>'}).join('');
- var c=MENU2[mcur];
- document.getElementById('mbody').innerHTML='<div class="mt">'+c.t+'</div>'+(c.sub?'<div class="ms">'+c.sub+'</div>':'')+(c.hl?'<div class="mhl">'+c.hl+'</div>':'')+'<div class="'+(c.g.length>1||c.g[0].i.length>6?'mcols':'')+'">'+c.g.map(function(g){return '<div class="mg">'+(g.h?'<h4>'+g.h+'</h4>':'')+g.i.map(function(x){return '<div class="mi"><b>'+x[0]+(x[3]?x[3].split(' ').map(function(t){return '<em>'+t+'</em>'}).join(''):'')+'</b><div class="p">'+x[2]+'</div>'+(x[1]?'<span>'+x[1]+'</span>':'')+'</div>'}).join('')+'</div>'}).join('')+'</div>';}
-mrender();
+var TILE={Tacos:['p-lolas-tacos','Any 3 for 110'],Classicos:['p-lolas-burrito','Burritos & more'],Sharing:['p-lolas-spread','Nachos, dips, wings'],Platos:['p-lolas-ribs','Ribs & fajitas'],Dulces:['#C9837C','Churros & flan'],Margaritas:['p-lolas-margaritas','From 120'],Cocktails:['p-lolita-tamarindo','Signatures 160'],'Happy hour':['#111111','4 – 7pm · 90'],Tequila:['p-lolita-bartender','40+ bottles'],'Beer & wine':['#E2B04A','Cervezas, sangria'],'No alcohol':['#3E7C59','Mocktails & juices']};
+document.getElementById('mtiles').innerHTML=MENU2.map(function(c,i){var t=TILE[c.k]||['#111',''];var photo=t[0].charAt(0)!=='#';
+ return '<button class="mtile'+(photo?'':' c')+'" style="'+(photo?'':'background:'+t[0])+'" onclick="mopen('+i+')">'+(photo?'<img src="'+IMG+t[0]+'.jpg" alt="" loading="lazy">':'<span class="big">'+(c.k==='Happy hour'?'90':c.k==='Dulces'?'¡Sí!':c.k==='Beer & wine'?'¡Salud!':'0%')+'</span>')+'<div><b>'+c.k+'</b><small>'+t[1]+'</small></div></button>'}).join('');
+function mopen(i){var c=MENU2[i];document.getElementById('mst').textContent=c.k;
+ document.getElementById('mbody').innerHTML='<div class="mt">'+c.t+'</div>'+(c.sub?'<div class="ms">'+c.sub+'</div>':'')+(c.hl?'<div class="mhl">'+c.hl+'</div>':'')+'<div>'+c.g.map(function(g){return '<div class="mg">'+(g.h?'<h4>'+g.h+'</h4>':'')+g.i.map(function(x){return '<div class="mi"><b>'+x[0]+(x[3]?x[3].split(' ').map(function(t){return '<em>'+t+'</em>'}).join(''):'')+'</b><div class="p">'+x[2]+'</div>'+(x[1]?'<span>'+x[1]+'</span>':'')+'</div>'}).join('')+'</div>'}).join('')+'</div><p class="mnote">Prices in thousands (IDR), plus 10% tax & 7% service.<br>V vegetarian · VG vegan · GF gluten free · ★ chef\'s pick</p>';
+ document.getElementById('mbody').scrollTop=0;document.getElementById('msheet').classList.add('on');document.getElementById('mdim').classList.add('on');document.body.style.overflow='hidden';}
+function mclose(){document.getElementById('msheet').classList.remove('on');document.getElementById('mdim').classList.remove('on');document.body.style.overflow='';}
+addEventListener('keydown',function(e){if(e.key==='Escape')mclose()});
 (function(){var Z=[].slice.call(document.querySelectorAll('.party .ph,.ev .ph,.dc .ph,.lc .ph,.sg div,.gal div,.rvb,.lv'));
 Z.forEach(function(e){e.classList.add('zm')});
 var R=[].slice.call(document.querySelectorAll('.sh,.wi,.ev,.dc,.lc,.party,.sis,.rvb,.mem,.faq div,.menus a'));R.forEach(function(e){e.classList.add('rise')});
 if(!('IntersectionObserver' in window)){Z.concat(R).forEach(function(e){e.classList.add('in')});return;}
 var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.15,rootMargin:'0px 0px -6% 0px'});
 Z.concat(R).forEach(function(e){io.observe(e)});})();
-</script></body></html>
+</script><div class="mdim" id="mdim" onclick="mclose()"></div>
+<div class="msheet" id="msheet"><div class="mbar"><b id="mst"></b><button onclick="mclose()" aria-label="Close">×</button></div><div class="mscroll" id="mbody"></div></div>
+</body></html>
