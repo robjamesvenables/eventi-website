@@ -46,6 +46,21 @@ h1{font-size:34px;font-weight:900;letter-spacing:-.5px}h1 b{color:#5C8A1E}
 .pw{text-align:center;font-size:9.5px;color:#8A968E;font-weight:800;letter-spacing:1px;margin-top:6px}
 .note{font-size:12.5px;color:#4A5A50;margin:9px 4px 0;line-height:1.35;width:300px}
 .pl{display:flex;gap:6px;margin-bottom:8px}.pl div{flex:1;background:#fff;border:1.5px solid #E3E8DE;border-radius:12px;padding:9px 4px;text-align:center;font-weight:800;font-size:10.5px}.pl div span{display:flex;justify-content:center;margin-bottom:4px}
+.map{position:relative;height:288px;background:#2E4A32;border-radius:16px;overflow:hidden}
+.mc{position:absolute;border:2px solid rgba(255,255,255,.9);border-radius:5px;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.mc:after{content:'';position:absolute;left:0;right:0;top:50%;border-top:2px solid rgba(255,255,255,.85)}
+.mc span{font-weight:900;font-size:15px;z-index:2;line-height:1}.mc em{font-style:normal;font-size:8.5px;font-weight:800;background:rgba(0,0,0,.35);border-radius:5px;padding:1px 4px;z-index:2;position:absolute;bottom:4px}
+.mc small{position:absolute;top:5px;font-size:7.5px;font-weight:900;letter-spacing:.8px;color:#C6F135;z-index:2}
+.stad{box-shadow:0 0 0 3px rgba(198,241,53,.35)}
+.mc .ball{right:-7px;top:-7px;width:18px;height:18px}
+.rest{position:absolute;background:#E9DCC0;border-radius:8px;padding:6px;text-align:center}.rest b{font-size:9px;font-weight:900;color:#5A4630;letter-spacing:.8px}
+.tb{display:grid;grid-template-columns:repeat(3,1fr);gap:9px 6px;margin-top:8px;justify-items:center}.tb i{width:13px;height:13px;border-radius:50%;background:#B79E74;display:block}
+.walk{position:absolute;background:rgba(255,255,255,.12);border-radius:8px}
+.pin{position:absolute;display:flex;align-items:center;gap:4px;background:#fff;border-radius:99px;padding:3px 8px 3px 3px;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.pin i{width:20px;height:20px;border-radius:50%;background:#0E1B2C;display:flex;align-items:center;justify-content:center}.pin b{font-size:9.5px;font-weight:900;color:#0E1B2C}
+.park{position:absolute;background:#5F6B63;border-radius:8px;color:#E7ECE6;font-size:10px;font-weight:800;display:flex;align-items:center;padding:0 8px;gap:6px}
+.park span{background:#2F6FD6;color:#fff;width:18px;height:18px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-weight:900}
+.gate{margin-left:auto;background:#C6F135;color:#0E1B2C;border-radius:99px;padding:3px 8px;display:flex;align-items:center;gap:3px;font-weight:900}
 </style></head><body><div class="wrap">
 <h1>Bali Padel <b>·</b> book a court, the fun way</h1>
 <div class="sub">Guest booking flow, A to Z · powered by NOX &amp; Bali Padel Academy</div>
@@ -69,16 +84,19 @@ h1{font-size:34px;font-weight:900;letter-spacing:-.5px}h1 b{color:#5C8A1E}
  <div class="st"><div class="lbl"><i>2</i>Pick your court</div><div class="ph"><div class="sc">
   <div class="top"><small>THU 3 DEC · 17:30 · 90 MIN</small><b>Tap a court</b></div>
   <div class="pad">
-   <div class="plan">
-    <div class="ct bl">1<em>Free</em></div><div class="ct tk">2<em>Taken</em></div>
-    <div class="ct gr sel">3<em>Free</em><div class="ball"></div></div><div class="ct bl">4<em>Free</em></div>
-    <div class="ct tk">5<em>Taken</em></div><div class="ct gr">6<em>Free</em></div>
-    <div class="zone">BANDEJA · BAR · PRO SHOP · RECEPTION</div>
-   </div>
+   <div class="map">
+     <div class="mc bl" style="left:8px;top:8px;width:48px;height:84px"><span>1</span><em>Free</em></div><div class="mc tk" style="left:61px;top:8px;width:48px;height:84px"><span>2</span><em>Taken</em></div><div class="mc gr sel" style="left:114px;top:8px;width:48px;height:84px"><div class="ball"></div><span>3</span><em>Free</em></div><div class="mc gr" style="left:8px;top:98px;width:48px;height:84px"><span>4</span><em>Free</em></div><div class="mc tk" style="left:61px;top:98px;width:48px;height:84px"><span>5</span><em>Taken</em></div><div class="mc bl" style="left:114px;top:98px;width:48px;height:84px"><span>6</span><em>Free</em></div>
+     <div class="mc gr stad" style="left:172px;top:104px;width:74px;height:132px"><small>NOX STADIUM</small><span>7</span><em>Free</em></div>
+     <div class="rest" style="left:172px;top:8px;width:74px;height:88px"><b>BANDEJA</b><div class="tb"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+     <div class="walk" style="left:8px;top:190px;width:156px;height:46px"></div>
+     <div class="pin" style="left:12px;top:202px"><i><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#C6F135" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></i><b>Shop</b></div>
+     <div class="pin" style="left:70px;top:202px"><i><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#C6F135" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="3"/><path d="M6 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/></svg></i><b>Reception</b></div>
+     <div class="park" style="left:8px;top:244px;width:238px;height:36px"><span>P</span> Car park<div class="gate"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0E1B2C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg> Entrance</div></div>
+    </div>
    <div class="card" style="margin-top:10px"><div class="ic" style="background:#3B9A52;color:#fff">3</div><div><b>Court 3 · Panoramic</b><small>Next to Bandeja · best for watching</small></div><div class="r">Rp 600k</div></div>
   </div>
   <div class="btn">Court 3 · Next →</div></div></div>
-  <div class="note">The real floor plan. Blue and green courts, taken ones greyed out. Pick the exact court you love.</div></div>
+  <div class="note">A bird’s-eye map of BPA: 6 courts, the NOX Stadium court, Bandeja, pro shop, reception and the entrance. Taken courts greyed out. Pick the exact court you love.</div></div>
  <div class="ar">→</div>
  <div class="st"><div class="lbl"><i>3</i>Add a coach?</div><div class="ph"><div class="sc">
   <div class="top"><small>COURT 3 · THU 17:30</small><b>Want a coach?</b></div>
