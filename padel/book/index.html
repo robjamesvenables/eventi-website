@@ -1,0 +1,147 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><meta name="theme-color" content="#0E1B2C"><title>Bali Padel · Book a court</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font-family:Inter,'Helvetica Neue',Arial,sans-serif;background:#EEF2EA;color:#0E1B2C;display:flex;align-items:center;justify-content:center;min-height:100vh}
+.ph{width:390px;height:min(844px,100vh);background:#F7F9F4;position:relative;overflow:hidden;display:flex;flex-direction:column}
+@media(min-width:500px){.ph{border-radius:40px;border:10px solid #0E1B2C;height:min(844px,96vh);box-shadow:0 20px 50px rgba(14,27,44,.25)}}
+@media(max-width:499px){.ph{width:100%;height:100vh;height:100dvh}}
+.top{background:#0E1B2C;color:#fff;padding:20px 18px 16px;display:flex;align-items:flex-end;gap:12px;flex:none}
+.top small{color:#C6F135;font-weight:800;font-size:11px;letter-spacing:1.5px;display:block}.top b{display:block;font-size:22px;margin-top:3px}
+.bk{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.12);border:0;color:#fff;font-size:18px;cursor:pointer;flex:none;display:flex;align-items:center;justify-content:center}
+.prog{display:flex;gap:4px;padding:10px 18px 0;flex:none}.prog i{flex:1;height:4px;border-radius:9px;background:#DDE4D6}.prog i.on{background:#C6F135}
+.body{flex:1;overflow-y:auto;padding:6px 18px 110px}
+.h{font-weight:900;font-size:14px;margin:16px 0 8px}
+.days{display:flex;gap:7px}.days button{flex:1;background:#fff;border-radius:14px;text-align:center;padding:9px 0;font-weight:800;font-size:12px;border:1.5px solid #E3E8DE;cursor:pointer;color:#0E1B2C;font-family:inherit}.days span{display:block;font-size:19px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{background:#fff;border:1.5px solid #E3E8DE;border-radius:99px;padding:9px 14px;font-weight:800;font-size:13px;cursor:pointer;color:#0E1B2C;font-family:inherit}
+.on{background:#0E1B2C!important;color:#fff!important;border-color:#0E1B2C!important}
+.lime{background:#C6F135!important;border-color:#C6F135!important;color:#0E1B2C!important}
+.cta{position:absolute;left:18px;right:18px;bottom:20px;background:#C6F135;color:#0E1B2C;text-align:center;font-weight:900;font-size:16px;border-radius:16px;padding:16px;border:0;cursor:pointer;font-family:inherit;box-shadow:0 6px 18px rgba(14,27,44,.15)}
+.cta:disabled{background:#DDE4D6;color:#8A968E;box-shadow:none;cursor:default}
+.map{position:relative;height:312px;background:#2E4A32;border-radius:18px;overflow:hidden;margin-top:12px}
+.mc{position:absolute;border:2px solid rgba(255,255,255,.9);border-radius:6px;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;transition:transform .15s}
+.mc:active{transform:scale(.96)}
+.mc:after{content:'';position:absolute;left:0;right:0;top:50%;border-top:2px solid rgba(255,255,255,.85)}
+.mc span{font-weight:900;font-size:17px;z-index:2;line-height:1}.mc em{font-style:normal;font-size:9px;font-weight:800;background:rgba(0,0,0,.35);border-radius:5px;padding:1px 5px;z-index:2;position:absolute;bottom:5px}
+.mc small{position:absolute;top:6px;font-size:8px;font-weight:900;letter-spacing:.8px;color:#C6F135;z-index:2}
+.bl{background:#2F6FD6}.gr{background:#3B9A52}.tk{background:#8A938C;opacity:.55;cursor:not-allowed}
+.sel{outline:4px solid #C6F135;outline-offset:2px}
+.ball{position:absolute;right:-8px;top:-8px;width:20px;height:20px;border-radius:50%;background:#D7EE38;border:2px solid #fff;z-index:3}
+.rest{position:absolute;background:#E9DCC0;border-radius:9px;padding:7px;text-align:center}.rest b{font-size:10px;font-weight:900;color:#5A4630;letter-spacing:.8px}
+.tb{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 6px;margin-top:10px;justify-items:center}.tb i{width:14px;height:14px;border-radius:50%;background:#B79E74;display:block}
+.walk{position:absolute;background:rgba(255,255,255,.12);border-radius:9px}
+.pin{position:absolute;display:flex;align-items:center;gap:4px;background:#fff;border-radius:99px;padding:3px 9px 3px 3px;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.pin i{width:22px;height:22px;border-radius:50%;background:#0E1B2C;display:flex;align-items:center;justify-content:center}.pin b{font-size:10.5px;font-weight:900}
+.park{position:absolute;background:#5F6B63;border-radius:9px;color:#E7ECE6;font-size:11px;font-weight:800;display:flex;align-items:center;padding:0 9px;gap:7px}
+.park span{background:#2F6FD6;color:#fff;width:20px;height:20px;border-radius:5px;display:flex;align-items:center;justify-content:center;font-weight:900}
+.gate{margin-left:auto;background:#C6F135;color:#0E1B2C;border-radius:99px;padding:4px 9px;display:flex;align-items:center;gap:3px;font-weight:900}
+.card{background:#fff;border-radius:16px;padding:12px;border:1.5px solid #E3E8DE;margin-bottom:9px;display:flex;gap:12px;align-items:center;cursor:pointer;width:100%;text-align:left;font-family:inherit;color:#0E1B2C}
+.card.picked{border-color:#C6F135;border-width:2.5px;padding:11px}
+.card.off{opacity:.45;cursor:default}
+.av{width:46px;height:46px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-weight:900;color:#fff;font-size:15px}
+.card b{font-size:14px;display:block}.card small{color:#5E6B62;font-size:11.5px;display:block;margin-top:1px}
+.card .r{margin-left:auto;font-weight:900;font-size:13px;text-align:right;flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:5px}
+.tick{width:24px;height:24px;border-radius:50%;background:#C6F135;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:14px}
+.box{width:24px;height:24px;border-radius:8px;border:2px solid #CBD3C6}
+.ic{width:46px;height:46px;border-radius:13px;flex:none;display:flex;align-items:center;justify-content:center;background:#0E1B2C}
+.ic svg{stroke:#C6F135}
+.qty{display:flex;align-items:center;gap:8px}.qty button{width:28px;height:28px;border-radius:50%;border:1.5px solid #CBD3C6;background:#fff;font-weight:900;font-size:16px;cursor:pointer;color:#0E1B2C}
+.pl{display:flex;gap:8px;margin-bottom:9px}.pl button{flex:1;background:#fff;border:1.5px solid #E3E8DE;border-radius:14px;padding:11px 6px;text-align:center;font-weight:800;font-size:12px;cursor:pointer;color:#0E1B2C;font-family:inherit}
+.pl span{width:40px;height:40px;border-radius:12px;background:#0E1B2C;margin:0 auto 7px;display:flex;align-items:center;justify-content:center}
+.sum{background:#fff;border-radius:16px;border:1.5px solid #E3E8DE;padding:4px 14px;margin-top:10px}
+.sum div{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #EEF1EA;font-weight:700;font-size:13px}.sum div:last-child{border:0}
+.tot{display:flex;justify-content:space-between;font-weight:900;font-size:19px;margin:14px 2px 2px}
+.share{display:flex;justify-content:space-between;font-weight:800;font-size:13px;color:#5E6B62;margin:0 2px}
+.pay{display:flex;gap:8px}.pay button{flex:1;background:#fff;border:1.5px solid #E3E8DE;border-radius:14px;padding:12px 0;font-weight:900;font-size:13px;cursor:pointer;color:#0E1B2C;font-family:inherit}
+.ok{background:#0E1B2C;color:#fff;position:absolute;inset:0;padding:40px 22px;text-align:center;overflow-y:auto}
+.ok .big{width:88px;height:88px;border-radius:50%;background:#C6F135;color:#0E1B2C;font-size:46px;font-weight:900;margin:24px auto 16px;display:flex;align-items:center;justify-content:center;animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+.ok h2{font-size:26px}.ok p{color:#B9C4BD;font-size:14px;margin-top:6px}
+.tkt{background:#fff;color:#0E1B2C;border-radius:18px;margin-top:22px;text-align:left;padding:14px 16px}
+.tkt div{display:flex;justify-content:space-between;gap:12px;padding:7px 0;font-weight:800;font-size:13px}.tkt span{color:#5E6B62;font-weight:700;flex:none}
+.ob{display:block;width:100%;background:#C6F135;color:#0E1B2C;border:0;border-radius:14px;padding:14px;font-weight:900;margin-top:14px;font-size:14px;font-family:inherit;cursor:pointer}
+.ob2{display:block;width:100%;background:none;color:#fff;border:1.5px solid rgba(255,255,255,.35);border-radius:14px;padding:13px;font-weight:800;margin-top:10px;font-size:14px;font-family:inherit;cursor:pointer}
+.pw{font-size:10.5px;color:#8A968E;font-weight:800;letter-spacing:1.2px;margin-top:14px}
+.toast{position:absolute;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);background:#0E1B2C;color:#fff;font-weight:800;font-size:13px;padding:10px 16px;border-radius:99px;opacity:0;transition:.25s;pointer-events:none;white-space:nowrap}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.fallb{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:50}
+.fallb i{position:absolute;top:-30px;width:22px;height:22px;border-radius:50%;background:#D7EE38;border:2px solid #fff;animation:fall 1.6s ease-in forwards}
+@keyframes fall{to{transform:translateY(900px) rotate(540deg)}}
+</style></head><body>
+<div class="ph" id="ph"></div>
+<script>
+var I={
+ bucket:'<path d="M5 10h14l-1.6 10.2a1 1 0 0 1-1 .8H7.6a1 1 0 0 1-1-.8z"/><path d="M8 10V5.5M11 10V4M14 10V5M17 10V6"/><path d="M4 10h16"/>',
+ coco:'<circle cx="11" cy="14" r="7"/><path d="M8 11.5c1-1 2.6-1.5 4-1"/><path d="M15 9l4-6"/>',
+ racket:'<rect x="6" y="2" width="12" height="13" rx="6"/><path d="M12 15v7"/><circle cx="10" cy="6.5" r=".7"/><circle cx="14" cy="6.5" r=".7"/><circle cx="12" cy="9" r=".7"/><circle cx="10" cy="11.5" r=".7"/><circle cx="14" cy="11.5" r=".7"/>',
+ ball:'<circle cx="12" cy="12" r="9"/><path d="M5.6 5.6c3.2 3.2 3.2 9.6 0 12.8M18.4 5.6c-3.2 3.2-3.2 9.6 0 12.8"/>',
+ sauna:'<path d="M3 20h18M5 20v-5h14v5"/><path d="M9 11c-1-1.5 1-2.5 0-4M12 11c-1-1.5 1-2.5 0-4M15 11c-1-1.5 1-2.5 0-4"/>',
+ chat:'<path d="M20 11.5a8 8 0 0 1-11.7 7.1L4 20l1.4-4.1A8 8 0 1 1 20 11.5z"/>',
+ lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.6-1.7"/>',
+ addp:'<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M18 8v6M15 11h6"/>',
+ shop:'<path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/>',
+ user:'<circle cx="12" cy="7" r="3"/><path d="M6 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/>'
+};
+function svg(k,s,c){return '<svg width="'+(s||26)+'" height="'+(s||26)+'" viewBox="0 0 24 24" fill="none" stroke="'+(c||'#C6F135')+'" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+I[k]+'</svg>';}
+var DAYS=[], now=new Date(); for(var i=0;i<5;i++){var d=new Date(now);d.setDate(now.getDate()+i);DAYS.push(d);}
+var WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], MO=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+var TIMES=['07:00','08:30','10:00','16:00','17:30','19:00','20:30'];
+var COURTS=[{n:1,c:'bl'},{n:2,c:'gr'},{n:3,c:'gr',d:'Panoramic · next to Bandeja'},{n:4,c:'gr'},{n:5,c:'bl'},{n:6,c:'bl'},{n:7,c:'gr',d:'NOX Stadium · the show court',stad:1}];
+var COACH=[{id:'JO',n:'Jesus Olmo',t:'Head coach · all levels',p:450,c:'#2F6FD6'},{id:'AL',n:'Albina',t:'Ex-WTA pro · EN · RU',p:500,c:'#3B9A52'},{id:'AJ',n:'Ajo',t:'Fun, all levels',p:400,c:'#E0702C'},{id:'AP',n:'Aleix Puchol',t:'Head coach · 15 years',p:450,c:'#7A5BD6'}];
+var ADD=[{id:'boys',ic:'bucket',n:"Boys' day out",t:'4 Bintang in a bucket, courtside',p:220},{id:'rec',ic:'coco',n:'Recovery pack',t:'4 coconuts + 4 towels',p:160},{id:'rk',ic:'racket',n:'Racket hire',t:'NOX rackets · per racket',p:75,q:1},{id:'balls',ic:'ball',n:'New balls',t:'Tube of 3',p:90},{id:'sauna',ic:'sauna',n:'Sauna after',t:'Recovery area · 4 people',p:200}];
+var S={step:1,day:1,dur:90,time:'17:30',pl:4,court:null,coach:null,add:{},rk:0,open:true,split:true,pay:'QRIS'};
+function price(){return S.dur===60?400:S.dur===90?600:800;}
+function hash(s){var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))%9973;return h;}
+function taken(n){var k=hash(S.day+'|'+S.time+'|'+S.dur);return n!==3&&n!==7&&((k+n*7)%5===0||(k+n*3)%7===1);}
+function coachBusy(id){var k=hash(S.day+S.time);return (k+id.charCodeAt(0))%4===0&&id!=='JO';}
+function rp(k){return 'Rp '+k+'k';}
+function money(k){return 'Rp '+String(Math.round(k)).replace(/\B(?=(\d{3})+(?!\d))/g,',')+'k';}
+function dayLabel(){var d=DAYS[S.day];return WD[d.getDay()]+' '+d.getDate()+' '+MO[d.getMonth()];}
+function endTime(){var p=S.time.split(':'),m=+p[0]*60+ +p[1]+S.dur;return ('0'+Math.floor(m/60)).slice(-2)+':'+('0'+m%60).slice(-2);}
+function lines(){var L=[['Court '+S.court+' · '+S.dur+' min',price()]];if(S.coach){var c=COACH.find(function(x){return x.id===S.coach});L.push(['Coach · '+c.n,c.p]);}
+ ADD.forEach(function(a){if(a.q){if(S.rk)L.push([a.n+' × '+S.rk,a.p*S.rk]);}else if(S.add[a.id])L.push([a.n,a.p]);});return L;}
+function total(){var t=lines().reduce(function(a,l){return a+l[1]},0);return {sub:t,disc:Math.round(t*.1),tot:t-Math.round(t*.1)};}
+var titles=['','Book a court','Tap a court','Want a coach?','Make it a day',"Who's playing?",'Your booking'];
+function hdr(kick){return '<div class="top">'+(S.step>1?'<button class="bk" onclick="go(S.step-1)" aria-label="Back">←</button>':'')+'<div><small>'+kick+'</small><b>'+titles[S.step]+'</b></div></div><div class="prog">'+[1,2,3,4,5,6].map(function(i){return '<i class="'+(i<=S.step?'on':'')+'"></i>'}).join('')+'</div>';}
+function r(){var h='',ph=document.getElementById('ph');
+ if(S.step===1){h=hdr('BALI PADEL ACADEMY')+'<div class="body"><div class="h">Day</div><div class="days">'+DAYS.map(function(d,i){return '<button class="'+(S.day===i?'on':'')+'" onclick="S.day='+i+';S.court=null;r()">'+(i===0?'Today':WD[d.getDay()])+'<span>'+d.getDate()+'</span></button>'}).join('')+'</div>'+
+  '<div class="h">How long?</div><div class="chips">'+[60,90,120].map(function(m){return '<button class="'+(S.dur===m?'on':'')+'" onclick="S.dur='+m+';S.court=null;r()">'+m+' min</button>'}).join('')+'</div>'+
+  '<div class="h">Start time</div><div class="chips">'+TIMES.map(function(t){return '<button class="'+(S.time===t?'on':'')+'" onclick="S.time=\''+t+'\';S.court=null;r()">'+t+'</button>'}).join('')+'</div>'+
+  '<div class="h">Players</div><div class="chips">'+[[4,'Doubles · 4'],[2,'Singles · 2'],[1,'Just me + coach']].map(function(p){return '<button class="'+(S.pl===p[0]?'on':'')+'" onclick="S.pl='+p[0]+';r()">'+p[1]+'</button>'}).join('')+'</div></div>'+
+  '<button class="cta" onclick="go(2)">See free courts →</button>';}
+ if(S.step===2){var cw=56,ch=96,cs='';COURTS.slice(0,6).forEach(function(c,k){var x=10+(k%3)*(cw+6),y=10+Math.floor(k/3)*(ch+8),t=taken(c.n);cs+='<div class="mc '+(t?'tk':c.c)+(S.court===c.n?' sel':'')+'" style="left:'+x+'px;top:'+y+'px;width:'+cw+'px;height:'+ch+'px" '+(t?'onclick="toast(\'Court '+c.n+' is taken at '+S.time+'\')"':'onclick="pick('+c.n+')"')+'>'+(S.court===c.n?'<div class="ball"></div>':'')+'<span>'+c.n+'</span><em>'+(t?'Taken':'Free')+'</em></div>';});
+  var st=COURTS[6];
+  h=hdr(dayLabel().toUpperCase()+' · '+S.time+' · '+S.dur+' MIN')+'<div class="body"><div class="map">'+cs+
+  '<div class="mc gr stad'+(S.court===7?' sel':'')+'" style="left:200px;top:116px;width:84px;height:150px" onclick="pick(7)">'+(S.court===7?'<div class="ball"></div>':'')+'<small>NOX STADIUM</small><span>7</span><em>Free</em></div>'+
+  '<div class="rest" style="left:200px;top:10px;width:84px;height:96px"><b>BANDEJA</b><div class="tb"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>'+
+  '<div class="walk" style="left:10px;top:218px;width:180px;height:50px"></div>'+
+  '<div class="pin" style="left:15px;top:231px"><i>'+svg('shop',14)+'</i><b>Shop</b></div><div class="pin" style="left:82px;top:231px"><i>'+svg('user',14)+'</i><b>Reception</b></div>'+
+  '<div class="park" style="left:10px;top:276px;width:274px;height:28px"><span>P</span>Car park<div class="gate"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0E1B2C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg> Entrance</div></div></div>';
+  if(S.court){var cc=COURTS[S.court-1];h+='<div class="card" style="margin-top:12px;cursor:default"><div class="ic" style="background:'+(cc.c==='bl'?'#2F6FD6':'#3B9A52')+';color:#fff;font-weight:900;font-size:20px">'+S.court+'</div><div><b>Court '+S.court+'</b><small>'+(cc.d||'Panoramic court')+'</small></div><div class="r">'+rp(price())+'</div></div>';}
+  else h+='<div style="text-align:center;color:#5E6B62;font-weight:700;font-size:13px;margin-top:14px">Tap a free court</div>';
+  h+='</div><button class="cta" '+(S.court?'':'disabled')+' onclick="go(3)">'+(S.court?'Court '+S.court+' · Next →':'Pick a court')+'</button>';}
+ if(S.step===3){h=hdr('COURT '+S.court+' · '+dayLabel().toUpperCase()+' '+S.time)+'<div class="body"><div class="h">Free at '+S.time+'</div>'+COACH.map(function(c){var b=coachBusy(c.id);return '<button class="card'+(b?' off':'')+(S.coach===c.id?' picked':'')+'" '+(b?'':'onclick="S.coach=S.coach===\''+c.id+'\'?null:\''+c.id+'\';r()"')+'><div class="av" style="background:'+(b?'#8A938C':c.c)+'">'+c.id+'</div><div><b>'+c.n+'</b><small>'+(b?'Not free at '+S.time:c.t)+'</small></div>'+(b?'':'<div class="r">+ '+rp(c.p)+(S.coach===c.id?'<span class="tick">✓</span>':'<span class="box"></span>')+'</div>')+'</button>'}).join('')+
+  '<div class="chips" style="margin-top:6px"><button class="'+(S.coach?'':'lime')+'" onclick="S.coach=null;r()">No coach, just play</button></div></div><button class="cta" onclick="go(4)">Next →</button>';}
+ if(S.step===4){h=hdr('ADD-ONS & BUNDLES')+'<div class="body"><div class="h">Set by the club</div>'+ADD.map(function(a){var on=a.q?S.rk>0:S.add[a.id];return '<div class="card'+(on?' picked':'')+'" '+(a.q?'':'onclick="S.add.'+a.id+'=!S.add.'+a.id+';r()"')+'><div class="ic">'+svg(a.ic)+'</div><div><b>'+a.n+'</b><small>'+a.t+'</small></div><div class="r">'+rp(a.p)+(a.q?'<div class="qty"><button onclick="S.rk=Math.max(0,S.rk-1);r()">−</button><b>'+S.rk+'</b><button onclick="S.rk=Math.min(4,S.rk+1);r()">+</button></div>':(on?'<span class="tick">✓</span>':'<span class="box"></span>'))+'</div></div>'}).join('')+'</div><button class="cta" onclick="go(5)">Next →</button>';}
+ if(S.step===5){var left=Math.max(0,S.pl-2);h=hdr(S.pl===4?'DOUBLES · 4 PLAYERS':S.pl===2?'SINGLES · 2 PLAYERS':'YOU + A COACH')+'<div class="body"><div class="h">Players</div>'+
+  '<div class="card" style="cursor:default"><div class="av" style="background:#0E1B2C">ME</div><div><b>You</b><small>Member · keyring linked</small></div><div class="r"><span class="tick">✓</span></div></div>'+
+  (S.pl>1?'<div class="card" style="cursor:default"><div class="av" style="background:#2F6FD6">TO</div><div><b>Tom</b><small>From your friends</small></div><div class="r"><span class="tick">✓</span></div></div>':'')+
+  (left?'<div class="h">'+left+' spot'+(left>1?'s':'')+' left</div><div class="pl"><button onclick="toast(\'WhatsApp invite ready to send\')"><span>'+svg('chat',20)+'</span>Invite on WhatsApp</button><button onclick="S.open=!S.open;r()"><span>'+svg('lock',20)+'</span>Open match · let others join</button></div>'+
+  (S.open?'<div class="card" style="background:#F4FBE2;border-color:#C6F135;cursor:default"><div class="ic">'+svg('addp')+'</div><div><b>Open match on</b><small>Shown to BPA players at your level. They join and pay their share.</small></div></div>':''):'')+
+  (S.pl>1?'<div class="chips" style="margin-top:6px"><button class="'+(S.split?'lime':'')+'" onclick="S.split=true;r()">Split the bill '+S.pl+' ways</button><button class="'+(S.split?'':'lime')+'" onclick="S.split=false;r()">I\'ll pay all</button></div>':'')+
+  '</div><button class="cta" onclick="go(6)">Next →</button>';}
+ if(S.step===6){var t=total(),sh=S.pl>1&&S.split?t.tot/S.pl:t.tot;h=hdr('CHECK AND PAY')+'<div class="body"><div class="sum">'+lines().map(function(l){return '<div><span>'+l[0]+'</span><span>'+l[1]+'k</span></div>'}).join('')+'<div style="color:#3B9A52"><span>Member 10% off</span><span>−'+t.disc+'k</span></div></div>'+
+  '<div class="tot"><span>Total</span><span>'+money(t.tot)+'</span></div>'+(S.pl>1&&S.split?'<div class="share"><span>Your share (÷'+S.pl+')</span><span>'+money(sh)+'</span></div>':'')+
+  '<div class="h">Pay with</div><div class="pay">'+['QRIS','Card','GoPay'].map(function(p){return '<button class="'+(S.pay===p?'on':'')+'" onclick="S.pay=\''+p+'\';r()">'+p+'</button>'}).join('')+'</div>'+
+  '<div class="h">Got a gift voucher?</div><div class="chips"><button onclick="toast(\'Voucher BPA-GIFT applied\')">+ Add voucher code</button></div></div><button class="cta" onclick="done()">Pay '+money(sh)+'</button>';}
+ if(S.step===7){var c=S.coach&&COACH.find(function(x){return x.id===S.coach}),ex=[];if(S.add.boys)ex.push("Boys' day out");if(S.add.rec)ex.push('Recovery pack');if(S.add.balls)ex.push('New balls');if(S.add.sauna)ex.push('Sauna');
+  h='<div class="ok"><div class="big">✓</div><h2>See you on court '+S.court+'!</h2><p>'+dayLabel()+' · '+S.time+'–'+endTime()+'</p><div class="tkt"><div><span>Court</span>'+S.court+(S.court===7?' · NOX Stadium':' · Panoramic')+'</div><div><span>Coach</span>'+(c?c.n:'None')+'</div>'+(ex.length?'<div><span>Extras</span>'+ex.join(', ')+'</div>':'')+(S.rk?'<div><span>Rackets</span>'+S.rk+', at reception</div>':'')+'<div><span>Players</span>'+(S.pl>1?'2 of '+S.pl+(S.open&&S.pl>2?' · open match on':''):'You + coach')+'</div><div><span>Paid</span>'+S.pay+'</div></div>'+
+  '<button class="ob" onclick="toast(\'Added to your calendar\')">Add to calendar</button><button class="ob2" onclick="toast(\'Shared with your crew\')">Share with your crew</button><button class="ob2" onclick="reset()">Book another court</button><div class="pw">SHOW YOUR KEYRING AT RECEPTION</div></div>';}
+ ph.innerHTML=h+'<div class="toast" id="toast"></div>';}
+function go(n){S.step=n;r();var b=document.querySelector('.body');if(b)b.scrollTop=0;}
+function pick(n){S.court=S.court===n?null:n;r();}
+function done(){go(7);var f=document.createElement('div');f.className='fallb';for(var i=0;i<16;i++){var b=document.createElement('i');b.style.left=(Math.random()*95)+'%';b.style.animationDelay=(Math.random()*.6)+'s';f.appendChild(b);}document.getElementById('ph').appendChild(f);setTimeout(function(){f.remove()},2600);}
+function reset(){S={step:1,day:1,dur:90,time:'17:30',pl:4,court:null,coach:null,add:{},rk:0,open:true,split:true,pay:'QRIS'};r();}
+var tt;function toast(m){var t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('show')},1700);}
+r();
+</script></body></html>
