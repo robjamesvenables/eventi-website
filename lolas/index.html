@@ -175,6 +175,30 @@ footer .w{display:flex;gap:16px;align-items:center;flex-wrap:wrap}footer small{o
 .rise{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
 .rise.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.zm img,.zm.in img{animation:none;transform:none}.rise{opacity:1;transform:none}}
+/* menu */
+.loved{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.lv{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:3/4;color:#fff;box-shadow:0 6px 20px rgba(0,0,0,.12)}
+.lv img{position:absolute;inset:0}
+.lv:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(0,0,0,.8))}
+.lv div{position:absolute;left:14px;right:14px;bottom:12px;z-index:2}
+.lv b{display:block;font-size:17px;font-weight:900;line-height:1.1}.lv span{display:inline-block;margin-top:6px;background:var(--pk);color:#fff;font-weight:900;font-size:13px;border-radius:99px;padding:4px 10px}
+.mhead{margin:46px 0 14px}.mhead h2{font-size:clamp(28px,4vw,42px);font-weight:900;letter-spacing:-1px}.mhead p{color:var(--mut);margin-top:4px}
+.mtabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;position:sticky;top:64px;z-index:10;background:var(--pg);padding:10px 0;margin:0 calc(-1*clamp(22px,4vw,64px));padding-left:clamp(22px,4vw,64px);padding-right:clamp(22px,4vw,64px)}
+.mtabs::-webkit-scrollbar{display:none}
+.mtabs button{flex:none;border:0;border-radius:99px;padding:12px 18px;font:900 15px Inter;cursor:pointer;background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.07)}
+.mtabs button.on{background:var(--pk);color:#fff;transform:rotate(-2deg) scale(1.05)}
+.mbody{background:#fff;border-radius:26px;padding:clamp(20px,3vw,36px);margin-top:10px;box-shadow:0 6px 24px rgba(0,0,0,.06)}
+.mt{font-size:clamp(34px,5vw,56px);font-weight:900;letter-spacing:-1.5px;color:var(--pk);line-height:1}
+.ms{color:var(--mut);margin:6px 0 14px;font-size:15px}
+.mhl{display:inline-block;background:var(--ink);color:#fff;font-weight:900;border-radius:14px;padding:10px 16px;margin-bottom:10px;transform:rotate(-1.5deg)}
+.mg h4{font-size:13px;letter-spacing:1.6px;text-transform:uppercase;color:var(--mut);margin:22px 0 4px}
+.mi{display:grid;grid-template-columns:1fr auto;gap:2px 14px;padding:13px 0;border-bottom:1px dashed var(--line)}
+.mi b{font-size:17px;font-weight:800}.mi em{font-style:normal;font-size:10.5px;font-weight:900;color:var(--pk);border:1.5px solid var(--pk);border-radius:6px;padding:1px 5px;margin-left:6px;vertical-align:2px}
+.mi .p{font-size:18px;font-weight:900;text-align:right;white-space:nowrap}
+.mi span{grid-column:1/2;color:var(--mut);font-size:14px;line-height:1.4}
+.mcols{columns:2;column-gap:40px}.mcols .mi{break-inside:avoid}.mcols h4{break-after:avoid}
+@media(max-width:860px){.loved{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(-1*clamp(22px,4vw,64px));padding:0 clamp(22px,4vw,64px) 6px;scrollbar-width:none}.lv{flex:0 0 58%;scroll-snap-align:start}.mcols{columns:1}.mtabs{top:62px}}
+.mnote{color:var(--mut);font-size:12.5px;margin-top:12px;text-align:center}
 </style></head><body>
 <header class="hd" id="hd"><div class="w">
  <a class="lg" href="#top"><img src="https://app.getmavis.co/demo-guest/p-lolas-logo.png" alt="Lola's"></a>
@@ -215,10 +239,11 @@ footer .w{display:flex;gap:16px;align-items:center;flex-wrap:wrap}footer small{o
 
 <section class="sec" id="menu"><div class="w">
  <div class="sh"><div><h2>Tacos done properly.</h2><p>Tortillas pressed by hand every day, and a bar built around tequila and mezcal.</p></div></div>
- <div class="dish" id="dish"></div>
- <div class="sh" style="margin-top:40px"><div><h2 style="font-size:28px">The menus</h2><p>Tap a page to open it.</p></div></div>
- <div class="tabs" id="mt"></div>
- <div class="menus" id="menus"></div>
+ <div class="loved" id="loved"></div>
+ <div class="mhead"><h2>The menu</h2><p>Prices in thousands of rupiah. Tap a section.</p></div>
+ <div class="mtabs" id="mtabs"></div>
+ <div class="mbody" id="mbody"></div>
+ <p class="mnote">All prices in thousands (IDR), plus 10% government tax & 7% service. V vegetarian · VG vegan · GF gluten free · ★ chef's pick</p>
 </div></section>
 
 <section class="sec" id="find"><div class="w">
@@ -282,7 +307,7 @@ footer .w{display:flex;gap:16px;align-items:center;flex-wrap:wrap}footer small{o
 <script>
 var IMG='https://app.getmavis.co/demo-guest/';
 var C="Canggu",U="Uluwatu";
-var ACTS=[['Breakfast burritos','Coffee and burritos from 8am',[0,1,2,3,4,5,6],'08:00','12:00',C],['Margarita happy hour','2 for 1 margaritas',[0,1,2,3,4,5,6],'16:00','18:00',U],['Margarita happy hour','2 for 1 margaritas',[0,1,2,3,4,5,6],'16:00','18:00',C],['Taco Tuesday','Taco specials all night',[2],'17:00','23:00',C],['Live Latin band','Salsa and cumbia on stage',[3],'20:00','23:00',U],['Live Latin band','Salsa and cumbia on stage',[4],'20:00','23:00',C],['The Friday party','DJs until late',[5],'21:00','02:00',U],['DJs and margaritas','Weekend nights',[5,6],'21:00','00:00',C],['Mezcal Saturday','Mezcal flights at the bar',[6],'18:00','23:00',U],['Family Sunday','Kids eat free with every adult main',[0],'12:00','17:00',C]];
+var ACTS=[['Breakfast burritos','Coffee and burritos from 8am',[0,1,2,3,4,5,6],'08:00','12:00',C],['Happy hour','Margaritas, cocktails and spirits Rp 90k',[0,1,2,3,4,5,6],'16:00','19:00',U],['Happy hour','Margaritas, cocktails and spirits Rp 90k',[0,1,2,3,4,5,6],'16:00','19:00',C],['Taco Tuesday','Taco specials all night',[2],'17:00','23:00',C],['Live Latin band','Salsa and cumbia on stage',[3],'20:00','23:00',U],['Live Latin band','Salsa and cumbia on stage',[4],'20:00','23:00',C],['The Friday party','DJs until late',[5],'21:00','02:00',U],['DJs and margaritas','Weekend nights',[5,6],'21:00','00:00',C],['Mezcal Saturday','Mezcal flights at the bar',[6],'18:00','23:00',U],['Family Sunday','Kids eat free with every adult main',[0],'12:00','17:00',C]];
 var WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],MO=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],now=new Date(),sel=0,ven='';
 function fmt(t){var h=+t.slice(0,2),m=t.slice(3);return (h%12||12)+(m!=='00'?':'+m:'')+(h<12?'am':'pm');}
 function vt(){document.getElementById('vt').innerHTML=[['','Both'],[C,'Canggu'],[U,'Uluwatu']].map(function(v){return '<button class="'+(ven===v[0]?'on':'')+'" onclick="ven=\''+v[0]+'\';vt();week()">'+v[1]+'</button>'}).join('');}
@@ -292,11 +317,6 @@ function week(){var d=document.getElementById('days'),h='';for(var i=0;i<7;i++){
 vt();week();
 var EV=[['p-lolas-party.jpg','Cinco de Fiesta','A night of tacos, tequila and a mariachi band',U,6],['p-lolas-spread.jpg','Tequila tasting night','Six tequilas and mezcals with the bar team',C,9],['p-lolas-tortillas.jpg',"New Year's Eve",'Dinner, then the biggest party of the year',U,null]];
 document.getElementById('evs').innerHTML=EV.map(function(e){var x=new Date(now);if(e[4]===null){x=new Date(now.getFullYear(),11,31);}else x.setDate(now.getDate()+e[4]);var wa=e[3]===C?'6287861686721':'6281573061887';return '<div class="ev"><div class="ph"><img src="'+IMG+e[0]+'" alt=""><div class="dt">'+MO[x.getMonth()].toUpperCase()+'<b>'+x.getDate()+'</b></div></div><div class="tx"><span class="tg">Lola\'s '+e[3]+'</span><h3>'+e[1]+'</h3><p>'+e[2]+'</p><a class="go" href="https://wa.me/'+wa+'">Book on WhatsApp</a></div></div>'}).join('');
-document.getElementById('dish').innerHTML=[['taco3','Birria tacos','Slow-cooked beef, consommé for dipping'],['burrito','The burrito','Big enough for two, made fresh all day'],['ribs','Sticky ribs','Smoky, slow cooked, for sharing'],['margaritas','Margaritas','Classic, spicy or frozen. 40+ tequilas behind the bar']].map(function(d){return '<div class="dc"><div class="ph"><img src="'+IMG+'p-lolas-'+d[0]+'.jpg" alt=""></div><div><b>'+d[1]+'</b><span>'+d[2]+'</span></div></div>'}).join('');
-var MENU={Food:[1,2,3,4].map(function(n){return 'p-lolas-menu-food-'+n+'.jpg'}),Drinks:[1,2,3,4].map(function(n){return 'p-lolas-menu-drinks-'+n+'.jpg'})},mk='Food';
-function menus(){document.getElementById('mt').innerHTML=Object.keys(MENU).map(function(k){return '<button class="'+(k===mk?'on':'')+'" onclick="mk=\''+k+'\';menus()">'+k+'</button>'}).join('');
- document.getElementById('menus').innerHTML=MENU[mk].map(function(f){return '<a href="#" onclick="document.getElementById(\'lbi\').src=\''+IMG+f+'\';document.getElementById(\'lb\').classList.add(\'on\');return false"><img src="'+IMG+f+'" alt="" loading="lazy"></a>'}).join('');}
-menus();
 document.getElementById('sg').innerHTML=['sunset','margarita','fish','bartender','tamale','prawns'].map(function(n){return '<div><img src="'+IMG+'p-lolita-'+n+'.jpg" alt="" loading="lazy"></div>'}).join('');
 document.getElementById('gal').innerHTML=['party','tacos','dj','spread','margaritas','team','chicken','prawns','quesadilla','plate','tacos2','tortillas','taco'].map(function(n){return '<div><img src="'+IMG+'p-lolas-'+n+'.jpg" alt="" loading="lazy"></div>'}).join('');
 var hd=document.getElementById('hd');addEventListener('scroll',function(){hd.classList.toggle('s',scrollY>40)});
@@ -305,7 +325,30 @@ var hd=document.getElementById('hd');addEventListener('scroll',function(){hd.cla
 S.forEach(function(st,k){var im=st.querySelectorAll('img'),n=im.length/2,i=0;im[0].classList.add('on');
  setTimeout(function(){setInterval(function(){im[i].classList.remove('on');i=(i+1)%n;im[i].classList.add('on')},800)},k*270);});})();
 
-(function(){var Z=[].slice.call(document.querySelectorAll('.party .ph,.ev .ph,.dc .ph,.lc .ph,.sg div,.gal div,.rvb'));
+var MENU2=[
+{k:'Tacos',t:'Tacos',sub:'Soft flour tortillas made to order · gluten-free corn on request',hl:'Any 3 tacos · mix & match · 110',g:[
+ {h:"Chef's selection",i:[['Pressed Chicharrón','Slow braised pork, smoky red salsa, melted cheese, green salsa','45'],['Al Pastor Pork or Chicken','Red onion, coriander, grilled pineapple, lime','45'],['Carnitas Street Taco','Corn tortilla, pico de piña, crispy chicharrón crumbs','45'],['Steak and Chorizo','Australian beef, melted cheese, guacamole, crispy chicharrón','45'],['Buffalo Cauliflower','Buffalo sauce, vegan cashew sour cream, slaw','40','VG'],['Beef Suadero Taco','Slow braised brisket, coriander, onion, salsa verde','45','★'],['Big Mac Taco','Ground beef, melted cheese, lettuce, pickles, secret sauce','45'],['Crispy Red Snapper','Crispy corn tortilla, feta, lettuce, salsa macha, sour cream','45']]},
+ {h:'The classics',i:[['Pulled Chicken','Avocado purée, pico de gallo, red cabbage, lime','45'],['Chimichurri Steak','Chipotle mayo, crispy onion, pickled red onion','45'],['Sriracha Chicken','Chicken tenders, lettuce, pickles, sriracha sour cream','45'],['Crispy Baja Shrimp or Fish','Guacamole, pico de piña, chipotle mayo, slaw','45'],['BBQ Pork Carnitas','Pico de gallo, avocado sauce, chicharrón crumbs','45'],['Grilled Mahi-Mahi Fish','Pico de gallo, pickled onion, crispy shallots','45'],['Sticky Glaze Pork Belly','Guacamole, cabbage, coriander, sesame','45'],['Smoked Beef','Melted cheese, sour cream, crispy onion','45'],['Barbacoa Beef','Avocado purée, pico de gallo, pickled onion','45'],['Jackfruit Carnitas','Avocado purée, pico, red cabbage, plantain chips','35','VG'],['Mexican Tempe','Avocado purée, coriander, lime','35','VG'],['Vegan Chorizo & Sweet Potato','Black beans, vegan chipotle mayo, coleslaw','35','VG']]},
+ {h:'Specials',i:[['Birria Tacos','2 crispy cheese-filled tacos with dipping broth','90','★'],['Surf and Turf Tacos','Sirloin, baja shrimp, chimichurri, melted cheese','95'],['Crispy Shell Tacos','2 hard corn shells, rice, cheese, beans, chipotle mayo','100','GF']]}]},
+{k:'Classicos',t:'Classicos',sub:'Add a filling: veggie +15 · meat or seafood +20',g:[{i:[['Burrito','Mexican cheese, guacamole, beans, pico, rice. California style +15','95','★'],['Quesadilla','Mexican cheese, pico de gallo, guacamole, sour cream','95'],['Taco Salad Bowl','Crispy tortilla bowl, lettuce, guacamole, beans, rice','90'],['Crunch Wrap Supreme','Hard-shell taco inside, ground beef, garlic valentina mayo','100'],['Shrimp Ceviche Tostadas','Diced shrimp, lime, guacamole, pickled jalapeño','90'],['Cheesy Al Pastor Tostada','24-hr marinated pork, mozzarella, jalapeño salsa','60'],['Cheesy Carne Asada Tostada','Sirloin, mozzarella, red salsa, home-made tortilla','60'],['Taquitos','3 rolled corn tortillas, cheese, guacamole, sour cream','75'],['Empanadas','2 crispy corn pockets with avocado jalapeño mayo','75']]}]},
+{k:'Sharing',t:'To share',sub:'Big plates for the middle of the table',g:[{i:[['Nachos','Cheese, beans, pico, sour cream, guacamole · single / grande','70 / 100','GF'],['Mexi Fries','Mexican-spiced fries with melted cheese · classic / loaded','75 / 95','GF'],['Loaded Guacamole','With plantain chips','70','V GF'],['Queso Cheese Dip','With tortilla chips','65','V'],['Chorizo Cheese Dip','House-made chorizo, red onion, flour tortilla chips','110'],['Smoked Beef Chilaquiles','Smoked beef, sour cream, avocado salsa','100'],['Jalapeño Poppers','Seasonal','80','V'],['Buffalo Cauliflower Wings','','70','VG'],['Smoky Mexi Wings','6 winglets, spiced BBQ, garlic mustard mayo','70']]}]},
+{k:'Platos',t:'Platos',sub:'Bigger plates',g:[{i:[['Smoky Chipotle Ribs','Braised pork ribs, red rice, pineapple, beans, shallots','195','★'],['Sizzling Fajitas · Sirloin','4 tortillas, peppers, rice, beans, guacamole','190'],['Sizzling Fajitas · Chicken','','150'],['Sizzling Fajitas · Vegan','Chorizo & sweet potato or jackfruit','120','VG'],['Carnitas Plate','Slow cooked pork, rice, refried beans, 4 tortillas','150'],['Enchiladas','3 rolled tortillas, salsa verde, baked in a skillet','110']]}]},
+{k:'Dulces',t:'Dulces',sub:'Something sweet',g:[{i:[['Churros','Ice cream, chocolate sauce or dulce de leche','55','V'],['Tres Leches Brownie','Chocolate caramel cream','60','V'],['Flan','A famous Latin custard dessert','55','V GF'],['Coconut Cheese Cake','With mango salsa','70','V']]}]},
+{k:'Margaritas',t:'Margaritas',sub:'Made with premium Espolòn · neat or rocks 120 · frozen 130',hl:'Frozen margarita jug · 600',g:[{i:[['Classic','','120'],['Jalapeño','','120'],['Passion Fruit','','120'],['Strawberry','','120'],['Kiwi Jalapeño','','120'],['Coconut','','120'],['Chili Mango','','120'],['La Fresca','Watermelon, cucumber, mint','120'],['Strawberry Guava','','120'],['Cucumber Basil','','120'],['Top-shelf upgrade','Any tequila or mezcal from the list','+50']]}]},
+{k:'Cocktails',t:'Signature cocktails',sub:"The bar team's own creations · 160",g:[{i:[['Spicy Watermelon Margarita','Teremana Blanco, habanero, watermelon popsicle','160','★'],['Spicy Verde Margarita','1800 Silver, pineapple, basil, jalapeño','160','★'],['Pineapple Mezcal Margarita','Koch mezcal, agave, pineapple popsicle','160'],['Coconut Paloma','Coconut Teremana, spiced grapefruit, tajín','160'],['Piña Guapa','Clarified piña colada, coconut foam','160'],['Mezcal Negroni','Koch mezcal, Campari, sweet vermouth','160'],['Coco Mango','Ketel One, peach, mango, toasted coconut foam','160'],['White Chocolate Passion Martini','Ketel One, white chocolate, passion fruit','160'],['Aperol Margarita','Arette Blanco, Aperol, blood orange','160']]},{h:'Artesanal agave',i:[['Tamarindo Mexicano','Codigo Blanco, tamarind, rosella, chipotle salt','280'],['Rosarita Sour','Codigo Rosa, hibiscus, rose, Disaronno','280'],['Mango Mezcalita','Codigo Artesanal mezcal, mango, hickory smoke','300']]},{h:'Classics',i:[['Pornstar Martini','','130'],['Passion Fruit Whiskey Sour','','130'],['Aperol Spritz','','140'],['Michelada','Mexican Bloody Mary','130'],['Carajillo','Mexican espresso martini','130'],['Espresso Martini','','120'],['Mojito · Classic, Blackberry or Strawberry Basil','','120']]}]},
+{k:'Happy hour',t:'Happy hour',sub:'4 – 7pm daily · every margarita, cocktail and spirit & mixer',hl:'Everything below · 90',g:[{i:[['Margaritas','Classic, Jalapeño, Passion Fruit, Strawberry, Kiwi Jalapeño, Coconut, Chili Mango, La Fresca, Strawberry Guava, Cucumber Basil','90'],['Cocktails','Lychee, Espresso or Coconut Espresso Martini, Mojitos, Gin Melon Sour','90'],['Any spirit & mixer','','90']]}]},
+{k:'Tequila',t:'Tequila & mezcal',sub:'40+ behind the bar · 40ml',g:[{h:'Tequila',i:[['Clase Azul Reposado','','400'],['Gran Patrón Burdeos','','800'],['Don Julio','1942 · Añejo · Reposado · Blanco','140 – 400'],['Patrón','El Alto · Platinum · Añejo · Reposado · Silver','140 – 500'],['Codigo','Añejo · Reposado · Rosa · Blanco','130 – 250'],['Espolòn','Cristalino · Añejo · Reposado · Blanco','110 – 180'],['1800 · Herradura · Teremana','','110 – 180']]},{h:'Mezcal',i:[['Montelobos','Pechuga · Tobala · Ensamble · Espadín','140 – 250'],['Codigo','Ancestral · Artesanal','200 – 350'],['Los Danzantes Espadín','Añejo · Joven','150 – 200'],['Creyente · Machetazo · Koch','','120 – 130']]}]},
+{k:'Beer & wine',t:'Beer, sangria & wine',sub:'',g:[{h:'Cervezas',i:[['Island Brew Pilsner','Draft','75'],['Island Brew Summer Pale Ale','Draft','85'],['Corona','','90'],['Kura Kura Lager','','85'],['Prost Pilsner','','55'],['Everyday Weekend Seltzer','Mango & passion · lime soda','65']]},{h:'Sangria',i:[['Red · White · Rosé','Glass / jug','130 / 650']]},{h:'Wine',i:[['Prosecco · Rosé · Chardonnay · Malbec','By the glass','130 – 150'],['Full list by the bottle','','625 – 800']]}]},
+{k:'No alcohol',t:'No alcohol',sub:'',g:[{h:'Mocktails · 65',i:[['Virgin Margaritas','Any margarita, 0% alcohol','65'],['Ginger Berry','Berries, lime, strawberry, basil, ginger beer','65'],['Elderflower Collins','Elderflower, cucumber, apple, tonic','65'],['Jalapeño Fresca','Jalapeño, agave, mint, pineapple','65']]},{h:'Juices & smoothies',i:[['Horchata','Almond milk, rice milk, cinnamon','65'],['Mexican Lemonade','Lemon, green apple, cayenne','65'],['El Corazón','Beetroot, apple, watermelon, lemon','65'],['Smoothies','Matcha Coconut · Piña Colada · Tropicoco · Coco Nutter','75','VG']]},{h:'Coffee',i:[['Mexican Iced Latte','Cacao & cinnamon twist','50'],['Cappuccino · Flat White · Latte','','45']]}]}
+];
+
+document.getElementById('loved').innerHTML=[['taco3','Birria tacos','90'],['burrito','The burrito','95'],['margaritas','Margaritas','from 120'],['ribs','Chipotle ribs','195'],['tacos','Any 3 tacos','110'],['quesadilla','Quesadilla','95']].map(function(d){return '<div class="lv zm"><img src="'+IMG+'p-lolas-'+d[0]+'.jpg" alt="" loading="lazy"><div><b>'+d[1]+'</b><span>'+d[2]+'</span></div></div>'}).join('');
+var mcur=0;
+function mrender(){document.getElementById('mtabs').innerHTML=MENU2.map(function(c,i){return '<button class="'+(i===mcur?'on':'')+'" onclick="mcur='+i+';mrender()">'+c.k+'</button>'}).join('');
+ var c=MENU2[mcur];
+ document.getElementById('mbody').innerHTML='<div class="mt">'+c.t+'</div>'+(c.sub?'<div class="ms">'+c.sub+'</div>':'')+(c.hl?'<div class="mhl">'+c.hl+'</div>':'')+'<div class="'+(c.g.length>1||c.g[0].i.length>6?'mcols':'')+'">'+c.g.map(function(g){return '<div class="mg">'+(g.h?'<h4>'+g.h+'</h4>':'')+g.i.map(function(x){return '<div class="mi"><b>'+x[0]+(x[3]?x[3].split(' ').map(function(t){return '<em>'+t+'</em>'}).join(''):'')+'</b><div class="p">'+x[2]+'</div>'+(x[1]?'<span>'+x[1]+'</span>':'')+'</div>'}).join('')+'</div>'}).join('')+'</div>';}
+mrender();
+(function(){var Z=[].slice.call(document.querySelectorAll('.party .ph,.ev .ph,.dc .ph,.lc .ph,.sg div,.gal div,.rvb,.lv'));
 Z.forEach(function(e){e.classList.add('zm')});
 var R=[].slice.call(document.querySelectorAll('.sh,.wi,.ev,.dc,.lc,.party,.sis,.rvb,.mem,.faq div,.menus a'));R.forEach(function(e){e.classList.add('rise')});
 if(!('IntersectionObserver' in window)){Z.concat(R).forEach(function(e){e.classList.add('in')});return;}
