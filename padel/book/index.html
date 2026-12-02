@@ -87,7 +87,7 @@ body{font-family:Inter,'Helvetica Neue',Arial,sans-serif;background:#EEF2EA;colo
 .sum2{display:none}
 @media(min-width:768px){
  body{display:block;background:#EEF2EA}
- .ph{position:static!important;width:auto;max-width:1480px;height:auto!important;min-height:100vh;margin:0 auto;border:0!important;border-radius:0!important;box-shadow:none!important;background:none;overflow:visible;display:grid;grid-template-columns:minmax(0,1fr) 360px;grid-template-areas:"top top" "prog prog" "body side" "cta side";column-gap:28px;padding:28px 32px 40px;align-content:start}
+ .ph{position:static!important;width:auto;max-width:1180px;height:auto!important;min-height:100vh;margin:0 auto;border:0!important;border-radius:0!important;box-shadow:none!important;background:none;overflow:visible;display:grid;grid-template-columns:minmax(0,1fr) 360px;grid-template-areas:"top top" "prog prog" "body side" "cta side";column-gap:28px;padding:28px 32px 40px;align-content:start}
  .top{grid-area:top;border-radius:22px;padding:24px 26px}.top b{font-size:28px}.top small{font-size:12px}
  .prog{grid-area:prog;padding:16px 4px 22px;gap:8px}.prog i{height:5px}.prog i span{display:block;font-style:normal;position:absolute;top:10px;left:0;font-size:12px;font-weight:800;color:#8A968E}.prog i.on span{color:#0E1B2C}
  .body{grid-area:body;overflow:visible;padding:6px 0 0!important}
@@ -190,7 +190,7 @@ function side(){var c=S.coach&&COACH.find(function(x){return x.id===S.coach}),t=
   (t?'<div class="tot2"><span>Total</span><b>'+money(t.tot)+'</b></div><div class="sv2">Members save '+t.disc+'k</div>'+(S.pl>1&&S.split?'<div class="sv2">'+money(t.tot/S.pl)+' each, split '+S.pl+' ways</div>':''):'<div class="tot2 dim"><span>Total</span><b>Pick a court</b></div>')+
   '<div class="perk2"><i>✓</i>Members: 10% off, keyring check-in</div></aside>';}
 
-function fitMap(){var m=document.querySelector('.map');if(!m)return;var pe=m.parentElement,cs=getComputedStyle(pe),w=pe.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),k=innerWidth>=768?Math.max(1,Math.min(w/294,(innerHeight-300)/312)):Math.min(1.5,w/294);m.style.transform='scale('+k+')';m.style.marginLeft=innerWidth>=768?Math.max(0,(w-294*k)/2)+'px':'';m.style.marginBottom=(312*k-312+4)+'px';}
+function fitMap(){var m=document.querySelector('.map');if(!m)return;var pe=m.parentElement,cs=getComputedStyle(pe),w=pe.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),k=innerWidth>=768?Math.max(1,Math.min(1.9,w/294,(innerHeight-300)/312)):Math.min(1.5,w/294);m.style.transform='scale('+k+')';m.style.marginLeft=innerWidth>=768?Math.max(0,(w-294*k)/2)+'px':'';m.style.marginBottom=(312*k-312+4)+'px';}
 window.addEventListener('resize',fitMap);
 function go(n){S.step=n;r();var b=document.querySelector('.body');if(b)b.scrollTop=0;}
 function pick(n){S.court=S.court===n?null:n;r();}
