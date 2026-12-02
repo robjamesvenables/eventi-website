@@ -117,6 +117,33 @@ body{font-family:Inter,'Helvetica Neue',Arial,sans-serif;background:#EEF2EA;colo
  .pl button{font-size:14.5px;padding:16px 8px}
 }
 @media(min-width:768px) and (max-width:1100px){.ph{grid-template-columns:minmax(0,1fr) 300px;column-gap:20px;padding:20px}}
+
+@media(min-width:768px){
+ .ph{padding:18px 32px 24px}
+ .top{padding:16px 22px}.top b{font-size:23px}.bk{width:34px;height:34px}
+ .prog{padding:12px 4px 20px}
+ .q{padding:14px 18px;margin-top:10px}
+ .days2 button{padding:9px 0}.days2 span{font-size:22px}
+ .seg button{padding:10px 0;font-size:15.5px}
+ .slots button{padding:10px 18px;font-size:15.5px}
+ .who button{padding:12px 6px;font-size:15.5px}.who button svg{width:26px;height:26px;margin-bottom:4px}
+ .qh{margin-bottom:8px}.qh b{font-size:16.5px}
+ .cta{margin-top:14px;padding:14px 40px;font-size:16px}
+ .card{padding:12px 14px;margin-bottom:8px}.card.picked{padding:11px 13px}
+ .h{margin:12px 0 8px}
+ .sum2{padding:16px 18px}.sr{padding:7px 0}
+}
+
+@media(min-width:768px) and (max-height:780px){
+ .ph{padding-top:12px}.top{padding:12px 20px}.top small{font-size:10.5px}.top b{font-size:20px}
+ .prog{padding:10px 4px 18px}
+ .q{padding:11px 16px;margin-top:8px}.qh{margin-bottom:6px}
+ .days2 button{padding:6px 0;font-size:13px}.days2 span{font-size:19px}
+ .seg button,.slots button{padding:8px 16px}.sl{margin:2px 0 4px}.slots{margin-bottom:6px!important}
+ .who button{padding:9px 6px}.who button svg{display:none}
+ .cta{margin-top:10px;padding:12px 36px}
+ .card{padding:9px 12px;margin-bottom:6px}.card.picked{padding:8px 11px}.ic,.av{width:40px;height:40px}
+}
 </style></head><body>
 <div class="ph" id="ph"></div>
 <script>
@@ -200,7 +227,7 @@ function side(){var c=S.coach&&COACH.find(function(x){return x.id===S.coach}),t=
   (t?'<div class="tot2"><span>Total</span><b>'+money(t.tot)+'</b></div><div class="sv2">Members save '+t.disc+'k</div>'+(S.pl>1&&S.split?'<div class="sv2">'+money(t.tot/S.pl)+' each, split '+S.pl+' ways</div>':''):'<div class="tot2 dim"><span>Total</span><b>Pick a court</b></div>')+
   '<div class="perk2"><i>✓</i>Members: 10% off, keyring check-in</div></aside>';}
 
-function fitMap(){var m=document.querySelector('.map');if(!m)return;var pe=m.parentElement,cs=getComputedStyle(pe),w=pe.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),k=innerWidth>=768?Math.max(1,Math.min(w/294,(innerHeight-300)/312)):Math.min(1.5,w/294);m.style.transform='scale('+k+')';m.style.marginLeft=innerWidth>=768?Math.max(0,(w-294*k)/2)+'px':'';m.style.marginBottom=(312*k-312+4)+'px';}
+function fitMap(){var m=document.querySelector('.map');if(!m)return;var pe=m.parentElement,cs=getComputedStyle(pe),w=pe.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),k=innerWidth>=768?Math.max(1,Math.min(w/294,(innerHeight-340)/312)):Math.min(1.5,w/294);m.style.transform='scale('+k+')';m.style.marginLeft=innerWidth>=768?Math.max(0,(w-294*k)/2)+'px':'';m.style.marginBottom=(312*k-312+4)+'px';}
 window.addEventListener('resize',fitMap);
 function go(n){S.step=n;r();var b=document.querySelector('.body');if(b)b.scrollTop=0;}
 function pick(n){S.court=S.court===n?null:n;r();}
