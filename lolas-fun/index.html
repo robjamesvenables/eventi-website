@@ -466,6 +466,10 @@ setInterval(function(){if(document.hidden||window.__heroOn===false)return;var n;
 var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('paused',!e.isIntersecting);if(e.target.classList.contains('hero'))window.__heroOn=e.isIntersecting})},{rootMargin:'100px'});
 ['.hero','.reels','#loved'].forEach(function(q){var el=document.querySelector(q);if(el)io.observe(el)});})();
 </script>
+<script>/* reels: all three columns move at the same speed as the middle one */
+(function(){function set(){document.querySelectorAll('.reels .strip2').forEach(function(s){var h=s.scrollHeight/2;if(h>0)s.style.animationDuration=(h/24).toFixed(1)+'s'})}
+addEventListener('load',set);addEventListener('resize',set);set();})();
+</script>
 <div class="mdim" id="mdim" onclick="mclose()"></div>
 <div class="msheet" id="msheet"><div class="mbar"><b id="mst"></b><button onclick="mclose()" aria-label="Close">×</button></div><div class="mscroll" id="mbody"></div></div>
 <script>
