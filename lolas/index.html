@@ -231,7 +231,7 @@ footer .w{display:flex;gap:16px;align-items:center;flex-wrap:wrap}footer small{o
 @media(max-width:600px){.tn{justify-content:flex-start;font-size:14px;padding:13px 16px}}
 @keyframes lvgo{0.00%,11.67%{transform:translateX(0.0000%)}16.67%,28.33%{transform:translateX(-8.3333%)}33.33%,45.00%{transform:translateX(-16.6667%)}50.00%,61.67%{transform:translateX(-25.0000%)}66.67%,78.33%{transform:translateX(-33.3333%)}83.33%,95.00%{transform:translateX(-41.6667%)}100%{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){.lvt{animation:none}}
-.hv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.hv{position:absolute;inset:0;z-index:0;background:#111}.hv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity .18s,transform 1.4s ease-out}.hv img.on{opacity:1;transform:scale(1)}
 .hdim,.htint,.hscan{position:absolute;inset:0;z-index:1;pointer-events:none}
 .hdim{background:rgba(16,11,11,.72);-webkit-mask:linear-gradient(#000 0 0),url(/lolas/logo-mask.png) 50% 33%/auto 50% no-repeat;-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0),url(/lolas/logo-mask.png) 50% 33%/auto 50% no-repeat;mask-composite:exclude}
 .htint{-webkit-mask:url(/lolas/logo-mask.png) 50% 33%/auto 50% no-repeat;mask:url(/lolas/logo-mask.png) 50% 33%/auto 50% no-repeat;background:#C9837C;animation:tvc 2.6s infinite}
@@ -250,7 +250,7 @@ footer .w{display:flex;gap:16px;align-items:center;flex-wrap:wrap}footer small{o
 
 <nav class="mnav" id="mnav" onclick="var a=event.target.closest('a');if(a){event.preventDefault();this.classList.remove('on');window.__go=document.querySelector(a.getAttribute('href'));setTimeout(function(){if(window.__go){window.__go.scrollIntoView();window.__go=null}},400)}"><button class="x" aria-label="Close" onclick="this.parentNode.classList.remove('on')">×</button><a href="#menu">Menu</a><a href="#week">This week</a><a href="#party">Friday party</a><a href="#find">Find us</a><a href="#lolitas">Lolita's</a></nav>
 <section class="hero" id="top">
- <video class="hv" src="https://app.getmavis.co/demo-guest/p-lolas-film-v2.mp4" poster="https://app.getmavis.co/demo-guest/p-lolas-film-v2.jpg" autoplay muted loop playsinline preload="auto"></video><div class="hdim"></div><div class="htint"></div><div class="hscan"></div>
+ <div class="hv" id="hv"><img src="https://app.getmavis.co/demo-guest/p-lolas-party.jpg" alt=""><img src="https://app.getmavis.co/demo-guest/p-lolas-tacos.jpg" alt=""><img src="https://app.getmavis.co/demo-guest/p-lolita-margs.jpg" alt=""><img src="https://app.getmavis.co/demo-guest/p-lolas-dj.jpg" alt="" loading="lazy"><img src="https://app.getmavis.co/demo-guest/p-lolas-ribs.jpg" alt="" loading="lazy"><img src="https://app.getmavis.co/demo-guest/p-lolita-bartender.jpg" alt="" loading="lazy"><img src="https://app.getmavis.co/demo-guest/p-lolas-spread.jpg" alt="" loading="lazy"><img src="https://app.getmavis.co/demo-guest/p-lolas-team.jpg" alt="" loading="lazy"><img src="https://app.getmavis.co/demo-guest/p-lolita-tamarindo.jpg" alt="" loading="lazy"><img src="https://app.getmavis.co/demo-guest/p-lolas-burrito.jpg" alt="" loading="lazy"><img src="https://app.getmavis.co/demo-guest/p-lolita-sunset.jpg" alt="" loading="lazy"><img src="https://app.getmavis.co/demo-guest/p-lolas-margaritas.jpg" alt="" loading="lazy"><img src="https://app.getmavis.co/demo-guest/p-lolas-quesadilla.jpg" alt="" loading="lazy"><img src="https://app.getmavis.co/demo-guest/p-lolas-prawns.jpg" alt="" loading="lazy"><img src="https://app.getmavis.co/demo-guest/p-lolita-mule.jpg" alt="" loading="lazy"><img src="https://app.getmavis.co/demo-guest/p-lolas-taco3.jpg" alt="" loading="lazy"></div><div class="hdim"></div><div class="htint"></div><div class="hscan"></div>
  <div class="hc"><div class="w">
   <h1>Tacos, tequila and good times.</h1>
  </div></div>
@@ -404,6 +404,10 @@ Z.concat(R).forEach(function(e){io.observe(e)});})();
 (function(){var r=document.getElementById('loved');if(!r)return;var t=document.createElement('div');t.className='lvt';
 [].slice.call(r.children).forEach(function(c){t.appendChild(c)});[].slice.call(t.children).forEach(function(c){var k=c.cloneNode(true);k.classList.add('in');k.setAttribute('aria-hidden','true');t.appendChild(k)});r.appendChild(t);
 r.addEventListener('touchstart',function(){t.classList.add('hold')},{passive:true});r.addEventListener('touchend',function(){setTimeout(function(){t.classList.remove('hold')},1500)});})();
+</script>
+<script>/* hero: random quick photo flashes behind the logo stencil */
+(function(){var im=[].slice.call(document.querySelectorAll('#hv img'));if(!im.length)return;var cur=0;im[0].classList.add('on');
+setInterval(function(){if(document.hidden)return;var n;do{n=Math.floor(Math.random()*im.length)}while(n===cur);im[cur].classList.remove('on');im[n].classList.add('on');cur=n},650);})();
 </script>
 <div class="mdim" id="mdim" onclick="mclose()"></div>
 <div class="msheet" id="msheet"><div class="mbar"><b id="mst"></b><button onclick="mclose()" aria-label="Close">×</button></div><div class="mscroll" id="mbody"></div></div>
