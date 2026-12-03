@@ -311,6 +311,10 @@ h2{line-height:1!important}
 @media(max-width:600px){.reels{height:440px}}
 .lg img{width:auto!important;height:54px!important;border-radius:0!important;background:none!important}
 .lvt{animation:none!important;will-change:auto;transform:translate3d(0,0,0)}.lvt .lv{contain:none}
+.evwrap{position:relative}
+.eva{position:absolute;top:120px;z-index:5;width:48px;height:48px;border-radius:50%;border:2px solid rgba(245,235,221,.85);background:rgba(26,20,18,.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:var(--cr);font-size:30px;line-height:1;padding:0 0 4px;cursor:pointer;display:none;align-items:center;justify-content:center;transition:opacity .2s}
+.eva.l{left:6px}.eva.r{right:6px}
+.evwrap.can-l .eva.l,.evwrap.can-r .eva.r{display:flex}
 </style></head><body>
 <header class="hd" id="hd"><div class="w">
  <a class="lg" href="#top"><img src="/lolas-fun/img/logo-pink.png" alt="Lola's Cantina Mexicana"></a>
@@ -354,7 +358,7 @@ h2{line-height:1!important}
 
 <section class="sec"><div class="w">
  <div class="sh"><div><h2>Coming up</h2><p>Special nights at both cantinas.</p></div></div>
- <div class="evrow" id="evs"></div>
+ <div class="evwrap"><button class="eva l" aria-label="Previous" onclick="evgo(-1)">‹</button><div class="evrow" id="evs"></div><button class="eva r" aria-label="Next" onclick="evgo(1)">›</button></div>
 </div></section>
 
 
@@ -475,6 +479,13 @@ var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.cla
 <script>/* reels: all three columns move at the same speed as the middle one */
 (function(){function set(){document.querySelectorAll('.reels .strip2').forEach(function(s){var h=s.scrollHeight/2;if(h>0)s.style.animationDuration=(h/24).toFixed(1)+'s'})}
 addEventListener('load',set);addEventListener('resize',set);set();})();
+</script>
+<script>/* Coming up: see-through arrows to step the cards left/right */
+function evgo(d){var r=document.getElementById('evs'),c=r.querySelector('.ev');if(!c)return;r.scrollBy({left:d*(c.getBoundingClientRect().width+12),behavior:'smooth'})}
+(function(){var r=document.getElementById('evs'),w=r&&r.parentElement;if(!w)return;
+function upd(){var max=r.scrollWidth-r.clientWidth;w.classList.toggle('can-l',r.scrollLeft>40);w.classList.toggle('can-r',max>8&&r.scrollLeft<max-8);
+ var ph=r.querySelector('.ev .ph');if(ph){var t=ph.offsetTop+ph.offsetHeight/2-24;w.querySelectorAll('.eva').forEach(function(b){b.style.top=t+'px'})}}
+r.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);addEventListener('load',upd);setTimeout(upd,300);})();
 </script>
 <div class="mdim" id="mdim" onclick="mclose()"></div>
 <div class="msheet" id="msheet"><div class="mbar"><b id="mst"></b><button onclick="mclose()" aria-label="Close">×</button></div><div class="mscroll" id="mbody"></div></div>
