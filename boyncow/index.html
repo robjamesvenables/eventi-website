@@ -413,7 +413,7 @@ var I='/boyncow/img/',BOOK='https://book.chope.co/booking?rid=boyncow1708bal&sou
 
 /* steaks slider */
 var CUTS=[['p-bnc-4','Dry-aged porterhouse','900g · for two'],['p-bnc-17','Wagyu ribeye','Marble score 9'],['p-bnc-8','Dry-aged ribeye','250g · 30+ days'],['p-bnc-14','USDA Prime tomahawk','1kg · dry-aged']];
-document.getElementById('loved').innerHTML=CUTS.map(function(c){return '<div class="lv"><img src="'+I+c[0]+'.jpg" alt="'+c[1]+'"><div><span>'+c[2]+'</span><b>'+c[1]+'</b></div></div>'}).join('');
+document.getElementById('loved').innerHTML=CUTS.concat(CUTS).map(function(c){return '<div class="lv"><img src="'+I+c[0]+'.jpg" alt="'+c[1]+'"><div><span>'+c[2]+'</span><b>'+c[1]+'</b></div></div>'}).join('');
 
 /* menus (from boyncow.com, prices in thousands IDR) */
 var MENU=[
