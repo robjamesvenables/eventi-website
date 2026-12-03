@@ -179,7 +179,9 @@ header .lg img{height:32px}
 /* family */
 .fam{display:grid;gap:12px}
 .fv{position:relative;aspect-ratio:16/10;border-radius:18px;overflow:hidden;display:block}
-.fv img.b{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.5);transition:transform .5s}
+.fv img.b{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.95) saturate(1.05);transition:transform .5s}
+.fv::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,rgba(17,11,8,.85));pointer-events:none}
+.fv div{z-index:1}
 .fv:hover img.b{transform:scale(1.04)}
 .fv div{position:absolute;inset:auto 0 0 0;padding:20px}
 .fv img.l{height:40px;width:auto;margin-bottom:10px}
@@ -283,12 +285,16 @@ h2{font-weight:760;letter-spacing:-.03em;line-height:1.02}
 @media(min-width:900px){.ev:only-child{display:grid;grid-template-columns:1.3fr 1fr}.ev:only-child .ph{aspect-ratio:auto;height:440px}.ev:only-child .tx{align-self:center;padding:48px}.ev:only-child h3{font-size:34px}.ev:only-child p{font-size:20px}}
 .mtile.c{background:radial-gradient(circle at 50% 38%,#4A2A14,#1A110C 70%)}
 .mtile .wg{position:absolute;left:50%;top:30%;width:28%;max-width:150px;transform:translate(-50%,-50%) rotate(-6deg);filter:drop-shadow(0 0 18px rgba(242,166,90,.35))}
+.brand{width:min(88vw,580px)}
+.fab{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:30;width:74px;height:74px;border-radius:50%;background:var(--cu);color:var(--bk);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;box-shadow:0 10px 30px rgba(0,0,0,.5),0 0 0 6px rgba(217,130,43,.18);opacity:0;transform:scale(.6);transition:opacity .4s,transform .4s cubic-bezier(.3,1.5,.5,1)}
+.fab.on{opacity:1;transform:none}
+.fab span{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
 </style></head><body>
 
 <header id="hd"><div class="w">
  <a class="lg" href="#top"><img src="/boyncow/img/p-bnc-logo-w.png" alt="Boy'N'Cow"></a>
  <nav class="dn"><a href="#meats">Steaks</a><a href="#menu">Menus</a><a href="#lounge">Lounge</a><a href="#members">Members</a><a href="#find">Find us</a></nav>
- <div class="hr"><a class="btn p" href="https://book.chope.co/booking?rid=boyncow1708bal&source=rest_boyncow.com" target="_blank" rel="noopener">Book a table</a><button class="bur" aria-label="Menu" onclick="document.getElementById('mnav').classList.add('on')"><i></i></button></div>
+ <div class="hr"><button class="bur" aria-label="Menu" onclick="document.getElementById('mnav').classList.add('on')"><i></i></button></div>
 </div></header>
 <nav class="mnav" id="mnav" onclick="var a=event.target.closest('a[href^=\'#\']');if(a){event.preventDefault();this.classList.remove('on');window.__go=document.querySelector(a.getAttribute('href'));setTimeout(function(){if(window.__go){window.__go.scrollIntoView();window.__go=null}},400)}"><button class="x" aria-label="Close" onclick="this.parentNode.classList.remove('on')">×</button>
  <a href="#meats">Steaks</a><a href="#menu">Menus</a><a href="#lounge">The lounge</a><a href="#members">Members</a><a href="#find">Find us</a>
@@ -301,8 +307,6 @@ h2{font-weight:760;letter-spacing:-.03em;line-height:1.02}
  <canvas id="em"></canvas>
  <div class="smoke"></div><div class="smoke s2"></div><div class="smoke s3"></div>
  <h1 class="brand" aria-label="Boy'N'Cow Meat Boutique"><div class="glow"></div><div class="hot"></div><div class="cool"></div></h1>
- <p class="tag">Steakhouse &amp; lounge · Seminyak</p>
- <div class="hcta"><a class="btn p" href="https://book.chope.co/booking?rid=boyncow1708bal&source=rest_boyncow.com" target="_blank" rel="noopener">Book a table</a><a class="btn g" href="#menu">Menus</a></div>
  <div class="scr"></div>
 </section>
 
@@ -388,7 +392,7 @@ h2{font-weight:760;letter-spacing:-.03em;line-height:1.02}
  <small>© 2026 Boy'N'Cow · Website mock-up by Mavis</small>
 </div></footer>
 
-<div class="mb" id="mb"><a class="btn p" href="https://book.chope.co/booking?rid=boyncow1708bal&source=rest_boyncow.com" target="_blank" rel="noopener">Book a table</a><a class="wa" href="https://wa.me/6282144716526" aria-label="WhatsApp"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a8 8 0 0 1-11.7 7.1L4 20l1.4-4.1A8 8 0 1 1 20 11.5z"/></svg></a></div>
+<a class="fab" id="mb" href="https://book.chope.co/booking?rid=boyncow1708bal&source=rest_boyncow.com" target="_blank" rel="noopener" aria-label="Book a table"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/><path d="M8.5 15l2.3 2.2 4.7-4.7"/></svg><span>Book</span></a>
 <div class="mdim" id="mdim" onclick="mclose()"></div>
 <div class="msheet" id="msheet"><div class="mbar"><b id="mst"></b><button onclick="mclose()" aria-label="Close">×</button></div><div class="mscroll" id="mbody"></div></div>
 
@@ -459,7 +463,7 @@ document.getElementById('cols').innerHTML=G.map(function(c,k){var im=c.concat(c)
 
 /* header + bottom bar */
 var hd=document.getElementById('hd'),mb=document.getElementById('mb');
-function sc(){var y=scrollY,h=innerHeight;hd.classList.toggle('s',y>h*.7);mb.classList.toggle('on',y>h*.9)}addEventListener('scroll',sc,{passive:true});sc();
+function sc(){var y=scrollY,h=innerHeight;hd.classList.toggle('s',y>h*.7);mb.classList.add('on')}addEventListener('scroll',sc,{passive:true});sc();
 
 /* reveal on scroll */
 (function(){var R=[].slice.call(document.querySelectorAll('.sh,.facts,.mtile,.full .w,.rv,.ev,.mem,.faq details,.find,.fv'));R.forEach(function(e){e.classList.add('rise')});
