@@ -395,6 +395,7 @@ section,footer{position:relative;z-index:1}
 @keyframes flick{0%,100%{opacity:.85}12%{opacity:1}23%{opacity:.7}37%{opacity:.95}52%{opacity:.78}68%{opacity:1}81%{opacity:.82}}
 body:has(.fglow.fx1) #em2{z-index:3}
 .fglow.fx1{height:26vh;background:radial-gradient(120% 100% at 50% 112%,rgba(255,110,30,.4),rgba(255,90,20,.12) 55%,transparent 78%)}
+.fglow.fx1.faint{height:18vh;background:radial-gradient(120% 100% at 50% 115%,rgba(255,110,30,.2),rgba(255,90,20,.05) 55%,transparent 78%);animation-duration:3.4s}
 </style></head><body>
 
 <canvas id="em2" aria-hidden="true"></canvas>
@@ -595,16 +596,16 @@ setTimeout(function(){setInterval(function(){if(document.hidden||!on)return;var 
 <script>/* fire effects below the hero: ?fx=1 grill sparks (default), 2 firelight, 3 none */
 (function(){var m=(location.search.match(/fx=(\d)/)||[])[1]||'2';if(matchMedia('(prefers-reduced-motion:reduce)').matches)m='3';
 var c=document.getElementById('em2');if(m==='3'){c.remove();return}
-var gl=document.createElement('div');gl.className='fglow fx'+m;document.body.appendChild(gl);
+var faint=m==='4';if(faint)m='1';var gl=document.createElement('div');gl.className='fglow fx'+m+(faint?' faint':'');document.body.appendChild(gl);
 if(m==='2'){c.remove();return}
 var x=c.getContext('2d'),P=[],W,H,d=Math.min(devicePixelRatio||1,2);
 function rs(){W=innerWidth;H=innerHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0)}rs();addEventListener('resize',rs);
-function mk(){return{x:Math.random()*W,y:H+4,vy:2.2+Math.random()*2.6,vx:(Math.random()-.5)*1.1,l:0,L:45+Math.random()*75,w:.8+Math.random()*1.1}}
+function mk(){return{x:Math.random()*W,y:H+4,vy:(faint?1.6:2.2)+Math.random()*(faint?2:2.6),vx:(Math.random()-.5)*1.1,l:0,L:45+Math.random()*75,w:.8+Math.random()*1.1}}
 (function f(){requestAnimationFrame(f);if(document.hidden)return;x.clearRect(0,0,W,H);
- if(P.length<46&&Math.random()<.6)P.push(mk());
+ if(P.length<(faint?16:46)&&Math.random()<(faint?.18:.6))P.push(mk());
  x.lineCap='round';
  for(var i=P.length-1;i>=0;i--){var p=P[i],px=p.x,py=p.y;p.l++;p.y-=p.vy;p.x+=p.vx+Math.sin(p.l*.3)*.25;p.vy*=.975;var k=p.l/p.L;if(k>=1){P.splice(i,1);continue}
-  var al=(1-k)*(.6+.4*Math.random()),g=Math.round(90+110*k);
+  var al=(1-k)*(.6+.4*Math.random())*(faint?.55:1),g=Math.round(90+110*k);
   x.strokeStyle='rgba(255,'+g+',40,'+al.toFixed(2)+')';x.lineWidth=p.w*(1-.5*k);x.shadowColor='rgba(255,120,20,.9)';x.shadowBlur=6;
   x.beginPath();x.moveTo(px,py+p.vy*2.2);x.lineTo(p.x,p.y);x.stroke()}})();})();
 </script>
