@@ -45,7 +45,7 @@ header .lg img{height:32px}
 .hero{position:relative;height:100svh;min-height:620px;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 22px}
 .bg{position:absolute;inset:0;opacity:0;animation:fi 1.6s .4s forwards}
 .bg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.9) saturate(1.15)}
-.vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(11,9,8,.32) 0%,rgba(11,9,8,.12) 35%,rgba(11,9,8,.3) 85%),linear-gradient(transparent 78%,var(--bk))}
+.vig{position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(54,49,45,.5) 72%,rgba(54,49,45,.88) 88%,var(--bk) 99%),radial-gradient(ellipse at 50% 45%,rgba(11,9,8,.32) 0%,rgba(11,9,8,.12) 35%,rgba(11,9,8,.3) 85%)}
 #em{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .hero .bg,.hero .vig,#em{z-index:0}.hero>*{position:relative;z-index:2}.hero .bg,.hero .vig,#em{position:absolute}
 .brand{position:relative;width:min(80vw,460px);aspect-ratio:410/175}
@@ -345,6 +345,8 @@ footer{background:#2E2A26}
 .fab{width:58px;height:58px;padding:0;justify-content:center;font-size:14px;font-weight:700;letter-spacing:.01em}
 .fab::before{display:none}
 .brand{filter:drop-shadow(0 4px 18px rgba(0,0,0,.55))}
+.hero{margin-bottom:-1px}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:4px;background:var(--bk);z-index:3}
 </style></head><body>
 
 <header id="hd"><div class="w">
@@ -363,7 +365,6 @@ footer{background:#2E2A26}
  <canvas id="em"></canvas>
  <div class="smoke"></div><div class="smoke s2"></div><div class="smoke s3"></div>
  <h1 class="brand" aria-label="Boy'N'Cow Meat Boutique"><div class="glow"></div><div class="hot"></div><div class="cool"></div></h1>
- <div class="scr"></div>
 </section>
 
 <section class="sec" id="meats"><div class="w">
