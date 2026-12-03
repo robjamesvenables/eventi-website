@@ -594,7 +594,7 @@ window.__hvOn=function(v){on=v};
 setTimeout(function(){setInterval(function(){if(document.hidden||!on)return;var n;do{n=Math.floor(Math.random()*im.length)}while(n===cur);if(cur>-1)im[cur].classList.remove('on');im[n].classList.add('on');cur=n},700)},2300);})();
 </script>
 <script>/* fire effects below the hero: ?fx=1 grill sparks (default), 2 firelight, 3 none */
-(function(){var m=(location.search.match(/fx=(\d)/)||[])[1]||'2';if(matchMedia('(prefers-reduced-motion:reduce)').matches)m='3';
+(function(){var m=(location.search.match(/fx=(\d)/)||[])[1]||'3';if(matchMedia('(prefers-reduced-motion:reduce)').matches)m='3';
 var c=document.getElementById('em2');if(m==='3'){c.remove();return}
 var faint=m==='4';if(faint)m='1';var gl=document.createElement('div');gl.className='fglow fx'+m+(faint?' faint':'');document.body.appendChild(gl);
 if(m==='2'){c.remove();return}
