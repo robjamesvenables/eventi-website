@@ -303,6 +303,9 @@ h2{line-height:1!important}
 .paused,.paused *{animation-play-state:paused!important}
 .evrow{overflow-y:hidden!important;padding-bottom:14px!important;touch-action:pan-x pan-y}
 #party,#members{margin-top:56px}
+@media(min-width:701px) and (max-width:1400px){.mtiles{grid-template-columns:repeat(4,1fr)!important}}
+@media(min-width:701px){.mtile b{font-size:clamp(17px,1.5vw,22px)!important;letter-spacing:0!important}}
+.mtiles .mtile:last-child{grid-column:span 2;aspect-ratio:2/1}
 </style></head><body>
 <header class="hd" id="hd"><div class="w">
  <a class="lg" href="#top"><img src="https://app.getmavis.co/demo-guest/p-lolas-logo.png" alt="Lola's"></a>
@@ -314,10 +317,9 @@ h2{line-height:1!important}
 <section class="hero" id="top">
  <div class="hv" id="hv"><img src="https://app.getmavis.co/demo-guest/p-lolas-party.jpg" alt=""><img src="https://app.getmavis.co/demo-guest/p-lolas-tacos.jpg" alt=""><img src="https://app.getmavis.co/demo-guest/p-lolita-margs.jpg" alt=""><img src="https://app.getmavis.co/demo-guest/p-lolas-dj.jpg" alt="" loading="lazy"><img src="https://app.getmavis.co/demo-guest/p-lolas-ribs.jpg" alt="" loading="lazy"><img src="https://app.getmavis.co/demo-guest/p-lolita-bartender.jpg" alt="" loading="lazy"><img src="https://app.getmavis.co/demo-guest/p-lolas-spread.jpg" alt="" loading="lazy"><img src="https://app.getmavis.co/demo-guest/p-lolas-team.jpg" alt="" loading="lazy"><img src="https://app.getmavis.co/demo-guest/p-lolita-tamarindo.jpg" alt="" loading="lazy"><img src="https://app.getmavis.co/demo-guest/p-lolas-burrito.jpg" alt="" loading="lazy"><img src="https://app.getmavis.co/demo-guest/p-lolita-sunset.jpg" alt="" loading="lazy"><img src="https://app.getmavis.co/demo-guest/p-lolas-margaritas.jpg" alt="" loading="lazy"><img src="https://app.getmavis.co/demo-guest/p-lolas-quesadilla.jpg" alt="" loading="lazy"><img src="https://app.getmavis.co/demo-guest/p-lolas-prawns.jpg" alt="" loading="lazy"><img src="https://app.getmavis.co/demo-guest/p-lolita-mule.jpg" alt="" loading="lazy"><img src="https://app.getmavis.co/demo-guest/p-lolas-taco3.jpg" alt="" loading="lazy"></div><div class="hdim"></div><div class="htint"></div><div class="hscan"></div>
 </section>
-<div class="tagl"><div class="w"><h1>Tacos, tequila<br>and good times.</h1></div></div>
 
 <section class="sec" id="menu"><div class="w">
- <div class="sh"><div><h2>Tacos done properly.</h2><p>Tortillas pressed by hand every day, and a bar built around tequila and mezcal.</p></div></div>
+ <div class="sh"><div><h2>Tacos, tequila<br>and good times.</h2><p>Tortillas pressed by hand every day, and a bar built around tequila and mezcal.</p></div></div>
  <div class="loved" id="loved"></div>
  <div class="mhead"><h2>The menu</h2><p>Tap to open.</p></div>
  <div class="mtiles" id="mtiles"></div>
