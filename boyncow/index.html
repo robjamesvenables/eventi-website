@@ -363,6 +363,8 @@ footer{background:#1C1A18}
 /* softer borders */
 :root{--bw:1px solid rgba(244,235,223,.24);--bg2:1px solid rgba(244,235,223,.1)}
 .lv,.mtile{box-shadow:0 8px 22px rgba(0,0,0,.3)}
+@media(max-width:600px){.mtile div{padding:12px 14px}.mtile b{font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mtile small{display:none}
+ .mtile::after{content:"";position:absolute;left:0;right:0;bottom:0;height:42%;background:linear-gradient(transparent,rgba(0,0,0,.6));pointer-events:none}.mtile div{z-index:1}}
 </style></head><body>
 
 <header id="hd"><div class="w">
@@ -490,7 +492,7 @@ var MENU=[
  {h:'Starters',i:[['Sakoshi oyster','Per piece, with lemon','110'],['Salt-baked beets','Feta, nuts, cucumber','120'],['Beef carpaccio','Parmesan, pickled onion, mustard aioli','130'],['Red snapper crudo','Citrus, radish, mustard caviar','150'],['Crab cake','Corn foam, charred corn salsa','170'],['Scallop','Cauliflower two ways, caper-raisin emulsion','240'],['Foie gras','Grape jam, toasted brioche','250']]},
  {h:'Sharing',i:[['Tuna tostada','Avocado, cucumber, salmon roe','150'],['Burrata','Tomatoes, pine nuts, basil oil','180'],['Dry-aged beef sliders','Cheddar, beef bacon, pickles','230'],['Bone marrow','Chimichurri and toast','230'],['Steak tartare','Shallot, mustard, truffle oil, toast',''],['AUS tenderloin skewers','','220'],['JPN wagyu A5 tenderloin skewers','','310']]}]},
 {k:'Beefless',img:'p-bnc-6',s:'Chicken, fish, prawns',t:'Beefless',sub:'More than just beef.',g:[{i:[['Grilled spring chicken','Smoked potato purée, chicken jus','230'],['Mushroom risotto','Three mushrooms, parmesan tuile','280'],['Crispy skin salmon','Pea and potato purée, beurre blanc','370'],['Tiger king prawn','Garlic butter, smoked potato, corn salsa','380']]}]},
-{k:'Sides & desserts',img:'p-bnc-10',s:'For the table',t:'Sides & desserts',sub:'',g:[
+{k:'Sides & sweets',img:'p-bnc-10',s:'For the table',t:'Sides & desserts',sub:'',g:[
  {h:'For the table',i:[['Garden salad','','75'],['Baby carrots','','75'],['Mashed potatoes','','80'],['Steak chips','','80'],['Truffle & parmesan chips','','95'],['Broccoli','','100'],['Creamed spinach','','110'],['Sautéed mushrooms','','110'],['Mac & cheese','','120'],['Asparagus','','120']]},
  {h:'Dessert',i:[['Mango sorbet','','85'],['Orange crème brûlée','','120'],['Tiramisu','','120'],['Apple cobbler','','120'],['Cheesecake','','125'],['Chocolate lava cake','','125']]}]},
 {k:'Cocktails',img:'p-bnc-ck1',out:1,s:'Signatures from 170',t:'Cocktails',sub:'',g:[
