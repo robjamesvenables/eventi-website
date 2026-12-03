@@ -1,0 +1,471 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#1A1412">
+<title>Lola's Cantina Mexicana · Canggu & Uluwatu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{-webkit-tap-highlight-color:transparent}
+:root{--pk:#C9837C;--pk2:#F3C9C3;--ink:#111;--pg:#FAF6F2;--mut:#6B625D;--line:#EDE3DC;--dk:#161210}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{font-family:Inter,system-ui,sans-serif;background:var(--pg);color:var(--ink);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;width:100%;height:100%;object-fit:cover}
+.w{max-width:1800px;margin:0 auto;padding:0 clamp(22px,4vw,64px)}
+@media(min-width:1400px){html{font-size:17px}}
+.hd{position:fixed;top:0;left:0;right:0;z-index:20;transition:.25s;padding:14px 0}
+.hd.s{background:rgba(17,17,17,.94);backdrop-filter:blur(10px);padding:9px 0}
+.hd .w{display:flex;align-items:center;gap:14px}
+.lg img{width:46px;height:46px;border-radius:10px}
+.nav{display:flex;gap:22px;margin-left:auto;color:#fff;font-weight:700;font-size:14px}
+.nav a{opacity:.85}.nav a:hover{opacity:1}
+.bk{background:var(--pk);color:#fff;font-weight:900;font-size:14px;border-radius:12px;padding:11px 18px;white-space:nowrap}
+@media(max-width:820px){.nav{display:none}.bk{margin-left:auto;padding:10px 14px}}
+.hero{position:relative;height:92vh;min-height:580px;color:#fff;overflow:hidden;background:#111}
+.hgrid{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr 1fr}
+.hgrid>div{overflow:hidden;min-height:0}.hgrid img{height:100%}
+@media(max-width:820px){.hgrid{grid-template-columns:1fr 1fr;grid-template-rows:56% 44%;gap:3px;background:#111}.hgrid>div:first-child{grid-column:1/3}}
+.hero:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.5),rgba(0,0,0,.08) 30%,rgba(0,0,0,.3) 52%,rgba(0,0,0,.85))}
+.hc{position:absolute;left:0;right:0;bottom:56px;z-index:2}
+.kick{display:inline-block;background:var(--pk);color:#fff;font-weight:900;font-size:11.5px;letter-spacing:1.6px;padding:6px 11px;border-radius:99px}
+.hero h1{font-size:clamp(42px,7vw,88px);font-weight:900;letter-spacing:-2px;line-height:.96;margin:16px 0 14px;max-width:900px}
+.hero p{font-size:clamp(16px,2vw,20px);opacity:.92;max-width:600px;line-height:1.45}
+.cta{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap}
+.b1{background:var(--pk);color:#fff;font-weight:900;padding:15px 22px;border-radius:14px;font-size:15.5px}
+.b2{background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.45);color:#fff;font-weight:800;padding:14px 20px;border-radius:14px;font-size:15px;backdrop-filter:blur(6px)}
+.bw{background:#16A34A;color:#fff;font-weight:900;padding:15px 22px;border-radius:14px;font-size:15.5px;display:inline-flex;gap:8px;align-items:center}
+.strip{background:var(--dk);color:#fff}
+.strip .w{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;padding-top:22px;padding-bottom:22px}
+.strip div b{display:block;font-size:26px;font-weight:900;color:var(--pk)}.strip div span{font-size:12.5px;opacity:.75;font-weight:600}
+@media(max-width:700px){.strip .w{grid-template-columns:repeat(3,1fr);row-gap:16px}}
+.sec{padding:72px 0 0}
+.sh{display:flex;align-items:flex-end;gap:16px;margin-bottom:22px}
+.sh h2{font-size:clamp(28px,4vw,42px);font-weight:900;letter-spacing:-1px;line-height:1.05}
+.sh p{color:var(--mut);font-weight:500;margin-top:6px;font-size:15.5px}
+.sh a{margin-left:auto;font-weight:800;font-size:14px;border-bottom:2px solid var(--ink);padding-bottom:1px;white-space:nowrap}
+.tabs{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.tabs button{border:0;background:#fff;border-radius:99px;padding:10px 16px;font:800 13.5px Inter;cursor:pointer;color:var(--mut);box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.tabs button.on{background:var(--ink);color:#fff}
+.days{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;margin-bottom:14px}
+.days button{flex:1 0 auto;min-width:64px;border:0;background:#fff;border-radius:14px;padding:10px 14px;font:800 13px Inter;cursor:pointer;color:var(--mut);box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.days button span{display:block;font-size:20px;color:var(--ink)}
+.days button.on{background:var(--pk);color:#fff}.days button.on span{color:#fff}
+.wk{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+.wi{background:#F6E4E0;border-radius:16px;padding:14px 16px;display:flex;gap:12px;align-items:center}
+.wi .t{font:900 13px Inter;background:var(--ink);color:#fff;border-radius:10px;padding:8px 9px;text-align:center;min-width:62px;line-height:1.2}.wi .t small{display:block;font-size:10px;opacity:.7;font-weight:700}
+.wi b{font-size:15px;font-weight:800;display:block}.wi em{font-style:normal;color:var(--mut);font-size:12.5px}
+.wi .v{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.6px;color:var(--pk);text-transform:uppercase;margin-bottom:2px}
+.party{background:var(--dk);color:#fff;border-radius:28px;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;min-height:440px}
+@media(max-width:860px){.party{grid-template-columns:1fr}.party .ph{min-height:320px}}
+.party .tx{padding:40px;display:flex;flex-direction:column;justify-content:center}
+.party h2{font-size:clamp(32px,4.5vw,54px);font-weight:900;letter-spacing:-1.5px;line-height:1}
+.party p{opacity:.8;margin:12px 0 20px;line-height:1.5;max-width:460px}
+.pill{display:inline-flex;gap:8px;flex-wrap:wrap}.pill span{border:1.5px solid rgba(255,255,255,.28);border-radius:99px;padding:7px 12px;font-size:12.5px;font-weight:700}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:860px){.grid3{grid-template-columns:1fr}}
+.ev{background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+.ev .ph{height:240px;position:relative}.ev .dt{position:absolute;left:14px;top:14px;background:#fff;border-radius:12px;padding:7px 10px;text-align:center;font-weight:900;font-size:11px;line-height:1.1}.ev .dt b{display:block;font-size:22px}
+.ev .tx{padding:16px 18px 18px}.ev h3{font-size:19px;font-weight:900}.ev p{color:var(--mut);font-size:14px;margin:4px 0 14px}
+.ev .go{display:inline-flex;align-items:center;gap:6px;background:#16A34A;color:#fff;font-weight:800;font-size:13.5px;padding:10px 14px;border-radius:11px}
+.ev .tg{font-size:11px;font-weight:800;letter-spacing:.6px;color:var(--pk);text-transform:uppercase}
+.dish{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media(max-width:860px){.dish{grid-template-columns:1fr 1fr}}
+.dc{background:#fff;border-radius:20px;overflow:hidden}.dc .ph{aspect-ratio:4/5}.dc div:last-child{padding:12px 14px 14px}.dc b{font-size:15px;font-weight:800;display:block}.dc span{color:var(--mut);font-size:12.5px}
+.menus{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media(max-width:860px){.menus{grid-template-columns:1fr 1fr}}
+.menus a{display:block;border-radius:16px;overflow:hidden;aspect-ratio:3/4;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.06)}.menus img{object-position:50% 0}
+.loc{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:860px){.loc{grid-template-columns:1fr}}
+.lc{background:#fff;border-radius:24px;overflow:hidden}.lc .ph{height:260px}.lc .tx{padding:22px}
+.lc h3{font-size:24px;font-weight:900}.lc p{color:var(--mut);margin:4px 0 4px;font-size:14.5px}.lc .hr{font-weight:800;font-size:14px;margin:8px 0 16px}
+.lc .cta{margin-top:0}.lc .b1,.lc .bw{padding:12px 16px;font-size:14px}
+.lc .mapb{border:1.5px solid var(--line);font-weight:800;padding:11px 16px;border-radius:14px;font-size:14px}
+.sis{background:#E9D8C3;border-radius:28px;padding:34px;display:grid;grid-template-columns:1fr 1.25fr;gap:28px;align-items:center}
+@media(max-width:860px){.sis{grid-template-columns:1fr;padding:24px}}
+.sis img.lgo{width:140px;height:auto;margin-bottom:14px}
+.sis h2{font-size:clamp(28px,4vw,40px);font-weight:900;letter-spacing:-1px}.sis p{color:#5B4A3A;margin:8px 0 18px;line-height:1.5}
+.sg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.sg div{aspect-ratio:1;border-radius:14px;overflow:hidden}
+.b3{background:var(--ink);color:#fff;font-weight:900;padding:14px 20px;border-radius:14px;font-size:15px}
+.rv{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:860px){.rv{grid-template-columns:1fr}}
+.rc{background:#fff;border-radius:20px;padding:22px}.rc .st{color:#F5A623;font-size:16px;letter-spacing:2px}.rc p{margin:10px 0 12px;line-height:1.5;font-size:15px}.rc b{font-size:13px;color:var(--mut)}
+.mem{background:var(--ink);color:#fff;border-radius:28px;padding:36px;display:grid;grid-template-columns:1.2fr 1fr;gap:24px;align-items:center}
+@media(max-width:860px){.mem{grid-template-columns:1fr;padding:26px}}
+.mem h2{font-size:clamp(28px,4vw,40px);font-weight:900;letter-spacing:-1px}.mem p{opacity:.75;margin:8px 0 18px;line-height:1.5}
+.mem ul{list-style:none;display:grid;gap:9px}.mem li{display:flex;gap:10px;align-items:center;font-weight:700}.mem li i{width:24px;height:24px;border-radius:50%;background:var(--pk);color:#fff;font-style:normal;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:13px;flex:none}
+.card{background:linear-gradient(135deg,#B86F68,#F0B9B1 45%,#A95F58);color:#2A1210;border-radius:20px;padding:22px;aspect-ratio:1.6;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 14px 40px rgba(0,0,0,.4);max-width:380px;justify-self:center;width:100%}
+.card b{font-size:12px;letter-spacing:2px;font-weight:900}.card h4{font-size:24px;font-weight:900}.card div{display:flex;justify-content:space-between;font-weight:800;font-size:13px}
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.gal div{aspect-ratio:1;border-radius:14px;overflow:hidden}.gal div:nth-child(1){grid-column:span 2;grid-row:span 2;aspect-ratio:auto}
+@media(max-width:700px){.gal{grid-template-columns:repeat(3,1fr)}.gal div:nth-child(1){grid-column:auto;grid-row:auto;aspect-ratio:1}.gal div:nth-child(13){display:none}}
+.faq{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:860px){.faq{grid-template-columns:1fr}}
+.faq div{background:#fff;border-radius:16px;padding:16px 18px}.faq b{display:block;font-size:15px;font-weight:800;margin-bottom:4px}.faq span{color:var(--mut);font-size:14px;line-height:1.45}
+footer{margin-top:72px;background:var(--ink);color:#fff;padding:34px 0}
+footer .w{display:flex;gap:16px;align-items:center;flex-wrap:wrap}footer small{opacity:.55;margin-left:auto}
+.fab{position:fixed;right:18px;bottom:18px;z-index:30;width:58px;height:58px;border-radius:50%;background:#16A34A;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 22px rgba(22,163,74,.45)}
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:50;display:none;align-items:center;justify-content:center;padding:20px}.lb.on{display:flex}.lb img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:10px}
+
+/* mobile polish */
+.mb{display:none}
+.burger{display:none;background:rgba(255,255,255,.14);border:0;border-radius:12px;width:44px;height:44px;align-items:center;justify-content:center;cursor:pointer}
+.mnav{position:fixed;inset:0;background:rgba(17,17,17,.97);z-index:40;display:none;flex-direction:column;padding:90px 28px 28px;gap:6px}
+.mnav.on{display:flex}.mnav a{color:#fff;font-size:28px;font-weight:900;letter-spacing:-.5px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.1)}
+.mnav .x{position:absolute;top:18px;right:22px;background:none;border:0;color:#fff;font-size:34px;cursor:pointer}
+.lb .x{position:absolute;top:16px;right:18px;width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.15);color:#fff;border:0;font-size:26px;cursor:pointer}
+.evrow{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.ftg{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:24px;padding-bottom:26px;border-bottom:1px solid rgba(255,255,255,.12);margin-bottom:20px}
+.ftg b{display:block;font-size:13px;letter-spacing:1px;color:var(--pk);margin-bottom:10px}.ftg p,.ftg a{display:block;opacity:.75;font-size:14px;line-height:1.7}
+@media(max-width:860px){.ftg{grid-template-columns:1fr 1fr}}
+@media(max-width:820px){
+ .burger{display:flex;margin-left:8px}.bk{display:none}
+ .mb{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:35;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(17,17,17,.96);backdrop-filter:blur(10px)}
+ .mb a{display:flex;align-items:center;justify-content:center;gap:7px;background:#16A34A;color:#fff;font-weight:900;font-size:15px;border-radius:13px;padding:14px 8px}
+ .mb a small{display:block;font-size:10.5px;font-weight:700;opacity:.85}
+ .fab{display:none}body{padding-bottom:78px}
+ .evrow{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 calc(-1*clamp(22px,4vw,64px));padding:0 clamp(22px,4vw,64px) 6px;scrollbar-width:none}
+ .evrow .ev{flex:0 0 82%;scroll-snap-align:start}
+ .hero{height:88svh;min-height:520px}.hc{bottom:34px}
+ .sec{padding-top:56px}.party .tx{padding:26px}.sis,.mem{border-radius:22px}
+ .cta .b1,.cta .b2{flex:1 1 auto;text-align:center}
+}
+@media(min-width:821px) and (max-width:1100px){.hgrid{grid-template-columns:1fr 1fr;grid-template-rows:56% 44%;gap:3px;background:#111}.hgrid>div:first-child{grid-column:1/3}.nav{gap:16px;font-size:13.5px}}
+.party .ph{position:relative;min-height:460px}.party .ph img{position:absolute;inset:0}
+@media(max-width:820px){.hero .cta .b1{display:none}}
+.rvb{position:relative;border-radius:28px;overflow:hidden;color:#fff;background:#111}
+.rvb .bgi{position:absolute;inset:0;opacity:.5;filter:saturate(.8)}
+.rvb:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(17,17,17,.92),rgba(17,17,17,.55))}
+.rin{position:relative;z-index:1;display:grid;grid-template-columns:auto 1fr;gap:clamp(24px,5vw,72px);align-items:center;padding:clamp(30px,5vw,64px)}
+.rbig b{display:block;font-size:clamp(110px,14vw,200px);font-weight:900;letter-spacing:-6px;line-height:.85;color:#fff}
+.rbig .stars{color:#F5B83D;font-size:clamp(30px,3.4vw,46px);letter-spacing:4px;margin:14px 0 6px;text-shadow:0 2px 12px rgba(245,184,61,.35)}
+.rbig span{font-weight:800;font-size:15px;letter-spacing:2px;text-transform:uppercase;opacity:.75}
+.rtx h2{font-size:clamp(30px,4.2vw,52px);font-weight:900;letter-spacing:-1.5px;line-height:1}
+.rtx p{opacity:.85;margin:12px 0 4px;font-size:clamp(15px,1.6vw,18px);line-height:1.5;max-width:520px}
+@media(max-width:820px){.rin{grid-template-columns:1fr;gap:18px}.rvb:after{background:linear-gradient(180deg,rgba(17,17,17,.7),rgba(17,17,17,.94))}.rvb .cta a{flex:1 1 100%;text-align:center}.rvb .cta .b1{display:block!important}}
+.hero:after{background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,0) 22%,rgba(0,0,0,0) 62%,rgba(0,0,0,.7))!important}.hero h1{margin:0!important;text-shadow:0 2px 24px rgba(0,0,0,.35)}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.08)}}
+.hgrid img{animation:kb 14s ease-in-out infinite alternate}.hgrid>div:nth-child(2) img{animation-delay:-5s}.hgrid>div:nth-child(3) img{animation-delay:-9s}
+.hgrid{overflow:hidden}.hgrid img{will-change:transform}
+@media(prefers-reduced-motion:reduce){.hgrid img{animation:none}}
+.cols{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;background:#111}
+.col{overflow:hidden;position:relative}
+.strip2{display:flex;flex-direction:column;gap:4px;will-change:transform}
+.strip2 img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;flex:none}
+.strip2.up{animation:sup 50s linear infinite}
+.strip2.down{animation:sdown 60s linear infinite}
+.col:nth-child(3) .strip2{animation-duration:44s}
+@keyframes sup{from{transform:translateY(0)}to{transform:translateY(calc(-50% - 2px))}}
+@keyframes sdown{from{transform:translateY(calc(-50% - 2px))}to{transform:translateY(0)}}
+@media(max-width:820px){.cols{gap:3px}.strip2{gap:3px}}
+@media(prefers-reduced-motion:reduce){.strip2{animation:none!important}}
+.hero:after{background:linear-gradient(180deg,rgba(0,0,0,.45),rgba(0,0,0,0) 22%,rgba(0,0,0,0) 55%,rgba(0,0,0,.8))!important}
+@media(max-width:600px){
+ .hero .cols{grid-template-columns:1fr 1fr;grid-template-rows:56% 44%;gap:3px}
+ .hero .col:nth-child(2){grid-column:1/3;order:-1}.hero .col:nth-child(3){order:0}.hero .col:nth-child(1){order:1}
+ .hero .strip2{animation:none!important;position:absolute;inset:0;display:block;transform:none!important}
+ .hero .strip2 img{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;opacity:0;transition:opacity .25s ease;transform:scale(1.06)}
+ .hero .strip2 img.on{opacity:1;animation:kz 1.2s ease-out forwards}
+}
+@keyframes kz{from{transform:scale(1.06)}to{transform:scale(1)}}
+/* zoom in on scroll, then keep breathing */
+@keyframes zin{from{transform:scale(1.22)}to{transform:scale(1)}}
+@keyframes br{from{transform:scale(1)}to{transform:scale(1.1)}}
+.zm{overflow:hidden}
+.zm img{transform:scale(1.22);will-change:transform}
+.zm.in img{animation:zin 1.3s cubic-bezier(.2,.7,.2,1) forwards,br 4s ease-in-out 1.3s infinite alternate}
+.zm.in:nth-child(2n) img{animation-delay:0s,1.6s}
+.zm.in:nth-child(3n) img{animation-delay:0s,2s}
+.rise{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.rise.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.zm img,.zm.in img{animation:none;transform:none}.rise{opacity:1;transform:none}}
+/* menu */
+.loved{overflow:hidden;container-type:inline-size}.lvt{display:flex;width:max-content;animation:lvgo 7.5s infinite}.loved:active .lvt,.lvt.hold{animation-play-state:paused}.loved .lv{flex:none;width:calc((100cqw - 48px)/4.5);margin-right:12px}
+.lv{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:3/4;color:#fff;box-shadow:0 6px 20px rgba(0,0,0,.12)}
+.lv img{position:absolute;inset:0}
+.lv:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(0,0,0,.8))}
+.lv div{position:absolute;left:14px;right:14px;bottom:12px;z-index:2}
+.lv b{display:block;font-size:17px;font-weight:900;line-height:1.1}.lv span{display:inline-block;margin-top:6px;background:var(--pk);color:#fff;font-weight:900;font-size:13px;border-radius:99px;padding:4px 10px}
+.mhead{margin:46px 0 14px}.mhead h2{font-size:clamp(28px,4vw,42px);font-weight:900;letter-spacing:-1px}.mhead p{color:var(--mut);margin-top:4px}
+.mtabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;position:sticky;top:64px;z-index:10;background:var(--pg);padding:10px 0;margin:0 calc(-1*clamp(22px,4vw,64px));padding-left:clamp(22px,4vw,64px);padding-right:clamp(22px,4vw,64px)}
+.mtabs::-webkit-scrollbar{display:none}
+.mtabs button{flex:none;border:0;border-radius:99px;padding:12px 18px;font:900 15px Inter;cursor:pointer;background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.07)}
+.mtabs button.on{background:var(--pk);color:#fff;transform:rotate(-2deg) scale(1.05)}
+.mbody{background:#fff;border-radius:26px;padding:clamp(20px,3vw,36px);margin-top:10px;box-shadow:0 6px 24px rgba(0,0,0,.06)}
+.mt{font-size:clamp(34px,5vw,56px);font-weight:900;letter-spacing:-1.5px;color:var(--pk);line-height:1}
+.ms{color:var(--mut);margin:6px 0 14px;font-size:15px}
+.mhl{display:inline-block;background:var(--ink);color:#fff;font-weight:900;border-radius:14px;padding:10px 16px;margin-bottom:10px;transform:rotate(-1.5deg)}
+.mg h4{font-size:13px;letter-spacing:1.6px;text-transform:uppercase;color:var(--mut);margin:22px 0 4px}
+.mi{display:grid;grid-template-columns:1fr auto;gap:2px 14px;padding:13px 0;border-bottom:1px dashed var(--line)}
+.mi b{font-size:17px;font-weight:800}.mi em{font-style:normal;font-size:10.5px;font-weight:900;color:var(--pk);border:1.5px solid var(--pk);border-radius:6px;padding:1px 5px;margin-left:6px;vertical-align:2px}
+.mi .p{font-size:18px;font-weight:900;text-align:right;white-space:nowrap}
+.mi span{grid-column:1/2;color:var(--mut);font-size:14px;line-height:1.4}
+.mcols{columns:2;column-gap:40px}.mcols .mi{break-inside:avoid}.mcols h4{break-after:avoid}
+@media(max-width:860px){.loved{overflow:hidden;margin:0 calc(-1*clamp(22px,4vw,64px));padding:0 clamp(22px,4vw,64px) 6px;scrollbar-width:none}.loved .lv{width:58cqw}.mcols{columns:1}.mtabs{top:62px}}
+.mnote{color:var(--mut);font-size:12.5px;margin-top:12px;text-align:center}
+/* menu tiles + pop-up */
+.mtiles{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+@media(max-width:1100px){.mtiles{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:700px){.mtiles{grid-template-columns:1fr 1fr}}
+.mtile{position:relative;border:0;border-radius:22px;overflow:hidden;aspect-ratio:1;cursor:pointer;color:#fff;text-align:left;padding:0;font:inherit;transition:transform .2s}
+.mtile:active{transform:scale(.96)}
+@media(hover:hover){.mtile:hover{transform:rotate(-1.5deg) scale(1.03)}}
+.mtile img{position:absolute;inset:0}
+.mtile:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(0,0,0,.72))}
+.mtile.c:after{display:none}
+.mtile div{position:absolute;left:14px;right:12px;bottom:12px;z-index:2}
+.mtile b{display:block;font-size:clamp(20px,2.2vw,26px);font-weight:900;letter-spacing:-.5px;line-height:1}
+.mtile small{display:block;font-weight:700;font-size:12.5px;opacity:.9;margin-top:5px}
+.mtile .big{position:absolute;top:12px;left:14px;font-size:clamp(34px,4vw,48px);font-weight:900;letter-spacing:-1.5px;line-height:1;z-index:2}
+.msheet{position:fixed;inset:0;z-index:60;background:#fff;display:flex;flex-direction:column;transform:translateY(100%);transition:transform .35s cubic-bezier(.2,.8,.2,1);visibility:hidden}
+.msheet.on{transform:none;visibility:visible}
+@media(min-width:900px){.msheet{inset:5vh 50% 5vh auto;width:640px;transform:translate(50%,110%);border-radius:28px;box-shadow:0 30px 80px rgba(0,0,0,.4)}.msheet.on{transform:translate(50%,0)}}
+.mbar{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--line)}
+.mbar b{font-size:13px;letter-spacing:1.5px;text-transform:uppercase;color:var(--mut)}
+.mbar button{width:44px;height:44px;border-radius:50%;border:0;background:var(--ink);color:#fff;font-size:26px;cursor:pointer;line-height:1}
+.mscroll{overflow-y:auto;padding:20px 22px 40px;-webkit-overflow-scrolling:touch}
+.mscroll .mcols{columns:1}
+.mdim{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:55;display:none}.mdim.on{display:block}
+.tn{display:flex;align-items:center;gap:10px;background:var(--ink);color:#fff;padding:14px 20px;font-size:15px;text-decoration:none;justify-content:center}
+.tn b{color:var(--pk);text-transform:uppercase;letter-spacing:1.5px;font-size:13px;flex:none}.tn i{font-style:normal;font-size:22px;line-height:1;opacity:.7;flex:none}
+.tn span:not(.dot){white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.tn .dot{width:9px;height:9px;border-radius:50%;background:#2ecc71;flex:none;box-shadow:0 0 0 0 rgba(46,204,113,.6);animation:tnp 1.6s infinite}
+@keyframes tnp{70%{box-shadow:0 0 0 9px rgba(46,204,113,0)}100%{box-shadow:0 0 0 0 rgba(46,204,113,0)}}
+@media(max-width:600px){.tn{justify-content:flex-start;font-size:14px;padding:13px 16px}}
+@keyframes lvgo{0.00%,11.67%{transform:translateX(0.0000%)}16.67%,28.33%{transform:translateX(-8.3333%)}33.33%,45.00%{transform:translateX(-16.6667%)}50.00%,61.67%{transform:translateX(-25.0000%)}66.67%,78.33%{transform:translateX(-33.3333%)}83.33%,95.00%{transform:translateX(-41.6667%)}100%{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.lvt{animation:none}}
+.hv{position:absolute;inset:0;z-index:0;background:#111}.hv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity .18s,transform 1.4s ease-out}.hv img.on{opacity:1;transform:scale(1)}
+.hdim,.htint,.hscan{position:absolute;inset:0;z-index:1;pointer-events:none}
+.hdim{background:rgba(16,11,11,.72);-webkit-mask:linear-gradient(#000 0 0),url(/lolas/logo-mask.png) 50% 33%/auto 50% no-repeat;-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0),url(/lolas/logo-mask.png) 50% 33%/auto 50% no-repeat;mask-composite:exclude}
+.htint{-webkit-mask:url(/lolas/logo-mask.png) 50% 33%/auto 50% no-repeat;mask:url(/lolas/logo-mask.png) 50% 33%/auto 50% no-repeat;background:#C9837C;animation:tvc 2.6s infinite}
+@keyframes tvc{0%,42%{background:#C9837C;opacity:.5}44%{opacity:.1}46%{opacity:.5}48%,90%{background:#F3E9DA;opacity:.4}92%{opacity:.08}94%,100%{background:#C9837C;opacity:.5}}
+.hscan{background:repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0 1px,transparent 1px 3px);animation:tvf 4s infinite}
+@keyframes tvf{0%,100%{opacity:.7}43%{opacity:1}45%{opacity:.45}91%{opacity:1}93%{opacity:.5}}
+@media(max-width:600px){.hdim{-webkit-mask:linear-gradient(#000 0 0),url(/lolas/logo-mask.png) 50% 36%/auto 56% no-repeat;-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0),url(/lolas/logo-mask.png) 50% 36%/auto 56% no-repeat;mask-composite:exclude}.htint{-webkit-mask:url(/lolas/logo-mask.png) 50% 36%/auto 56% no-repeat;mask:url(/lolas/logo-mask.png) 50% 36%/auto 56% no-repeat}}
+@media(prefers-reduced-motion:reduce){.htint,.hscan{animation:none}}
+.hero .hc{z-index:3}
+
+/* ===== FUN THEME (Brunch Club vibe, calmer) ===== */
+:root{--pg:#1A1412;--mut:#C4B2A7;--line:#3B2F2B;--pk:#F29DB0;--pk2:#F7C6D0;--cr:#F5EBDD;--teal:#3FB8AF;--org:#F08A3E;--card:#251B18}
+body{background:#1A1412;color:var(--cr)}
+h1,h2,h3{font-family:'Lilita One',Inter,sans-serif!important;font-weight:400!important;letter-spacing:.3px!important}
+h2{color:var(--pk);font-size:clamp(40px,6vw,72px)!important;line-height:.95!important}
+.hero h1{font-size:clamp(48px,8vw,96px)!important;color:var(--cr);text-shadow:0 4px 0 rgba(0,0,0,.35)}
+.sec{color:var(--cr)}
+.ev,.dc,.lc,.rc,.mbody{background:var(--card)!important;color:var(--cr);border:3px solid var(--cr);box-shadow:6px 6px 0 #000!important}
+.dt{background:var(--pk)!important;color:#1A1412}
+.msheet{background:#1E1715!important;color:var(--cr)}
+.mbar{border-color:var(--line)!important}
+.bk{background:var(--pk);color:#1A1412;border-radius:999px}
+#party,section.sec:nth-of-type(10){background:var(--pk);color:#1A1412}
+#party h2,section.sec:nth-of-type(10) h2{color:var(--pk)}
+.tick{background:#0F0B0A;border-top:2px solid #2A201D;border-bottom:2px solid #2A201D;overflow:hidden;white-space:nowrap;padding:11px 0}
+.tk{display:inline-flex;gap:34px;animation:tkr 28s linear infinite;padding-left:34px}
+.tk span{font-family:'Lilita One',sans-serif;font-size:20px;letter-spacing:1px}
+.tk .t0{color:var(--pk)}.tk .t1{color:var(--cr)}.tk .t2{color:var(--teal)}
+@keyframes tkr{to{transform:translateX(-50%)}}
+.mtile{border:3px solid var(--cr)!important;border-radius:24px!important;box-shadow:5px 5px 0 #000}
+.mtile:after{display:none}
+.mtile:not(.c) img{filter:grayscale(1) contrast(1.15) brightness(1.05);z-index:0}
+.mtile:not(.c):before{content:'';position:absolute;inset:0;z-index:1;mix-blend-mode:multiply;background:var(--pk)}
+.mtile:nth-child(3n+2):not(.c):before{background:var(--teal)}.mtile:nth-child(3n):not(.c):before{background:var(--org)}
+.mtile div{background:var(--cr);color:#1A1412;border-radius:14px;padding:9px 12px;left:10px!important;right:10px!important;bottom:10px!important}
+.mtile b{font-family:'Lilita One',sans-serif;font-weight:400;font-size:clamp(20px,2vw,24px)!important}
+.lv{position:relative;border:3px solid var(--cr);border-radius:22px!important;overflow:hidden}
+.lv .tag{position:absolute;top:12px;right:10px;z-index:3;font-style:normal;font-family:'Lilita One',sans-serif;font-size:16px;background:#1A1412;color:var(--cr);border:2px solid var(--cr);border-radius:999px;padding:5px 12px;transform:rotate(4deg);box-shadow:3px 3px 0 #000}
+.lv:nth-child(even) .tag{transform:rotate(-5deg);background:var(--cr);color:#1A1412;border-color:#1A1412}
+.reels{position:relative;height:clamp(520px,70vh,720px);border-radius:28px;overflow:hidden;border:3px solid var(--cr);margin-top:18px}
+.reels .cols{position:absolute;inset:0}
+.tn{background:#0F0B0A}
+@font-face{font-family:'Lilita One';src:url(/lolas-fun/fonts/lilita-one-latin-400-normal.woff2) format('woff2');font-display:swap}
+.gal[hidden]{display:none!important}
+.tabs button{background:var(--card);color:var(--cr);border:2px solid var(--line)}
+.tabs button.on{background:var(--pk);color:#1A1412;border-color:var(--pk)}
+.days button{background:var(--card);color:var(--mut);border:2px solid var(--line)}
+.days button span{color:var(--cr)}
+.days button.on{background:var(--pk);color:#1A1412;border-color:var(--pk)}.days button.on span{color:#1A1412}
+.wi{background:var(--card);border:2px solid var(--line)}
+.wi .t{background:var(--pk);color:#1A1412}
+.wi b{color:var(--cr)}
+.faq div{background:var(--card);border:2px solid var(--line)}
+.faq b{color:var(--pk)}
+</style></head><body>
+<header class="hd" id="hd"><div class="w">
+ <a class="lg" href="#top"><img src="https://app.getmavis.co/demo-guest/p-lolas-logo.png" alt="Lola's"></a>
+ <nav class="nav"><a href="#menu">Menu</a><a href="#week">This week</a><a href="#party">Friday party</a><a href="#find">Find us</a><a href="#lolitas">Lolita's</a></nav>
+ <a class="bk" href="#find">Book a table</a><button class="burger" aria-label="Menu" onclick="document.getElementById('mnav').classList.add('on')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div></header>
+
+<nav class="mnav" id="mnav" onclick="var a=event.target.closest('a');if(a){event.preventDefault();this.classList.remove('on');window.__go=document.querySelector(a.getAttribute('href'));setTimeout(function(){if(window.__go){window.__go.scrollIntoView();window.__go=null}},400)}"><button class="x" aria-label="Close" onclick="this.parentNode.classList.remove('on')">×</button><a href="#menu">Menu</a><a href="#week">This week</a><a href="#party">Friday party</a><a href="#find">Find us</a><a href="#lolitas">Lolita's</a></nav>
+<section class="hero" id="top">
+ <div class="hv" id="hv"><img src="https://app.getmavis.co/demo-guest/p-lolas-party.jpg" alt=""><img src="https://app.getmavis.co/demo-guest/p-lolas-tacos.jpg" alt=""><img src="https://app.getmavis.co/demo-guest/p-lolita-margs.jpg" alt=""><img src="https://app.getmavis.co/demo-guest/p-lolas-dj.jpg" alt="" loading="lazy"><img src="https://app.getmavis.co/demo-guest/p-lolas-ribs.jpg" alt="" loading="lazy"><img src="https://app.getmavis.co/demo-guest/p-lolita-bartender.jpg" alt="" loading="lazy"><img src="https://app.getmavis.co/demo-guest/p-lolas-spread.jpg" alt="" loading="lazy"><img src="https://app.getmavis.co/demo-guest/p-lolas-team.jpg" alt="" loading="lazy"><img src="https://app.getmavis.co/demo-guest/p-lolita-tamarindo.jpg" alt="" loading="lazy"><img src="https://app.getmavis.co/demo-guest/p-lolas-burrito.jpg" alt="" loading="lazy"><img src="https://app.getmavis.co/demo-guest/p-lolita-sunset.jpg" alt="" loading="lazy"><img src="https://app.getmavis.co/demo-guest/p-lolas-margaritas.jpg" alt="" loading="lazy"><img src="https://app.getmavis.co/demo-guest/p-lolas-quesadilla.jpg" alt="" loading="lazy"><img src="https://app.getmavis.co/demo-guest/p-lolas-prawns.jpg" alt="" loading="lazy"><img src="https://app.getmavis.co/demo-guest/p-lolita-mule.jpg" alt="" loading="lazy"><img src="https://app.getmavis.co/demo-guest/p-lolas-taco3.jpg" alt="" loading="lazy"></div><div class="hdim"></div><div class="htint"></div><div class="hscan"></div>
+ <div class="hc"><div class="w">
+  <h1>Tacos, tequila and good times.</h1>
+ </div></div>
+</section>
+<div class="tick"><div class="tk"><span class="t0">TACOS AL PASTOR</span><span class="t1">SPICY MARGARITA</span><span class="t2">BIRRIA TACOS</span><span class="t0">CHURROS</span><span class="t1">FROZEN MARGS</span><span class="t2">CHIPOTLE RIBS</span><span class="t0">TEQUILA</span><span class="t1">POOL TABLE</span><span class="t2">LOUD MUSIC</span><span class="t0">TACOS AL PASTOR</span><span class="t1">SPICY MARGARITA</span><span class="t2">BIRRIA TACOS</span><span class="t0">CHURROS</span><span class="t1">FROZEN MARGS</span><span class="t2">CHIPOTLE RIBS</span><span class="t0">TEQUILA</span><span class="t1">POOL TABLE</span><span class="t2">LOUD MUSIC</span></div></div>
+<a class="tn" href="#week" id="tn"><span class="dot"></span><b>Tonight</b><span id="tnt">Happy hour 4–7pm · drinks 90k</span><i>›</i></a>
+
+<section class="sec" id="menu"><div class="w">
+ <div class="sh"><div><h2>Tacos done properly.</h2><p>Tortillas pressed by hand every day, and a bar built around tequila and mezcal.</p></div></div>
+ <div class="loved" id="loved"></div>
+ <div class="mhead"><h2>The menu</h2><p>Tap to open.</p></div>
+ <div class="mtiles" id="mtiles"></div>
+</div></section>
+
+<section class="sec"><div class="w"><div class="rvb">
+ <img class="bgi" src="https://app.getmavis.co/demo-guest/p-lolas-party.jpg" alt="">
+ <div class="rin">
+  <div class="rbig"><b>4.6</b><div class="stars">★★★★★</div><span>on Google</span></div>
+  <div class="rtx"><h2>Bali's favourite cantina.</h2><p>Rated by 3,000+ guests across Canggu and Uluwatu. Read what they say about the tacos, the margaritas and the Friday party.</p>
+   <div class="cta"><a class="b1" href="https://www.google.com/maps/search/?api=1&query=Lola%27s+Cantina+Mexicana+Canggu" target="_blank" rel="noopener">Canggu reviews →</a><a class="b2" href="https://www.google.com/maps/search/?api=1&query=Lola%27s+Cantina+Mexicana+Uluwatu" target="_blank" rel="noopener">Uluwatu reviews →</a></div></div>
+ </div>
+</div></div></section>
+
+<section class="sec"><div class="w">
+ <div class="sh"><div><h2>Good times.</h2></div><a href="https://instagram.com/lolasbali" target="_blank" rel="noopener">@lolasbali</a></div>
+ <div class="reels"><div class="cols"><div class="col"><div class="strip2 up"><img src="https://app.getmavis.co/demo-guest/p-lolas-party.jpg" alt=""><img src="https://app.getmavis.co/demo-guest/p-lolas-dj.jpg" alt=""><img src="https://app.getmavis.co/demo-guest/p-lolas-team.jpg" alt=""><img src="https://app.getmavis.co/demo-guest/p-lolita-bartender.jpg" alt=""><img src="https://app.getmavis.co/demo-guest/p-lolita-sunset.jpg" alt=""><img src="https://app.getmavis.co/demo-guest/p-lolas-party.jpg" alt=""><img src="https://app.getmavis.co/demo-guest/p-lolas-dj.jpg" alt=""><img src="https://app.getmavis.co/demo-guest/p-lolas-team.jpg" alt=""><img src="https://app.getmavis.co/demo-guest/p-lolita-bartender.jpg" alt=""><img src="https://app.getmavis.co/demo-guest/p-lolita-sunset.jpg" alt=""></div></div><div class="col"><div class="strip2 down"><img src="https://app.getmavis.co/demo-guest/p-lolas-tacos.jpg" alt=""><img src="https://app.getmavis.co/demo-guest/p-lolas-burrito.jpg" alt=""><img src="https://app.getmavis.co/demo-guest/p-lolas-taco3.jpg" alt=""><img src="https://app.getmavis.co/demo-guest/p-lolas-spread.jpg" alt=""><img src="https://app.getmavis.co/demo-guest/p-lolas-ribs.jpg" alt=""><img src="https://app.getmavis.co/demo-guest/p-lolas-quesadilla.jpg" alt=""><img src="https://app.getmavis.co/demo-guest/p-lolas-chicken.jpg" alt=""><img src="https://app.getmavis.co/demo-guest/p-lolas-prawns.jpg" alt=""><img src="https://app.getmavis.co/demo-guest/p-lolas-tacos2.jpg" alt=""><img src="https://app.getmavis.co/demo-guest/p-lolita-fish.jpg" alt=""><img src="https://app.getmavis.co/demo-guest/p-lolas-tacos.jpg" alt=""><img src="https://app.getmavis.co/demo-guest/p-lolas-burrito.jpg" alt=""><img src="https://app.getmavis.co/demo-guest/p-lolas-taco3.jpg" alt=""><img src="https://app.getmavis.co/demo-guest/p-lolas-spread.jpg" alt=""><img src="https://app.getmavis.co/demo-guest/p-lolas-ribs.jpg" alt=""><img src="https://app.getmavis.co/demo-guest/p-lolas-quesadilla.jpg" alt=""><img src="https://app.getmavis.co/demo-guest/p-lolas-chicken.jpg" alt=""><img src="https://app.getmavis.co/demo-guest/p-lolas-prawns.jpg" alt=""><img src="https://app.getmavis.co/demo-guest/p-lolas-tacos2.jpg" alt=""><img src="https://app.getmavis.co/demo-guest/p-lolita-fish.jpg" alt=""></div></div><div class="col"><div class="strip2 up"><img src="https://app.getmavis.co/demo-guest/p-lolas-margaritas.jpg" alt=""><img src="https://app.getmavis.co/demo-guest/p-lolita-margs.jpg" alt=""><img src="https://app.getmavis.co/demo-guest/p-lolita-tamarindo.jpg" alt=""><img src="https://app.getmavis.co/demo-guest/p-lolita-mule.jpg" alt=""><img src="https://app.getmavis.co/demo-guest/p-lolas-margaritas.jpg" alt=""><img src="https://app.getmavis.co/demo-guest/p-lolita-margs.jpg" alt=""><img src="https://app.getmavis.co/demo-guest/p-lolita-tamarindo.jpg" alt=""><img src="https://app.getmavis.co/demo-guest/p-lolita-mule.jpg" alt=""><img src="https://app.getmavis.co/demo-guest/p-lolas-margaritas.jpg" alt=""><img src="https://app.getmavis.co/demo-guest/p-lolita-margs.jpg" alt=""><img src="https://app.getmavis.co/demo-guest/p-lolita-tamarindo.jpg" alt=""><img src="https://app.getmavis.co/demo-guest/p-lolita-mule.jpg" alt=""><img src="https://app.getmavis.co/demo-guest/p-lolas-margaritas.jpg" alt=""><img src="https://app.getmavis.co/demo-guest/p-lolita-margs.jpg" alt=""><img src="https://app.getmavis.co/demo-guest/p-lolita-tamarindo.jpg" alt=""><img src="https://app.getmavis.co/demo-guest/p-lolita-mule.jpg" alt=""></div></div></div></div><div class="gal" id="gal" hidden></div>
+</div></section>
+
+
+<section class="sec" id="week"><div class="w">
+ <div class="sh"><div><h2>This week at Lola's</h2><p>Happy hours, DJs, live Latin bands and the Friday party.</p></div></div>
+ <div class="tabs" id="vt"></div>
+ <div class="days" id="days"></div>
+ <div class="wk" id="wk"></div>
+</div></section>
+
+<section class="sec" id="party"><div class="w"><div class="party">
+ <div class="ph"><img src="https://app.getmavis.co/demo-guest/p-lolas-dj.jpg" alt="" style="object-position:50% 30%"></div>
+ <div class="tx"><span class="kick" style="align-self:flex-start">EVERY FRIDAY · ULUWATU</span><h2 style="margin-top:14px">The Friday party.</h2><p>One of the biggest nights in Uluwatu. Tacos from the kitchen, margaritas at the bar, DJs until late. Come early for dinner and stay for the party.</p>
+  <div class="pill"><span>DJs from 9pm</span><span>Margaritas all night</span><span>Tables by WhatsApp</span></div>
+  <div class="cta"><a class="bw" href="https://wa.me/6281573061887?text=Hi%20Lola%27s%2C%20I%27d%20like%20a%20table%20for%20the%20Friday%20party">Get a table for Friday</a></div></div>
+</div></div></section>
+
+<section class="sec"><div class="w">
+ <div class="sh"><div><h2>Coming up</h2><p>Special nights at both cantinas.</p></div></div>
+ <div class="evrow" id="evs"></div>
+</div></section>
+
+
+<div class="strip"><div class="w">
+ <div><b>2</b><span>Cantinas in Bali</span></div><div><b>40+</b><span>Tequilas and mezcals</span></div><div><b>4.6★</b><span>On Google</span></div><div><b>12–12</b><span>Open every day</span></div><div><b>2018</b><span>Serving tacos since</span></div><div><b>Fri</b><span>Party night, Uluwatu</span></div>
+</div></div>
+<section class="sec" id="find"><div class="w">
+ <div class="sh"><div><h2>Find Lola's</h2><p>Two cantinas, open every day. Walk-ins welcome, book for groups.</p></div></div>
+ <div class="loc">
+  <div class="lc"><div class="ph"><img src="https://app.getmavis.co/demo-guest/p-lolas-spread.jpg" alt="" style="object-position:50% 40%"></div><div class="tx"><h3>Lola's Canggu</h3><p>Canggu Shortcut, Jl. Subak, Canggu</p><div class="hr">Daily · 8am – 12am</div>
+   <div class="cta"><a class="bw" href="https://wa.me/6287861686721?text=Hi%20Lola%27s%20Canggu%2C%20I%27d%20like%20to%20book%20a%20table">WhatsApp to book</a><a class="mapb" href="https://www.google.com/maps/search/?api=1&query=Lola%27s+Cantina+Mexicana+Canggu" target="_blank" rel="noopener">Map</a></div></div></div>
+  <div class="lc"><div class="ph"><img src="https://app.getmavis.co/demo-guest/p-lolas-team.jpg" alt="" style="object-position:50% 35%"></div><div class="tx"><h3>Lola's Uluwatu</h3><p>Jl. Labuansait No.10, Pecatu, Uluwatu</p><div class="hr">Daily · 12pm – 12am · Friday party till late</div>
+   <div class="cta"><a class="bw" href="https://wa.me/6281573061887?text=Hi%20Lola%27s%20Uluwatu%2C%20I%27d%20like%20to%20book%20a%20table">WhatsApp to book</a><a class="mapb" href="https://www.google.com/maps/search/?api=1&query=Lola%27s+Cantina+Mexicana+Uluwatu" target="_blank" rel="noopener">Map</a></div></div></div>
+ </div>
+</div></section>
+
+<section class="sec" id="lolitas"><div class="w"><div class="sis">
+ <div><img class="lgo" src="https://app.getmavis.co/demo-guest/p-lolita-logo.png" alt="Lolita's"><h2>Sunset at Lolita's.</h2><p>Our little sister on the cliff in Uluwatu. Ocean-to-table seafood tacos cooked over open flames, mezcal at the bar and the best sunset seat over the Race Tracks.</p>
+  <div class="cta"><a class="b3" href="#lolitas">Visit Lolita's →</a></div></div>
+ <div class="sg" id="sg"></div>
+</div></div></section>
+
+<section class="sec"><div class="w"><div class="mem">
+ <div><h2>Become a Lola's regular.</h2><p>Ask for your Lola's keyring at the bar. Scan it and your membership opens on your phone, with your perks, your visits and everything on this week, at both cantinas.</p>
+  <ul><li><i>✓</i>15% off food and drinks</li><li><i>✓</i>2 for 1 margaritas in happy hour</li><li><i>✓</i>Priority tables for the Friday party</li><li><i>✓</i>Tacos and margaritas for two every 10 visits</li></ul></div>
+ <div class="card"><b>LOLA'S CANTINA</b><h4>Member</h4><div><span>Visits 6</span><span>Since 2025</span></div></div>
+</div></div></section>
+
+<section class="sec"><div class="w">
+ <div class="sh"><div><h2>Good to know</h2></div></div>
+ <div class="faq">
+  <div><b>Do I need to book?</b><span>Walk-ins are always welcome. For groups, or a table for the Friday party, WhatsApp us and we'll hold one.</span></div>
+  <div><b>Is it family friendly?</b><span>By day, very. Kids are welcome and we have plenty for them on the menu.</span></div>
+  <div><b>Vegan or gluten free?</b><span>Yes, ask your server. Our corn tortillas are pressed by hand every day.</span></div>
+  <div><b>Where's the best sunset?</b><span>Lolita's, on the cliff in Uluwatu. Go for sunset, then come down to Lola's for the night.</span></div>
+ </div>
+</div></section>
+
+<footer><div class="w" style="display:block">
+ <div class="ftg">
+  <div><img src="https://app.getmavis.co/demo-guest/p-lolas-logo.png" alt="Lola's" style="width:64px;height:64px;border-radius:12px;margin-bottom:12px"><p>Tacos, tequila and good times in Canggu and Uluwatu since 2018.</p></div>
+  <div><b>CANGGU</b><p>Canggu Shortcut, Jl. Subak</p><p>Daily 8am – 12am</p><a href="https://wa.me/6287861686721">+62 878 6168 6721</a></div>
+  <div><b>ULUWATU</b><p>Jl. Labuansait No.10, Pecatu</p><p>Daily 12pm – 12am</p><a href="https://wa.me/6281573061887">+62 815 7306 1887</a></div>
+  <div><b>FOLLOW</b><a href="https://instagram.com/lolasbali" target="_blank" rel="noopener">Instagram @lolasbali</a><a href="#lolitas">Lolita's Uluwatu</a><a href="#menu">Menus</a></div>
+ </div>
+ <div style="display:flex;gap:16px;flex-wrap:wrap"><small style="opacity:.55">© Lola's Cantina Mexicana</small><small style="opacity:.55;margin-left:auto">Website mock-up by Mavis</small></div>
+</div></footer>
+<a class="fab" href="https://wa.me/6281573061887" aria-label="WhatsApp"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a8 8 0 0 1-11.7 7.1L4 20l1.4-4.1A8 8 0 1 1 20 11.5z"/></svg></a>
+<div class="lb" id="lb" onclick="this.classList.remove('on')"><button class="x" aria-label="Close">×</button><img id="lbi" alt=""></div>
+<div class="mb"><a href="https://wa.me/6287861686721?text=Hi%20Lola%27s%20Canggu%2C%20I%27d%20like%20to%20book%20a%20table"><span>Book Canggu</span></a><a href="https://wa.me/6281573061887?text=Hi%20Lola%27s%20Uluwatu%2C%20I%27d%20like%20to%20book%20a%20table"><span>Book Uluwatu</span></a></div>
+<script>
+var IMG='https://app.getmavis.co/demo-guest/';
+var C="Canggu",U="Uluwatu";
+var ACTS=[['Breakfast burritos','Coffee and burritos from 8am',[0,1,2,3,4,5,6],'08:00','12:00',C],['Happy hour','Margaritas, cocktails and spirits Rp 90k',[0,1,2,3,4,5,6],'16:00','19:00',U],['Happy hour','Margaritas, cocktails and spirits Rp 90k',[0,1,2,3,4,5,6],'16:00','19:00',C],['Taco Tuesday','Taco specials all night',[2],'17:00','23:00',C],['Live Latin band','Salsa and cumbia on stage',[3],'20:00','23:00',U],['Live Latin band','Salsa and cumbia on stage',[4],'20:00','23:00',C],['The Friday party','DJs until late',[5],'21:00','02:00',U],['DJs and margaritas','Weekend nights',[5,6],'21:00','00:00',C],['Mezcal Saturday','Mezcal flights at the bar',[6],'18:00','23:00',U],['Family Sunday','Kids eat free with every adult main',[0],'12:00','17:00',C]];
+var WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],MO=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],now=new Date(),sel=0,ven='';
+function fmt(t){var h=+t.slice(0,2),m=t.slice(3);return (h%12||12)+(m!=='00'?':'+m:'')+(h<12?'am':'pm');}
+function vt(){document.getElementById('vt').innerHTML=[['','Both'],[C,'Canggu'],[U,'Uluwatu']].map(function(v){return '<button class="'+(ven===v[0]?'on':'')+'" onclick="ven=\''+v[0]+'\';vt();week()">'+v[1]+'</button>'}).join('');}
+function week(){var d=document.getElementById('days'),h='';for(var i=0;i<7;i++){var x=new Date(now);x.setDate(now.getDate()+i);h+='<button class="'+(i===sel?'on':'')+'" onclick="sel='+i+';week()">'+(i===0?'Today':WD[x.getDay()])+'<span>'+x.getDate()+'</span></button>';}d.innerHTML=h;
+ var x=new Date(now);x.setDate(now.getDate()+sel);var dw=x.getDay();var L=ACTS.filter(function(a){return a[2].indexOf(dw)>-1&&(!ven||a[5]===ven)}).sort(function(a,b){return a[3]<b[3]?-1:1});
+ document.getElementById('wk').innerHTML=L.map(function(a){return '<div class="wi"><div class="t">'+fmt(a[3])+'<small>to '+fmt(a[4])+'</small></div><div><span class="v">'+a[5]+'</span><b>'+a[0]+'</b><em>'+a[1]+'</em></div></div>'}).join('');}
+vt();week();
+var EV=[['p-lolas-party.jpg','Cinco de Fiesta','A night of tacos, tequila and a mariachi band',U,6],['p-lolas-spread.jpg','Tequila tasting night','Six tequilas and mezcals with the bar team',C,9],['p-lolas-tortillas.jpg',"New Year's Eve",'Dinner, then the biggest party of the year',U,null]];
+document.getElementById('evs').innerHTML=EV.map(function(e){var x=new Date(now);if(e[4]===null){x=new Date(now.getFullYear(),11,31);}else x.setDate(now.getDate()+e[4]);var wa=e[3]===C?'6287861686721':'6281573061887';return '<div class="ev"><div class="ph"><img src="'+IMG+e[0]+'" alt=""><div class="dt">'+MO[x.getMonth()].toUpperCase()+'<b>'+x.getDate()+'</b></div></div><div class="tx"><span class="tg">Lola\'s '+e[3]+'</span><h3>'+e[1]+'</h3><p>'+e[2]+'</p><a class="go" href="https://wa.me/'+wa+'">Book on WhatsApp</a></div></div>'}).join('');
+document.getElementById('sg').innerHTML=['sunset','margarita','fish','bartender','tamale','prawns'].map(function(n){return '<div><img src="'+IMG+'p-lolita-'+n+'.jpg" alt="" loading="lazy"></div>'}).join('');
+document.getElementById('gal').innerHTML=['party','tacos','dj','spread','margaritas','team','chicken','prawns','quesadilla','plate','tacos2','tortillas','taco'].map(function(n){return '<div><img src="'+IMG+'p-lolas-'+n+'.jpg" alt="" loading="lazy"></div>'}).join('');
+var hd=document.getElementById('hd');addEventListener('scroll',function(){hd.classList.toggle('s',scrollY>40)});
+
+(function(){if(!matchMedia('(max-width:600px)').matches)return;var S=[].slice.call(document.querySelectorAll('.hero .strip2'));
+S.forEach(function(st,k){var im=st.querySelectorAll('img'),n=im.length/2,i=0;im[0].classList.add('on');
+ setTimeout(function(){setInterval(function(){im[i].classList.remove('on');i=(i+1)%n;im[i].classList.add('on')},800)},k*270);});})();
+
+var MENU2=[
+{k:'Tacos',t:'Tacos',sub:'Soft flour tortillas made to order · gluten-free corn on request',hl:'Any 3 tacos · mix & match · 110',g:[
+ {h:"Chef's selection",i:[['Pressed Chicharrón','Slow braised pork, smoky red salsa, melted cheese, green salsa','45'],['Al Pastor Pork or Chicken','Red onion, coriander, grilled pineapple, lime','45'],['Carnitas Street Taco','Corn tortilla, pico de piña, crispy chicharrón crumbs','45'],['Steak and Chorizo','Australian beef, melted cheese, guacamole, crispy chicharrón','45'],['Buffalo Cauliflower','Buffalo sauce, vegan cashew sour cream, slaw','40','VG'],['Beef Suadero Taco','Slow braised brisket, coriander, onion, salsa verde','45','★'],['Big Mac Taco','Ground beef, melted cheese, lettuce, pickles, secret sauce','45'],['Crispy Red Snapper','Crispy corn tortilla, feta, lettuce, salsa macha, sour cream','45']]},
+ {h:'The classics',i:[['Pulled Chicken','Avocado purée, pico de gallo, red cabbage, lime','45'],['Chimichurri Steak','Chipotle mayo, crispy onion, pickled red onion','45'],['Sriracha Chicken','Chicken tenders, lettuce, pickles, sriracha sour cream','45'],['Crispy Baja Shrimp or Fish','Guacamole, pico de piña, chipotle mayo, slaw','45'],['BBQ Pork Carnitas','Pico de gallo, avocado sauce, chicharrón crumbs','45'],['Grilled Mahi-Mahi Fish','Pico de gallo, pickled onion, crispy shallots','45'],['Sticky Glaze Pork Belly','Guacamole, cabbage, coriander, sesame','45'],['Smoked Beef','Melted cheese, sour cream, crispy onion','45'],['Barbacoa Beef','Avocado purée, pico de gallo, pickled onion','45'],['Jackfruit Carnitas','Avocado purée, pico, red cabbage, plantain chips','35','VG'],['Mexican Tempe','Avocado purée, coriander, lime','35','VG'],['Vegan Chorizo & Sweet Potato','Black beans, vegan chipotle mayo, coleslaw','35','VG']]},
+ {h:'Specials',i:[['Birria Tacos','2 crispy cheese-filled tacos with dipping broth','90','★'],['Surf and Turf Tacos','Sirloin, baja shrimp, chimichurri, melted cheese','95'],['Crispy Shell Tacos','2 hard corn shells, rice, cheese, beans, chipotle mayo','100','GF']]}]},
+{k:'Classicos',t:'Classicos',sub:'Add a filling: veggie +15 · meat or seafood +20',g:[{i:[['Burrito','Mexican cheese, guacamole, beans, pico, rice. California style +15','95','★'],['Quesadilla','Mexican cheese, pico de gallo, guacamole, sour cream','95'],['Taco Salad Bowl','Crispy tortilla bowl, lettuce, guacamole, beans, rice','90'],['Crunch Wrap Supreme','Hard-shell taco inside, ground beef, garlic valentina mayo','100'],['Shrimp Ceviche Tostadas','Diced shrimp, lime, guacamole, pickled jalapeño','90'],['Cheesy Al Pastor Tostada','24-hr marinated pork, mozzarella, jalapeño salsa','60'],['Cheesy Carne Asada Tostada','Sirloin, mozzarella, red salsa, home-made tortilla','60'],['Taquitos','3 rolled corn tortillas, cheese, guacamole, sour cream','75'],['Empanadas','2 crispy corn pockets with avocado jalapeño mayo','75']]}]},
+{k:'Sharing',t:'To share',sub:'Big plates for the middle of the table',g:[{i:[['Nachos','Cheese, beans, pico, sour cream, guacamole · single / grande','70 / 100','GF'],['Mexi Fries','Mexican-spiced fries with melted cheese · classic / loaded','75 / 95','GF'],['Loaded Guacamole','With plantain chips','70','V GF'],['Queso Cheese Dip','With tortilla chips','65','V'],['Chorizo Cheese Dip','House-made chorizo, red onion, flour tortilla chips','110'],['Smoked Beef Chilaquiles','Smoked beef, sour cream, avocado salsa','100'],['Jalapeño Poppers','Seasonal','80','V'],['Buffalo Cauliflower Wings','','70','VG'],['Smoky Mexi Wings','6 winglets, spiced BBQ, garlic mustard mayo','70']]}]},
+{k:'Platos',t:'Platos',sub:'Bigger plates',g:[{i:[['Smoky Chipotle Ribs','Braised pork ribs, red rice, pineapple, beans, shallots','195','★'],['Sizzling Fajitas · Sirloin','4 tortillas, peppers, rice, beans, guacamole','190'],['Sizzling Fajitas · Chicken','','150'],['Sizzling Fajitas · Vegan','Chorizo & sweet potato or jackfruit','120','VG'],['Carnitas Plate','Slow cooked pork, rice, refried beans, 4 tortillas','150'],['Enchiladas','3 rolled tortillas, salsa verde, baked in a skillet','110']]}]},
+{k:'Dulces',t:'Dulces',sub:'Something sweet',g:[{i:[['Churros','Ice cream, chocolate sauce or dulce de leche','55','V'],['Tres Leches Brownie','Chocolate caramel cream','60','V'],['Flan','A famous Latin custard dessert','55','V GF'],['Coconut Cheese Cake','With mango salsa','70','V']]}]},
+{k:'Margaritas',t:'Margaritas',sub:'Made with premium Espolòn · neat or rocks 120 · frozen 130',hl:'Frozen margarita jug · 600',g:[{i:[['Classic','','120'],['Jalapeño','','120'],['Passion Fruit','','120'],['Strawberry','','120'],['Kiwi Jalapeño','','120'],['Coconut','','120'],['Chili Mango','','120'],['La Fresca','Watermelon, cucumber, mint','120'],['Strawberry Guava','','120'],['Cucumber Basil','','120'],['Top-shelf upgrade','Any tequila or mezcal from the list','+50']]}]},
+{k:'Cocktails',t:'Signature cocktails',sub:"The bar team's own creations · 160",g:[{i:[['Spicy Watermelon Margarita','Teremana Blanco, habanero, watermelon popsicle','160','★'],['Spicy Verde Margarita','1800 Silver, pineapple, basil, jalapeño','160','★'],['Pineapple Mezcal Margarita','Koch mezcal, agave, pineapple popsicle','160'],['Coconut Paloma','Coconut Teremana, spiced grapefruit, tajín','160'],['Piña Guapa','Clarified piña colada, coconut foam','160'],['Mezcal Negroni','Koch mezcal, Campari, sweet vermouth','160'],['Coco Mango','Ketel One, peach, mango, toasted coconut foam','160'],['White Chocolate Passion Martini','Ketel One, white chocolate, passion fruit','160'],['Aperol Margarita','Arette Blanco, Aperol, blood orange','160']]},{h:'Artesanal agave',i:[['Tamarindo Mexicano','Codigo Blanco, tamarind, rosella, chipotle salt','280'],['Rosarita Sour','Codigo Rosa, hibiscus, rose, Disaronno','280'],['Mango Mezcalita','Codigo Artesanal mezcal, mango, hickory smoke','300']]},{h:'Classics',i:[['Pornstar Martini','','130'],['Passion Fruit Whiskey Sour','','130'],['Aperol Spritz','','140'],['Michelada','Mexican Bloody Mary','130'],['Carajillo','Mexican espresso martini','130'],['Espresso Martini','','120'],['Mojito · Classic, Blackberry or Strawberry Basil','','120']]}]},
+{k:'Happy hour',t:'Happy hour',sub:'4 – 7pm daily · every margarita, cocktail and spirit & mixer',hl:'Everything below · 90',g:[{i:[['Margaritas','Classic, Jalapeño, Passion Fruit, Strawberry, Kiwi Jalapeño, Coconut, Chili Mango, La Fresca, Strawberry Guava, Cucumber Basil','90'],['Cocktails','Lychee, Espresso or Coconut Espresso Martini, Mojitos, Gin Melon Sour','90'],['Any spirit & mixer','','90']]}]},
+{k:'Tequila',t:'Tequila & mezcal',sub:'40+ behind the bar · 40ml',g:[{h:'Tequila',i:[['Clase Azul Reposado','','400'],['Gran Patrón Burdeos','','800'],['Don Julio','1942 · Añejo · Reposado · Blanco','140 – 400'],['Patrón','El Alto · Platinum · Añejo · Reposado · Silver','140 – 500'],['Codigo','Añejo · Reposado · Rosa · Blanco','130 – 250'],['Espolòn','Cristalino · Añejo · Reposado · Blanco','110 – 180'],['1800 · Herradura · Teremana','','110 – 180']]},{h:'Mezcal',i:[['Montelobos','Pechuga · Tobala · Ensamble · Espadín','140 – 250'],['Codigo','Ancestral · Artesanal','200 – 350'],['Los Danzantes Espadín','Añejo · Joven','150 – 200'],['Creyente · Machetazo · Koch','','120 – 130']]}]},
+{k:'Beer & wine',t:'Beer, sangria & wine',sub:'',g:[{h:'Cervezas',i:[['Island Brew Pilsner','Draft','75'],['Island Brew Summer Pale Ale','Draft','85'],['Corona','','90'],['Kura Kura Lager','','85'],['Prost Pilsner','','55'],['Everyday Weekend Seltzer','Mango & passion · lime soda','65']]},{h:'Sangria',i:[['Red · White · Rosé','Glass / jug','130 / 650']]},{h:'Wine',i:[['Prosecco · Rosé · Chardonnay · Malbec','By the glass','130 – 150'],['Full list by the bottle','','625 – 800']]}]},
+{k:'No alcohol',t:'No alcohol',sub:'',g:[{h:'Mocktails · 65',i:[['Virgin Margaritas','Any margarita, 0% alcohol','65'],['Ginger Berry','Berries, lime, strawberry, basil, ginger beer','65'],['Elderflower Collins','Elderflower, cucumber, apple, tonic','65'],['Jalapeño Fresca','Jalapeño, agave, mint, pineapple','65']]},{h:'Juices & smoothies',i:[['Horchata','Almond milk, rice milk, cinnamon','65'],['Mexican Lemonade','Lemon, green apple, cayenne','65'],['El Corazón','Beetroot, apple, watermelon, lemon','65'],['Smoothies','Matcha Coconut · Piña Colada · Tropicoco · Coco Nutter','75','VG']]},{h:'Coffee',i:[['Mexican Iced Latte','Cacao & cinnamon twist','50'],['Cappuccino · Flat White · Latte','','45']]}]}
+];
+
+document.getElementById('loved').innerHTML=[['taco3','Birria tacos','90','dip it!'],['burrito','The burrito','95','huge'],['margaritas','Margaritas','from 120','fresh lime'],['ribs','Chipotle ribs','195','smoky'],['tacos','Any 3 tacos','110','mix & match'],['quesadilla','Quesadilla','95','cheesy']].map(function(d){return '<div class="lv zm"><img src="'+IMG+'p-lolas-'+d[0]+'.jpg" alt="" loading="lazy">'+(d[3]?'<i class="tag">'+d[3]+'</i>':'')+'<div><b>'+d[1]+'</b><span>'+d[2]+'</span></div></div>'}).join('');
+var TILE={Tacos:['p-lolas-tacos','Any 3 for 110'],Classicos:['p-lolas-burrito','Burritos & more'],Sharing:['p-lolas-spread','Nachos, dips, wings'],Platos:['p-lolas-ribs','Ribs & fajitas'],Dulces:['#C9837C','Churros & flan'],Margaritas:['p-lolas-margaritas','From 120'],Cocktails:['p-lolita-tamarindo','Signatures 160'],'Happy hour':['#111111','4 – 7pm · 90'],Tequila:['p-lolita-bartender','40+ bottles'],'Beer & wine':['#E2B04A','Cervezas, sangria'],'No alcohol':['#3E7C59','Mocktails & juices']};
+document.getElementById('mtiles').innerHTML=MENU2.map(function(c,i){var t=TILE[c.k]||['#111',''];var photo=t[0].charAt(0)!=='#';
+ return '<button class="mtile'+(photo?'':' c')+'" style="'+(photo?'':'background:'+t[0])+'" onclick="mopen('+i+')">'+(photo?'<img src="'+IMG+t[0]+'.jpg" alt="" loading="lazy">':'<span class="big">'+(c.k==='Happy hour'?'90':c.k==='Dulces'?'¡Sí!':c.k==='Beer & wine'?'¡Salud!':'0%')+'</span>')+'<div><b>'+c.k+'</b><small>'+t[1]+'</small></div></button>'}).join('');
+function mopen(i){var c=MENU2[i];document.getElementById('mst').textContent=c.k;
+ document.getElementById('mbody').innerHTML='<div class="mt">'+c.t+'</div>'+(c.sub?'<div class="ms">'+c.sub+'</div>':'')+(c.hl?'<div class="mhl">'+c.hl+'</div>':'')+'<div>'+c.g.map(function(g){return '<div class="mg">'+(g.h?'<h4>'+g.h+'</h4>':'')+g.i.map(function(x){return '<div class="mi"><b>'+x[0]+(x[3]?x[3].split(' ').map(function(t){return '<em>'+t+'</em>'}).join(''):'')+'</b><div class="p">'+x[2]+'</div>'+(x[1]?'<span>'+x[1]+'</span>':'')+'</div>'}).join('')+'</div>'}).join('')+'</div><p class="mnote">Prices in thousands (IDR), plus 10% tax & 7% service.<br>V vegetarian · VG vegan · GF gluten free · ★ chef\'s pick</p>';
+ document.getElementById('mbody').scrollTop=0;document.getElementById('msheet').classList.add('on');document.getElementById('mdim').classList.add('on');document.body.style.overflow='hidden';}
+function mclose(){document.getElementById('msheet').classList.remove('on');document.getElementById('mdim').classList.remove('on');document.body.style.overflow='';}
+addEventListener('keydown',function(e){if(e.key==='Escape')mclose()});
+(function(){var Z=[].slice.call(document.querySelectorAll('.party .ph,.ev .ph,.dc .ph,.lc .ph,.sg div,.gal div,.rvb,.lv'));
+Z.forEach(function(e){e.classList.add('zm')});
+var R=[].slice.call(document.querySelectorAll('.sh,.wi,.ev,.dc,.lc,.party,.sis,.rvb,.mem,.faq div,.menus a'));R.forEach(function(e){e.classList.add('rise')});
+if(!('IntersectionObserver' in window)){Z.concat(R).forEach(function(e){e.classList.add('in')});return;}
+var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.15,rootMargin:'0px 0px -6% 0px'});
+Z.concat(R).forEach(function(e){io.observe(e)});})();
+</script><script>(function(){var d=new Date(),h=d.getHours(),t=document.getElementById('tnt');if(d.getDay()===5)t.textContent='Friday party at Uluwatu';else if(h>=19)t.textContent='Open till midnight, both cantinas';})();</script>
+<script>/* highlights glide to the right on their own, like the app (pure CSS, works on every phone) */
+(function(){var r=document.getElementById('loved');if(!r)return;var t=document.createElement('div');t.className='lvt';
+[].slice.call(r.children).forEach(function(c){t.appendChild(c)});[].slice.call(t.children).forEach(function(c){var k=c.cloneNode(true);k.classList.add('in');k.setAttribute('aria-hidden','true');t.appendChild(k)});r.appendChild(t);
+r.addEventListener('touchstart',function(){t.classList.add('hold')},{passive:true});r.addEventListener('touchend',function(){setTimeout(function(){t.classList.remove('hold')},1500)});})();
+</script>
+<script>/* hero: random quick photo flashes behind the logo stencil */
+(function(){var im=[].slice.call(document.querySelectorAll('#hv img'));if(!im.length)return;var cur=0;im[0].classList.add('on');
+setInterval(function(){if(document.hidden)return;var n;do{n=Math.floor(Math.random()*im.length)}while(n===cur);im[cur].classList.remove('on');im[n].classList.add('on');cur=n},650);})();
+</script>
+<div class="mdim" id="mdim" onclick="mclose()"></div>
+<div class="msheet" id="msheet"><div class="mbar"><b id="mst"></b><button onclick="mclose()" aria-label="Close">×</button></div><div class="mscroll" id="mbody"></div></div>
+<script>
+/* phone back button closes whatever is open instead of leaving the site */
+(function(){try{history.scrollRestoration='manual'}catch(e){}var ids=['msheet','mnav','lb'],pop=false;
+function close(el){if(el.id==='msheet')mclose();else el.classList.remove('on');}
+ids.forEach(function(id){var el=document.getElementById(id);if(!el)return;var was=false;
+ new MutationObserver(function(){var on=el.classList.contains('on');if(on===was)return;was=on;
+  if(on){try{history.pushState({ov:id},'')}catch(e){}}
+  else if(!pop&&history.state&&history.state.ov===id){history.back()}}).observe(el,{attributes:true,attributeFilter:['class']});});
+addEventListener('popstate',function(){pop=true;ids.forEach(function(id){var el=document.getElementById(id);if(el&&el.classList.contains('on'))close(el)});setTimeout(function(){pop=false},0);if(window.__go){var g=window.__go;window.__go=null;setTimeout(function(){g.scrollIntoView()},30)}});
+})();
+</script>
+</body></html>
