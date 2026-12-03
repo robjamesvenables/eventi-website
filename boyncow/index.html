@@ -274,10 +274,12 @@ h2{font-weight:760;letter-spacing:-.03em;line-height:1.02}
 .lead,.sh p.lead,.fo p.lead,.mem p.lead{font-size:clamp(22px,6vw,30px);font-weight:520;line-height:1.3;letter-spacing:-.015em;color:var(--cr);opacity:1;margin-top:18px;max-width:640px}
 .lead em{font-style:normal;color:var(--cu2);font-weight:680}
 .brand .chase{position:absolute;inset:0;width:100%;height:100%;overflow:visible;opacity:0;animation:fi .8s 2.9s forwards;pointer-events:none}
-.chase path{fill:none;stroke-linecap:round;stroke-dasharray:130 290;animation:chase 2.2s linear infinite}
-.chase .cg{stroke:#ff7a18;stroke-width:16;filter:blur(7px)}
-.chase .cc{stroke:#fff;stroke-width:6;filter:drop-shadow(0 0 4px #ffb347)}
-@keyframes chase{to{stroke-dashoffset:-840}}
+.chase path{fill:none;stroke-linecap:round;animation:chase 3.2s linear infinite}
+.chase .cg{stroke:rgba(255,250,240,.85);stroke-width:5;stroke-dasharray:60 780;filter:blur(1.5px) drop-shadow(0 0 6px rgba(255,255,255,.7))}
+.chase .cc{stroke:#fff;stroke-width:11;stroke-dasharray:1 839;filter:drop-shadow(0 0 5px #fff) drop-shadow(0 0 14px rgba(255,244,220,.95))}
+.chase .cg{animation-name:chaseT}.chase .cc{animation-name:chaseH}
+@keyframes chaseT{from{stroke-dashoffset:0}to{stroke-dashoffset:-840}}
+@keyframes chaseH{from{stroke-dashoffset:-59}to{stroke-dashoffset:-899}}
 .hero.paused .chase path{animation-play-state:paused}
 @media(prefers-reduced-motion:reduce){.chase path{animation:none;stroke-dasharray:none;opacity:.5}}
 </style></head><body>
