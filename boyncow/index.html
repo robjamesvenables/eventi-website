@@ -282,6 +282,14 @@ h2{font-weight:760;letter-spacing:-.03em;line-height:1.02}
 #star{filter:drop-shadow(0 0 4px #fff) drop-shadow(0 0 10px rgba(255,240,210,.9))}
 #spk circle{fill:#fff}
 @media(prefers-reduced-motion:reduce){.chase path{animation:none;stroke-dasharray:none;opacity:.5}}
+/* big screens: use the whole width */
+@media(min-width:1100px){.w{max-width:none;padding:0 56px}.loved{margin:0 -56px;padding:0 56px}.evrow{margin:0 -56px;padding:0 56px 14px!important}
+ .mtiles{grid-template-columns:repeat(3,1fr)}.mtile,.mtile:last-child:nth-child(odd){grid-column:auto;aspect-ratio:16/9}
+ .lv{flex-basis:23%}.ev{flex-basis:30%}.split .ph,.find .ph{min-height:560px}.find .ph{max-height:none}
+ h2{font-size:clamp(56px,5.2vw,96px)}.lead,.sh p.lead,.fo p.lead,.mem p.lead{font-size:clamp(26px,2vw,36px);max-width:900px}
+ .facts{grid-template-columns:repeat(4,1fr)}.mem,.find{grid-template-columns:1.2fr 1fr}}
+@media(min-width:1600px){.w{padding:0 80px}.loved{margin:0 -80px;padding:0 80px}.evrow{margin:0 -80px;padding:0 80px 14px!important}}
+@media(min-width:900px){.ev:only-child{display:grid;grid-template-columns:1.3fr 1fr}.ev:only-child .ph{aspect-ratio:auto;height:440px}.ev:only-child .tx{align-self:center;padding:48px}.ev:only-child h3{font-size:34px}.ev:only-child p{font-size:20px}}
 </style></head><body>
 
 <header id="hd"><div class="w">
