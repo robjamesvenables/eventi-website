@@ -342,6 +342,8 @@ footer{background:#2E2A26}
 .mtile.flow{animation:glowb 3.4s ease-in-out infinite}
 @keyframes breathe{0%,100%{transform:scale(var(--z,1));filter:brightness(.8)}50%{transform:scale(calc(var(--z,1)*1.22));filter:brightness(1.05)}}
 @keyframes glowb{0%,100%{box-shadow:0 10px 26px rgba(0,0,0,.28);border-color:rgba(244,235,223,.55)}50%{box-shadow:0 0 0 2px rgba(242,166,90,.7),0 16px 36px rgba(0,0,0,.4);border-color:rgba(242,166,90,.9)}}
+.fab{width:58px;height:58px;padding:0;justify-content:center;font-size:14px;font-weight:700;letter-spacing:.01em}
+.fab::before{display:none}
 </style></head><body>
 
 <header id="hd"><div class="w">
@@ -447,7 +449,7 @@ footer{background:#2E2A26}
  <small>© 2026 Boy'N'Cow · Website mock-up by Mavis</small>
 </div></footer>
 
-<a class="fab" id="mb" href="https://book.chope.co/booking?rid=boyncow1708bal&source=rest_boyncow.com" target="_blank" rel="noopener" aria-label="Book a table">Book a table</a>
+<a class="fab" id="mb" href="https://book.chope.co/booking?rid=boyncow1708bal&source=rest_boyncow.com" target="_blank" rel="noopener" aria-label="Book a table">Book</a>
 <div class="mdim" id="mdim" onclick="mclose()"></div>
 <div class="msheet" id="msheet"><div class="mbar"><b id="mst"></b><button onclick="mclose()" aria-label="Close">×</button></div><div class="mscroll" id="mbody"></div></div>
 
