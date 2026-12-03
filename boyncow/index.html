@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Boy'N'Cow | Dry-aged steakhouse & cocktail lounge, Seminyak</title>
+<meta name="description" content="Dry-aged and wagyu steaks grilled over charcoal, and a whisky and cocktail lounge upstairs. Jl. Raya Kerobokan 138, Seminyak. Open daily 12pm–11pm.">
+<meta name="theme-color" content="#0B0908">
+<meta property="og:title" content="Boy'N'Cow | Steakhouse & lounge, Seminyak"><meta property="og:image" content="/boyncow/img/p-bnc-4.jpg">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--cu:#D9822B;--cu2:#F2A65A;--bk:#0B0908;--c1:#15100D;--c2:#1E1713;--cr:#EFE6DA;--mu:#A99C8F;--ln:rgba(239,230,218,.12)}
+html{scroll-behavior:smooth}
+body{background:var(--bk);color:var(--cr);font-family:Inter,system-ui,-apple-system,sans-serif;font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.w{max-width:1240px;margin:0 auto;padding:0 22px}
+.kick{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.28em;text-transform:uppercase;color:var(--cu2)}
+h2{font-size:clamp(36px,9.4vw,72px);font-weight:800;line-height:1;letter-spacing:-.035em;margin-top:12px}
+h3{font-size:22px;font-weight:700;letter-spacing:-.01em;line-height:1.2}
+.sec{padding:84px 0 0}
+.sh{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:30px}
+.sh p{color:var(--mu);font-size:18px;margin-top:16px;max-width:620px}
+.sh>a{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--cu2);white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;padding:17px 24px;border-radius:2px}
+.btn.p{background:var(--cu);color:var(--bk)}
+.btn.g{border:1px solid rgba(239,230,218,.4)}
+/* header */
+header{position:fixed;inset:0 0 auto 0;z-index:40;transition:background .3s;opacity:0;animation:fi .8s 2.7s forwards}
+header .w{display:flex;align-items:center;justify-content:space-between;height:68px}
+header.s{background:rgba(11,9,8,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--ln)}
+header .lg{opacity:0;transition:opacity .3s}header.s .lg{opacity:1}
+header .lg img{height:32px}
+@media(max-width:899px){header.s .hr .btn{display:none}}
+.hr{display:flex;gap:14px;align-items:center}
+.hr .btn{padding:11px 16px;font-size:12px}
+.bur{width:44px;height:44px;display:flex;align-items:center;justify-content:center}
+.bur i{width:24px;height:13px;border-top:2px solid var(--cr);border-bottom:2px solid var(--cr)}
+.dn{display:none}
+@media(min-width:900px){.dn{display:flex;gap:28px;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}.dn a:hover{color:var(--cu2)}.bur{display:none}}
+.mnav{position:fixed;inset:0;z-index:60;background:var(--bk);display:flex;flex-direction:column;justify-content:center;padding:0 28px;gap:6px;transform:translateY(-100%);transition:transform .4s cubic-bezier(.6,0,.2,1)}
+.mnav.on{transform:none}
+.mnav a{font-size:42px;font-weight:800;letter-spacing:-.03em;padding:4px 0}
+.mnav .x{position:absolute;top:14px;right:16px;font-size:40px;width:52px;height:52px}
+.mnav .btn{margin-top:28px;font-size:14px;align-self:flex-start}
+/* hero */
+.hero{position:relative;height:100svh;min-height:620px;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 22px}
+.bg{position:absolute;inset:0;opacity:0;animation:fi 1.6s .4s forwards}
+.bg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.62) saturate(1.1)}
+.vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(11,9,8,.05) 0%,rgba(11,9,8,.6) 70%,var(--bk) 100%),linear-gradient(transparent 60%,var(--bk))}
+#em{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero .bg,.hero .vig,#em{z-index:0}.hero>*{position:relative;z-index:2}.hero .bg,.hero .vig,#em{position:absolute}
+.brand{position:relative;width:min(80vw,460px);aspect-ratio:410/175}
+.brand .hot,.brand .cool{position:absolute;inset:0;-webkit-mask:var(--logo) center/contain no-repeat;mask:var(--logo) center/contain no-repeat}
+.brand .hot{background:#fff3c4;opacity:0;animation:brand 3.2s .15s forwards}
+.brand .cool{background:var(--cr);opacity:0;animation:cool 1.6s 2.1s forwards}
+.brand .glow{position:absolute;inset:-30%;background:radial-gradient(ellipse,rgba(255,120,30,.55),rgba(255,80,10,0) 60%);opacity:0;animation:glow 3.4s .15s forwards;filter:blur(10px)}
+@keyframes brand{0%{opacity:0;transform:scale(1.08);background:#fffbe8}8%{opacity:1;transform:scale(1)}30%{background:#ffc34d}55%{background:#ff7a1a}80%{background:#b8320c;opacity:1}100%{background:#5a1a08;opacity:0}}
+@keyframes glow{0%{opacity:0}10%{opacity:1}55%{opacity:.8}100%{opacity:0}}
+@keyframes cool{to{opacity:1}}
+.smoke{position:absolute!important;left:50%;top:50%;width:220px;height:220px;margin:-110px;border-radius:50%;background:radial-gradient(circle,rgba(200,190,180,.28),rgba(200,190,180,0) 65%);filter:blur(18px);opacity:0;animation:smoke 3.5s .35s forwards}
+.smoke.s2{animation-delay:.65s;margin-left:-40px}.smoke.s3{animation-delay:.95s;margin-left:-180px}
+@keyframes smoke{0%{opacity:0;transform:translateY(10px) scale(.6)}25%{opacity:1}100%{opacity:0;transform:translateY(-160px) scale(1.8)}}
+.tag{margin-top:28px;font-size:11.5px;font-weight:600;letter-spacing:.26em;white-space:nowrap;text-transform:uppercase;color:var(--cu2);opacity:0;animation:up .9s 2.5s forwards}
+.hcta{margin-top:30px;display:flex;gap:12px;flex-wrap:wrap;justify-content:center;opacity:0;animation:up .9s 2.8s forwards}
+.scr{position:absolute!important;bottom:26px;left:50%;width:1px;height:46px;background:linear-gradient(var(--cu),transparent);opacity:0;animation:fi 1s 3.6s forwards}
+.hero.paused .bg video{visibility:hidden}
+.hv{position:absolute!important;inset:0;z-index:0;opacity:0;animation:fi .6s 2.3s forwards;mix-blend-mode:lighten}
+.hv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;filter:brightness(.55) saturate(1.1);transform:scale(1.06)}
+.hv img.on{opacity:1;transform:scale(1);transition:transform .7s ease-out}
+@keyframes fi{to{opacity:1}}
+@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+/* meats slider */
+.loved{overflow:hidden;margin:0 -22px;padding:0 22px;pointer-events:none}
+.lvt{display:flex;will-change:transform}
+.lv{flex:0 0 74%;margin-right:14px;position:relative;aspect-ratio:4/5;overflow:hidden;border-radius:4px;background:var(--c1)}
+.lv img{width:100%;height:100%;object-fit:cover}
+.lv div{position:absolute;inset:auto 0 0 0;padding:60px 18px 18px;background:linear-gradient(transparent,rgba(11,9,8,.92))}
+.lv b{display:block;font-size:24px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.lv span{font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--cu2)}
+@media(min-width:700px){.lv{flex-basis:40%}}@media(min-width:1100px){.lv{flex-basis:28%}}
+.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--ln);border:1px solid var(--ln);margin-top:34px}
+.facts div{background:var(--bk);padding:22px 18px}
+.facts b{display:block;font-size:34px;font-weight:800;letter-spacing:-.03em;color:var(--cu2);line-height:1}
+.facts span{display:block;margin-top:8px;font-size:14px;color:var(--mu)}
+@media(min-width:800px){.facts{grid-template-columns:repeat(4,1fr)}}
+/* menu tiles */
+.mtiles{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.mtile{position:relative;aspect-ratio:1/1;border-radius:4px;overflow:hidden;text-align:left;background:var(--c1)}
+.mtile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.62);transition:transform .5s,filter .5s}
+.mtile:hover img{transform:scale(1.05);filter:brightness(.75)}
+.mtile div{position:absolute;inset:auto 0 0 0;padding:16px}
+.mtile b{display:block;font-size:20px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.mtile small{display:block;margin-top:4px;font-size:13px;color:var(--cr);opacity:.75}
+.mtile:last-child:nth-child(odd){grid-column:span 2;aspect-ratio:2/1}
+.mtile.c{background:linear-gradient(145deg,#8A4A1C,#3A1F0E)}
+.mtile .big{position:absolute;top:16px;left:16px;right:16px;font-size:clamp(26px,7.5vw,40px);font-weight:800;letter-spacing:-.04em;line-height:.95;color:var(--cr)}
+@media(min-width:800px){.mtiles{grid-template-columns:repeat(3,1fr)}.mtile:last-child:nth-child(odd){grid-column:auto;aspect-ratio:1/1}}
+@media(max-width:370px){.mtile b{font-size:17px}}
+/* lounge */
+.split{display:grid;gap:0;background:var(--c1);border-radius:4px;overflow:hidden}
+.split .ph{aspect-ratio:4/3;overflow:hidden}.split .ph img{width:100%;height:100%;object-fit:cover}
+.split .tx{padding:30px 22px 34px}
+.split p{color:var(--mu);font-size:18px;margin-top:16px}
+.pill{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.pill span{font-size:13px;font-weight:600;border:1px solid var(--ln);padding:8px 12px;border-radius:40px}
+.split .btn{margin-top:26px}
+@media(min-width:900px){.split{grid-template-columns:1.1fr 1fr}.split .ph{aspect-ratio:auto;min-height:520px}.split .tx{padding:56px;align-self:center}}
+/* week */
+.days{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -22px 20px;padding:0 22px}
+.days::-webkit-scrollbar{display:none}
+.days button{flex:0 0 auto;min-width:64px;padding:10px 12px;border:1px solid var(--ln);border-radius:4px;font-size:13px;font-weight:600;text-align:center;color:var(--mu)}
+.days button span{display:block;font-size:22px;font-weight:800;color:var(--cr)}
+.days button.on{background:var(--cu);border-color:var(--cu);color:var(--bk)}.days button.on span{color:var(--bk)}
+.wi{display:grid;grid-template-columns:86px 1fr;gap:16px;padding:20px 0;border-top:1px solid var(--ln)}
+.wi .t{font-size:20px;font-weight:800;letter-spacing:-.02em}
+.wi .t small{display:block;font-size:13px;font-weight:500;color:var(--mu)}
+.wi b{display:block;font-size:21px;font-weight:700;letter-spacing:-.01em}
+.wi em{font-style:normal;color:var(--mu);font-size:16px}
+/* reviews */
+.rv{display:grid;gap:26px;align-items:center;border-top:1px solid var(--ln);border-bottom:1px solid var(--ln);padding:40px 0}
+.rv .sc{display:flex;align-items:center;gap:18px}
+.rv .sc b{font-size:clamp(72px,22vw,120px);font-weight:800;letter-spacing:-.05em;line-height:.9}
+.rv .st{color:var(--cu2);font-size:22px;letter-spacing:2px}
+.rv .st+span{display:block;color:var(--mu);font-size:15px;margin-top:4px}
+.press{display:flex;flex-wrap:wrap;gap:10px 22px;font-size:15px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--cr);opacity:.8}
+.press small{flex-basis:100%;font-size:12px;letter-spacing:.24em;color:var(--mu);font-weight:600}
+@media(min-width:800px){.rv{grid-template-columns:auto 1fr;gap:60px}}
+/* events */
+.evwrap{position:relative}
+.evrow{display:flex;gap:12px;overflow-x:auto;overflow-y:hidden!important;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -22px;padding:0 22px 14px!important;touch-action:pan-x pan-y}
+.evrow::-webkit-scrollbar{display:none}
+.ev{flex:0 0 80%;scroll-snap-align:start;background:var(--c1);border-radius:4px;overflow:hidden}
+.ev .ph{position:relative;aspect-ratio:16/11;overflow:hidden}.ev .ph img{width:100%;height:100%;object-fit:cover}
+.dt{position:absolute;top:12px;left:12px;background:var(--bk);padding:6px 10px;text-align:center;font-size:11px;font-weight:700;letter-spacing:.14em;color:var(--cu2);border-radius:2px}
+.dt b{display:block;font-size:24px;color:var(--cr);letter-spacing:-.02em;line-height:1}
+.ev .tx{padding:20px}
+.ev p{color:var(--mu);margin-top:6px;font-size:16px}
+.ev .go{display:inline-block;margin-top:14px;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--cu2)}
+.eva{position:absolute;z-index:3;width:48px;height:48px;border-radius:50%;background:rgba(11,9,8,.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(239,230,218,.25);font-size:28px;line-height:1;display:none;align-items:center;justify-content:center}
+.eva.l{left:6px}.eva.r{right:6px}
+.evwrap.can-l .eva.l,.evwrap.can-r .eva.r{display:flex}
+@media(min-width:700px){.ev{flex-basis:44%}}@media(min-width:1100px){.ev{flex-basis:32%}}
+/* members */
+.mem{display:grid;gap:34px;background:linear-gradient(135deg,#2A1A10,#120D0A);border:1px solid rgba(217,130,43,.3);border-radius:4px;padding:38px 22px}
+.mem p{color:var(--mu);font-size:18px;margin-top:16px}
+.mem ul{list-style:none;margin-top:22px;display:grid;gap:12px}
+.mem li{display:flex;gap:12px;font-size:17px;font-weight:500}
+.mem li i{font-style:normal;color:var(--cu2);font-weight:800}
+.card{aspect-ratio:1.586;max-width:400px;width:100%;border-radius:14px;padding:22px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(140deg,#3a2515,#0f0b09 60%,#2a1a10);border:1px solid rgba(242,166,90,.35);box-shadow:0 30px 60px rgba(0,0,0,.5)}
+.card img{height:34px;width:auto;align-self:flex-start}
+.card h4{font-size:30px;font-weight:800;letter-spacing:-.02em;color:var(--cu2)}
+.card div{display:flex;justify-content:space-between;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--mu)}
+@media(min-width:900px){.mem{grid-template-columns:1.2fr 1fr;padding:60px;align-items:center}}
+/* faq */
+.faq{display:grid;gap:0;border-top:1px solid var(--ln)}
+.faq div{padding:22px 0;border-bottom:1px solid var(--ln)}
+.faq b{display:block;font-size:20px;font-weight:700;letter-spacing:-.01em}
+.faq span{display:block;color:var(--mu);margin-top:6px}
+@media(min-width:900px){.faq{grid-template-columns:1fr 1fr;column-gap:50px}}
+/* find */
+.find{display:grid;background:var(--c1);border-radius:4px;overflow:hidden}
+.find .ph{aspect-ratio:4/5;max-height:560px;overflow:hidden}.find .ph img{width:100%;height:100%;object-fit:cover}
+.find .tx{padding:30px 22px 34px;display:grid;gap:22px}
+.find dt{font-size:12px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--cu2)}
+.find dd{font-size:19px;font-weight:600;margin-top:4px}
+.find dd small{display:block;font-size:15px;font-weight:400;color:var(--mu)}
+.find .cta{display:flex;gap:10px;flex-wrap:wrap}
+@media(min-width:900px){.find{grid-template-columns:1fr 1fr}.find .tx{padding:56px;align-self:center}}
+/* reels gallery */
+.reels{height:440px;overflow:hidden;border-radius:4px;-webkit-mask:linear-gradient(transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(transparent,#000 12%,#000 88%,transparent)}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;height:100%}
+.col{overflow:hidden}
+.strip2{display:flex;flex-direction:column;gap:8px;animation:rl 40s linear infinite}
+.strip2.dn2{animation-direction:reverse}
+.strip2 img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:3px}
+@keyframes rl{to{transform:translateY(-50%)}}
+.reels.paused .strip2{animation-play-state:paused}
+@media(min-width:900px){.reels{height:640px}}
+/* family */
+.fam{display:grid;gap:12px}
+.fv{position:relative;aspect-ratio:16/10;border-radius:4px;overflow:hidden;display:block}
+.fv img.b{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.5);transition:transform .5s}
+.fv:hover img.b{transform:scale(1.04)}
+.fv div{position:absolute;inset:auto 0 0 0;padding:20px}
+.fv img.l{height:40px;width:auto;margin-bottom:10px}
+.fv span{font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--cr);opacity:.85}
+@media(min-width:800px){.fam{grid-template-columns:1fr 1fr}}
+/* footer */
+footer{margin-top:84px;padding:56px 0 110px;border-top:1px solid var(--ln);background:#080706}
+.ftg{display:grid;gap:30px;margin-bottom:36px}
+footer b{display:block;font-size:12px;font-weight:700;letter-spacing:.24em;color:var(--cu2);margin-bottom:10px}
+footer p,footer a{display:block;color:var(--mu);font-size:15px;line-height:1.8}
+footer a:hover{color:var(--cr)}
+footer small{color:var(--mu);opacity:.6;font-size:13px}
+@media(min-width:800px){.ftg{grid-template-columns:1.4fr 1fr 1fr 1fr}footer{padding-bottom:56px}}
+/* bottom bar */
+.mb{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:1fr 64px;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(11,9,8,.95) 30%);transform:translateY(110%);transition:transform .35s}
+.mb.on{transform:none}
+.mb .btn{padding:16px}
+.mb .wa{display:flex;align-items:center;justify-content:center;background:#25D366;border-radius:2px}
+@media(min-width:900px){.mb{display:none}}
+/* menu sheet */
+.mdim{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:opacity .3s}
+.mdim.on{opacity:1;pointer-events:auto}
+.msheet{position:fixed;left:0;right:0;bottom:0;z-index:80;height:92svh;background:var(--c1);border-radius:16px 16px 0 0;transform:translateY(102%);transition:transform .4s cubic-bezier(.3,.8,.3,1);display:flex;flex-direction:column}
+.msheet.on{transform:none}
+@media(min-width:900px){.msheet{left:50%;width:680px;margin-left:-340px}}
+.mbar{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:1px solid var(--ln)}
+.mbar b{font-size:13px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--cu2)}
+.mbar button{font-size:34px;width:44px;height:44px;line-height:1}
+.mscroll{overflow-y:auto;padding:24px 22px 60px;overscroll-behavior:contain}
+.mt{font-size:38px;font-weight:800;letter-spacing:-.035em;line-height:1}
+.ms{color:var(--mu);margin-top:8px;font-size:15px}
+.mg h4{font-size:12px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--cu2);margin:30px 0 4px}
+.mi{display:grid;grid-template-columns:1fr auto;gap:2px 14px;padding:14px 0;border-bottom:1px solid var(--ln)}
+.mi b{font-size:17px;font-weight:700}
+.mi .p{font-weight:700;color:var(--cu2);font-size:16px;white-space:nowrap}
+.mi span{grid-column:1/-1;color:var(--mu);font-size:15px}
+.mnote{margin-top:26px;color:var(--mu);font-size:13px}
+.mlink{display:inline-block;margin-top:18px;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--cu2)}
+/* reveal */
+.rise{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1)}
+.rise.in{opacity:1;transform:none}
+</style></head><body>
+
+<header id="hd"><div class="w">
+ <a class="lg" href="#top"><img src="/boyncow/img/p-bnc-logo-w.png" alt="Boy'N'Cow"></a>
+ <nav class="dn"><a href="#meats">Steaks</a><a href="#menu">Menus</a><a href="#lounge">Lounge</a><a href="#week">This week</a><a href="#members">Members</a><a href="#find">Find us</a></nav>
+ <div class="hr"><a class="btn p" href="https://book.chope.co/booking?rid=boyncow1708bal&source=rest_boyncow.com" target="_blank" rel="noopener">Book a table</a><button class="bur" aria-label="Menu" onclick="document.getElementById('mnav').classList.add('on')"><i></i></button></div>
+</div></header>
+<nav class="mnav" id="mnav" onclick="var a=event.target.closest('a[href^=\'#\']');if(a){event.preventDefault();this.classList.remove('on');window.__go=document.querySelector(a.getAttribute('href'));setTimeout(function(){if(window.__go){window.__go.scrollIntoView();window.__go=null}},400)}"><button class="x" aria-label="Close" onclick="this.parentNode.classList.remove('on')">×</button>
+ <a href="#meats">Steaks</a><a href="#menu">Menus</a><a href="#lounge">The lounge</a><a href="#week">This week</a><a href="#members">Members</a><a href="#find">Find us</a>
+ <a class="btn p" href="https://book.chope.co/booking?rid=boyncow1708bal&source=rest_boyncow.com" target="_blank" rel="noopener">Book a table</a></nav>
+
+<section class="hero" id="top">
+ <div class="bg"><video autoplay muted loop playsinline preload="auto"><source src="/boyncow/fire.webm" type="video/webm"><source src="/boyncow/fire.mp4" type="video/mp4"></video></div>
+ <div class="hv" id="hv"></div>
+ <div class="vig"></div>
+ <canvas id="em"></canvas>
+ <div class="smoke"></div><div class="smoke s2"></div><div class="smoke s3"></div>
+ <h1 class="brand" aria-label="Boy'N'Cow Meat Boutique"><div class="glow"></div><div class="hot"></div><div class="cool"></div></h1>
+ <p class="tag">Steakhouse &amp; lounge · Seminyak</p>
+ <div class="hcta"><a class="btn p" href="https://book.chope.co/booking?rid=boyncow1708bal&source=rest_boyncow.com" target="_blank" rel="noopener">Book a table</a><a class="btn g" href="#menu">Menus</a></div>
+ <div class="scr"></div>
+</section>
+
+<section class="sec" id="meats"><div class="w">
+ <div class="sh"><div><span class="kick">The meat boutique</span><h2>Dry-aged on site.<br>Grilled over charcoal.</h2><p>Grain and grass fed beef from sustainable farms in Australia, the US and Japan. Aged in-house for at least 30 days, then cooked on our gaucho-style charcoal grill.</p></div></div>
+ <div class="loved" id="loved"></div>
+ <div class="facts">
+  <div><b>30+</b><span>Days dry-aged, on site</span></div>
+  <div><b>A5</b><span>Japanese wagyu on the menu</span></div>
+  <div><b>Halal</b><span>Certified kitchen</span></div>
+  <div><b>12–11</b><span>Open every day</span></div>
+ </div>
+</div></section>
+
+<section class="sec" id="menu"><div class="w">
+ <div class="sh"><div><span class="kick">Tap to open</span><h2>The menus</h2></div></div>
+ <div class="mtiles" id="mtiles"></div>
+</div></section>
+
+<section class="sec" id="lounge"><div class="w"><div class="split">
+ <div class="ph"><img src="/boyncow/img/p-bnc-lounge.jpg" alt="The bar at Boy'N'Cow" loading="lazy"></div>
+ <div class="tx"><span class="kick">Upstairs</span><h2>The lounge.</h2><p>Our mezzanine cocktail lounge. Single malts, signature cocktails and premium cigars, open from noon until late. Come for a drink before dinner, or stay for one after.</p>
+  <div class="pill"><span>Whisky flights from 350</span><span>Barrel-aged Negronis</span><span>Cigars</span><span>Smoking upstairs</span></div>
+  <a class="btn p" href="https://book.chope.co/booking?rid=boyncow1708bal&source=rest_boyncow.com" target="_blank" rel="noopener">Book the lounge</a></div>
+</div></div></section>
+
+<section class="sec" id="week"><div class="w">
+ <div class="sh"><div><span class="kick">What's on</span><h2>This week</h2></div></div>
+ <div class="days" id="days"></div>
+ <div id="wk"></div>
+</div></section>
+
+<section class="sec"><div class="w"><div class="rv">
+ <div class="sc"><b>4.8</b><div><div class="st">★★★★★</div><span>on Google reviews</span></div></div>
+ <div class="press"><small>As featured in</small><span>Honeycombers</span><span>The Bali Bible</span><span>Tatler Asia</span><span>Little Steps</span><span>Now! Bali</span></div>
+</div></div></section>
+
+<section class="sec"><div class="w">
+ <div class="sh"><div><span class="kick">Coming up</span><h2>Special nights</h2></div></div>
+ <div class="evwrap"><button class="eva l" aria-label="Previous" onclick="evgo(-1)">‹</button><div class="evrow" id="evs"></div><button class="eva r" aria-label="Next" onclick="evgo(1)">›</button></div>
+</div></section>
+
+<section class="sec" id="members"><div class="w"><div class="mem">
+ <div><span class="kick">The Boys Club</span><h2>Become a regular.</h2><p>Ask for your Boy'N'Cow keyring at the bar. Scan it and your membership opens on your phone, with your perks, your visits and everything on this week.</p>
+  <ul><li><i>✓</i>15% off food and drinks</li><li><i>✓</i>Members' happy hour in the lounge, 5–7pm</li><li><i>✓</i>Priority booking and the best tables</li><li><i>✓</i>A 1kg USDA tomahawk for the table every 10 visits</li></ul></div>
+ <div class="card"><img src="/boyncow/img/p-bnc-logo-w.png" alt=""><h4>Member</h4><div><span>Visits 7</span><span>Since 2024</span></div></div>
+</div></div></section>
+
+<section class="sec"><div class="w">
+ <div class="sh"><div><h2>Good to know</h2></div></div>
+ <div class="faq">
+  <div><b>Is there a dress code?</b><span>Smart casual. No singlets, sleeveless shirts or wet board shorts, and please wear proper footwear.</span></div>
+  <div><b>Is it halal?</b><span>Yes, Boy'N'Cow is halal certified.</span></div>
+  <div><b>Can I bring a big group?</b><span>Yes. We seat 100, and large parties can be looked after with a reservation.</span></div>
+  <div><b>Can I smoke?</b><span>Smoking is allowed in the cocktail lounge upstairs, and we have cigars too.</span></div>
+  <div><b>Is there parking?</b><span>Limited parking on site, with valet service available.</span></div>
+  <div><b>Do you take cards?</b><span>All major credit cards are accepted.</span></div>
+ </div>
+</div></section>
+
+<section class="sec" id="find"><div class="w"><div class="find">
+ <div class="ph"><img src="/boyncow/img/p-bnc-front.jpg" alt="Boy'N'Cow from the street" loading="lazy"></div>
+ <div class="tx"><div><span class="kick">Find us</span><h2>Seminyak.</h2></div>
+  <dl style="display:grid;gap:18px"><div><dt>Address</dt><dd>Jl. Raya Kerobokan 138, Seminyak</dd></div>
+  <div><dt>Open</dt><dd>Every day · 12pm – 11pm<small>Dining room and lounge</small></dd></div>
+  <div><dt>Call</dt><dd><a href="tel:+623619348468">+62 361 934 8468</a></dd></div></dl>
+  <div class="cta"><a class="btn p" href="https://book.chope.co/booking?rid=boyncow1708bal&source=rest_boyncow.com" target="_blank" rel="noopener">Book a table</a><a class="btn g" href="https://wa.me/6282144716526" target="_blank" rel="noopener">WhatsApp</a><a class="btn g" href="https://www.google.com/maps/search/?api=1&query=Boy%27N%27Cow+Seminyak" target="_blank" rel="noopener">Map</a></div></div>
+</div></div></section>
+
+<section class="sec"><div class="w">
+ <div class="sh"><div><h2>Gallery</h2></div><a href="https://instagram.com/boyncow" target="_blank" rel="noopener">@boyncow</a></div>
+ <div class="reels" id="reels"><div class="cols" id="cols"></div></div>
+</div></section>
+
+<section class="sec"><div class="w">
+ <div class="sh"><div><span class="kick">The family</span><h2>Our other places</h2></div></div>
+ <div class="fam">
+  <a class="fv" href="https://lucabali.com" target="_blank" rel="noopener"><img class="b" src="/boyncow/img/p-luca-front.jpg" alt="" loading="lazy"><div><img class="l" src="/boyncow/img/p-luca-logo-w-sq.png" alt="LUCA"><span>Tuscan steakhouse · Sanur</span></div></a>
+  <a class="fv" href="https://thegrumpybutcher.com" target="_blank" rel="noopener"><img class="b" src="/boyncow/img/p-gb-garden.jpg" alt="" loading="lazy"><div><img class="l" src="/boyncow/img/p-gb-logo-w.png" alt="The Grumpy Butcher"><span>Smokehouse BBQ · Petitenget</span></div></a>
+ </div>
+</div></section>
+
+<footer><div class="w">
+ <div class="ftg">
+  <div><b>BOY'N'COW</b><p>Bali's meat boutique. Dry-aged steaks, charcoal grill and a cocktail lounge upstairs.</p></div>
+  <div><b>VISIT</b><p>Jl. Raya Kerobokan 138<br>Seminyak, Bali 80361</p><p>Daily 12pm – 11pm</p></div>
+  <div><b>CONTACT</b><a href="tel:+623619348468">+62 361 934 8468</a><a href="https://wa.me/6282144716526">WhatsApp +62 821 4471 6526</a><a href="mailto:info@boyncow.com">info@boyncow.com</a></div>
+  <div><b>FOLLOW</b><a href="https://instagram.com/boyncow" target="_blank" rel="noopener">Instagram</a><a href="https://facebook.com/boyncow" target="_blank" rel="noopener">Facebook</a><a href="#menu">Menus</a></div>
+ </div>
+ <small>© 2026 Boy'N'Cow · Website mock-up by Mavis</small>
+</div></footer>
+
+<div class="mb" id="mb"><a class="btn p" href="https://book.chope.co/booking?rid=boyncow1708bal&source=rest_boyncow.com" target="_blank" rel="noopener">Book a table</a><a class="wa" href="https://wa.me/6282144716526" aria-label="WhatsApp"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a8 8 0 0 1-11.7 7.1L4 20l1.4-4.1A8 8 0 1 1 20 11.5z"/></svg></a></div>
+<div class="mdim" id="mdim" onclick="mclose()"></div>
+<div class="msheet" id="msheet"><div class="mbar"><b id="mst"></b><button onclick="mclose()" aria-label="Close">×</button></div><div class="mscroll" id="mbody"></div></div>
+
+<script>
+var I='/boyncow/img/',BOOK='https://book.chope.co/booking?rid=boyncow1708bal&source=rest_boyncow.com';
+/* logo mask (loaded as an image so the branding-iron effect works everywhere) */
+(function(){var im=new Image();im.onload=function(){try{var c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;c.getContext('2d').drawImage(im,0,0);document.documentElement.style.setProperty('--logo','url('+c.toDataURL()+')')}catch(e){document.documentElement.style.setProperty('--logo','url('+I+'p-bnc-logo-w.png)')}};im.src=I+'p-bnc-logo-w.png';})();
+
+/* steaks slider */
+var CUTS=[['p-bnc-4','Dry-aged porterhouse','900g · for two'],['p-bnc-17','Wagyu ribeye','Marble score 9'],['p-bnc-8','Dry-aged ribeye','250g · 30+ days'],['p-bnc-14','USDA Prime tomahawk','1kg · dry-aged'],['p-bnc-11','Wagyu tenderloin','Japanese A5']];
+document.getElementById('loved').innerHTML=CUTS.map(function(c){return '<div class="lv"><img src="'+I+c[0]+'.jpg" alt="'+c[1]+'"><div><span>'+c[2]+'</span><b>'+c[1]+'</b></div></div>'}).join('');
+
+/* menus (from boyncow.com, prices in thousands IDR) */
+var MENU=[
+{k:'Steaks',img:'p-bnc-7',s:'Dry-aged & wagyu',t:'Steaks',sub:'Charcoal grilled. Choose a sauce: béarnaise, black pepper jus, chimichurri or port mushroom jus.',g:[
+ {h:'Dry-aged beef',i:[['USDA Prime Tomahawk','1,000g','3,000'],['AUS Porterhouse','900g','2,600'],['AUS Striploin','250g','850'],['AUS Ribeye','250g','950'],['AUS Bone-in Ribeye','900g','2,900'],['AUS Wagyu Ribeye','250g · MB 5','1,200'],['AUS Wagyu Ribeye','400g · MB 9','2,700'],['AUS Wagyu Tomahawk','1,000g · MB 7 · serves 2–3','4,300']]},
+ {h:'Non-aged beef',i:[['AUS Grass-fed Tenderloin','200g','710'],['AUS Tenderloin','200g','890'],['AUS Wagyu Tenderloin','200g · MB 9','1,400'],['AUS Wagyu Ribeye','400g · MB 9','2,500'],['AUS Wagyu Porterhouse','900g · MB 5 · serves 2–3','2,900'],['AUS Wagyu Tomahawk','1,000g · MB 5 · serves 2–3','3,300'],['AUS Wagyu Bone-in Ribeye','900g · MB 9 · serves 2–3','3,600'],['JPN Wagyu Tenderloin','300g · Miyazaki A5','3,200'],['JPN Wagyu Ribeye','400g · Miyazaki A5','3,800'],['JPN Wagyu Ribeye','400g · Hida A5','5,000']]},
+ {h:'Add to your steak',i:[['Bone marrow','','105'],['Surf & turf','Garlic butter or café de Paris','180'],['Foie gras','Mustard caviar, truffle oil','230']]}]},
+{k:'Starters',img:'p-bnc-9',s:'Oysters, tartare, burrata',t:'Starters & sharing',sub:'',g:[
+ {h:'Starters',i:[['Sakoshi oyster','Per piece, with lemon','110'],['Salt-baked beets','Feta, nuts, cucumber','120'],['Beef carpaccio','Parmesan, pickled onion, mustard aioli','130'],['Red snapper crudo','Citrus, radish, mustard caviar','150'],['Crab cake','Corn foam, charred corn salsa','170'],['Scallop','Cauliflower two ways, caper-raisin emulsion','240'],['Foie gras','Grape jam, toasted brioche','250']]},
+ {h:'Sharing',i:[['Tuna tostada','Avocado, cucumber, salmon roe','150'],['Burrata','Tomatoes, pine nuts, basil oil','180'],['Dry-aged beef sliders','Cheddar, beef bacon, pickles','230'],['Bone marrow','Chimichurri and toast','230'],['Steak tartare','Shallot, mustard, truffle oil, toast',''],['AUS tenderloin skewers','','220'],['JPN wagyu A5 tenderloin skewers','','310']]}]},
+{k:'Beefless',img:'p-bnc-6',s:'Chicken, fish, prawns',t:'Beefless',sub:'More than just beef.',g:[{i:[['Grilled spring chicken','Smoked potato purée, chicken jus','230'],['Mushroom risotto','Three mushrooms, parmesan tuile','280'],['Crispy skin salmon','Pea and potato purée, beurre blanc','370'],['Tiger king prawn','Garlic butter, smoked potato, corn salsa','380']]}]},
+{k:'Sides & desserts',img:'p-bnc-10',s:'For the table',t:'Sides & desserts',sub:'',g:[
+ {h:'For the table',i:[['Garden salad','','75'],['Baby carrots','','75'],['Mashed potatoes','','80'],['Steak chips','','80'],['Truffle & parmesan chips','','95'],['Broccoli','','100'],['Creamed spinach','','110'],['Sautéed mushrooms','','110'],['Mac & cheese','','120'],['Asparagus','','120']]},
+ {h:'Dessert',i:[['Mango sorbet','','85'],['Orange crème brûlée','','120'],['Tiramisu','','120'],['Apple cobbler','','120'],['Cheesecake','','125'],['Chocolate lava cake','','125']]}]},
+{k:'Cocktails',img:'p-bnc-ck1',s:'Signatures from 170',t:'Cocktails',sub:'',g:[
+ {h:'Signatures',i:[['Coffee Cow','Scotch, espresso, cookies','170'],['Midnight Sangria','Bourbon, red wine','170'],['Strawberry Club','Gin, strawberry, lemon','175'],['Watermelon Mojito','Rum, watermelon, basil','175'],['Summer Love','Vodka, elderflower, cucumber','180'],['The Smoky Apple','Scotch, yuzu, apple','180'],['Rosella Margarita','Hibiscus tequila, lime','180'],['Vanilla Passion Martini','Vodka, passion fruit','195']]},
+ {h:'Classics',i:[['Dirty Martini','Gin or vodka','260'],['Spritz by MOM','Gin, Aperol, prosecco','275'],['30 Days Coconut Boulevardier','Coconut-washed bourbon','290'],['The Buffalo Old Fashioned','Bourbon, palm spice','290'],['Don Blanco Margarita','Blanco tequila','320'],['Old Fashioned No. 51','Nikka From The Barrel','400']]}]},
+{k:'Negronis',img:'p-bnc-ck3',s:'Barrel-aged',t:'Barrel-aged Negronis',sub:'Aged in the barrel, poured upstairs.',g:[{i:[['Rossita','Reposado tequila, Aperol','185'],['Negroni','Gin, Campari, vermouth','190'],['Boulevardier','Bourbon, Campari, vermouth','195'],['Oaxacan Negroni','Mezcal, Campari, vermouth','240'],['Decanter for four','Negroni · Boulevardier · Oaxacan','690 · 700 · 780']]}]},
+{k:'Whisky',img:null,big:'Single malts',s:'Flights from 350',t:'Whisky',sub:'30ml · 50ml',g:[
+ {h:'Flights',i:[['Triple Twelve','Three 12-year Scotch malts','350'],["Charlie's Angels",'Kavalan, Macallan, Dalwhinnie','400'],['Taste of Islay','Lagavulin, Talisker, Laphroaig','450'],['Flight to Japan','Hakushu, Chita, Iwai','450']]},
+ {h:'Single malts',i:[['Talisker 10','Island','190 · 280'],['Laphroaig 10','Islay','290 · 440'],['Lagavulin 16','Islay','350 · 520'],['Glenfiddich 12','Speyside','170 · 250'],['Macallan Sherry Oak 12','Speyside','380 · 570'],['Oban 14','Highland','230 · 340'],["The Hakushu Distiller's Reserve",'Japan','390 · 585']]},
+ {h:'Bourbon & blends',i:[["Maker's Mark",'','160 · 240'],['Buffalo Trace','','170 · 255'],['Knob Creek','','180 · 270'],['Chivas Regal 18','','250 · 370'],['Johnnie Walker Gold Label','','190 · 285'],['Hibiki Harmony','Japan','400 · 600']]}]},
+{k:'Wine',img:'p-bnc-3',s:'Cellar of the month',t:'Wine',sub:'A selection from our list.',g:[
+ {h:'Steak & cellar of the month',i:[['2019 Clos des Menuts','Saint-Émilion Grand Cru, with a free steak tartare','2,250'],['1kg Tomahawk + Mollydooker The Boxer 2022','','4,750']]},
+ {h:'By the glass · 150ml',i:[['2024 Crios Malbec','Argentina','220'],['2022 Peter Lehmann The Barossan Shiraz','Australia','265'],['2024 Babich Pinot Noir','New Zealand','285'],['2023 DAOU Cabernet Sauvignon','USA','340'],['N.V 7 Cascine Prosecco','Italy','195'],['2023 Kim Crawford Sauvignon Blanc','New Zealand','255']]},
+ {h:'By the bottle',i:[['2023 Cloudy Bay Pinot Noir','New Zealand','2,400'],['2018 Torbreck The Steading GSM','Barossa','2,300'],['2023 Penfolds Bin 389','South Australia','3,300'],['2024 Whispering Angel','Provence','1,850'],['Veuve Clicquot Yellow Label','Champagne','4,500']]}],link:'https://boyncow.com/wines/'},
+{k:'Beer & more',img:'p-bnc-ck2',s:'Beer, mocktails, spirits',t:'Beer, mocktails & more',sub:'',g:[
+ {h:'Beer & cider',i:[['Guinness','','75'],['Heineken','','85'],['Kura Kura Lager','','90'],['Sapporo','','105'],['Asahi Super Dry','','130'],['Corona','','135'],['Duvel','','225'],['Alben Cider','','95']]},
+ {h:'Mocktails',i:[['Agave Berry Iced Tea','','85'],["Mom's Pudding",'','85'],['Rose & Ginger Soda','','85'],['Lengkeng Lemonade','','85'],['The Refreshment','','85']]},
+ {h:'Tequila & more',i:[['Don Julio 1942','30ml · 50ml','490 · 735'],['Clase Azul Reposado','30ml · 50ml','580 · 870'],['Monkey 47','30ml · 50ml','240 · 360'],['Martell Cordon Bleu','30ml · 50ml','480 · 720']]}],link:'https://boyncow.com/drinks/'}
+];
+document.getElementById('mtiles').innerHTML=MENU.map(function(c,i){return '<button class="mtile'+(c.img?'':' c')+'" onclick="mopen('+i+')">'+(c.img?'<img src="'+I+c.img+'-s.jpg" alt="" loading="lazy">':'<span class="big">'+c.big+'</span>')+'<div><b>'+c.k+'</b><small>'+c.s+'</small></div></button>'}).join('');
+function mopen(i){var c=MENU[i];document.getElementById('mst').textContent=c.k;
+ document.getElementById('mbody').innerHTML='<div class="mt">'+c.t+'</div>'+(c.sub?'<div class="ms">'+c.sub+'</div>':'')+c.g.map(function(g){return '<div class="mg">'+(g.h?'<h4>'+g.h+'</h4>':'')+g.i.map(function(x){return '<div class="mi"><b>'+x[0]+'</b><div class="p">'+x[2]+'</div>'+(x[1]?'<span>'+x[1]+'</span>':'')+'</div>'}).join('')+'</div>'}).join('')+(c.link?'<a class="mlink" href="'+c.link+'" target="_blank" rel="noopener">See the full list →</a>':'')+'<p class="mnote">Prices in thousands (IDR), plus 8% service and 10% tax.</p>';
+ document.getElementById('mbody').scrollTop=0;document.getElementById('msheet').classList.add('on');document.getElementById('mdim').classList.add('on');document.body.style.overflow='hidden';}
+function mclose(){document.getElementById('msheet').classList.remove('on');document.getElementById('mdim').classList.remove('on');document.body.style.overflow='';}
+addEventListener('keydown',function(e){if(e.key==='Escape'){mclose();document.getElementById('mnav').classList.remove('on')}});
+
+/* this week (demo nights) */
+var ACTS=[['Negroni night','Barrel-aged Negronis, upstairs',[1],'17:00','23:00'],['Wine 2-for-1','Two bottles from the cellar list for the price of one',[2],'17:00','23:00'],['Dry-aged tasting','Three cuts side by side, with a glass of red',[3],'18:00','22:00'],['Cigars and single malts','Upstairs in the mezzanine lounge',[4],'20:00','23:00']];
+var WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],MO=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],now=new Date(),sel=0;
+function fmt(t){var h=+t.slice(0,2),m=t.slice(3);return (h%12||12)+(m!=='00'?':'+m:'')+(h<12?'am':'pm');}
+function week(){var h='';for(var i=0;i<7;i++){var x=new Date(now);x.setDate(now.getDate()+i);h+='<button class="'+(i===sel?'on':'')+'" onclick="sel='+i+';week()">'+(i===0?'Today':WD[x.getDay()])+'<span>'+x.getDate()+'</span></button>';}document.getElementById('days').innerHTML=h;
+ var x=new Date(now);x.setDate(now.getDate()+sel);var dw=x.getDay();var L=ACTS.filter(function(a){return a[2].indexOf(dw)>-1});
+ L.push(['Dinner and the lounge','Steaks downstairs, cocktails and cigars upstairs',[],'12:00','23:00']);
+ document.getElementById('wk').innerHTML=L.map(function(a){return '<div class="wi"><div class="t">'+fmt(a[3])+'<small>to '+fmt(a[4])+'</small></div><div><b>'+a[0]+'</b><em>'+a[1]+'</em></div></div>'}).join('');}
+week();
+
+/* coming up */
+var EV=[['p-bnc-2','Steak & cellar of the month','2019 Clos des Menuts Saint-Émilion, with a steak tartare on us',null,'All month'],['p-bnc-xmas','Christmas Eve dinner','Dry-aged cuts and all the trimmings','12-24'],['p-bnc-nye',"New Year's Eve",'Dinner downstairs, the party upstairs','12-31']];
+document.getElementById('evs').innerHTML=EV.map(function(e){var d=e[4]?'<div class="dt">'+MO[now.getMonth()].toUpperCase()+'<b style="font-size:15px;padding-top:4px">ALL MONTH</b></div>':'';if(e[3]){var p=e[3].split('-');d='<div class="dt">'+MO[+p[0]-1].toUpperCase()+'<b>'+(+p[1])+'</b></div>'}
+ return '<div class="ev"><div class="ph"><img src="'+I+e[0]+'.jpg" alt="" loading="lazy">'+d+'</div><div class="tx"><h3>'+e[1]+'</h3><p>'+e[2]+'</p><a class="go" href="'+BOOK+'" target="_blank" rel="noopener">Book on Chope →</a></div></div>'}).join('');
+function evgo(d){var r=document.getElementById('evs'),c=r.querySelector('.ev');if(!c)return;r.scrollBy({left:d*(c.getBoundingClientRect().width+12),behavior:'smooth'})}
+(function(){var r=document.getElementById('evs'),w=r.parentElement;
+function upd(){var max=r.scrollWidth-r.clientWidth;w.classList.toggle('can-l',r.scrollLeft>40);w.classList.toggle('can-r',max>8&&r.scrollLeft<max-8);
+ var ph=r.querySelector('.ev .ph');if(ph){var t=ph.offsetTop+ph.offsetHeight/2-24;w.querySelectorAll('.eva').forEach(function(b){b.style.top=t+'px'})}}
+r.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);addEventListener('load',upd);setTimeout(upd,300);})();
+
+/* gallery reels (no photo repeats from the sections above) */
+var G=[['p-bnc-1','film-13_5','p-bnc-12','film-0_8'],['film-20_5','p-bnc-13','film-4_8'],['p-bnc-15','film-15_5','film-22_5']];
+document.getElementById('cols').innerHTML=G.map(function(c,k){var im=c.concat(c).map(function(n){return '<img src="'+I+n+'-s.jpg" alt="" loading="lazy">'}).join('');return '<div class="col"><div class="strip2'+(k%2?' dn2':'')+'">'+im+'</div></div>'}).join('');
+(function(){function set(){document.querySelectorAll('.reels .strip2').forEach(function(s){var h=s.scrollHeight/2;if(h>0)s.style.animationDuration=(h/24).toFixed(1)+'s'})}addEventListener('load',set);addEventListener('resize',set);set();})();
+
+/* header + bottom bar */
+var hd=document.getElementById('hd'),mb=document.getElementById('mb');
+function sc(){var y=scrollY,h=innerHeight;hd.classList.toggle('s',y>h*.7);mb.classList.toggle('on',y>h*.9)}addEventListener('scroll',sc,{passive:true});sc();
+
+/* reveal on scroll */
+(function(){var R=[].slice.call(document.querySelectorAll('.sh,.facts,.mtile,.split,.wi,.rv,.ev,.mem,.faq div,.find,.fv'));R.forEach(function(e){e.classList.add('rise')});
+if(!('IntersectionObserver' in window)){R.forEach(function(e){e.classList.add('in')});return;}
+var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.12,rootMargin:'0px 0px -6% 0px'});R.forEach(function(e){io.observe(e)});})();
+</script>
+<script>/* steaks: slide one card left every 1.6s, then move it to the end */
+(function(){var r=document.getElementById('loved');if(!r)return;var t=document.createElement('div');t.className='lvt';
+[].slice.call(r.children).forEach(function(c){t.appendChild(c)});r.appendChild(t);
+function step(){var c=t.firstElementChild;if(!c)return;var w=c.getBoundingClientRect().width+parseFloat(getComputedStyle(c).marginRight||0);
+ t.style.transition='transform .6s cubic-bezier(.45,0,.25,1)';t.style.transform='translate3d('+(-w)+'px,0,0)';
+ setTimeout(function(){t.style.transition='none';t.appendChild(t.firstElementChild);t.style.transform='translate3d(0,0,0)';},620);}
+setInterval(function(){if(document.hidden||r.classList.contains('paused'))return;step()},1600);})();
+</script>
+<script>/* hero: quick random photo flashes over the flames */
+(function(){var L=['p-bnc-4','p-bnc-17','p-bnc-8','p-bnc-14','p-bnc-11','p-bnc-7','p-bnc-lounge','p-bnc-ck1','p-bnc-12','p-bnc-3','p-bnc-ck3','p-bnc-13','p-bnc-1','p-bnc-front','p-bnc-9','p-bnc-ck2'];
+var hv=document.getElementById('hv');hv.innerHTML=L.map(function(n,i){return '<img src="'+I+n+(i<4?'.jpg':'-s.jpg')+'" alt=""'+(i<4?'':' loading="lazy"')+'>'}).join('');
+var im=[].slice.call(hv.querySelectorAll('img')),cur=-1,on=true;
+window.__hvOn=function(v){on=v};
+setTimeout(function(){setInterval(function(){if(document.hidden||!on)return;var n;do{n=Math.floor(Math.random()*im.length)}while(n===cur);if(cur>-1)im[cur].classList.remove('on');im[n].classList.add('on');cur=n},700)},2300);})();
+</script>
+<script>/* embers */
+(function(){var c=document.getElementById('em'),x=c.getContext('2d'),P=[],W,H,d=Math.min(devicePixelRatio||1,2),run=true;
+function rs(){W=c.clientWidth;H=c.clientHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0)}rs();addEventListener('resize',rs);
+function mk(y){return{x:Math.random()*W,y:y==null?H+10:y,r:Math.random()*1.8+.6,vy:Math.random()*.7+.35,vx:(Math.random()-.5)*.3,a:Math.random()*.6+.4,t:Math.random()*6}}
+for(var i=0;i<50;i++)P.push(mk(Math.random()*H));
+window.__embers=function(on){if(on&&!run){run=true;f()}run=on};
+function f(){if(!run)return;x.clearRect(0,0,W,H);for(var i=0;i<P.length;i++){var p=P[i];p.y-=p.vy;p.t+=.05;p.x+=p.vx+Math.sin(p.t)*.25;
+ var fl=.55+.45*Math.sin(p.t*3),fade=Math.min(1,p.y/H*1.4);x.beginPath();x.arc(p.x,p.y,p.r,0,7);
+ x.fillStyle='rgba(255,'+(120+(p.r*30|0))+',40,'+(p.a*fl*fade)+')';x.shadowColor='rgba(255,110,20,.9)';x.shadowBlur=8;x.fill();
+ if(p.y<-10)P[i]=mk()}requestAnimationFrame(f)}f();})();
+</script>
+<script>/* pause heavy things when off screen */
+(function(){if(!('IntersectionObserver' in window))return;var v=document.querySelector('.hero video');
+var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('paused',!e.isIntersecting);
+ if(e.target.classList.contains('hero')){if(window.__embers)window.__embers(e.isIntersecting);if(window.__hvOn)window.__hvOn(e.isIntersecting);if(v){try{e.isIntersecting?v.play():v.pause()}catch(_){}}}})},{rootMargin:'100px'});
+['.hero','.reels','#loved'].forEach(function(q){var el=document.querySelector(q);if(el)io.observe(el)});})();
+</script>
+<script>/* phone back button closes whatever is open instead of leaving the site */
+(function(){try{history.scrollRestoration='manual'}catch(e){}var ids=['msheet','mnav'],pop=false;
+function close(el){if(el.id==='msheet')mclose();else el.classList.remove('on');}
+ids.forEach(function(id){var el=document.getElementById(id);if(!el)return;var was=false;
+ new MutationObserver(function(){var on=el.classList.contains('on');if(on===was)return;was=on;
+  if(on){try{history.pushState({ov:id},'')}catch(e){}}
+  else if(!pop&&history.state&&history.state.ov===id){history.back()}}).observe(el,{attributes:true,attributeFilter:['class']});});
+addEventListener('popstate',function(){pop=true;ids.forEach(function(id){var el=document.getElementById(id);if(el&&el.classList.contains('on'))close(el)});setTimeout(function(){pop=false},0);if(window.__go){var g=window.__go;window.__go=null;setTimeout(function(){g.scrollIntoView()},30)}});
+})();
+</script>
+</body></html>
