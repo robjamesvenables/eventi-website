@@ -353,9 +353,9 @@ h2{line-height:1!important}
 <section class="sec" id="find"><div class="w">
  <div class="sh"><div><h2>Find Lola's</h2><p>Two cantinas, open every day. Walk-ins welcome, book for groups.</p></div></div>
  <div class="loc">
-  <div class="lc"><div class="ph"><img src="https://app.getmavis.co/demo-guest/p-lolas-spread.jpg" alt="" style="object-position:50% 40%"></div><div class="tx"><h3>Lola's Canggu</h3><p>Canggu Shortcut, Jl. Subak, Canggu</p><div class="hr">Daily · 8am – 12am</div>
+  <div class="lc"><div class="ph"><img src="/lolas-fun/img/find-canggu.jpg" alt="Lola's Canggu"></div><div class="tx"><h3>Lola's Canggu</h3><p>Canggu Shortcut, Jl. Subak, Canggu</p><div class="hr">Daily · 8am – 12am</div>
    <div class="cta"><a class="bw" href="https://wa.me/6287861686721?text=Hi%20Lola%27s%20Canggu%2C%20I%27d%20like%20to%20book%20a%20table">WhatsApp to book</a><a class="mapb" href="https://www.google.com/maps/search/?api=1&query=Lola%27s+Cantina+Mexicana+Canggu" target="_blank" rel="noopener">Map</a></div></div></div>
-  <div class="lc"><div class="ph"><img src="https://app.getmavis.co/demo-guest/p-lolas-team.jpg" alt="" style="object-position:50% 35%"></div><div class="tx"><h3>Lola's Uluwatu</h3><p>Jl. Labuansait No.10, Pecatu, Uluwatu</p><div class="hr">Daily · 12pm – 12am · Friday party till late</div>
+  <div class="lc"><div class="ph"><img src="/lolas-fun/img/find-uluwatu.jpg" alt="Lola's Uluwatu"></div><div class="tx"><h3>Lola's Uluwatu</h3><p>Jl. Labuansait No.10, Pecatu, Uluwatu</p><div class="hr">Daily · 12pm – 12am · Friday party till late</div>
    <div class="cta"><a class="bw" href="https://wa.me/6281573061887?text=Hi%20Lola%27s%20Uluwatu%2C%20I%27d%20like%20to%20book%20a%20table">WhatsApp to book</a><a class="mapb" href="https://www.google.com/maps/search/?api=1&query=Lola%27s+Cantina+Mexicana+Uluwatu" target="_blank" rel="noopener">Map</a></div></div></div>
  </div>
 </div></section>
@@ -409,7 +409,7 @@ function week(){var d=document.getElementById('days'),h='';for(var i=0;i<7;i++){
  var x=new Date(now);x.setDate(now.getDate()+sel);var dw=x.getDay();var L=ACTS.filter(function(a){return a[2].indexOf(dw)>-1&&(!ven||a[5]===ven)}).sort(function(a,b){return a[3]<b[3]?-1:1});
  document.getElementById('wk').innerHTML=L.map(function(a){return '<div class="wi"><div class="t">'+fmt(a[3])+'<small>to '+fmt(a[4])+'</small></div><div><span class="v">'+a[5]+'</span><b>'+a[0]+'</b><em>'+a[1]+'</em></div></div>'}).join('');}
 vt();week();
-var EV=[['p-lolas-party.jpg','Cinco de Fiesta','A night of tacos, tequila and a mariachi band',U,6],['p-lolas-spread.jpg','Tequila tasting night','Six tequilas and mezcals with the bar team',C,9],['p-lolas-tortillas.jpg',"New Year's Eve",'Dinner, then the biggest party of the year',U,null]];
+var EV=[['p-lolas-party.jpg','Cinco de Fiesta','A night of tacos, tequila and a mariachi band',U,6],['p-lolas-margaritas.jpg','Tequila tasting night','Six tequilas and mezcals with the bar team',C,9],['p-bnc-nye.jpg',"New Year's Eve",'Dinner, then the biggest party of the year',U,null]];
 document.getElementById('evs').innerHTML=EV.map(function(e){var x=new Date(now);if(e[4]===null){x=new Date(now.getFullYear(),11,31);}else x.setDate(now.getDate()+e[4]);var wa=e[3]===C?'6287861686721':'6281573061887';return '<div class="ev"><div class="ph"><img src="'+IMG+e[0]+'" alt=""><div class="dt">'+MO[x.getMonth()].toUpperCase()+'<b>'+x.getDate()+'</b></div></div><div class="tx"><span class="tg">Lola\'s '+e[3]+'</span><h3>'+e[1]+'</h3><p>'+e[2]+'</p><a class="go" href="https://wa.me/'+wa+'">Book on WhatsApp</a></div></div>'}).join('');
 document.getElementById('sg').innerHTML=['sunset','margarita','fish','bartender','tamale','prawns'].map(function(n){return '<div><img src="'+IMG+'p-lolita-'+n+'.jpg" alt="" loading="lazy"></div>'}).join('');
 document.getElementById('gal').innerHTML=['party','tacos','dj','spread','margaritas','team','chicken','prawns','quesadilla','plate','tacos2','tortillas','taco'].map(function(n){return '<div><img src="'+IMG+'p-lolas-'+n+'.jpg" alt="" loading="lazy"></div>'}).join('');
