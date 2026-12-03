@@ -448,6 +448,14 @@ footer{background:#17110E}
 footer{margin-top:56px!important;padding-top:44px!important}
 .evrow{padding-bottom:0!important}
 .mtiles,.fam,.faq,.find,.mem,.rv{margin-bottom:0!important}
+/* member perks as proper plates */
+.perks{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:26px}
+.perks div{background:rgba(0,0,0,.22);border-radius:14px;padding:18px 16px 16px}
+.perks b{display:block;font-size:34px;font-weight:750;letter-spacing:-.03em;line-height:1;color:var(--cu2)}
+.perks span{display:block;margin-top:8px;font-size:14px;line-height:1.35;color:var(--cr);opacity:.85}
+@media(min-width:900px){.perks{grid-template-columns:repeat(4,1fr)}.mem{grid-template-columns:1.4fr 1fr!important}}
+/* cellar button */
+.evbtn{display:inline-flex;align-items:center;gap:10px;margin-top:20px;background:var(--cr);color:#2A1E16;font-size:15px;font-weight:700;padding:15px 22px;border-radius:999px;box-shadow:0 10px 24px rgba(0,0,0,.35)}
 </style></head><body>
 
 <canvas id="em2" aria-hidden="true"></canvas>
@@ -491,7 +499,7 @@ footer{margin-top:56px!important;padding-top:44px!important}
 
 <section class="sec" id="members"><div class="w"><div class="mem">
  <div><h2>Become a regular.</h2><p class="lead">Grab a <em>keyring</em> at the bar. Your perks live <em>on your phone</em>.</p>
-  <ul><li><i>✓</i>15% off food and drinks</li><li><i>✓</i>Members' happy hour in the lounge, 5–7pm</li><li><i>✓</i>Priority booking and the best tables</li><li><i>✓</i>A 1kg USDA tomahawk for the table every 10 visits</li></ul></div>
+  <div class="perks"><div><b>15%</b><span>Off food and drinks, every visit</span></div><div><b>5–7pm</b><span>Members' happy hour in the lounge</span></div><div><b>First</b><span>Pick of the best tables</span></div><div><b>1kg</b><span>Tomahawk on us, every 10 visits</span></div></div></div>
  <div class="card"><img src="/boyncow/img/p-bnc-logo-w.png" alt=""><h4>Member</h4><div><span>Visits 7</span><span>Since 2024</span></div></div>
 </div></div></section>
 
@@ -603,7 +611,7 @@ addEventListener('keydown',function(e){if(e.key==='Escape'){mclose();document.ge
 var MO=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],now=new Date();
 var EV=[['p-bnc-11','Steak & cellar of the month','2019 Clos des Menuts Saint-Émilion, with a steak tartare on us',null,'All month']];
 document.getElementById('evs').innerHTML=EV.map(function(e){var d='';if(e[3]){var p=e[3].split('-');d='<div class="dt">'+MO[+p[0]-1].toUpperCase()+'<b>'+(+p[1])+'</b></div>'}
- return '<div class="ev"><div class="ph"><img src="'+I+e[0]+'.jpg" alt="" loading="lazy" style="object-position:50% 50%">'+d+'</div><div class="tx"><h3>'+e[1]+'</h3><p>'+e[2]+'</p><a class="go" href="'+BOOK+'" target="_blank" rel="noopener">Book on Chope →</a></div></div>'}).join('');
+ return '<div class="ev"><div class="ph"><img src="'+I+e[0]+'.jpg" alt="" loading="lazy" style="object-position:50% 50%">'+d+'</div><div class="tx"><h3>'+e[1]+'</h3><p>'+e[2]+'</p><a class="evbtn" href="'+BOOK+'" target="_blank" rel="noopener">Reserve this pairing <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div>'}).join('');
 function evgo(d){var r=document.getElementById('evs'),c=r.querySelector('.ev');if(!c)return;r.scrollBy({left:d*(c.getBoundingClientRect().width+12),behavior:'smooth'})}
 (function(){var r=document.getElementById('evs'),w=r.parentElement;
 function upd(){var max=r.scrollWidth-r.clientWidth;w.classList.toggle('can-l',r.scrollLeft>40);w.classList.toggle('can-r',max>8&&r.scrollLeft<max-8);
