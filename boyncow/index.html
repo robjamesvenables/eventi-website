@@ -372,6 +372,12 @@ footer{background:#1C1A18}
 .sdiv b{color:var(--cu2);font-size:12px;text-shadow:0 0 10px rgba(242,166,90,.7)}
 .sdiv+.sec{padding-top:40px}
 .fam .fv{border:2px solid rgba(244,235,223,.8)!important;box-shadow:0 14px 34px rgba(0,0,0,.45)}
+/* lounge as a framed card */
+#lounge{min-height:78svh;margin:56px 22px 0;border-radius:24px;border:1.5px solid rgba(244,235,223,.55);box-shadow:0 16px 40px rgba(0,0,0,.45)}
+#lounge::before{background:linear-gradient(180deg,rgba(17,11,8,.1) 0%,rgba(17,11,8,.15) 45%,rgba(17,11,8,.88) 100%)}
+#lounge .fo{padding-bottom:30px}#lounge .fo .w{padding:0 24px}
+@media(min-width:1100px){#lounge{margin:56px 56px 0;min-height:70svh}}
+@media(min-width:1600px){#lounge{margin:56px 80px 0}}
 </style></head><body>
 
 <header id="hd"><div class="w">
@@ -411,7 +417,6 @@ footer{background:#1C1A18}
 <section class="full" id="lounge"><img src="/boyncow/img/p-bnc-lounge.jpg" alt="The lounge at Boy'N'Cow" loading="lazy"><div class="fo"><div class="w">
  <h2>The lounge.</h2><p class="lead">Whisky, cocktails and <em>cigars</em>, before dinner or <em>long after</em>.</p>
 </div></div></section>
-<div class="sdiv" aria-hidden="true"><span></span><b>◆</b><span></span></div>
 
 <section class="sec"><div class="w">
  <div class="sh"><div><h2>From the cellar</h2></div></div>
