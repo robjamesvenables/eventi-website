@@ -310,6 +310,7 @@ h2{line-height:1!important}
 #loved{pointer-events:none}
 @media(max-width:600px){.reels{height:440px}}
 .lg img{width:auto!important;height:54px!important;border-radius:0!important;background:none!important}
+.lvt{animation:none!important;will-change:auto;transform:translate3d(0,0,0)}.lvt .lv{contain:none}
 </style></head><body>
 <header class="hd" id="hd"><div class="w">
  <a class="lg" href="#top"><img src="/lolas-fun/img/logo-pink.png" alt="Lola's Cantina Mexicana"></a>
@@ -454,10 +455,13 @@ if(!('IntersectionObserver' in window)){Z.concat(R).forEach(function(e){e.classL
 var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.15,rootMargin:'0px 0px -6% 0px'});
 Z.concat(R).forEach(function(e){io.observe(e)});})();
 </script><script>(function(){var d=new Date(),h=d.getHours(),t=document.getElementById('tnt');if(!t)return;if(d.getDay()===5)t.textContent='Friday party at Uluwatu';else if(h>=19)t.textContent='Open till midnight, both cantinas';})();</script>
-<script>/* highlights glide to the right on their own, like the app (pure CSS, works on every phone) */
+<script>/* highlights: slide one card left every 1.25s, then move it to the end (light on every device, never a blank gap) */
 (function(){var r=document.getElementById('loved');if(!r)return;var t=document.createElement('div');t.className='lvt';
-[].slice.call(r.children).forEach(function(c){t.appendChild(c)});[].slice.call(t.children).forEach(function(c){var k=c.cloneNode(true);k.classList.add('in');k.setAttribute('aria-hidden','true');t.appendChild(k)});r.appendChild(t);
-})();
+[].slice.call(r.children).forEach(function(c){t.appendChild(c)});r.appendChild(t);
+function step(){var c=t.firstElementChild;if(!c)return;var w=c.getBoundingClientRect().width+parseFloat(getComputedStyle(c).marginRight||0);
+ t.style.transition='transform .45s cubic-bezier(.45,0,.25,1)';t.style.transform='translate3d('+(-w)+'px,0,0)';
+ setTimeout(function(){t.style.transition='none';t.appendChild(t.firstElementChild);t.style.transform='translate3d(0,0,0)';},470);}
+setInterval(function(){if(document.hidden||r.classList.contains('paused'))return;step()},1250);})();
 </script>
 <script>/* hero: random quick photo flashes behind the logo stencil */
 (function(){var im=[].slice.call(document.querySelectorAll('#hv img'));if(!im.length)return;var cur=0;im[0].classList.add('on');
