@@ -396,6 +396,39 @@ section,footer{position:relative;z-index:1}
 body:has(.fglow.fx1) #em2{z-index:3}
 .fglow.fx1{height:26vh;background:radial-gradient(120% 100% at 50% 112%,rgba(255,110,30,.4),rgba(255,90,20,.12) 55%,transparent 78%)}
 .fglow.fx1.faint{height:18vh;background:radial-gradient(120% 100% at 50% 115%,rgba(255,110,30,.2),rgba(255,90,20,.05) 55%,transparent 78%);animation-duration:3.4s}
+/* ===== warmer, fewer frames ===== */
+:root{--bk:#1D1511;--c1:#2A1F19;--c2:#34271F;--cr:#F3E7D6;--mu:#BBA894;--cu:#C9874A;--cu2:#DDA36B;--ln:rgba(243,231,214,.1);--bw:0 solid transparent;--bg2:0 solid transparent}
+body{background:var(--bk);background-image:radial-gradient(120% 40% at 50% 0%,rgba(201,135,74,.07),transparent 70%)}
+header.s{background:rgba(29,21,17,.94)}
+footer{background:#17110E}
+/* steaks: calm, swipe by hand, no frames */
+.loved{pointer-events:auto;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
+.loved::-webkit-scrollbar{display:none}
+.lvt{display:flex}
+#loved{display:flex}
+.lv{scroll-snap-align:start;border:0!important;border-radius:14px!important;box-shadow:0 18px 40px rgba(0,0,0,.45)!important}
+/* no frames anywhere except the gold card */
+.mtile,.ev,.mem,.fam .fv,.find,.rv,.faq details,#lounge{border:0!important}
+.mtile{border-radius:14px!important;box-shadow:0 14px 30px rgba(0,0,0,.4)!important}
+.ev,.find{border-radius:16px!important;background:var(--c1)!important}
+.mem{border-radius:18px!important;background:linear-gradient(135deg,#3A2A1E,#261C16)!important}
+.rv{border-radius:18px!important;background:linear-gradient(140deg,#33261D,#251C16)!important}
+.fam .fv{border-radius:14px!important;box-shadow:0 14px 30px rgba(0,0,0,.4)!important}
+#lounge{border-radius:18px!important;box-shadow:0 20px 44px rgba(0,0,0,.5)!important}
+/* facts: a calm row with fine dividers instead of boxes */
+.facts{gap:0!important;border-top:1px solid var(--ln);border-bottom:1px solid var(--ln);margin-top:30px}
+.facts div{background:none!important;border:0!important;border-radius:0!important;padding:20px 4px!important}
+.facts div:nth-child(odd){border-right:1px solid var(--ln)!important;padding-right:14px!important}
+.facts div:nth-child(even){padding-left:18px!important}
+.facts div:nth-child(-n+2){border-bottom:1px solid var(--ln)!important}
+@media(min-width:800px){.facts div{border-bottom:0!important;border-right:1px solid var(--ln)!important;padding:22px 20px!important}.facts div:last-child{border-right:0!important}}
+/* good to know: soft warm rows */
+.faq details{background:var(--c1)!important;border-radius:14px!important}
+.acts a{border:0!important;background:var(--c2)}
+.acts a:first-child{background:linear-gradient(135deg,#4A3321,#36271C)}
+.loved{scroll-padding-left:22px}@media(min-width:1100px){.loved{scroll-padding-left:56px}}@media(min-width:1600px){.loved{scroll-padding-left:80px}}
+.loved::after{content:"";flex:0 0 8px}
+@media(min-width:900px){#loved .lv{flex:1 1 0!important;margin-right:14px;aspect-ratio:1/1}#loved .lv:last-child{margin-right:0}.loved{overflow:visible}}
 </style></head><body>
 
 <canvas id="em2" aria-hidden="true"></canvas>
@@ -511,7 +544,7 @@ var I='/boyncow/img/',BOOK='https://book.chope.co/booking?rid=boyncow1708bal&sou
 
 /* steaks slider */
 var CUTS=[['p-bnc-4','Dry-aged porterhouse','900g · for two'],['p-bnc-17','Wagyu ribeye','Marble score 9'],['p-bnc-14','USDA Prime tomahawk','1kg · dry-aged']];
-document.getElementById('loved').innerHTML=CUTS.concat(CUTS).map(function(c){return '<div class="lv"><img src="'+I+c[0]+'.jpg" alt="'+c[1]+'"><div><span>'+c[2]+'</span><b>'+c[1]+'</b></div></div>'}).join('');
+document.getElementById('loved').innerHTML=CUTS.map(function(c){return '<div class="lv"><img src="'+I+c[0]+'.jpg" alt="'+c[1]+'"><div><span>'+c[2]+'</span><b>'+c[1]+'</b></div></div>'}).join('');
 
 /* menus (from boyncow.com, prices in thousands IDR) */
 var MENU=[
@@ -577,14 +610,6 @@ function sc(){var y=scrollY,h=innerHeight;hd.classList.toggle('s',y>h*.7);mb.cla
 (function(){var R=[].slice.call(document.querySelectorAll('.sh,.facts,.mtile,.full .w,.rv,.ev,.mem,.faq details,.find,.fv'));R.forEach(function(e){e.classList.add('rise')});
 if(!('IntersectionObserver' in window)){R.forEach(function(e){e.classList.add('in')});return;}
 var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.12,rootMargin:'0px 0px -6% 0px'});R.forEach(function(e){io.observe(e)});})();
-</script>
-<script>/* steaks: slide one card left every 1.6s, then move it to the end */
-(function(){var r=document.getElementById('loved');if(!r)return;var t=document.createElement('div');t.className='lvt';
-[].slice.call(r.children).forEach(function(c){t.appendChild(c)});r.appendChild(t);
-function step(){var c=t.firstElementChild;if(!c)return;var w=c.getBoundingClientRect().width+parseFloat(getComputedStyle(c).marginRight||0);
- t.style.transition='transform .6s cubic-bezier(.45,0,.25,1)';t.style.transform='translate3d('+(-w)+'px,0,0)';
- setTimeout(function(){t.style.transition='none';t.appendChild(t.firstElementChild);t.style.transform='translate3d(0,0,0)';},620);}
-setInterval(function(){if(document.hidden||r.classList.contains('paused'))return;step()},1600);})();
 </script>
 <script>/* hero: quick random photo flashes over the flames */
 (function(){var L=['p-bnc-4','p-bnc-17','p-bnc-8','p-bnc-14','p-bnc-11','p-bnc-7','p-bnc-lounge','p-bnc-ck1','p-bnc-12','p-bnc-3','p-bnc-ck3','p-bnc-13','p-bnc-1','p-bnc-front','p-bnc-9','p-bnc-ck2'];
