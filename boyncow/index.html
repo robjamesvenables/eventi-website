@@ -271,6 +271,15 @@ h2{font-weight:760;letter-spacing:-.03em;line-height:1.02}
 .dt{border-radius:12px}
 .eva{background:rgba(17,11,8,.5)}
 .sh{margin-bottom:22px}
+.lead,.sh p.lead,.fo p.lead,.mem p.lead{font-size:clamp(22px,6vw,30px);font-weight:520;line-height:1.3;letter-spacing:-.015em;color:var(--cr);opacity:1;margin-top:18px;max-width:640px}
+.lead em{font-style:normal;color:var(--cu2);font-weight:680}
+.brand .chase{position:absolute;inset:0;width:100%;height:100%;overflow:visible;opacity:0;animation:fi .8s 2.9s forwards;pointer-events:none}
+.chase path{fill:none;stroke-linecap:round;stroke-dasharray:130 290;animation:chase 2.2s linear infinite}
+.chase .cg{stroke:#ff7a18;stroke-width:16;filter:blur(7px)}
+.chase .cc{stroke:#fff;stroke-width:6;filter:drop-shadow(0 0 4px #ffb347)}
+@keyframes chase{to{stroke-dashoffset:-840}}
+.hero.paused .chase path{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.chase path{animation:none;stroke-dasharray:none;opacity:.5}}
 </style></head><body>
 
 <header id="hd"><div class="w">
@@ -288,14 +297,14 @@ h2{font-weight:760;letter-spacing:-.03em;line-height:1.02}
  <div class="vig"></div>
  <canvas id="em"></canvas>
  <div class="smoke"></div><div class="smoke s2"></div><div class="smoke s3"></div>
- <h1 class="brand" aria-label="Boy'N'Cow Meat Boutique"><div class="glow"></div><div class="hot"></div><div class="cool"></div></h1>
+ <h1 class="brand" aria-label="Boy'N'Cow Meat Boutique"><div class="glow"></div><div class="hot"></div><div class="cool"></div><svg class="chase" viewBox="0 0 410 175" aria-hidden="true"><path class="cg" d="M329 154.5H403V7H7V154.5H81"/><path class="cc" d="M329 154.5H403V7H7V154.5H81"/></svg></h1>
  <p class="tag">Steakhouse &amp; lounge · Seminyak</p>
  <div class="hcta"><a class="btn p" href="https://book.chope.co/booking?rid=boyncow1708bal&source=rest_boyncow.com" target="_blank" rel="noopener">Book a table</a><a class="btn g" href="#menu">Menus</a></div>
  <div class="scr"></div>
 </section>
 
 <section class="sec" id="meats"><div class="w">
- <div class="sh"><div><span class="kick">The meat boutique</span><h2>Dry-aged on site.<br>Grilled over charcoal.</h2><p>Grain and grass fed beef from sustainable farms in Australia, the US and Japan. Aged in-house for at least 30 days, then cooked on our gaucho-style charcoal grill.</p></div></div>
+ <div class="sh"><div><span class="kick">The meat boutique</span><h2>Dry-aged on site.<br>Grilled over charcoal.</h2><p class="lead">Aged <em>30 days</em> in-house.<br>Cooked over <em>real charcoal</em>.</p></div></div>
  <div class="loved" id="loved"></div>
  <div class="facts">
   <div><b>30+</b><span>Days dry-aged, on site</span></div>
@@ -306,12 +315,12 @@ h2{font-weight:760;letter-spacing:-.03em;line-height:1.02}
 </div></section>
 
 <section class="sec" id="menu"><div class="w">
- <div class="sh"><div><span class="kick">Tap to open</span><h2>The menus</h2><p>Steaks, sharing plates, cocktails, whisky and wine, all with prices.</p></div></div>
+ <div class="sh"><div><span class="kick">Tap to open</span><h2>The menus</h2><p class="lead">Everything we serve, <em>with prices</em>.</p></div></div>
  <div class="mtiles" id="mtiles"></div>
 </div></section>
 
 <section class="full" id="lounge"><img src="/boyncow/img/p-bnc-lounge.jpg" alt="The lounge at Boy'N'Cow" loading="lazy"><div class="fo"><div class="w">
- <span class="kick">Upstairs</span><h2>The lounge.</h2><p>Single malts, signature cocktails and premium cigars in our mezzanine lounge. Come for a drink before dinner, or stay for one after.</p>
+ <span class="kick">Upstairs</span><h2>The lounge.</h2><p class="lead">Whisky, cocktails and <em>cigars</em>, before dinner or <em>long after</em>.</p>
  <div class="pill"><span>Whisky flights from 350</span><span>Barrel-aged Negronis</span><span>Cigars</span></div>
  <a class="btn p" href="https://book.chope.co/booking?rid=boyncow1708bal&source=rest_boyncow.com" target="_blank" rel="noopener">Book the lounge</a>
 </div></div></section>
@@ -322,7 +331,7 @@ h2{font-weight:760;letter-spacing:-.03em;line-height:1.02}
 </div></section>
 
 <section class="sec" id="members"><div class="w"><div class="mem">
- <div><span class="kick">The Boys Club</span><h2>Become a regular.</h2><p>Ask for your Boy'N'Cow keyring at the bar. Scan it and your membership opens on your phone, with your perks, your visits and what's on.</p>
+ <div><span class="kick">The Boys Club</span><h2>Become a regular.</h2><p class="lead">Grab a <em>keyring</em> at the bar. Your perks live <em>on your phone</em>.</p>
   <ul><li><i>✓</i>15% off food and drinks</li><li><i>✓</i>Members' happy hour in the lounge, 5–7pm</li><li><i>✓</i>Priority booking and the best tables</li><li><i>✓</i>A 1kg USDA tomahawk for the table every 10 visits</li></ul></div>
  <div class="card"><img src="/boyncow/img/p-bnc-logo-w.png" alt=""><h4>Member</h4><div><span>Visits 7</span><span>Since 2024</span></div></div>
 </div></div></section>
