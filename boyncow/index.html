@@ -365,6 +365,13 @@ footer{background:#1C1A18}
 .lv,.mtile{box-shadow:0 8px 22px rgba(0,0,0,.3)}
 @media(max-width:600px){.mtile div{padding:12px 14px}.mtile b{font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mtile small{display:none}
  .mtile::after{content:"";position:absolute;left:0;right:0;bottom:0;height:42%;background:linear-gradient(transparent,rgba(0,0,0,.6));pointer-events:none}.mtile div{z-index:1}}
+.cline{display:block;margin-top:26px;width:72%;max-width:520px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--cu) 0%,rgba(242,166,90,.6) 55%,transparent 100%);box-shadow:0 0 12px rgba(217,130,43,.45)}
+.sdiv{display:flex;align-items:center;gap:14px;padding:44px 22px 0;max-width:640px;margin:0 auto}
+.sdiv span{flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(242,166,90,.7))}
+.sdiv span:last-child{background:linear-gradient(90deg,rgba(242,166,90,.7),transparent)}
+.sdiv b{color:var(--cu2);font-size:12px;text-shadow:0 0 10px rgba(242,166,90,.7)}
+.sdiv+.sec{padding-top:40px}
+.fam .fv{border:2px solid rgba(244,235,223,.8)!important;box-shadow:0 14px 34px rgba(0,0,0,.45)}
 </style></head><body>
 
 <header id="hd"><div class="w">
@@ -404,6 +411,7 @@ footer{background:#1C1A18}
 <section class="full" id="lounge"><img src="/boyncow/img/p-bnc-lounge.jpg" alt="The lounge at Boy'N'Cow" loading="lazy"><div class="fo"><div class="w">
  <h2>The lounge.</h2><p class="lead">Whisky, cocktails and <em>cigars</em>, before dinner or <em>long after</em>.</p>
 </div></div></section>
+<div class="sdiv" aria-hidden="true"><span></span><b>◆</b><span></span></div>
 
 <section class="sec"><div class="w">
  <div class="sh"><div><h2>From the cellar</h2></div></div>
