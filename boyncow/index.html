@@ -338,8 +338,10 @@ footer{background:#2E2A26}
 .faq details{border:var(--bg2)}
 .find,.rv,.fv{border:var(--bg2)}
 .facts div{background:rgba(244,235,223,.05)}
-.mtile.flow img{animation:breathe 5s ease-in-out infinite}
-@keyframes breathe{0%,100%{transform:scale(var(--z,1))}50%{transform:scale(calc(var(--z,1)*1.12))}}
+.mtile.flow img{animation:breathe 3.4s ease-in-out infinite}
+.mtile.flow{animation:glowb 3.4s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:scale(var(--z,1));filter:brightness(.8)}50%{transform:scale(calc(var(--z,1)*1.22));filter:brightness(1.05)}}
+@keyframes glowb{0%,100%{box-shadow:0 10px 26px rgba(0,0,0,.28);border-color:rgba(244,235,223,.55)}50%{box-shadow:0 0 0 2px rgba(242,166,90,.7),0 16px 36px rgba(0,0,0,.4);border-color:rgba(242,166,90,.9)}}
 </style></head><body>
 
 <header id="hd"><div class="w">
@@ -541,7 +543,7 @@ setTimeout(function(){setInterval(function(){if(document.hidden||!on)return;var 
 <script>/* menus: tiles pop in one after another, then a slow zoom wave runs 1,2,3... */
 (function(){var T=[].slice.call(document.querySelectorAll('.mtile')),box=document.getElementById('mtiles'),k=-1,run=false,tm;
 T.forEach(function(t,i){t.style.transitionDelay=(i*.09)+'s'});
-function next(){if(!run)return;T.forEach(function(t,i){t.querySelector('img')&&(t.querySelector('img').style.animationDelay=(i*.55)+'s');t.classList.add('flow')})}
+function next(){if(!run)return;T.forEach(function(t,i){t.querySelector('img')&&(t.querySelector('img').style.animationDelay=(i*.38)+'s');t.style.animationDelay=(i*.38)+'s';t.classList.add('flow')})}
 if(!('IntersectionObserver' in window))return;
 new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!run){run=true;setTimeout(function(){T.forEach(function(t){t.style.transitionDelay=''});next()},1200)}else if(!e.isIntersecting&&run){run=false;T.forEach(function(t){t.classList.remove('flow')})}})},{threshold:.25}).observe(box);})();
 </script>
