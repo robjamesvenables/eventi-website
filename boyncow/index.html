@@ -128,6 +128,7 @@ header .lg img{height:32px}
 .evwrap{position:relative}
 .evrow{display:flex;gap:12px;overflow-x:auto;overflow-y:hidden!important;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -22px;padding:0 22px 14px!important;touch-action:pan-x pan-y}
 .evrow::-webkit-scrollbar{display:none}
+.ev:only-child{flex-basis:100%!important}
 .ev{flex:0 0 80%;scroll-snap-align:start;background:var(--c1);border-radius:4px;overflow:hidden}
 .ev .ph{position:relative;aspect-ratio:16/11;overflow:hidden}.ev .ph img{width:100%;height:100%;object-fit:cover}
 .dt{position:absolute;top:12px;left:12px;background:var(--bk);padding:6px 10px;text-align:center;font-size:11px;font-weight:700;letter-spacing:.14em;color:var(--cu2);border-radius:2px}
@@ -224,11 +225,11 @@ footer small{color:var(--mu);opacity:.6;font-size:13px}
 
 <header id="hd"><div class="w">
  <a class="lg" href="#top"><img src="/boyncow/img/p-bnc-logo-w.png" alt="Boy'N'Cow"></a>
- <nav class="dn"><a href="#meats">Steaks</a><a href="#menu">Menus</a><a href="#lounge">Lounge</a><a href="#week">This week</a><a href="#members">Members</a><a href="#find">Find us</a></nav>
+ <nav class="dn"><a href="#meats">Steaks</a><a href="#menu">Menus</a><a href="#lounge">Lounge</a><a href="#members">Members</a><a href="#find">Find us</a></nav>
  <div class="hr"><a class="btn p" href="https://book.chope.co/booking?rid=boyncow1708bal&source=rest_boyncow.com" target="_blank" rel="noopener">Book a table</a><button class="bur" aria-label="Menu" onclick="document.getElementById('mnav').classList.add('on')"><i></i></button></div>
 </div></header>
 <nav class="mnav" id="mnav" onclick="var a=event.target.closest('a[href^=\'#\']');if(a){event.preventDefault();this.classList.remove('on');window.__go=document.querySelector(a.getAttribute('href'));setTimeout(function(){if(window.__go){window.__go.scrollIntoView();window.__go=null}},400)}"><button class="x" aria-label="Close" onclick="this.parentNode.classList.remove('on')">×</button>
- <a href="#meats">Steaks</a><a href="#menu">Menus</a><a href="#lounge">The lounge</a><a href="#week">This week</a><a href="#members">Members</a><a href="#find">Find us</a>
+ <a href="#meats">Steaks</a><a href="#menu">Menus</a><a href="#lounge">The lounge</a><a href="#members">Members</a><a href="#find">Find us</a>
  <a class="btn p" href="https://book.chope.co/booking?rid=boyncow1708bal&source=rest_boyncow.com" target="_blank" rel="noopener">Book a table</a></nav>
 
 <section class="hero" id="top">
@@ -266,19 +267,13 @@ footer small{color:var(--mu);opacity:.6;font-size:13px}
   <a class="btn p" href="https://book.chope.co/booking?rid=boyncow1708bal&source=rest_boyncow.com" target="_blank" rel="noopener">Book the lounge</a></div>
 </div></div></section>
 
-<section class="sec" id="week"><div class="w">
- <div class="sh"><div><span class="kick">What's on</span><h2>This week</h2></div></div>
- <div class="days" id="days"></div>
- <div id="wk"></div>
-</div></section>
-
 <section class="sec"><div class="w"><div class="rv">
  <div class="sc"><b>4.8</b><div><div class="st">★★★★★</div><span>on Google reviews</span></div></div>
  <div class="press"><small>As featured in</small><span>Honeycombers</span><span>The Bali Bible</span><span>Tatler Asia</span><span>Little Steps</span><span>Now! Bali</span></div>
 </div></div></section>
 
 <section class="sec"><div class="w">
- <div class="sh"><div><span class="kick">Coming up</span><h2>Special nights</h2></div></div>
+ <div class="sh"><div><span class="kick">This month</span><h2>From the cellar</h2></div></div>
  <div class="evwrap"><button class="eva l" aria-label="Previous" onclick="evgo(-1)">‹</button><div class="evrow" id="evs"></div><button class="eva r" aria-label="Next" onclick="evgo(1)">›</button></div>
 </div></section>
 
@@ -382,18 +377,11 @@ function mopen(i){var c=MENU[i];document.getElementById('mst').textContent=c.k;
 function mclose(){document.getElementById('msheet').classList.remove('on');document.getElementById('mdim').classList.remove('on');document.body.style.overflow='';}
 addEventListener('keydown',function(e){if(e.key==='Escape'){mclose();document.getElementById('mnav').classList.remove('on')}});
 
-/* this week (demo nights) */
-var ACTS=[['Negroni night','Barrel-aged Negronis, upstairs',[1],'17:00','23:00'],['Wine 2-for-1','Two bottles from the cellar list for the price of one',[2],'17:00','23:00'],['Dry-aged tasting','Three cuts side by side, with a glass of red',[3],'18:00','22:00'],['Cigars and single malts','Upstairs in the mezzanine lounge',[4],'20:00','23:00']];
-var WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],MO=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],now=new Date(),sel=0;
-function fmt(t){var h=+t.slice(0,2),m=t.slice(3);return (h%12||12)+(m!=='00'?':'+m:'')+(h<12?'am':'pm');}
-function week(){var h='';for(var i=0;i<7;i++){var x=new Date(now);x.setDate(now.getDate()+i);h+='<button class="'+(i===sel?'on':'')+'" onclick="sel='+i+';week()">'+(i===0?'Today':WD[x.getDay()])+'<span>'+x.getDate()+'</span></button>';}document.getElementById('days').innerHTML=h;
- var x=new Date(now);x.setDate(now.getDate()+sel);var dw=x.getDay();var L=ACTS.filter(function(a){return a[2].indexOf(dw)>-1});
- L.push(['Dinner and the lounge','Steaks downstairs, cocktails and cigars upstairs',[],'12:00','23:00']);
- document.getElementById('wk').innerHTML=L.map(function(a){return '<div class="wi"><div class="t">'+fmt(a[3])+'<small>to '+fmt(a[4])+'</small></div><div><b>'+a[0]+'</b><em>'+a[1]+'</em></div></div>'}).join('');}
-week();
 
-/* coming up */
-var EV=[['p-bnc-2','Steak & cellar of the month','2019 Clos des Menuts Saint-Émilion, with a steak tartare on us',null,'All month'],['p-bnc-xmas','Christmas Eve dinner','Dry-aged cuts and all the trimmings','12-24'],['p-bnc-nye',"New Year's Eve",'Dinner downstairs, the party upstairs','12-31']];
+
+/* this month */
+var MO=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],now=new Date();
+var EV=[['p-bnc-2','Steak & cellar of the month','2019 Clos des Menuts Saint-Émilion, with a steak tartare on us',null,'All month']];
 document.getElementById('evs').innerHTML=EV.map(function(e){var d=e[4]?'<div class="dt">'+MO[now.getMonth()].toUpperCase()+'<b style="font-size:15px;padding-top:4px">ALL MONTH</b></div>':'';if(e[3]){var p=e[3].split('-');d='<div class="dt">'+MO[+p[0]-1].toUpperCase()+'<b>'+(+p[1])+'</b></div>'}
  return '<div class="ev"><div class="ph"><img src="'+I+e[0]+'.jpg" alt="" loading="lazy">'+d+'</div><div class="tx"><h3>'+e[1]+'</h3><p>'+e[2]+'</p><a class="go" href="'+BOOK+'" target="_blank" rel="noopener">Book on Chope →</a></div></div>'}).join('');
 function evgo(d){var r=document.getElementById('evs'),c=r.querySelector('.ev');if(!c)return;r.scrollBy({left:d*(c.getBoundingClientRect().width+12),behavior:'smooth'})}
@@ -403,7 +391,7 @@ function upd(){var max=r.scrollWidth-r.clientWidth;w.classList.toggle('can-l',r.
 r.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);addEventListener('load',upd);setTimeout(upd,300);})();
 
 /* gallery reels (no photo repeats from the sections above) */
-var G=[['p-bnc-1','film-13_5','p-bnc-12','film-0_8'],['film-20_5','p-bnc-13','film-4_8'],['p-bnc-15','film-15_5','film-22_5']];
+var G=[['p-bnc-1','film-6_8','film-13_5','p-bnc-12','film-0_8'],['film-20_5','p-bnc-13','film-2_6','film-14_3','film-4_8'],['film-10_5','p-bnc-15','film-16_8','film-8_5','film-19_6']];
 document.getElementById('cols').innerHTML=G.map(function(c,k){var im=c.concat(c).map(function(n){return '<img src="'+I+n+'-s.jpg" alt="" loading="lazy">'}).join('');return '<div class="col"><div class="strip2'+(k%2?' dn2':'')+'">'+im+'</div></div>'}).join('');
 (function(){function set(){document.querySelectorAll('.reels .strip2').forEach(function(s){var h=s.scrollHeight/2;if(h>0)s.style.animationDuration=(h/24).toFixed(1)+'s'})}addEventListener('load',set);addEventListener('resize',set);set();})();
 
