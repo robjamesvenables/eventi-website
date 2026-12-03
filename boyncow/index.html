@@ -349,6 +349,11 @@ footer{background:#2E2A26}
 .hero::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:4px;background:var(--bk);z-index:3}
 .mtile.flow img,.mtile.flow{animation:none!important}
 .mtile.rise{transform:none}
+.mtile img.bgb{filter:blur(18px) brightness(.55);transform:scale(1.2)}
+.mtile img.fgc{object-fit:contain;filter:brightness(.85)}
+.fab{flex-direction:column;gap:3px;width:62px;height:62px}
+.fab span{font-size:14px;font-weight:700;letter-spacing:.01em;text-transform:none}
+.fab svg{opacity:.75}
 </style></head><body>
 
 <header id="hd"><div class="w">
@@ -453,7 +458,7 @@ footer{background:#2E2A26}
  <small>© 2026 Boy'N'Cow · Website mock-up by Mavis</small>
 </div></footer>
 
-<a class="fab" id="mb" href="https://book.chope.co/booking?rid=boyncow1708bal&source=rest_boyncow.com" target="_blank" rel="noopener" aria-label="Book a table">Book</a>
+<a class="fab" id="mb" href="https://book.chope.co/booking?rid=boyncow1708bal&source=rest_boyncow.com" target="_blank" rel="noopener" aria-label="Book a table"><span>Book</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg></a>
 <div class="mdim" id="mdim" onclick="mclose()"></div>
 <div class="msheet" id="msheet"><div class="mbar"><b id="mst"></b><button onclick="mclose()" aria-label="Close">×</button></div><div class="mscroll" id="mbody"></div></div>
 
@@ -468,7 +473,7 @@ document.getElementById('loved').innerHTML=CUTS.concat(CUTS).map(function(c){ret
 
 /* menus (from boyncow.com, prices in thousands IDR) */
 var MENU=[
-{k:'Steaks',img:'p-bnc-8',pos:'45% 45%',s:'Dry-aged & wagyu',t:'Steaks',sub:'Charcoal grilled. Choose a sauce: béarnaise, black pepper jus, chimichurri or port mushroom jus.',g:[
+{k:'Steaks',img:'p-bnc-8',out:1,s:'Dry-aged & wagyu',t:'Steaks',sub:'Charcoal grilled. Choose a sauce: béarnaise, black pepper jus, chimichurri or port mushroom jus.',g:[
  {h:'Dry-aged beef',i:[['USDA Prime Tomahawk','1,000g','3,000'],['AUS Porterhouse','900g','2,600'],['AUS Striploin','250g','850'],['AUS Ribeye','250g','950'],['AUS Bone-in Ribeye','900g','2,900'],['AUS Wagyu Ribeye','250g · MB 5','1,200'],['AUS Wagyu Ribeye','400g · MB 9','2,700'],['AUS Wagyu Tomahawk','1,000g · MB 7 · serves 2–3','4,300']]},
  {h:'Non-aged beef',i:[['AUS Grass-fed Tenderloin','200g','710'],['AUS Tenderloin','200g','890'],['AUS Wagyu Tenderloin','200g · MB 9','1,400'],['AUS Wagyu Ribeye','400g · MB 9','2,500'],['AUS Wagyu Porterhouse','900g · MB 5 · serves 2–3','2,900'],['AUS Wagyu Tomahawk','1,000g · MB 5 · serves 2–3','3,300'],['AUS Wagyu Bone-in Ribeye','900g · MB 9 · serves 2–3','3,600'],['JPN Wagyu Tenderloin','300g · Miyazaki A5','3,200'],['JPN Wagyu Ribeye','400g · Miyazaki A5','3,800'],['JPN Wagyu Ribeye','400g · Hida A5','5,000']]},
  {h:'Add to your steak',i:[['Bone marrow','','105'],['Surf & turf','Garlic butter or café de Paris','180'],['Foie gras','Mustard caviar, truffle oil','230']]}]},
@@ -479,7 +484,7 @@ var MENU=[
 {k:'Sides & desserts',img:'p-bnc-10',s:'For the table',t:'Sides & desserts',sub:'',g:[
  {h:'For the table',i:[['Garden salad','','75'],['Baby carrots','','75'],['Mashed potatoes','','80'],['Steak chips','','80'],['Truffle & parmesan chips','','95'],['Broccoli','','100'],['Creamed spinach','','110'],['Sautéed mushrooms','','110'],['Mac & cheese','','120'],['Asparagus','','120']]},
  {h:'Dessert',i:[['Mango sorbet','','85'],['Orange crème brûlée','','120'],['Tiramisu','','120'],['Apple cobbler','','120'],['Cheesecake','','125'],['Chocolate lava cake','','125']]}]},
-{k:'Cocktails',img:'p-bnc-ck1',pos:'32% 98%',zoom:1.25,s:'Signatures from 170',t:'Cocktails',sub:'',g:[
+{k:'Cocktails',img:'p-bnc-ck1',out:1,s:'Signatures from 170',t:'Cocktails',sub:'',g:[
  {h:'Signatures',i:[['Coffee Cow','Scotch, espresso, cookies','170'],['Midnight Sangria','Bourbon, red wine','170'],['Strawberry Club','Gin, strawberry, lemon','175'],['Watermelon Mojito','Rum, watermelon, basil','175'],['Summer Love','Vodka, elderflower, cucumber','180'],['The Smoky Apple','Scotch, yuzu, apple','180'],['Rosella Margarita','Hibiscus tequila, lime','180'],['Vanilla Passion Martini','Vodka, passion fruit','195']]},
  {h:'Classics',i:[['Dirty Martini','Gin or vodka','260'],['Spritz by MOM','Gin, Aperol, prosecco','275'],['30 Days Coconut Boulevardier','Coconut-washed bourbon','290'],['The Buffalo Old Fashioned','Bourbon, palm spice','290'],['Don Blanco Margarita','Blanco tequila','320'],['Old Fashioned No. 51','Nikka From The Barrel','400']]}]},
 {k:'Negronis',img:'p-bnc-ck2',pos:'55% 62%',s:'Barrel-aged',t:'Barrel-aged Negronis',sub:'Aged in the barrel, poured upstairs.',g:[{i:[['Rossita','Reposado tequila, Aperol','185'],['Negroni','Gin, Campari, vermouth','190'],['Boulevardier','Bourbon, Campari, vermouth','195'],['Oaxacan Negroni','Mezcal, Campari, vermouth','240'],['Decanter for four','Negroni · Boulevardier · Oaxacan','690 · 700 · 780']]}]},
@@ -496,7 +501,7 @@ var MENU=[
  {h:'Mocktails',i:[['Agave Berry Iced Tea','','85'],["Mom's Pudding",'','85'],['Rose & Ginger Soda','','85'],['Lengkeng Lemonade','','85'],['The Refreshment','','85']]},
  {h:'Tequila & more',i:[['Don Julio 1942','30ml · 50ml','490 · 735'],['Clase Azul Reposado','30ml · 50ml','580 · 870'],['Monkey 47','30ml · 50ml','240 · 360'],['Martell Cordon Bleu','30ml · 50ml','480 · 720']]}],link:'https://boyncow.com/drinks/'}
 ];
-document.getElementById('mtiles').innerHTML=MENU.map(function(c,i){return '<button class="mtile'+(c.img?'':' c')+'" onclick="mopen('+i+')">'+(c.img?'<img src="'+I+c.img+'-s.jpg" alt="" loading="lazy"'+' style="'+(c.pos?'object-position:'+c.pos+';':'')+(c.fit?'object-fit:'+c.fit+';background:#000;':'')+(c.zoom?'--z:'+c.zoom+';transform-origin:'+c.pos+';':'')+'"'+'>':(c.k==='Whisky'?'<svg class="wg" viewBox="0 0 120 140" fill="none" stroke="#F2A65A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 20h76l-8 104a8 8 0 0 1-8 7H38a8 8 0 0 1-8-7z"/><path d="M27 62h66" opacity=".6"/><path d="M28 70c10 4 20-4 32 0s22 4 32 0l-5 52a6 6 0 0 1-6 5H39a6 6 0 0 1-6-5z" fill="#D9822B" fill-opacity=".35" stroke="none"/><rect x="44" y="40" width="22" height="20" rx="3" transform="rotate(-12 55 50)" opacity=".8"/><rect x="62" y="46" width="18" height="17" rx="3" transform="rotate(14 71 54)" opacity=".8"/></svg>':'<span class="big">'+c.big+'</span>'))+'<div><b>'+c.k+'</b><small>'+c.s+'</small></div></button>'}).join('');
+document.getElementById('mtiles').innerHTML=MENU.map(function(c,i){return '<button class="mtile'+(c.img?'':' c')+'" onclick="mopen('+i+')">'+(c.out?'<img class="bgb" src="'+I+c.img+'-s.jpg" alt="" loading="lazy"><img class="fgc" src="'+I+c.img+'-s.jpg" alt="" loading="lazy">':c.img?'<img src="'+I+c.img+'-s.jpg" alt="" loading="lazy"'+' style="'+(c.pos?'object-position:'+c.pos+';':'')+(c.fit?'object-fit:'+c.fit+';background:#000;':'')+(c.zoom?'--z:'+c.zoom+';transform-origin:'+c.pos+';':'')+'"'+'>':(c.k==='Whisky'?'<svg class="wg" viewBox="0 0 120 140" fill="none" stroke="#F2A65A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 20h76l-8 104a8 8 0 0 1-8 7H38a8 8 0 0 1-8-7z"/><path d="M27 62h66" opacity=".6"/><path d="M28 70c10 4 20-4 32 0s22 4 32 0l-5 52a6 6 0 0 1-6 5H39a6 6 0 0 1-6-5z" fill="#D9822B" fill-opacity=".35" stroke="none"/><rect x="44" y="40" width="22" height="20" rx="3" transform="rotate(-12 55 50)" opacity=".8"/><rect x="62" y="46" width="18" height="17" rx="3" transform="rotate(14 71 54)" opacity=".8"/></svg>':'<span class="big">'+c.big+'</span>'))+'<div><b>'+c.k+'</b><small>'+c.s+'</small></div></button>'}).join('');
 function mopen(i){var c=MENU[i];document.getElementById('mst').textContent=c.k;
  document.getElementById('mbody').innerHTML='<div class="mt">'+c.t+'</div>'+(c.sub?'<div class="ms">'+c.sub+'</div>':'')+c.g.map(function(g){return '<div class="mg">'+(g.h?'<h4>'+g.h+'</h4>':'')+g.i.map(function(x){return '<div class="mi"><b>'+x[0]+'</b><div class="p">'+x[2]+'</div>'+(x[1]?'<span>'+x[1]+'</span>':'')+'</div>'}).join('')+'</div>'}).join('')+(c.link?'<a class="mlink" href="'+c.link+'" target="_blank" rel="noopener">See the full list →</a>':'')+'<p class="mnote">Prices in thousands (IDR), plus 8% service and 10% tax.</p>';
  document.getElementById('mbody').scrollTop=0;document.getElementById('msheet').classList.add('on');document.getElementById('mdim').classList.add('on');document.body.style.overflow='hidden';}
