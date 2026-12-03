@@ -324,8 +324,9 @@ footer{background:#2E2A26}
 .mtile img{transition:transform .9s cubic-bezier(.3,.7,.3,1),filter .5s}
 .mtile img{transform:scale(var(--z,1))}
 .mtile:hover img{transform:scale(calc(var(--z,1)*1.06))}
-.mtile.wave img{transform:scale(calc(var(--z,1)*1.1));filter:brightness(1)}
-.mtile.wave{box-shadow:0 0 0 2px rgba(242,166,90,.55),0 14px 34px rgba(0,0,0,.35)}
+.mtile.wave img{transform:scale(calc(var(--z,1)*1.17));filter:brightness(1.08);transition:transform .45s cubic-bezier(.3,.7,.3,1),filter .3s}
+.mtile.wave{transform:scale(1.03);transition:transform .45s,box-shadow .3s}
+.mtile.wave{box-shadow:0 0 0 2px rgba(242,166,90,.8),0 16px 38px rgba(0,0,0,.4)}
 .mtile{transition:box-shadow .6s}
 /* book pill */
 .fab{width:auto;height:auto;border-radius:999px;padding:16px 24px;flex-direction:row;font-family:InterV,Inter,sans-serif;font-size:15px;font-weight:700;letter-spacing:.02em;text-transform:none;background:var(--cr);color:#2A211C;box-shadow:0 12px 30px rgba(0,0,0,.45);border:1.5px solid rgba(255,255,255,.7)}
@@ -390,6 +391,11 @@ footer{background:#2E2A26}
 </div></div></section>
 
 <section class="sec"><div class="w">
+ <div class="sh"><div><h2>Gallery</h2></div><a href="https://instagram.com/boyncow" target="_blank" rel="noopener">@boyncow</a></div>
+ <div class="reels" id="reels"><div class="cols" id="cols"></div></div>
+</div></section>
+
+<section class="sec"><div class="w">
  <div class="sh"><div><h2>Good to know</h2></div></div>
  <div class="faq">
   <details><summary>Is there a dress code?</summary><p>Smart casual. No singlets, sleeveless shirts or wet board shorts, and please wear proper footwear.</p></details>
@@ -399,11 +405,6 @@ footer{background:#2E2A26}
   <details><summary>Is there parking?</summary><p>Limited parking on site, with valet service available.</p></details>
   <details><summary>Do you take cards?</summary><p>All major credit cards are accepted.</p></details>
  </div>
-</div></section>
-
-<section class="sec"><div class="w">
- <div class="sh"><div><h2>Gallery</h2></div><a href="https://instagram.com/boyncow" target="_blank" rel="noopener">@boyncow</a></div>
- <div class="reels" id="reels"><div class="cols" id="cols"></div></div>
 </div></section>
 
 <section class="sec" id="find"><div class="w"><div class="find">
@@ -538,7 +539,7 @@ setTimeout(function(){setInterval(function(){if(document.hidden||!on)return;var 
 <script>/* menus: tiles pop in one after another, then a slow zoom wave runs 1,2,3... */
 (function(){var T=[].slice.call(document.querySelectorAll('.mtile')),box=document.getElementById('mtiles'),k=-1,run=false,tm;
 T.forEach(function(t,i){t.style.transitionDelay=(i*.09)+'s'});
-function next(){if(!run)return;if(k>-1)T[k].classList.remove('wave');k=(k+1)%T.length;T[k].classList.add('wave');tm=setTimeout(next,1100)}
+function next(){if(!run)return;if(k>-1)T[k].classList.remove('wave');k=(k+1)%T.length;T[k].classList.add('wave');tm=setTimeout(next,600)}
 if(!('IntersectionObserver' in window))return;
 new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!run){run=true;setTimeout(function(){T.forEach(function(t){t.style.transitionDelay=''});next()},1200)}else if(!e.isIntersecting&&run){run=false;clearTimeout(tm);if(k>-1)T[k].classList.remove('wave')}})},{threshold:.25}).observe(box);})();
 </script>
