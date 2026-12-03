@@ -327,6 +327,16 @@ footer{background:#2E2A26}
 .mtile.wave img{transform:scale(calc(var(--z,1)*1.1));filter:brightness(1)}
 .mtile.wave{box-shadow:0 0 0 2px rgba(242,166,90,.55),0 14px 34px rgba(0,0,0,.35)}
 .mtile{transition:box-shadow .6s}
+/* book pill */
+.fab{width:auto;height:auto;border-radius:999px;padding:16px 24px;flex-direction:row;font-family:InterV,Inter,sans-serif;font-size:15px;font-weight:700;letter-spacing:.02em;text-transform:none;background:var(--cr);color:#2A211C;box-shadow:0 12px 30px rgba(0,0,0,.45);border:1.5px solid rgba(255,255,255,.7)}
+.fab::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--cu);margin-right:10px;box-shadow:0 0 0 4px rgba(217,130,43,.25)}
+/* off-white borders to lift things off the page */
+:root{--bw:1.5px solid rgba(244,235,223,.55);--bg2:1px solid rgba(244,235,223,.22)}
+.lv,.mtile,.facts div,.ev,.mem{border:var(--bw)}
+.lv,.mtile{box-shadow:0 10px 26px rgba(0,0,0,.28)}
+.faq details{border:var(--bg2)}
+.find,.rv,.fv{border:var(--bg2)}
+.facts div{background:rgba(244,235,223,.05)}
 </style></head><body>
 
 <header id="hd"><div class="w">
@@ -432,7 +442,7 @@ footer{background:#2E2A26}
  <small>© 2026 Boy'N'Cow · Website mock-up by Mavis</small>
 </div></footer>
 
-<a class="fab" id="mb" href="https://book.chope.co/booking?rid=boyncow1708bal&source=rest_boyncow.com" target="_blank" rel="noopener" aria-label="Book a table"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/><path d="M8.5 15l2.3 2.2 4.7-4.7"/></svg><span>Book</span></a>
+<a class="fab" id="mb" href="https://book.chope.co/booking?rid=boyncow1708bal&source=rest_boyncow.com" target="_blank" rel="noopener" aria-label="Book a table">Book a table</a>
 <div class="mdim" id="mdim" onclick="mclose()"></div>
 <div class="msheet" id="msheet"><div class="mbar"><b id="mst"></b><button onclick="mclose()" aria-label="Close">×</button></div><div class="mscroll" id="mbody"></div></div>
 
@@ -458,7 +468,7 @@ var MENU=[
 {k:'Sides & desserts',img:'p-bnc-10',s:'For the table',t:'Sides & desserts',sub:'',g:[
  {h:'For the table',i:[['Garden salad','','75'],['Baby carrots','','75'],['Mashed potatoes','','80'],['Steak chips','','80'],['Truffle & parmesan chips','','95'],['Broccoli','','100'],['Creamed spinach','','110'],['Sautéed mushrooms','','110'],['Mac & cheese','','120'],['Asparagus','','120']]},
  {h:'Dessert',i:[['Mango sorbet','','85'],['Orange crème brûlée','','120'],['Tiramisu','','120'],['Apple cobbler','','120'],['Cheesecake','','125'],['Chocolate lava cake','','125']]}]},
-{k:'Cocktails',img:'p-bnc-ck1',pos:'32% 82%',zoom:1.25,s:'Signatures from 170',t:'Cocktails',sub:'',g:[
+{k:'Cocktails',img:'p-bnc-ck1',pos:'32% 98%',zoom:1.25,s:'Signatures from 170',t:'Cocktails',sub:'',g:[
  {h:'Signatures',i:[['Coffee Cow','Scotch, espresso, cookies','170'],['Midnight Sangria','Bourbon, red wine','170'],['Strawberry Club','Gin, strawberry, lemon','175'],['Watermelon Mojito','Rum, watermelon, basil','175'],['Summer Love','Vodka, elderflower, cucumber','180'],['The Smoky Apple','Scotch, yuzu, apple','180'],['Rosella Margarita','Hibiscus tequila, lime','180'],['Vanilla Passion Martini','Vodka, passion fruit','195']]},
  {h:'Classics',i:[['Dirty Martini','Gin or vodka','260'],['Spritz by MOM','Gin, Aperol, prosecco','275'],['30 Days Coconut Boulevardier','Coconut-washed bourbon','290'],['The Buffalo Old Fashioned','Bourbon, palm spice','290'],['Don Blanco Margarita','Blanco tequila','320'],['Old Fashioned No. 51','Nikka From The Barrel','400']]}]},
 {k:'Negronis',img:'p-bnc-ck2',pos:'55% 62%',s:'Barrel-aged',t:'Barrel-aged Negronis',sub:'Aged in the barrel, poured upstairs.',g:[{i:[['Rossita','Reposado tequila, Aperol','185'],['Negroni','Gin, Campari, vermouth','190'],['Boulevardier','Bourbon, Campari, vermouth','195'],['Oaxacan Negroni','Mezcal, Campari, vermouth','240'],['Decanter for four','Negroni · Boulevardier · Oaxacan','690 · 700 · 780']]}]},
