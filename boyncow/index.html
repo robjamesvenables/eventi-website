@@ -388,6 +388,13 @@ section,footer{position:relative;z-index:1}
 .acts a:first-child{background:linear-gradient(135deg,#4A3321,#332820)}
 .find,.ev,.mem,.rv,.faq details,.fv,.lv,.mtile{isolation:isolate}
 .loved,.evwrap,.reels,.mtiles,.faq,.fam{position:relative;z-index:1}
+/* fire glow from below the screen */
+.fglow{position:fixed;left:0;right:0;bottom:0;pointer-events:none;z-index:2}
+.fglow.fx1{height:22vh;background:radial-gradient(120% 100% at 50% 110%,rgba(255,110,30,.28),rgba(255,90,20,.08) 55%,transparent 75%);animation:flick 2.6s infinite}
+.fglow.fx2{top:0;background:radial-gradient(70% 45% at 0% 100%,rgba(255,120,40,.22),transparent 70%),radial-gradient(70% 45% at 100% 100%,rgba(255,100,30,.2),transparent 70%),radial-gradient(90% 30% at 50% 108%,rgba(255,130,40,.18),transparent 70%);mix-blend-mode:screen;animation:flick 3.1s infinite}
+@keyframes flick{0%,100%{opacity:.85}12%{opacity:1}23%{opacity:.7}37%{opacity:.95}52%{opacity:.78}68%{opacity:1}81%{opacity:.82}}
+body:has(.fglow.fx1) #em2{z-index:3}
+.fglow.fx1{height:26vh;background:radial-gradient(120% 100% at 50% 112%,rgba(255,110,30,.4),rgba(255,90,20,.12) 55%,transparent 78%)}
 </style></head><body>
 
 <canvas id="em2" aria-hidden="true"></canvas>
@@ -585,16 +592,21 @@ var im=[].slice.call(hv.querySelectorAll('img')),cur=-1,on=true;
 window.__hvOn=function(v){on=v};
 setTimeout(function(){setInterval(function(){if(document.hidden||!on)return;var n;do{n=Math.floor(Math.random()*im.length)}while(n===cur);if(cur>-1)im[cur].classList.remove('on');im[n].classList.add('on');cur=n},700)},2300);})();
 </script>
-<script>/* embers: spark up quickly, slow down, flicker and burn out (whole page) */
-(function(){var c=document.getElementById('em2');if(!c||matchMedia('(prefers-reduced-motion:reduce)').matches)return;var x=c.getContext('2d'),P=[],W,H,d=Math.min(devicePixelRatio||1,2);
+<script>/* fire effects below the hero: ?fx=1 grill sparks (default), 2 firelight, 3 none */
+(function(){var m=(location.search.match(/fx=(\d)/)||[])[1]||'2';if(matchMedia('(prefers-reduced-motion:reduce)').matches)m='3';
+var c=document.getElementById('em2');if(m==='3'){c.remove();return}
+var gl=document.createElement('div');gl.className='fglow fx'+m;document.body.appendChild(gl);
+if(m==='2'){c.remove();return}
+var x=c.getContext('2d'),P=[],W,H,d=Math.min(devicePixelRatio||1,2);
 function rs(){W=innerWidth;H=innerHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0)}rs();addEventListener('resize',rs);
-function mk(){var big=Math.random()<.15,life=120+Math.random()*180;return{x:Math.random()*W,y:Math.random()*H*1.1,r:big?1.6+Math.random()*1.2:.6+Math.random()*1.2,vy:1.1+Math.random()*1.4,vx:(Math.random()-.5)*.5,l:0,L:life,f:Math.random()*6}}
-for(var i=0;i<55;i++){var q=mk();q.l=Math.random()*q.L;P.push(q)}
+function mk(){return{x:Math.random()*W,y:H+4,vy:2.2+Math.random()*2.6,vx:(Math.random()-.5)*1.1,l:0,L:45+Math.random()*75,w:.8+Math.random()*1.1}}
 (function f(){requestAnimationFrame(f);if(document.hidden)return;x.clearRect(0,0,W,H);
- for(var i=0;i<P.length;i++){var p=P[i];p.l++;p.y-=p.vy;p.x+=p.vx;p.vy*=.985;p.vx*=.99;p.f+=.35;
-  var k=p.l/p.L;if(k>=1){P[i]=mk();continue}
-  var g=Math.round(70+120*k),bl=Math.round(25+50*k),al=(k<.12?k/.12:1-Math.pow((k-.12)/.88,1.6))*(.55+.45*Math.sin(p.f)*Math.sin(p.f*.37));
-  if(al<=0)continue;x.beginPath();x.arc(p.x,p.y,p.r*(1-.45*k),0,7);x.fillStyle='rgba(255,'+g+','+bl+','+al.toFixed(3)+')';x.shadowColor='rgba(255,'+(g-20)+',20,.9)';x.shadowBlur=8;x.fill()}})();})();
+ if(P.length<46&&Math.random()<.6)P.push(mk());
+ x.lineCap='round';
+ for(var i=P.length-1;i>=0;i--){var p=P[i],px=p.x,py=p.y;p.l++;p.y-=p.vy;p.x+=p.vx+Math.sin(p.l*.3)*.25;p.vy*=.975;var k=p.l/p.L;if(k>=1){P.splice(i,1);continue}
+  var al=(1-k)*(.6+.4*Math.random()),g=Math.round(90+110*k);
+  x.strokeStyle='rgba(255,'+g+',40,'+al.toFixed(2)+')';x.lineWidth=p.w*(1-.5*k);x.shadowColor='rgba(255,120,20,.9)';x.shadowBlur=6;
+  x.beginPath();x.moveTo(px,py+p.vy*2.2);x.lineTo(p.x,p.y);x.stroke()}})();})();
 </script>
 <script>/* embers */
 (function(){var c=document.getElementById('em'),x=c.getContext('2d'),P=[],W,H,d=Math.min(devicePixelRatio||1,2),run=true;
