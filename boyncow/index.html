@@ -673,7 +673,7 @@ h2{font-size:clamp(44px,12vw,92px)!important;line-height:.95!important}
 
 <div class="dv" aria-hidden="true"><span class="dbx">BOY<i>N</i>COW</span></div>
 <section class="sec" id="find"><div class="w"><div class="find">
- <div class="ph"><img src="/boyncow/img/p-bnc-front2.jpg" alt="Boy'N'Cow from the street" loading="lazy" style="object-position:60% 50%"></div>
+ <div class="ph"><img src="/boyncow/img/p-bnc-dining.jpg" alt="The Boy'N'Cow dining room" loading="lazy" style="object-position:50% 50%"></div>
  <div class="tx"><div><h2><span class="nw"><span class="bx">Seminyak</span>.</span></h2></div>
   <dl style="display:grid;gap:18px"><div><dt>Address</dt><dd>Jl. Raya Kerobokan 138, Seminyak</dd></div>
   <div><dt>Open</dt><dd>Every day · 12pm – 11pm<small>Dining room and lounge</small></dd></div>
@@ -763,7 +763,7 @@ addEventListener('keydown',function(e){if(e.key==='Escape'){mclose();document.ge
 
 
 /* gallery reels (no photo repeats from the sections above) */
-var GA=['p-bnc-dining','p-bnc-1','film-20_5','film-10_5','film-6_8','p-bnc-13','p-bnc-15','film-13_5','film-2_6','film-16_8','p-bnc-12','film-14_3','film-8_5','film-0_8'];
+var GA=['p-bnc-1','film-20_5','film-10_5','film-6_8','p-bnc-13','p-bnc-15','film-13_5','film-2_6','film-16_8','p-bnc-12','film-14_3','film-8_5','film-0_8'];
 var NC=innerWidth>=900?5:3,G=[];for(var k=0;k<NC;k++)G.push([]);GA.forEach(function(n,i){G[i%NC].push(n)});document.getElementById('cols').style.setProperty('--n',NC);
 document.getElementById('cols').innerHTML=G.map(function(c,k){var im=c.concat(c).map(function(n){return '<img src="'+I+n+'-s.jpg" alt="" loading="lazy">'}).join('');return '<div class="col"><div class="strip2'+(k%2?' dn2':'')+'">'+im+'</div></div>'}).join('');
 (function(){function set(){document.querySelectorAll('.reels .strip2').forEach(function(s){var h=s.scrollHeight/2;if(h>0)s.style.animationDuration=(h/55).toFixed(1)+'s'})}addEventListener('load',set);addEventListener('resize',set);set();})();
