@@ -489,6 +489,26 @@ h2{font-size:clamp(30px,7.4vw,58px)!important;font-weight:620!important;letter-s
 .bcard::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.012) 0 2px,transparent 2px 5px);pointer-events:none}
 .bcard .blogo{width:46%;aspect-ratio:410/175;background:linear-gradient(135deg,#E2B07A,#B8783E 60%,#D9A066);-webkit-mask:var(--logo) center/contain no-repeat;mask:var(--logo) center/contain no-repeat;filter:drop-shadow(0 1px 0 rgba(0,0,0,.6))}
 .bcard .bfoot{position:absolute;left:20px;right:20px;bottom:16px;display:flex;justify-content:space-between;font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:rgba(226,176,122,.75)}
+/* calmer, menu-like intro text: no highlighted keywords */
+.lead,.sh p.lead,.fo p.lead,.mem p.lead{font-size:17px!important;font-weight:400!important;line-height:1.6!important;color:#C9B8A4!important;letter-spacing:0!important;max-width:34ch}
+.lead em{color:inherit!important;font-weight:inherit!important;font-style:normal!important}
+@media(min-width:900px){.lead,.sh p.lead,.fo p.lead,.mem p.lead{font-size:19px!important}}
+/* ===== League Gothic headlines (logo match) ===== */
+@font-face{font-family:'LG';src:url('/boyncow/fonts/LeagueGothic.woff2') format('woff2');font-display:swap}
+h2,.lv b,.mtile b,.ev h3,.perks b,.mt{font-family:'LG',InterV,sans-serif!important;font-weight:400!important;text-transform:uppercase;letter-spacing:.012em!important}
+h2{font-size:clamp(44px,12vw,92px)!important;line-height:.95!important}
+@media(min-width:900px){h2{font-size:clamp(72px,6.4vw,120px)!important}}
+.lv b{font-size:28px!important;line-height:1!important}
+.mtile b{font-size:28px!important;line-height:1!important}
+.ev h3{font-size:32px!important;line-height:1!important}
+.perks b{font-size:42px!important;line-height:1!important}
+.mt{font-size:40px!important;line-height:1!important}
+/* brand name, written like the logo: small raised N with a line under it */
+.bn{font-family:'LG',sans-serif;text-transform:uppercase;font-size:1.25em;letter-spacing:.03em;line-height:1;white-space:nowrap}
+.bn i{font-style:normal;font-size:.55em;display:inline-block;vertical-align:.5em;margin:0 .08em;border-bottom:.09em solid currentColor;line-height:.9}
+/* intro line under each headline in League Gothic; small print stays Inter */
+.lead,.sh p.lead,.fo p.lead,.mem p.lead{font-family:'LG',InterV,sans-serif!important;font-size:24px!important;line-height:1.25!important;letter-spacing:.03em!important;color:#E4D5C2!important;max-width:30ch}
+@media(min-width:900px){.lead,.sh p.lead,.fo p.lead,.mem p.lead{font-size:28px!important}}
 </style></head><body>
 
 <canvas id="em2" aria-hidden="true"></canvas>
@@ -545,7 +565,7 @@ h2{font-size:clamp(30px,7.4vw,58px)!important;font-weight:620!important;letter-s
  <div class="sh"><div><h2>Good to know</h2></div></div>
  <div class="faq">
   <details><summary>Is there a dress code?</summary><p>Smart casual. No singlets, sleeveless shirts or wet board shorts, and please wear proper footwear.</p></details>
-  <details><summary>Is it halal?</summary><p>Yes, Boy'N'Cow is halal certified.</p></details>
+  <details><summary>Is it halal?</summary><p>Yes, <span class="bn">Boy<i>N</i>Cow</span> is halal certified.</p></details>
   <details><summary>Can I bring a big group?</summary><p>Of course. We seat 100, and large parties are looked after with a reservation.</p></details>
   <details><summary>Can I smoke?</summary><p>Smoking is allowed in the cocktail lounge upstairs, and we have cigars too.</p></details>
   <details><summary>Is there parking?</summary><p>Limited parking on site, with valet service available.</p></details>
@@ -586,7 +606,7 @@ h2{font-size:clamp(30px,7.4vw,58px)!important;font-weight:620!important;letter-s
   <div><b>CONTACT</b><a href="tel:+623619348468">+62 361 934 8468</a><a href="https://wa.me/6282144716526">WhatsApp +62 821 4471 6526</a><a href="mailto:info@boyncow.com">info@boyncow.com</a></div>
   <div><b>FOLLOW</b><a href="https://instagram.com/boyncow" target="_blank" rel="noopener">Instagram</a><a href="https://facebook.com/boyncow" target="_blank" rel="noopener">Facebook</a><a href="#menu">Menus</a></div>
  </div>
- <small>© 2026 Boy'N'Cow · Website mock-up by Mavis</small>
+ <small>© 2026 <span class="bn">Boy<i>N</i>Cow</span> · Website mock-up by Mavis</small>
 </div></footer>
 
 <a class="fab" id="mb" href="https://book.chope.co/booking?rid=boyncow1708bal&source=rest_boyncow.com" target="_blank" rel="noopener" aria-label="Book a table"><span>Book</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg></a>
