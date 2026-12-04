@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Ashley, I listened · Rob Venables</title>
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#1B1918">
+<meta name="theme-color" content="#F4ECE0">
 <link rel="preload" href="/boyncow/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/boyncow/fonts/BebasNeue.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:'InterV';src:url(/boyncow/fonts/inter-latin-wght-normal.woff2) format('woff2');font-weight:100 900;font-display:block}
 @font-face{font-family:'LG';src:url(/boyncow/fonts/BebasNeue.woff2) format('woff2');font-display:block}
-:root{--bk:#1B1918;--cr:#EFE6D8;--mu:#C9BEAE;--cu:#C2864E;--ln:rgba(239,230,216,.14)}
+:root{--bk:#F4ECE0;--cr:#1F1A17;--mu:#4E443C;--cu:#A8642F;--ln:rgba(31,26,23,.14)}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bk);color:var(--cr);font:16.5px/1.65 InterV,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 .w{max-width:720px;margin:0 auto;padding:0 24px}
@@ -29,9 +29,10 @@ h3+p{margin-top:4px}
 b{color:var(--cr);font-weight:650}
 section{padding-top:20px}
 .rule{height:1px;background:var(--cu);opacity:.55;margin:64px auto;max-width:672px;width:calc(100% - 48px)}
-.hero{position:relative;min-height:92svh;display:flex;align-items:flex-end;background:url(/boyncow/img/p-age-fire.jpg) center 40%/cover}
-.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(27,25,24,.15) 0%,rgba(27,25,24,.55) 45%,rgba(27,25,24,1) 96%)}
-.hero .w{position:relative;z-index:1;width:100%;padding-bottom:36px}
+.hero{position:relative;min-height:78svh;display:flex;align-items:flex-end}
+.hero .top{position:absolute;top:28px;left:0;right:0;font-size:13px;color:#8A7C6E;letter-spacing:.02em}
+.hero .w{position:relative;z-index:1;width:100%;min-width:0;padding-bottom:36px}
+.hero .w.top{position:absolute}
 .band{display:block;width:100%;height:46vh;min-height:260px;max-height:520px;object-fit:cover;margin:0 0 44px}
 .go{display:inline-block;margin-top:22px;font-family:LG;font-size:26px;letter-spacing:.04em;color:var(--cr);text-decoration:none;border-bottom:2px solid var(--cu);line-height:1.15}
 .go:hover{color:var(--cu)}
@@ -39,12 +40,12 @@ section{padding-top:20px}
 .ba{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:28px}
 .shots{display:grid;grid-template-columns:1fr 1fr;gap:20px 12px;margin-top:30px}
 .ba figure,.shots figure{margin:0}
-.ba img,.shots img{width:100%;display:block;aspect-ratio:1/2;object-fit:cover;object-position:50% 0;border-radius:6px}
+.ba img,.shots img{width:100%;display:block;aspect-ratio:1/2;object-fit:cover;object-position:50% 0;border-radius:10px;box-shadow:0 10px 30px rgba(60,40,20,.18)}
 .v{margin-top:34px}
-.v .ph{position:relative;aspect-ratio:16/10;border-radius:6px;overflow:hidden}
+.v .ph{position:relative;aspect-ratio:16/10;border-radius:8px;overflow:hidden}
 .v .ph img.b{width:100%;height:100%;object-fit:cover;display:block;filter:brightness(.6)}
 .v .ph img.l{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
-.lucaph{background:#F7F3F0;display:grid;place-items:center}
+.lucaph{background:#FBF8F5;border:1px solid var(--ln);display:grid;place-items:center}
 .lucalogo{width:58%;aspect-ratio:629/153;background:#6A4028;-webkit-mask:url(img/p-luca-logo-w-sq.png) center/121.5% auto no-repeat;mask:url(img/p-luca-logo-w-sq.png) center/121.5% auto no-repeat}
 .sw{display:flex;margin-top:14px;height:26px;border-radius:4px;overflow:hidden}
 .sw span{flex:1}
@@ -54,13 +55,13 @@ section{padding-top:20px}
 .small{font-size:14px}
 footer{padding:20px 0 60px}
 .fz{margin-top:90px}
-.fr{font-size:13px;color:#8F8577;padding:3px 0}
+.fr{font-size:13px;color:#8A7C6E;padding:3px 0}
 @media(min-width:900px){.shots{grid-template-columns:repeat(3,1fr);gap:28px 20px}.ba{gap:20px}.hero .w{padding-bottom:70px}}
 </style>
 </head>
 <body>
 
-<header class="hero"><div class="w">
+<header class="hero"><div class="w top">Prepared for Ashley Ahmed · December 2026</div><div class="w">
  <h1>Ashley,<br>I <span class="bx">listened</span></h1>
  <p class="big">Here's what I heard on our chat, and what I'd do about it.</p>
 </div></header>
@@ -112,7 +113,6 @@ footer{padding:20px 0 60px}
 <div class="rule"></div>
 
 <section>
- <img class="band" src="/boyncow/img/p-bnc-front3.jpg" alt="" loading="lazy" style="object-position:38% 40%">
  <div class="w">
   <h2>Getting <span class="bx">found</span> on Google</h2>
   <p>You said you've got people on SEO but want to change. I'd bring it in-house, no agency retainer, and run it with the tools I already use.</p>
@@ -142,7 +142,6 @@ footer{padding:20px 0 60px}
 <div class="rule"></div>
 
 <section>
- <img class="band" src="/boyncow/img/p-bnc-whisky-l.jpg" alt="" loading="lazy">
  <div class="w">
   <h2>Grow the Boys <span class="bx">Club</span></h2>
   <p>It's already a great offer: 15% back on every bill, extra rewards and monthly prizes. The problem is most guests never hear about it.</p>
@@ -158,7 +157,6 @@ footer{padding:20px 0 60px}
 <div class="rule"></div>
 
 <section>
- <img class="band" src="/boyncow/img/p-age-cut.jpg" alt="" loading="lazy">
  <div class="w">
   <h2>Get the menu <span class="bx">moving</span></h2>
   <p>I'm not a chef and I won't pretend to be. What I can do is take the pain out of getting changes made, and run it like a project.</p>
