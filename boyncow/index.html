@@ -576,11 +576,6 @@ h2{font-size:clamp(44px,12vw,92px)!important;line-height:.95!important}
  <h2>The <span class="nw"><span class="bx">lounge</span>.</span></h2><p class="lead">Pull up a stool upstairs. A whisky before dinner, a <em>cigar</em> after.</p><div class="lpics"><img src="/boyncow/img/p-bnc-whisky.jpg" alt="" loading="lazy"><img src="/boyncow/img/p-bnc-ck1.jpg" alt="" loading="lazy" style="object-position:30% 85%"></div>
 </div></div></section>
 
-<section class="sec"><div class="w">
- <div class="sh"><div><h2>From the cellar</h2></div></div>
- <div class="evwrap"><button class="eva l" aria-label="Previous" onclick="evgo(-1)">‹</button><div class="evrow" id="evs"></div><button class="eva r" aria-label="Next" onclick="evgo(1)">›</button></div>
-</div></section>
-
 <section class="sec" id="members"><div class="w"><div class="mem">
  <div><h2>Join the Boys <span class="nw"><span class="bx">Club</span>.</span></h2><p class="lead">Free to join. Sign up at reception or on WhatsApp.</p>
   <div class="perks"><div><b>15% back</b><span>Credit on every bill, for next time</span></div><div><b>Extra rewards</b><span>The more you visit, the more you get</span></div><div><b>Monthly prizes</b><span>Every member, every month</span></div><div><b>First to know</b><span>New menus and offers, sent to you</span></div></div>
@@ -692,16 +687,6 @@ addEventListener('keydown',function(e){if(e.key==='Escape'){mclose();document.ge
 
 
 
-/* this month */
-var MO=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],now=new Date();
-var EV=[['p-bnc-11','Steak & cellar of the month','2019 Clos des Menuts Saint-Émilion, with a steak tartare on us',null,'All month']];
-document.getElementById('evs').innerHTML=EV.map(function(e){var d='';if(e[3]){var p=e[3].split('-');d='<div class="dt">'+MO[+p[0]-1].toUpperCase()+'<b>'+(+p[1])+'</b></div>'}
- return '<div class="ev"><div class="ph"><img src="'+I+e[0]+'.jpg" alt="" loading="lazy" style="object-position:50% 50%">'+d+'</div><div class="tx"><h3>'+e[1]+'</h3><p>'+e[2]+'</p><a class="evbtn" href="'+BOOK+'" target="_blank" rel="noopener">Reserve this pairing <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div>'}).join('');
-function evgo(d){var r=document.getElementById('evs'),c=r.querySelector('.ev');if(!c)return;r.scrollBy({left:d*(c.getBoundingClientRect().width+12),behavior:'smooth'})}
-(function(){var r=document.getElementById('evs'),w=r.parentElement;
-function upd(){var max=r.scrollWidth-r.clientWidth;w.classList.toggle('can-l',r.scrollLeft>40);w.classList.toggle('can-r',max>8&&r.scrollLeft<max-8);
- var ph=r.querySelector('.ev .ph');if(ph){var t=ph.offsetTop+ph.offsetHeight/2-24;w.querySelectorAll('.eva').forEach(function(b){b.style.top=t+'px'})}}
-r.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);addEventListener('load',upd);setTimeout(upd,300);})();
 
 /* gallery reels (no photo repeats from the sections above) */
 var GA=['p-bnc-dining','p-bnc-1','film-20_5','film-10_5','film-6_8','p-bnc-13','p-bnc-15','film-13_5','film-2_6','film-16_8','p-bnc-12','film-14_3','film-8_5','film-0_8'];
