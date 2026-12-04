@@ -518,6 +518,14 @@ h2{font-size:clamp(44px,12vw,92px)!important;line-height:.95!important}
 .fab{width:68px;height:68px;padding:0;border-radius:50%;flex-direction:column;gap:3px;background:#1B1918;color:#F3E7D6;border:2px solid #F3E7D6;box-shadow:0 10px 26px rgba(0,0,0,.55),inset 0 0 0 3px #1B1918,inset 0 0 0 4px rgba(201,135,74,.9)}
 .fab span{font-family:'LG',sans-serif;font-weight:400;font-size:20px;line-height:1;letter-spacing:.06em;text-transform:uppercase}
 .fab svg{opacity:1;color:#DDA36B}
+/* members: menu-style perk list + plain matte card */
+.perks{display:block!important;margin-top:22px}
+.perks>div{display:flex!important;align-items:center;gap:16px;background:none!important;border:0!important;border-top:1px solid rgba(243,231,214,.14)!important;border-radius:0!important;padding:16px 2px!important;min-height:0!important}
+.perks>div:last-child{border-bottom:1px solid rgba(243,231,214,.14)!important}
+.perks b{font-size:28px!important;line-height:1!important;flex:0 0 44%;margin:0!important;padding-top:.08em}
+.perks span{font-size:15px!important;line-height:1.4!important;margin:0!important;flex:1}
+.bcard{background:#131211!important;box-shadow:0 26px 50px rgba(0,0,0,.6)!important}
+.bcard::before{display:none!important}
 </style></head><body>
 
 <canvas id="em2" aria-hidden="true"></canvas>
@@ -561,7 +569,7 @@ h2{font-size:clamp(44px,12vw,92px)!important;line-height:.95!important}
 
 <section class="sec" id="members"><div class="w"><div class="mem">
  <div><h2>Become a <span class="nw"><span class="bx">regular</span>.</span></h2><p class="lead">Grab a <em>keyring</em> at the bar. Your perks live <em>on your phone</em>.</p>
-  <div class="perks"><div><b>15%</b><span>Off food and drinks, every visit</span></div><div><b>5–7pm</b><span>Members' happy hour in the lounge</span></div><div><b>First</b><span>Pick of the best tables</span></div><div><b>1kg</b><span>Tomahawk on us, every 10 visits</span></div></div></div>
+  <div class="perks"><div><b>15% off</b><span>Food and drinks, every visit</span></div><div><b>Happy hour</b><span>5–7pm in the lounge, members only</span></div><div><b>Birthday</b><span>Dessert and a glass of bubbles on us</span></div><div><b>Tasting nights</b><span>First taste of new menus and wines</span></div></div></div>
  <div class="card bcard"><div class="blogo"></div><div class="bfoot"><span>Membership</span><span>No. 0007</span></div></div>
 </div></div></section>
 
