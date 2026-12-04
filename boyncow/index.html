@@ -540,6 +540,16 @@ h2{font-size:clamp(44px,12vw,92px)!important;line-height:.95!important}
 .fv:has(img.gb) img.b{filter:brightness(.6) saturate(1)!important}
 .fv span{font-size:12px!important}
 @media(min-width:900px){.fv{aspect-ratio:4/3!important}}
+/* fridge to fire strip */
+.f2f{margin-top:34px}
+.f2h{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--cu2);margin-bottom:14px}
+.f2g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.f2g figure{margin:0}
+.f2g img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px;display:block}
+.f2g figcaption{margin-top:10px;font-size:12.5px;line-height:1.35;color:var(--mu)}
+.f2g figcaption b{display:block;font-family:'LG',sans-serif;font-weight:400;font-size:20px;letter-spacing:.04em;text-transform:uppercase;color:var(--cr);margin-bottom:3px}
+.f2o{margin-top:18px;font-size:14px;color:var(--mu)}
+@media(min-width:900px){.f2g{gap:16px}.f2g img{aspect-ratio:1/1;border-radius:16px}.f2g figcaption{font-size:15px}.f2g figcaption b{font-size:26px}}
 </style></head><body>
 
 <canvas id="em2" aria-hidden="true"></canvas>
@@ -564,6 +574,14 @@ h2{font-size:clamp(44px,12vw,92px)!important;line-height:.95!important}
 <section class="sec" id="meats"><div class="w">
  <div class="sh"><div><h2>Dry-aged on site.<br>Grilled over <span class="nw"><span class="bx">charcoal</span>.</span></h2><p class="lead">Aged <em>30 days</em> in-house.<br>Cooked over <em>real charcoal</em>.</p></div></div>
  <div class="loved" id="loved"></div>
+ <div class="f2f"><div class="f2h">From fridge to fire</div>
+  <div class="f2g">
+   <figure><img src="/boyncow/img/p-age-room.jpg" alt="Boy'N'Cow dry-ageing chamber" loading="lazy"><figcaption><b>01 · Aged</b>30+ days in our own chamber</figcaption></figure>
+   <figure><img src="/boyncow/img/p-age-cut.jpg" alt="Dry-aged tomahawks" loading="lazy" style="object-position:50% 45%"><figcaption><b>02 · Cut</b>Tomahawk, ribeye, porterhouse</figcaption></figure>
+   <figure><img src="/boyncow/img/p-age-fire.jpg" alt="Steak on the charcoal grill" loading="lazy" style="object-position:45% 60%"><figcaption><b>03 · Fire</b>Straight onto real charcoal</figcaption></figure>
+  </div>
+  <p class="f2o">Beef from farms in Australia, the US and Japan.</p>
+ </div>
  </div>
 </div></section>
 
