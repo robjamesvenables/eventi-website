@@ -7,248 +7,210 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#1B1918">
 <link rel="preload" href="/boyncow/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/boyncow/fonts/BebasNeue.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:'InterV';src:url(/boyncow/fonts/inter-latin-wght-normal.woff2) format('woff2');font-weight:100 900;font-display:block}
-:root{--bk:#1B1918;--c1:#262321;--c2:#302C29;--cr:#F3E7D6;--mu:#BBA894;--cu:#C9874A;--cu2:#DDA36B;--ln:rgba(243,231,214,.12)}
+@font-face{font-family:'LG';src:url(/boyncow/fonts/BebasNeue.woff2) format('woff2');font-display:block}
+:root{--bk:#1B1918;--cr:#EFE6D8;--mu:#C9BEAE;--cu:#C2864E;--ln:rgba(239,230,216,.14)}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bk);color:var(--cr);font-family:InterV,system-ui,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.5}
-a{color:var(--cu2)}
-.w{max-width:760px;margin:0 auto;padding:0 22px}
-section{padding:64px 0 8px}
-.cover{min-height:92svh;display:flex;flex-direction:column;justify-content:center;padding-top:40px}
-.k{font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--cu2);margin-bottom:14px}
-.num{display:inline-flex;align-items:center;gap:10px}
-.num i{font-style:normal;display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--cu);color:var(--bk);font-size:12px;font-weight:800;letter-spacing:0}
-h1{font-size:clamp(40px,11vw,68px);font-weight:760;letter-spacing:-.035em;line-height:1.02}
-h2{font-size:clamp(30px,8vw,46px);font-weight:740;letter-spacing:-.03em;line-height:1.06}
-h3{font-size:19px;font-weight:700;letter-spacing:-.01em}
-.lead{margin-top:14px;font-size:18px;color:var(--mu);max-width:40ch}
-p.t{margin-top:12px;font-size:16px;color:var(--mu)}
-.rows{margin-top:24px;border-top:1px solid var(--ln)}
-.rows>div{padding:16px 0;border-bottom:1px solid var(--ln)}
-.rows b{display:block;font-size:17.5px;font-weight:680}
-.rows span{display:block;margin-top:4px;font-size:15px;color:var(--mu)}
-.card{margin-top:14px;background:var(--c1);border-radius:18px;padding:20px}
-.card p{margin-top:6px;font-size:15px;color:var(--mu)}
-.hl{background:var(--c2);border:1px solid rgba(201,135,74,.5)}
-.tags{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.tags li{font-size:13.5px;font-weight:600;padding:7px 12px;border-radius:999px;background:rgba(243,231,214,.07);border:1px solid rgba(243,231,214,.14)}
-.ba{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
-.ba figure{margin:0}
-.ba img,.shots img{width:100%;display:block;border-radius:14px;border:1px solid var(--ln)}
-.ba figcaption,.shots figcaption{margin-top:8px;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--mu)}
-.ba .new figcaption{color:var(--cu2)}
-.shots{display:grid;grid-template-columns:1fr 1fr;gap:14px 10px;margin-top:18px}
-.shots figure{margin:0}
-.shots img,.ba img{aspect-ratio:1/2;object-fit:cover;object-position:50% 0}
-.btn{display:inline-flex;align-items:center;gap:10px;margin-top:20px;background:var(--cr);color:#2A1E16;font-weight:700;font-size:15px;padding:15px 22px;border-radius:999px;text-decoration:none}
-.chk{list-style:none;margin-top:14px}
-.chk li{position:relative;padding:7px 0 7px 26px;font-size:15.5px;color:var(--cr)}
-.chk li::before{content:'';position:absolute;left:2px;top:15px;width:12px;height:6px;border-left:2px solid var(--cu);border-bottom:2px solid var(--cu);transform:rotate(-45deg)}
-.kw{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.kw span{font-size:13.5px;padding:6px 11px;border-radius:8px;background:rgba(201,135,74,.14);color:var(--cu2);font-weight:600}
-.venue{margin-top:18px;border-radius:20px;overflow:hidden;background:var(--c1)}
-.venue .ph{position:relative;aspect-ratio:16/10}
-.venue .ph img.b{width:100%;height:100%;object-fit:cover;display:block;filter:brightness(.62)}
-.venue .ph img.l{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);height:auto}
-.venue .bd{padding:20px}
-.sw{display:flex;gap:8px;margin-top:14px}
-.sw span{flex:1;height:34px;border-radius:8px;border:1px solid var(--ln)}
-.sw+small{display:block;margin-top:6px;font-size:12px;color:var(--mu)}
-.tl{margin-top:22px;border-left:2px solid rgba(201,135,74,.5);padding-left:18px}
-.tl>div{position:relative;padding-bottom:22px}
-.tl>div::before{content:'';position:absolute;left:-25px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--cu)}
-.tl b{display:block;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--cu2)}
-.tl p{margin-top:4px;font-size:15.5px;color:var(--cr)}
-.cv>div{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid var(--ln);font-size:15px}
-.cv b{font-weight:650;flex:0 0 38%}
-.cv span{color:var(--mu);text-align:right}
-.note{margin-top:10px;font-size:13px;color:var(--mu)}
-footer{padding:70px 0 90px}
-.end{font-size:24px;font-weight:700;letter-spacing:-.02em}
-@media(min-width:900px){.shots{grid-template-columns:repeat(3,1fr);gap:18px}.ba{gap:18px}}
+body{background:var(--bk);color:var(--cr);font:16.5px/1.65 InterV,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.w{max-width:720px;margin:0 auto;padding:0 24px}
+.wide{max-width:1100px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:LG,sans-serif;font-weight:400;letter-spacing:.01em}
+h1{font-size:clamp(68px,19vw,124px);line-height:.9}
+h2{font-size:clamp(48px,13vw,84px);line-height:.92}
+h3{font-size:27px;line-height:1;margin:34px 0 4px}
+.bx{display:inline-block;border:2px solid var(--cr);padding:.1em .15em 0;line-height:.86}
+@supports (text-box:trim-both cap alphabetic){.bx{text-box:trim-both cap alphabetic;line-height:1;padding:.13em .15em}}
+p{margin-top:14px;color:var(--mu)}
+p.big{font-size:19px;color:var(--cr)}
+h2+p{margin-top:20px}
+h3+p{margin-top:4px}
+b{color:var(--cr);font-weight:650}
+section{padding-top:20px}
+.rule{height:1px;background:var(--cu);opacity:.55;margin:64px auto;max-width:672px;width:calc(100% - 48px)}
+.hero{position:relative;min-height:92svh;display:flex;align-items:flex-end;background:url(/boyncow/img/p-age-fire.jpg) center 40%/cover}
+.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(27,25,24,.15) 0%,rgba(27,25,24,.55) 45%,rgba(27,25,24,1) 96%)}
+.hero .w{position:relative;z-index:1;width:100%;padding-bottom:36px}
+.band{display:block;width:100%;height:46vh;min-height:260px;max-height:520px;object-fit:cover;margin:0 0 44px}
+.go{display:inline-block;margin-top:22px;font-family:LG;font-size:26px;letter-spacing:.04em;color:var(--cr);text-decoration:none;border-bottom:2px solid var(--cu);line-height:1.15}
+.go:hover{color:var(--cu)}
+.cap{font-family:LG;font-size:19px;letter-spacing:.05em;color:var(--cu);margin-top:8px;line-height:1}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:28px}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:20px 12px;margin-top:30px}
+.ba figure,.shots figure{margin:0}
+.ba img,.shots img{width:100%;display:block;aspect-ratio:1/2;object-fit:cover;object-position:50% 0;border-radius:6px}
+.v{margin-top:34px}
+.v .ph{position:relative;aspect-ratio:16/10;border-radius:6px;overflow:hidden}
+.v .ph img.b{width:100%;height:100%;object-fit:cover;display:block;filter:brightness(.6)}
+.v .ph img.l{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
 .lucaph{background:#F7F3F0;display:grid;place-items:center}
 .lucalogo{width:58%;aspect-ratio:629/153;background:#6A4028;-webkit-mask:url(img/p-luca-logo-w-sq.png) center/121.5% auto no-repeat;mask:url(img/p-luca-logo-w-sq.png) center/121.5% auto no-repeat}
+.sw{display:flex;margin-top:14px;height:26px;border-radius:4px;overflow:hidden}
+.sw span{flex:1}
+.mo{margin-top:26px;padding-top:18px;border-top:1px solid var(--ln)}
+.mo h3{margin:0;color:var(--cu)}
+.mo p{margin-top:6px}
+.small{font-size:14px}
+footer{padding:20px 0 100px}
+@media(min-width:900px){.shots{grid-template-columns:repeat(3,1fr);gap:28px 20px}.ba{gap:20px}.hero .w{padding-bottom:70px}}
 </style>
 </head>
 <body>
 
+<header class="hero"><div class="w">
+ <h1>Ashley,<br>I <span class="bx">listened</span></h1>
+ <p class="big">Here's what I heard on our chat, and what I'd do about it.</p>
+</div></header>
+
 <div class="w">
+ <p>You've built three venues people queue for. What you don't want is to carry them all yourself again, like you did before. HR is sorted and the FC starts in January. The next gap is someone you can trust on the ground while you're in Japan, who owns the brand, the marketing and the systems across all three.</p>
+ <p>The menu hasn't really changed in years and getting anything new out of the kitchen is slow. And the websites, Google, social and the Boys Club aren't pulling the same way yet.</p>
+ <p>Here's how I'd go about it.</p>
+</div>
 
-<section class="cover">
- <div class="k">After our chat · a proposal</div>
- <h1>Ashley, I listened.</h1>
- <p class="lead">What I heard, and what I'd do about it.</p>
- <div class="rows">
-  <div><b>A team that runs without you</b><span>You carried too much yourself before and it stopped you scaling. Not again in Bali.</span></div>
-  <div><b>Stronger leadership in the venues</b><span>HR is in and the FC starts in January. The next gap is someone who owns brand, digital and projects across the group.</span></div>
-  <div><b>A menu that moves again</b><span>Changes are slow and painful right now, with no one driving them.</span></div>
-  <div><b>Marketing that fills tables</b><span>Websites, Google, social and the Boys Club all pulling the same way.</span></div>
+<div class="rule"></div>
+
+<section class="w">
+ <h2>First, strip it all <span class="bx">back</span></h2>
+ <p>In the first 30 days I wouldn't change anything big. I'd go through how all three venues market themselves and look after guests: the branding, websites, Google and reviews, SEO, Instagram, ads, bookings and no-shows, the Boys Club, guest data, menus and pricing, photos, and how the three venues send people to each other.</p>
+ <p>Then I'd come back to you with a short list of what to fix, biggest wins first.</p>
+</section>
+
+<div class="rule"></div>
+
+<section>
+ <div class="w">
+  <h2>I already built the <span class="bx">website</span></h2>
+  <p>Rather than just talk about it, I went ahead and did it. One page, made for the phone, because that's where nearly everyone finds you.</p>
+ </div>
+ <div class="w">
+  <div class="ba">
+   <figure><img src="img/old-site.jpg" alt="Current Boy'N'Cow site" loading="lazy"><div class="cap">Today</div></figure>
+   <figure><img src="img/new-hero.jpg" alt="New Boy'N'Cow site" loading="lazy"><div class="cap">New</div></figure>
+  </div>
+ </div>
+ <div class="wide">
+  <div class="shots">
+   <figure><img src="img/new-steaks.jpg" alt="" loading="lazy"><div class="cap">The steaks</div></figure>
+   <figure><img src="img/new-fire.jpg" alt="" loading="lazy"><div class="cap">Fridge to fire</div></figure>
+   <figure><img src="img/new-menus.jpg" alt="" loading="lazy"><div class="cap">Every menu, one tap</div></figure>
+   <figure><img src="img/new-lounge.jpg" alt="" loading="lazy"><div class="cap">The lounge</div></figure>
+   <figure><img src="img/new-club.jpg" alt="" loading="lazy"><div class="cap">Boys Club</div></figure>
+   <figure><img src="img/new-find.jpg" alt="" loading="lazy"><div class="cap">Find us &amp; book</div></figure>
+  </div>
+ </div>
+ <div class="w">
+  <p>Booking on Chope is one tap from anywhere on the page. All nine menus, with prices, open in a second. The dry-ageing gets told in three photos, the lounge gets its own moment, and the Boys Club is right there with a WhatsApp sign-up. Halal, dress code, parking and big groups are answered before anyone has to ask. And it looks like Boy'N'Cow, because it's your logo and your photos.</p>
+  <a class="go" href="/boyncow/">Open the new site →</a>
+  <p class="small">It's a working demo with your real menus and photos, to show the direction. Nothing on boyncow.com has been touched. The live version would also have the Google pages, redirects and set-up below.</p>
  </div>
 </section>
 
-<section>
- <div class="k num"><i>1</i>Start here</div>
- <h2>Strip it all back. Learn how it runs.</h2>
- <p class="t">In the first 30 days I wouldn't change anything big. I'd go through every part of how the three venues market themselves and look after guests, see what's working and what isn't, and come back to you with a short list, ranked by impact.</p>
- <div class="card hl">
-  <h3>What the audit covers</h3>
-  <ul class="tags"><li>Branding</li><li>Websites</li><li>Google &amp; reviews</li><li>SEO</li><li>Instagram &amp; social</li><li>Paid ads</li><li>Bookings &amp; no-shows</li><li>Boys Club</li><li>Guest data &amp; messaging</li><li>Menus &amp; pricing</li><li>Photos &amp; content</li><li>How the three venues link up</li></ul>
- </div>
-</section>
+<div class="rule"></div>
 
 <section>
- <div class="k num"><i>2</i>Already done</div>
- <h2>The new Boy'N'Cow website.</h2>
- <p class="t">I didn't want to just talk about it, so I built it. One page, made for the phone, where nearly every guest finds you.</p>
- <div class="ba">
-  <figure><img src="img/old-site.jpg" alt="Current Boy'N'Cow site" loading="lazy"><figcaption>Today</figcaption></figure>
-  <figure class="new"><img src="img/new-hero.jpg" alt="New Boy'N'Cow site" loading="lazy"><figcaption>New</figcaption></figure>
- </div>
- <div class="shots">
-  <figure><img src="img/new-steaks.jpg" alt="" loading="lazy"><figcaption>The steaks</figcaption></figure>
-  <figure><img src="img/new-fire.jpg" alt="" loading="lazy"><figcaption>Fridge to fire</figcaption></figure>
-  <figure><img src="img/new-menus.jpg" alt="" loading="lazy"><figcaption>Every menu, one tap</figcaption></figure>
-  <figure><img src="img/new-lounge.jpg" alt="" loading="lazy"><figcaption>The lounge</figcaption></figure>
-  <figure><img src="img/new-club.jpg" alt="" loading="lazy"><figcaption>Boys Club</figcaption></figure>
-  <figure><img src="img/new-find.jpg" alt="" loading="lazy"><figcaption>Find us &amp; book</figcaption></figure>
- </div>
- <ul class="chk">
-  <li>Booking on Chope one tap away, from anywhere on the page</li>
-  <li>All nine menus with prices, open in a second</li>
-  <li>The dry-ageing story told in three photos</li>
-  <li>The lounge as its own destination</li>
-  <li>The Boys Club front and centre, with a WhatsApp sign-up</li>
-  <li>Halal, dress code, parking and groups answered up front</li>
-  <li>Your Boy'N'Cow logo and type running through everything</li>
- </ul>
- <a class="btn" href="/boyncow/">Open the new site →</a>
- <p class="note">It's a working demo with your real menus and photos, to show the direction. Nothing on boyncow.com has been touched. The live version would also include the Google pages, redirects and set-up described next.</p>
-</section>
-
-<section>
- <div class="k num"><i>3</i>Getting found</div>
- <h2>SEO and Google, done in-house.</h2>
- <p class="t">No agency retainer. I'd run it myself with the tools I already use, with a clear plan and a monthly report you can read in two minutes.</p>
- <div class="card">
+ <img class="band" src="/boyncow/img/p-bnc-front3.jpg" alt="" loading="lazy" style="object-position:38% 40%">
+ <div class="w">
+  <h2>Getting <span class="bx">found</span> on Google</h2>
+  <p>You said you've got people on SEO but want to change. I'd bring it in-house, no agency retainer, and run it with the tools I already use.</p>
   <h3>Your Google listing first</h3>
-  <p>The box that pops up when someone searches "Boy'N'Cow" or "steakhouse Seminyak": photos, star rating, reviews, hours, directions and the booking button. Many guests decide from this alone, without ever opening the website. Keeping it sharp and replying to every review is the fastest win.</p>
+  <p>That's the box that pops up when someone searches "Boy'N'Cow" or "steakhouse Seminyak", with the photos, star rating, reviews, hours and booking button. Loads of people decide from that alone and never open the website. Keeping it sharp and replying to every review is the quickest win there is.</p>
+  <h3>The right words</h3>
+  <p>Google ranks pages for the words actually on them, so the searches that matter need to be there: dry-aged steak Seminyak, halal steakhouse Bali, whisky lounge Seminyak, tomahawk Bali, wagyu Seminyak, best steak Bali.</p>
+  <h3>Pages built for Google</h3>
+  <p>The one page is what guests see. Behind it, linked quietly from the footer, sit light pages for the lounge, the dry-aged beef, the menus and a short journal. Guests rarely go looking for them, but Google reads every word. They're also side doors: someone searching "whisky lounge Seminyak" lands straight on the lounge page, with its own Book button.</p>
+  <h3>Don't lose what you've got</h3>
+  <p>Your current site has pages Google already trusts. Every old link gets pointed to its new home, so nothing drops off when we switch.</p>
+  <h3>Links and reviews</h3>
+  <p>Get Bali's guides, press and listings linking back to you, which is what really moves you up. And a simple habit for the team to ask happy guests for a review.</p>
+  <p>Every month you'd get a short report from my own marketing tool: what moved, what didn't, and what's next. To be honest, SEO usually takes two to four months to really show, and I won't promise you number one.</p>
  </div>
- <div class="card">
-  <h3>The right words on the site</h3>
-  <p>Google ranks pages for the words actually on them. We make sure the searches that matter are there:</p>
-  <div class="kw"><span>dry-aged steak Seminyak</span><span>halal steakhouse Bali</span><span>whisky lounge Seminyak</span><span>tomahawk Bali</span><span>best steak Bali</span><span>wagyu Seminyak</span></div>
- </div>
- <div class="card">
-  <h3>Keep what you already rank for</h3>
-  <p>Your current site has pages Google already trusts. The new site keeps light pages for the lounge, dry-ageing and menus, and every old link redirects to its new home, so nothing is lost when we switch.</p>
- </div>
- <div class="card">
-  <h3>Built for Google, not just guests</h3>
-  <p>The one page is what guests see. Behind it sit light pages for the lounge, dry-aged beef, the menus and a short journal, linked quietly from the footer. Guests rarely go looking for them, but Google reads every word, and each one is written around the searches that matter. They're also side doors: someone searching "whisky lounge Seminyak" lands straight on the lounge page, with its own Book button.</p>
-  <p>Then links from Bali's guides, press and listings pointing back to you. That's what moves you up.</p>
- </div>
- <div class="card">
-  <h3>Reviews and listings</h3>
-  <p>A simple habit for the team to ask happy guests for a review, plus TripAdvisor, Chope and Bali guides all pointing back to you.</p>
- </div>
- <p class="note">Every month you get a short report from my own marketing tool: what moved, what didn't, and what we do next. Honest timing: SEO usually shows real movement in two to four months, and I won't promise number one.</p>
 </section>
 
-<section>
- <div class="k num"><i>4</i>Paid ads</div>
- <h2>Meta ads that bring bookings.</h2>
- <p class="t">You mentioned ads have barely started, with a third party trialling a few things. I'd bring it in-house and keep it simple.</p>
- <ul class="chk">
-  <li>One clear goal per ad: a booking or a Boys Club sign-up, not just likes</li>
-  <li>Real content from the venues: the fire, the dry-ageing room, the lounge at night</li>
-  <li>Small tests first, then more budget only on what works</li>
-  <li>Tracked in the same marketing tool, with a monthly report in plain words: what we spent and what it brought back</li>
- </ul>
+<div class="rule"></div>
+
+<section class="w">
+ <h2>Ads that bring <span class="bx">bookings</span></h2>
+ <p>You said you're not really running ads yet, just a third party trying a few things. I'd bring it in-house and keep it simple.</p>
+ <p>Every ad gets one job: book a table or join the Boys Club. Not just likes. Real content from the venues: the fire, the ageing room, the lounge at night. Start with small tests, see what works, then put the money behind that.</p>
+ <p>It's all tracked in the same marketing tool, so each month you can see in plain words what we spent and what it brought back.</p>
 </section>
 
+<div class="rule"></div>
+
 <section>
- <div class="k num"><i>5</i>Your members</div>
- <h2>Grow the Boys Club.</h2>
- <p class="t">It's already a great offer: 15% back on every bill, extra rewards and monthly prizes. Right now, most guests never hear about it.</p>
- <ul class="chk">
-  <li>Sign-ups pushed at every table, on the bill and online</li>
-  <li>A monthly members message with new dishes and the prize winner</li>
-  <li>Members' data used properly: who's not been back in a while, who's a top spender</li>
-  <li>An idea to discuss: one membership that works across all three venues</li>
- </ul>
- <div class="card hl" style="margin-top:22px">
-  <h3>Your guest data, finally working</h3>
-  <p>You mentioned you're halfway through building your own CRM, linked to Chope and Quinos. That's my world: at Potato Head I looked after CRM and tech systems on Salesforce, and it's the part of the job I enjoy most. I'd help you finish it and run it, so you can stay across it without being stuck building it.</p>
+ <img class="band" src="/boyncow/img/p-bnc-whisky-l.jpg" alt="" loading="lazy">
+ <div class="w">
+  <h2>Grow the Boys <span class="bx">Club</span></h2>
+  <p>It's already a great offer: 15% back on every bill, extra rewards and monthly prizes. The problem is most guests never hear about it.</p>
+  <p>I'd get it pushed at every table, on the bill and online. Send members a monthly message with new dishes and the prize winner. Use the data properly, so you know who hasn't been back in a while and who your top spenders are. And one idea to talk about: one membership that works across all three venues.</p>
+  <h3>Your guest data, working for you</h3>
+  <p>You mentioned you're halfway through building your own CRM, linked to Chope and Quinos. That's my world. At Potato Head I looked after CRM and tech systems on Salesforce, and it's the part of the job I enjoy most. I'd help you finish it and run it, so you stay across it without being stuck building it.</p>
   <p>Automated email and WhatsApp messages built in, and I'd get the team using it properly, so it doesn't end up unused like the last ones.</p>
-  <p>And if it helps, my own members platform can sit on top: the Boys Club on a keyring, a member page on their phone, and a card that can be added to Apple and Google Wallet, all feeding the same guest list.</p>
-  <a class="btn" href="https://app.getmavis.co/k/B2NCOW" target="_blank" rel="noopener" style="margin-top:16px">See the members demo →</a>
+  <p>And if it helps, my own members platform can sit on top: the Boys Club on a keyring, a member page on their phone, and a card that can go into Apple and Google Wallet, all feeding the same guest list.</p>
+  <a class="go" href="https://app.getmavis.co/k/B2NCOW" target="_blank" rel="noopener">See the members demo →</a>
  </div>
 </section>
 
+<div class="rule"></div>
+
 <section>
- <div class="k num"><i>6</i>The kitchen</div>
- <h2>A menu refresh, run like a project.</h2>
- <p class="t">I'm not a chef, and I won't pretend to be. What I can do is take the pain out of getting changes made.</p>
- <div class="tl">
-  <div><b>The numbers</b><p>What sells, what earns, what to drop.</p></div>
-  <div><b>The brief</b><p>A clear brief and dates for the kitchen.</p></div>
-  <div><b>Launch</b><p>New dishes photographed, priced and live on the menus, the website and Instagram on the same day.</p></div>
-  <div><b>Repeat</b><p>On a calendar, every season, not when someone finds the time.</p></div>
+ <img class="band" src="/boyncow/img/p-age-cut.jpg" alt="" loading="lazy">
+ <div class="w">
+  <h2>Get the menu <span class="bx">moving</span></h2>
+  <p>I'm not a chef and I won't pretend to be. What I can do is take the pain out of getting changes made, and run it like a project.</p>
+  <p>Start with the numbers: what sells, what earns, what to drop. Give the kitchen a clear brief with dates. On launch day the new dishes are photographed, priced and live on the menus, the website and Instagram all at once. Then put it on the calendar every season, not whenever someone finds the time.</p>
  </div>
 </section>
 
-<section>
- <div class="k num"><i>7</i>The other two</div>
- <h2>Ideas for LUCA and The Grumpy Butcher.</h2>
- <p class="t">Each keeps its own personality. All three share the same standards: phone-first, booking one tap away, menus that open in a second, and each one sending guests to the other two.</p>
+<div class="rule"></div>
 
- <div class="venue">
+<section class="w">
+ <h2>LUCA and the <span class="bx">Grumpy</span> Butcher</h2>
+ <p>Each one keeps its own personality. But all three get the same basics: made for the phone, booking one tap away, menus that open in a second, and each one sending guests to the other two.</p>
+
+ <div class="v">
   <div class="ph lucaph"><div class="lucalogo" role="img" aria-label="LUCA"></div></div>
-  <div class="bd">
-   <h3>LUCA · Tuscan steakhouse, Sanur</h3>
-   <p class="t" style="margin-top:6px">Light, calm and elegant, true to LUCA's look today. Warm linen white with deep chestnut brown, big overhead photos of the food, plenty of space, and the LUCA logo in brown. The opposite of Boy'N'Cow's dark fire, on purpose.</p>
-   <div class="sw"><span style="background:#F7F3F0"></span><span style="background:#E6D9CC"></span><span style="background:#8C6F60"></span><span style="background:#6A4028"></span></div><small>Linen · sand · taupe · chestnut</small>
-  </div>
+  <h3>LUCA · Tuscan steakhouse, Sanur</h3>
+  <p>Light, calm and elegant, true to how LUCA looks today. Warm linen white with deep chestnut brown, big overhead food shots, lots of space, and the logo in brown. The opposite of Boy'N'Cow's dark fire, on purpose.</p>
+  <div class="sw"><span style="background:#F7F3F0"></span><span style="background:#E6D9CC"></span><span style="background:#8C6F60"></span><span style="background:#6A4028"></span></div>
  </div>
 
- <div class="venue">
+ <div class="v">
   <div class="ph"><img class="b" src="img/p-gb-night.jpg" alt="" loading="lazy" style="object-position:50% 60%"><img class="l" src="img/gb-logo-w.svg" alt="The Grumpy Butcher" style="width:34%"></div>
-  <div class="bd">
-   <h3>The Grumpy Butcher · Smokehouse BBQ, Petitenget</h3>
-   <p class="t" style="margin-top:6px">Dark, bold and fun, true to their look today. Near-black with warm gold, the chunky white logo stamped big, smoke and fire up front, and a cheeky "grumpy" voice in the writing. They already run the Grumpy Members Club, which links neatly with the Boys Club idea.</p>
-   <div class="sw"><span style="background:#101318"></span><span style="background:#2A2E34"></span><span style="background:#BDA27A"></span><span style="background:#F2EFEA"></span></div><small>Charcoal · slate · gold · white</small>
-  </div>
+  <h3>The Grumpy Butcher · Smokehouse BBQ, Petitenget</h3>
+  <p>Dark, bold and fun, true to how it looks today. Near-black with warm gold, the chunky white logo stamped big, smoke and fire up front, and a cheeky "grumpy" voice in the writing. They already run the Grumpy Members Club, which ties in nicely with the Boys Club idea.</p>
+  <div class="sw"><span style="background:#101318"></span><span style="background:#2A2E34"></span><span style="background:#BDA27A"></span><span style="background:#F2EFEA"></span></div>
  </div>
- <p class="note">These are starting ideas. The audit comes first, then one venue at a time.</p>
+ <p class="small">Just starting ideas. The audit comes first.</p>
 </section>
 
-<section>
- <div class="k num"><i>8</i>Timeline</div>
- <h2>The first 90 days.</h2>
- <div class="tl">
-  <div><b>Month 1</b><p>Audit everything. New Boy'N'Cow site live. Google listings sorted for all three venues. First monthly report.</p></div>
-  <div><b>Month 2</b><p>LUCA and The Grumpy Butcher sites live. SEO plan running. First Meta ad tests live. Boys Club push starts. Menu refresh briefed with the kitchen.</p></div>
-  <div><b>Month 3</b><p>Menu refresh launched. Results reviewed, and more budget for what's working.</p></div>
-  <div><b>Every week</b><p>A short update: what moved, what's next, what I need from you. Nothing sits on your desk.</p></div>
- </div>
+<div class="rule"></div>
+
+<section class="w">
+ <h2>The first <span class="bx">90</span> days</h2>
+ <div class="mo"><h3>Month 1</h3><p>Audit everything. New Boy'N'Cow site live. Google listings sorted for all three venues. First monthly report.</p></div>
+ <div class="mo"><h3>Month 2</h3><p>LUCA and The Grumpy Butcher sites live. SEO plan running. First ads live. Boys Club push starts. Menu refresh briefed with the kitchen.</p></div>
+ <div class="mo"><h3>Month 3</h3><p>New menu launched. Look at what's working and put more behind it.</p></div>
+ <div class="mo"><h3>Every week</h3><p>A short update from me: what moved, what's next, and anything I need from you. Nothing sits on your desk.</p></div>
 </section>
 
-<section>
- <div class="card hl">
-  <div class="k" style="margin-bottom:8px">What you asked for</div>
-  <p style="color:var(--cr);font-size:16.5px;margin-top:0">You asked for a proposal covering marketing, SEO and Meta, and mentioned you're still looking for someone full-time. You also said you need stronger leadership in the venues, and that you don't want to carry everything yourself again.</p>
-  <p style="color:var(--cr);font-size:16.5px">This is how I'd help with all of that: one person here in Bali who owns marketing across Boy'N'Cow, LUCA and The Grumpy Butcher. That means the websites, SEO, Meta ads, the Boys Club, and the systems behind them. I'd move between the three venues, keep things moving while you're in Japan, and send you a short weekly update, so you're across everything without being stuck in it.</p>
-  <p style="color:var(--cr);font-size:16.5px">However it works best for you, full-time or another way, I'm happy to talk it through.</p>
- </div>
+<div class="rule"></div>
+
+<section class="w">
+ <h2>What you <span class="bx">asked</span> for</h2>
+ <p class="big">You asked for a proposal covering marketing, SEO and Meta, and said you're still looking for someone full-time. You also said you need stronger leadership in the venues, and that you don't want to carry everything yourself again.</p>
+ <p>This is how I'd help with all of that: one person here in Bali who owns marketing across Boy'N'Cow, LUCA and The Grumpy Butcher. The websites, SEO, ads, the Boys Club and the systems behind them. I'd be in and out of all three venues, keep things moving while you're in Japan, and send you a short update every week, so you're across everything without being stuck in it.</p>
+ <p>However it works best for you, full-time or another way, I'm happy to talk it through.</p>
 </section>
 
-<footer>
- <p class="end">That's what I'd do. Let's chat.</p>
- <p class="t">Rob</p>
- <a class="btn" href="/boyncow/">See the Boy'N'Cow demo →</a>
+<footer class="w">
+ <div class="rule" style="width:100%;margin:64px 0 40px"></div>
+ <h2>That's what I'd do<br>Let's <span class="bx">chat</span></h2>
+ <p class="big">Rob</p>
+ <a class="go" href="/boyncow/">See the Boy'N'Cow demo →</a>
 </footer>
 
-</div>
 </body>
 </html>
