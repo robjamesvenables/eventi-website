@@ -529,6 +529,17 @@ h2{font-size:clamp(44px,12vw,92px)!important;line-height:.95!important}
 .mem .evbtn{margin-top:24px}
 .perks b{flex:0 0 46%!important;white-space:nowrap;font-size:26px!important}
 @media(min-width:900px){.perks b{flex-basis:34%!important;font-size:30px!important}}
+/* other places: mood photo, dark wash, big centred logo */
+.fv{aspect-ratio:5/4!important}
+.fv img.b{filter:brightness(.78) saturate(1.05)!important}
+.fv::after{background:radial-gradient(70% 70% at 50% 48%,rgba(17,13,11,.55),rgba(17,13,11,.35))!important}
+.fv div{inset:0!important;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px!important}
+.fv img.l{height:auto!important;margin:0 0 6px!important;filter:drop-shadow(0 2px 14px rgba(0,0,0,.5))}
+.fv img.lu{width:78%;margin:-14% 0 -12%!important}
+.fv img.gb{width:34%;margin-bottom:16px!important}
+.fv:has(img.gb) img.b{filter:brightness(.6) saturate(1)!important}
+.fv span{font-size:12px!important}
+@media(min-width:900px){.fv{aspect-ratio:4/3!important}}
 </style></head><body>
 
 <canvas id="em2" aria-hidden="true"></canvas>
@@ -610,8 +621,8 @@ h2{font-size:clamp(44px,12vw,92px)!important;line-height:.95!important}
 <section class="sec"><div class="w">
  <div class="sh"><div><h2>Our other places</h2></div></div>
  <div class="fam">
-  <a class="fv" href="https://lucabali.com" target="_blank" rel="noopener"><img class="b" src="/boyncow/img/p-luca-front.jpg" alt="" loading="lazy"><div><img class="l" src="/boyncow/img/p-luca-logo-w-sq.png" alt="LUCA"><span>Tuscan steakhouse · Sanur</span></div></a>
-  <a class="fv" href="https://thegrumpybutcher.com" target="_blank" rel="noopener"><img class="b" src="/boyncow/img/p-gb-garden.jpg" alt="" loading="lazy"><div><img class="l" src="/boyncow/img/p-gb-logo-w.png" alt="The Grumpy Butcher"><span>Smokehouse BBQ · Petitenget</span></div></a>
+  <a class="fv" href="https://lucabali.com" target="_blank" rel="noopener"><img class="b" src="/boyncow/img/p-luca-table.jpg" alt="" loading="lazy"><div><img class="l lu" src="/boyncow/img/p-luca-logo-w-sq.png" alt="LUCA"><span>Tuscan steakhouse · Sanur</span></div></a>
+  <a class="fv" href="https://thegrumpybutcher.com" target="_blank" rel="noopener"><img class="b" src="/boyncow/img/p-gb-night.jpg" alt="" loading="lazy"><div><img class="l gb" src="/boyncow/img/gb-logo-w.svg" alt="The Grumpy Butcher"><span>Smokehouse BBQ · Petitenget</span></div></a>
  </div>
 </div></section>
 
