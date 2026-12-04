@@ -553,6 +553,19 @@ h2{font-size:clamp(44px,12vw,92px)!important;line-height:.95!important}
 @media(min-width:900px){.f2g{gap:16px}.f2g img{aspect-ratio:1/1;border-radius:16px}.f2g figcaption{font-size:15px}.f2g figcaption b{font-size:26px}}
 .f2h{font-family:'LG',sans-serif;font-size:34px;letter-spacing:.015em;color:var(--cr);line-height:1;margin-bottom:16px}
 @media(min-width:900px){.f2h{font-size:48px;margin-bottom:22px}}
+/* lounge: fuller section */
+.lpics.l3{grid-template-columns:repeat(3,1fr);gap:8px;margin-top:22px}
+.lpics.l3 img{aspect-ratio:3/4}
+.lbtns{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.lbtns .evbtn{margin-top:0}
+.evbtn.gh{background:transparent;color:var(--cr);box-shadow:none;border:1.5px solid rgba(243,231,214,.45)}
+@media(min-width:900px){.lpics.l3{max-width:none}.lpics.l3 img{aspect-ratio:4/5}}
+@media(min-width:900px){#lounge{display:grid!important;grid-template-columns:1fr 1fr;align-items:stretch}
+#lounge>img{position:static!important;width:100%!important;height:100%!important;aspect-ratio:auto!important;object-fit:cover}
+#lounge::before{display:none!important}
+#lounge .fo{padding:44px 0 44px!important;display:flex;align-items:center}
+#lounge .fo .w{padding:0 48px!important;max-width:none}
+#lounge .lpics.l3 img{aspect-ratio:1/1}}
 </style></head><body>
 
 <canvas id="em2" aria-hidden="true"></canvas>
@@ -594,7 +607,10 @@ h2{font-size:clamp(44px,12vw,92px)!important;line-height:.95!important}
 </div></section>
 
 <section class="full" id="lounge"><img src="/boyncow/img/p-bnc-lounge-l.jpg" alt="The lounge at Boy'N'Cow" loading="lazy"><div class="fo"><div class="w">
- <h2>The <span class="nw"><span class="bx">lounge</span>.</span></h2><p class="lead">Pull up a stool upstairs. A whisky before dinner, a <em>cigar</em> after.</p><div class="lpics"><img src="/boyncow/img/p-bnc-whisky.jpg" alt="" loading="lazy"><img src="/boyncow/img/p-bnc-ck1.jpg" alt="" loading="lazy" style="object-position:30% 85%"></div>
+ <h2>The <span class="nw"><span class="bx">lounge</span>.</span></h2><p class="lead">Upstairs on the mezzanine. A cocktail before your steak, a single malt after.</p>
+ <div class="perks"><div><b>Barrel-aged</b><span>Negronis rested 20 days in American oak</span></div><div><b>Whisky flights</b><span>Taste of Islay, Flight to Japan, Triple Twelve</span></div><div><b>Cigars</b><span>The only place in the house to light one</span></div><div><b>Full menu</b><span>Steaks served upstairs too, 12pm to 11pm</span></div></div>
+ <div class="lpics l3"><img src="/boyncow/img/p-lg-redck.jpg" alt="Barrel-aged cocktail at the lounge bar" loading="lazy" style="object-position:50% 70%"><img src="/boyncow/img/p-bnc-whisky.jpg" alt="Hibiki whisky being poured" loading="lazy"><img src="/boyncow/img/p-lg-trio.jpg" alt="Cocktails by candlelight" loading="lazy" style="object-position:55% 55%"></div>
+ <div class="lbtns"><a class="evbtn" href="#" onclick="mopen(4);return false">Cocktail menu <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="evbtn gh" href="#" onclick="mopen(8);return false">Whisky list</a></div>
 </div></div></section>
 
 <section class="sec" id="members"><div class="w"><div class="mem">
