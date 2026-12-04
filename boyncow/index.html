@@ -473,6 +473,22 @@ footer{background:#151413}
 }
 @media(max-width:899px){.find .ph{aspect-ratio:5/4!important;max-height:none}}
 .find .ph img{filter:none!important}
+/* ===== softer, restaurant-style type ===== */
+h2{font-size:clamp(30px,7.4vw,58px)!important;font-weight:620!important;letter-spacing:-.025em!important;line-height:1.06!important}
+.lead,.sh p.lead,.fo p.lead,.mem p.lead{font-size:clamp(18px,4.8vw,24px)!important;font-weight:400!important;line-height:1.45!important;color:rgba(243,231,214,.86)!important;letter-spacing:-.005em!important}
+.lead em{font-weight:600!important}
+/* lounge: two small photos + a quiet note */
+.lpics{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:20px}
+.lpics img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px}
+.lnote{margin-top:14px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--mu)}
+@media(min-width:900px){.lpics{max-width:520px}}
+/* perks a touch smaller */
+.perks b{font-size:28px!important}.perks span{font-size:13px!important}
+/* matte black member card */
+.bcard{background:radial-gradient(120% 140% at 0% 0%,#2a2724 0%,#141312 55%,#0d0c0b 100%)!important;border:1px solid rgba(201,135,74,.55)!important;box-shadow:0 26px 50px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.06)!important;color:var(--cr)!important;position:relative;overflow:hidden;justify-content:center!important;align-items:center}
+.bcard::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.012) 0 2px,transparent 2px 5px);pointer-events:none}
+.bcard .blogo{width:46%;aspect-ratio:410/175;background:linear-gradient(135deg,#E2B07A,#B8783E 60%,#D9A066);-webkit-mask:var(--logo) center/contain no-repeat;mask:var(--logo) center/contain no-repeat;filter:drop-shadow(0 1px 0 rgba(0,0,0,.6))}
+.bcard .bfoot{position:absolute;left:20px;right:20px;bottom:16px;display:flex;justify-content:space-between;font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:rgba(226,176,122,.75)}
 </style></head><body>
 
 <canvas id="em2" aria-hidden="true"></canvas>
@@ -506,7 +522,7 @@ footer{background:#151413}
 </div></section>
 
 <section class="full" id="lounge"><img src="/boyncow/img/p-bnc-lounge-l.jpg" alt="The lounge at Boy'N'Cow" loading="lazy"><div class="fo"><div class="w">
- <h2>The lounge.</h2><p class="lead">Whisky, cocktails and <em>cigars</em>, before dinner or <em>long after</em>.</p>
+ <h2>The lounge.</h2><p class="lead">Pull up a stool upstairs. A whisky before dinner, a <em>cigar</em> after.</p><div class="lpics"><img src="/boyncow/img/p-bnc-whisky.jpg" alt="" loading="lazy"><img src="/boyncow/img/p-bnc-ck1.jpg" alt="" loading="lazy" style="object-position:30% 85%"></div>
 </div></div></section>
 
 <section class="sec"><div class="w">
@@ -517,7 +533,7 @@ footer{background:#151413}
 <section class="sec" id="members"><div class="w"><div class="mem">
  <div><h2>Become a regular.</h2><p class="lead">Grab a <em>keyring</em> at the bar. Your perks live <em>on your phone</em>.</p>
   <div class="perks"><div><b>15%</b><span>Off food and drinks, every visit</span></div><div><b>5–7pm</b><span>Members' happy hour in the lounge</span></div><div><b>First</b><span>Pick of the best tables</span></div><div><b>1kg</b><span>Tomahawk on us, every 10 visits</span></div></div></div>
- <div class="card"><img src="/boyncow/img/p-bnc-logo-w.png" alt=""><h4>Member</h4><div><span>Visits 7</span><span>Since 2024</span></div></div>
+ <div class="card bcard"><div class="blogo"></div><div class="bfoot"><span>Membership</span><span>No. 0007</span></div></div>
 </div></div></section>
 
 <section class="sec"><div class="w">
