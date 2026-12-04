@@ -594,6 +594,8 @@ h2{font-size:clamp(44px,12vw,92px)!important;line-height:.95!important}
 @media(min-width:900px){.dv::before,.dv::after{width:120px}.dbx{font-size:18px}}
 .dvl::before,.dvl::after{display:none}.dvl::after{display:block;width:56px;height:2px;background:var(--cu)}
 .dvl{height:25px}
+/* laptop: lounge photo at its natural shape (no stretching), stays in view while you read */
+@media(min-width:900px){#lounge>img{height:auto!important;aspect-ratio:3/2!important;align-self:start;position:sticky;top:110px;max-width:720px;justify-self:end}}
 </style></head><body>
 
 <canvas id="em2" aria-hidden="true"></canvas>
