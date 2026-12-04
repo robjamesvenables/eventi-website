@@ -595,7 +595,16 @@ h2{font-size:clamp(44px,12vw,92px)!important;line-height:.95!important}
 .dvl::before,.dvl::after{display:none}.dvl::after{display:block;width:56px;height:2px;background:var(--cu)}
 .dvl{height:25px}
 /* laptop: lounge photo at its natural shape (no stretching), stays in view while you read */
-@media(min-width:900px){#lounge>img{height:auto!important;aspect-ratio:3/2!important;align-self:start;position:sticky;top:110px;max-width:720px;justify-self:end}}
+@media(min-width:900px){
+#lounge{grid-template-columns:1fr 1fr!important;grid-template-rows:1fr auto auto auto auto 1fr auto;grid-template-areas:"img ." "img h" "img l" "img d" "img b" "img ." "c c";column-gap:56px;align-items:start}
+#lounge .fo,#lounge .fo .w{display:contents!important}
+#lounge>img{grid-area:img;height:auto!important;aspect-ratio:3/2!important;align-self:center;max-width:720px;justify-self:end}
+#lounge h2{grid-area:h}#lounge .lead{grid-area:l}
+#lounge .ldots{grid-area:d;margin-top:18px}
+#lounge .lbtns{grid-area:b}
+#lounge .lcol{grid-area:c;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:auto;height:auto;margin-top:36px;gap:14px}
+#lounge .lcol .c1{grid-row:auto}#lounge .lcol img{aspect-ratio:4/3;height:auto}
+}
 </style></head><body>
 
 <canvas id="em2" aria-hidden="true"></canvas>
@@ -640,7 +649,7 @@ h2{font-size:clamp(44px,12vw,92px)!important;line-height:.95!important}
 <div class="dv" aria-hidden="true"><span class="dbx">BOY<i>N</i>COW</span></div>
 <section class="full" id="lounge"><img src="/boyncow/img/p-bnc-lounge-x.jpg" alt="The lounge at Boy'N'Cow" loading="lazy"><div class="fo"><div class="w">
  <h2>The <span class="bx">lounge</span></h2><p class="lead">Upstairs on the mezzanine. A cocktail before your steak, a single malt after.</p>
- <div class="lcol"><img class="c1" src="/boyncow/img/p-lg-trio.jpg" alt="Cocktails by candlelight" loading="lazy" style="object-position:58% 60%"><img class="c2" src="/boyncow/img/p-bnc-whisky-l.jpg" alt="Hibiki whisky being poured" loading="lazy" style="object-position:40% 50%"><img class="c3" src="/boyncow/img/p-lg-redck.jpg" alt="Barrel-aged cocktail at the lounge bar" loading="lazy" style="object-position:50% 92%"></div>
+ <div class="lcol"><img class="c1" src="/boyncow/img/p-lg-trio.jpg" alt="Cocktails by candlelight" loading="lazy" style="object-position:58% 60%"><img class="c2" src="/boyncow/img/p-bnc-whisky-l.jpg" alt="Hibiki whisky being poured" loading="lazy" style="object-position:40% 50%"><img class="c3" src="/boyncow/img/p-bnc-negroni.jpg" alt="Barrel-aged Negroni" loading="lazy" style="object-position:50% 62%"></div>
  <p class="ldots">Barrel-aged Negronis <em>·</em> Whisky flights <em>·</em> Cigars <em>·</em> The full menu, upstairs</p>
  <div class="lbtns"><a class="evbtn" href="#" onclick="mopen(4);return false">Cocktail menu <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="evbtn gh" href="#" onclick="mopen(8);return false">Whisky list</a></div>
 </div></div></section>
