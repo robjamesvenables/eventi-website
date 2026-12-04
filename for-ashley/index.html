@@ -38,8 +38,9 @@ p.t{margin-top:12px;font-size:16px;color:var(--mu)}
 .ba img,.shots img{width:100%;display:block;border-radius:14px;border:1px solid var(--ln)}
 .ba figcaption,.shots figcaption{margin-top:8px;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--mu)}
 .ba .new figcaption{color:var(--cu2)}
-.shots{display:flex;gap:10px;overflow-x:auto;margin:20px -22px 0;padding:0 22px 6px;scroll-snap-type:x mandatory}
-.shots figure{flex:0 0 46%;margin:0;scroll-snap-align:start}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:14px 10px;margin-top:18px}
+.shots figure{margin:0}
+.shots img,.ba img{aspect-ratio:1/2;object-fit:cover;object-position:50% 0}
 .btn{display:inline-flex;align-items:center;gap:10px;margin-top:20px;background:var(--cr);color:#2A1E16;font-weight:700;font-size:15px;padding:15px 22px;border-radius:999px;text-decoration:none}
 .chk{list-style:none;margin-top:14px}
 .chk li{position:relative;padding:7px 0 7px 26px;font-size:15.5px;color:var(--cr)}
@@ -65,7 +66,7 @@ p.t{margin-top:12px;font-size:16px;color:var(--mu)}
 .note{margin-top:10px;font-size:13px;color:var(--mu)}
 footer{padding:70px 0 90px}
 .end{font-size:24px;font-weight:700;letter-spacing:-.02em}
-@media(min-width:900px){.shots figure{flex-basis:30%}.ba{gap:18px}}
+@media(min-width:900px){.shots{grid-template-columns:repeat(3,1fr);gap:18px}.ba{gap:18px}}
 .lucaph{background:#F7F3F0;display:grid;place-items:center}
 .lucalogo{width:58%;aspect-ratio:629/153;background:#6A4028;-webkit-mask:url(img/p-luca-logo-w-sq.png) center/121.5% auto no-repeat;mask:url(img/p-luca-logo-w-sq.png) center/121.5% auto no-repeat}
 </style>
@@ -105,10 +106,12 @@ footer{padding:70px 0 90px}
   <figure class="new"><img src="img/new-hero.jpg" alt="New Boy'N'Cow site" loading="lazy"><figcaption>New</figcaption></figure>
  </div>
  <div class="shots">
-  <figure><img src="img/new-steaks.jpg" alt="" loading="lazy"><figcaption>Steaks &amp; dry-ageing</figcaption></figure>
+  <figure><img src="img/new-steaks.jpg" alt="" loading="lazy"><figcaption>The steaks</figcaption></figure>
+  <figure><img src="img/new-fire.jpg" alt="" loading="lazy"><figcaption>Fridge to fire</figcaption></figure>
   <figure><img src="img/new-menus.jpg" alt="" loading="lazy"><figcaption>Every menu, one tap</figcaption></figure>
   <figure><img src="img/new-lounge.jpg" alt="" loading="lazy"><figcaption>The lounge</figcaption></figure>
   <figure><img src="img/new-club.jpg" alt="" loading="lazy"><figcaption>Boys Club</figcaption></figure>
+  <figure><img src="img/new-find.jpg" alt="" loading="lazy"><figcaption>Find us &amp; book</figcaption></figure>
  </div>
  <ul class="chk">
   <li>Booking on Chope one tap away, from anywhere on the page</li>
@@ -126,7 +129,7 @@ footer{padding:70px 0 90px}
 <section>
  <div class="k num"><i>3</i>Getting found</div>
  <h2>SEO and Google, done in-house.</h2>
- <p class="t">No agency retainer. I'd run it myself with AI tools, with a clear plan and a monthly report you can read in two minutes.</p>
+ <p class="t">No agency retainer. I'd run it myself with the tools I already use, with a clear plan and a monthly report you can read in two minutes.</p>
  <div class="card">
   <h3>Google Maps listing first</h3>
   <p>This is what people see when they search "steakhouse near me". Photos, menus, hours, booking link, and replying to every review. It's the fastest win for a restaurant.</p>
