@@ -464,6 +464,13 @@ footer{background:#151413}
 .mem{background:linear-gradient(135deg,#2E2A26,#221F1D)!important}
 .rv{background:linear-gradient(140deg,#2C2926,#211F1D)!important}
 .acts a:first-child{background:linear-gradient(135deg,#3B2F26,#2A2522)}
+/* lounge on phones: photo at its real shape so it stays sharp, words underneath */
+@media(max-width:899px){
+ #lounge{display:block;min-height:0!important;background:var(--c1);overflow:hidden}
+ #lounge>img{position:static;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;filter:none}
+ #lounge::before{display:none}
+ #lounge .fo{padding:22px 0 26px}
+}
 </style></head><body>
 
 <canvas id="em2" aria-hidden="true"></canvas>
@@ -496,7 +503,7 @@ footer{background:#151413}
  <div class="mtiles" id="mtiles"></div>
 </div></section>
 
-<section class="full" id="lounge"><img src="/boyncow/img/p-bnc-lounge.jpg" alt="The lounge at Boy'N'Cow" loading="lazy"><div class="fo"><div class="w">
+<section class="full" id="lounge"><img src="/boyncow/img/p-bnc-lounge-l.jpg" alt="The lounge at Boy'N'Cow" loading="lazy"><div class="fo"><div class="w">
  <h2>The lounge.</h2><p class="lead">Whisky, cocktails and <em>cigars</em>, before dinner or <em>long after</em>.</p>
 </div></div></section>
 
