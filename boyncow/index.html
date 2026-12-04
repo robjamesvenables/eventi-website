@@ -512,6 +512,8 @@ h2{font-size:clamp(44px,12vw,92px)!important;line-height:.95!important}
 /* logo-style box around a few headline words */
 .bx{display:inline-block;border:.06em solid currentColor;padding:.05em .14em 0;line-height:.9;margin:.03em .04em .03em 0}
 .nw{white-space:nowrap}
+.bx{padding:.1em .15em 0;line-height:.86}
+@supports (text-box:trim-both cap alphabetic){.bx{text-box:trim-both cap alphabetic;line-height:1;padding:.13em .15em}}
 </style></head><body>
 
 <canvas id="em2" aria-hidden="true"></canvas>
