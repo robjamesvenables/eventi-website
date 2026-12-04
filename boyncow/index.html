@@ -585,6 +585,14 @@ h2{font-size:clamp(44px,12vw,92px)!important;line-height:.95!important}
 #lounge .ldots{margin-top:18px;font-family:'LG',sans-serif;font-size:22px;letter-spacing:.03em;text-transform:uppercase;color:var(--cu2);line-height:1.4;opacity:1;max-width:none}
 .ldots em{color:var(--mu);font-style:normal;padding:0 4px}
 @media(min-width:900px){.lcol{height:440px;gap:12px}.lcol img{border-radius:14px}#lounge .ldots{font-size:26px}}
+/* section dividers: tiny copper logo stamp */
+.dv{display:flex;align-items:center;justify-content:center;gap:14px;margin:40px 22px 0}
+.dv+section{padding-top:40px!important}
+.dv+#lounge{padding-top:0!important;margin-top:40px!important}
+.dv::before,.dv::after{content:'';height:1px;width:64px;background:rgba(201,135,74,.6)}
+.dbx{font-family:'LG',sans-serif;font-size:15px;letter-spacing:.08em;color:var(--cu2);border:1.5px solid rgba(201,135,74,.8);padding:5px 8px 3px;line-height:1}
+.dbx i{font-style:normal;font-size:.6em;vertical-align:.5em;border-bottom:1.5px solid currentColor;margin:0 2px}
+@media(min-width:900px){.dv::before,.dv::after{width:120px}.dbx{font-size:18px}}
 </style></head><body>
 
 <canvas id="em2" aria-hidden="true"></canvas>
@@ -620,11 +628,13 @@ h2{font-size:clamp(44px,12vw,92px)!important;line-height:.95!important}
  </div>
 </div></section>
 
+<div class="dv" aria-hidden="true"><span class="dbx">BOY<i>N</i>COW</span></div>
 <section class="sec" id="menu"><div class="w">
  <div class="sh"><div><h2>The menus</h2><p class="lead">Everything we serve, <em>with prices</em>. Tap to open.</p></div></div>
  <div class="mtiles" id="mtiles"></div>
 </div></section>
 
+<div class="dv" aria-hidden="true"><span class="dbx">BOY<i>N</i>COW</span></div>
 <section class="full" id="lounge"><img src="/boyncow/img/p-bnc-lounge-l.jpg" alt="The lounge at Boy'N'Cow" loading="lazy"><div class="fo"><div class="w">
  <h2>The <span class="nw"><span class="bx">lounge</span>.</span></h2><p class="lead">Upstairs on the mezzanine. A cocktail before your steak, a single malt after.</p>
  <div class="lcol"><img class="c1" src="/boyncow/img/p-lg-redck.jpg" alt="Barrel-aged cocktail at the lounge bar" loading="lazy"><img class="c2" src="/boyncow/img/p-bnc-whisky.jpg" alt="Hibiki whisky being poured" loading="lazy"><img class="c3" src="/boyncow/img/p-lg-trio.jpg" alt="Cocktails by candlelight" loading="lazy"></div>
@@ -632,6 +642,7 @@ h2{font-size:clamp(44px,12vw,92px)!important;line-height:.95!important}
  <div class="lbtns"><a class="evbtn" href="#" onclick="mopen(4);return false">Cocktail menu <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="evbtn gh" href="#" onclick="mopen(8);return false">Whisky list</a></div>
 </div></div></section>
 
+<div class="dv" aria-hidden="true"><span class="dbx">BOY<i>N</i>COW</span></div>
 <section class="sec" id="members"><div class="w"><div class="mem">
  <div><h2>Join the Boys <span class="nw"><span class="bx">Club</span>.</span></h2><p class="lead">Free to join. Sign up at reception or on WhatsApp.</p>
   <div class="perks"><div><b>15% back</b><span>Credit on every bill, for next time</span></div><div><b>Extra rewards</b><span>The more you visit, the more you get</span></div><div><b>Monthly prizes</b><span>Every member, every month</span></div><div><b>First to know</b><span>New menus and offers, sent to you</span></div></div>
@@ -639,11 +650,13 @@ h2{font-size:clamp(44px,12vw,92px)!important;line-height:.95!important}
  <div class="card bcard"><div class="blogo"></div><div class="bfoot"><span>Boys Club</span><span>No. 0007</span></div></div>
 </div></div></section>
 
+<div class="dv" aria-hidden="true"><span class="dbx">BOY<i>N</i>COW</span></div>
 <section class="sec"><div class="w">
  <div class="sh"><div><h2>Gallery</h2></div><a href="https://instagram.com/boyncow" target="_blank" rel="noopener">@boyncow</a></div>
  <div class="reels" id="reels"><div class="cols" id="cols"></div></div>
 </div></section>
 
+<div class="dv" aria-hidden="true"><span class="dbx">BOY<i>N</i>COW</span></div>
 <section class="sec"><div class="w">
  <div class="sh"><div><h2>Good to know</h2></div></div>
  <div class="faq">
@@ -656,6 +669,7 @@ h2{font-size:clamp(44px,12vw,92px)!important;line-height:.95!important}
  </div>
 </div></section>
 
+<div class="dv" aria-hidden="true"><span class="dbx">BOY<i>N</i>COW</span></div>
 <section class="sec" id="find"><div class="w"><div class="find">
  <div class="ph"><img src="/boyncow/img/p-bnc-front2.jpg" alt="Boy'N'Cow from the street" loading="lazy" style="object-position:60% 50%"></div>
  <div class="tx"><div><h2><span class="nw"><span class="bx">Seminyak</span>.</span></h2></div>
@@ -669,6 +683,7 @@ h2{font-size:clamp(44px,12vw,92px)!important;line-height:.95!important}
   </div></div>
 </div></div></section>
 
+<div class="dv" aria-hidden="true"><span class="dbx">BOY<i>N</i>COW</span></div>
 <section class="sec"><div class="w">
  <div class="sh"><div><h2>Our other places</h2></div></div>
  <div class="fam">
@@ -677,6 +692,7 @@ h2{font-size:clamp(44px,12vw,92px)!important;line-height:.95!important}
  </div>
 </div></section>
 
+<div class="dv" aria-hidden="true"><span class="dbx">BOY<i>N</i>COW</span></div>
 <section class="sec"><div class="w"><div class="rv">
  <div class="sc"><b>4.8</b><div><div class="st">★★★★★</div><span>Loved by our guests on Google</span></div></div>
  <div class="press"><small>As featured in</small><span>Honeycombers</span><span>The Bali Bible</span><span>Tatler Asia</span><span>Little Steps</span><span>Now! Bali</span></div>
