@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#0F1E2E">
+<title>Marketing Intelligence · Mavis</title>
+<link rel="preload" href="/boyncow/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'InterV';src:url(/boyncow/fonts/inter-latin-wght-normal.woff2) format('woff2');font-weight:100 900;font-display:swap}
+:root{--navy:#0F1E2E;--teal:#0D9488;--gold:#C4973B;--bg:#F4F4F2;--card:#fff;--line:#E2E6EC;--mu:#5B6573;--ink:#0F1E2E;--red:#B3412F}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 InterV,system-ui,sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+.app{display:grid;grid-template-columns:260px 1fr;min-height:100vh}
+/* side panel */
+.side{background:var(--navy);color:#fff;padding:22px 16px;display:flex;flex-direction:column;gap:18px;position:sticky;top:0;height:100vh}
+.wm{font-weight:800;font-size:24px;letter-spacing:-.02em;padding:0 8px}.wm em{font-style:normal;color:var(--teal)}.wm i{font-style:normal;color:var(--gold)}
+.prod{font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--gold);padding:0 8px;margin-top:-12px}
+.lbl{font-size:11px;font-weight:700;letter-spacing:.1em;color:rgba(255,255,255,.5);padding:0 8px;margin-bottom:6px}
+.venues{display:grid;gap:4px}
+.ven{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:9px 10px;border-radius:10px;color:rgba(255,255,255,.82);font-size:14.5px}
+.ven:hover{background:rgba(255,255,255,.06)}
+.ven.on{background:rgba(255,255,255,.1);color:#fff;font-weight:600}
+.ven .dot{width:26px;height:26px;border-radius:8px;background:rgba(255,255,255,.12);display:grid;place-items:center;font-size:11px;font-weight:800;flex:none}
+.ven.on .dot{background:var(--gold);color:var(--navy)}
+.ven small{margin-left:auto;font-size:10.5px;font-weight:700;letter-spacing:.06em;color:var(--navy);background:var(--gold);border-radius:5px;padding:2px 6px}
+.nav{display:grid;gap:2px}
+.nv{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:9px 10px;border-radius:10px;color:rgba(255,255,255,.75);font-size:14.5px}
+.nv svg{width:18px;height:18px;flex:none;opacity:.8}
+.nv:hover{background:rgba(255,255,255,.06)}
+.nv.on{color:#fff;background:rgba(13,148,136,.25)}
+.sfoot{margin-top:auto;font-size:12px;color:rgba(255,255,255,.4);padding:0 8px}
+/* top bar (phone) */
+.topb{display:none}
+/* main */
+main{padding:32px 40px 140px;max-width:980px;width:100%}
+.kick{font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--teal)}
+h1{font-size:28px;line-height:1.2;letter-spacing:-.02em;margin-top:4px}
+.sub{color:var(--mu);margin-top:4px}
+.demo{display:flex;gap:10px;align-items:flex-start;background:#FBF6EA;border:1px solid #EAD9B0;color:#5c4614;border-radius:12px;padding:12px 14px;margin-top:18px;font-size:14px}
+.demo b{color:#3d2e0b}
+.prog{margin-top:20px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.prog .row{display:flex;justify-content:space-between;font-size:14px;font-weight:600}
+.prog .row span{color:var(--mu);font-weight:500}
+.track{height:8px;background:#E7ECEB;border-radius:99px;margin-top:10px;overflow:hidden}.track i{display:block;height:100%;background:var(--teal);border-radius:99px;transition:width .4s}
+.sect{font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--mu);margin:28px 0 10px}
+.cards{display:grid;gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.card.ok{border-color:#BFDCD8}
+.ch{display:flex;gap:14px;align-items:flex-start}
+.num{width:30px;height:30px;border-radius:50%;background:#EEF1F4;color:var(--mu);font-weight:800;font-size:13.5px;display:grid;place-items:center;flex:none}
+.card.ok .num{background:var(--teal);color:#fff}
+.ct{flex:1;min-width:0}
+.ct h3{font-size:16px;line-height:1.3;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tag{font-size:10.5px;font-weight:700;letter-spacing:.06em;border-radius:5px;padding:2px 6px}
+.tag.req{background:var(--navy);color:#fff}.tag.opt{background:#EEF1F4;color:var(--mu)}
+.where{color:var(--mu);font-size:13.5px;margin-top:3px}
+.where b{color:var(--ink);font-weight:600}
+.exb{flex:none;width:118px;border-radius:9px;overflow:hidden;border:1px solid var(--line);position:relative;display:block}
+.exb img{width:100%;display:block;aspect-ratio:600/420;object-fit:cover}
+.exb span{position:absolute;left:6px;bottom:6px;background:rgba(15,30,46,.85);color:#fff;font-size:10.5px;font-weight:700;padding:2px 6px;border-radius:5px}
+.zone{margin-top:14px;margin-left:44px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.add{width:118px;height:83px;border:2px dashed #C9D1DA;border-radius:10px;color:#8A96A3;display:grid;place-items:center;text-align:center;font-size:12.5px;font-weight:600;line-height:1.3;transition:border-color .2s,background .2s}
+.add:hover,.add.drag{border-color:var(--teal);color:var(--teal);background:#F2F8F7}
+.add b{display:block;font-size:22px;font-weight:400;line-height:1}
+.th{width:118px;height:83px;border-radius:10px;overflow:hidden;position:relative;border:1px solid var(--line)}
+.th img{width:100%;height:100%;object-fit:cover;display:block}
+.th button{position:absolute;top:4px;right:4px;width:22px;height:22px;border-radius:50%;background:rgba(15,30,46,.8);color:#fff;font-size:13px;line-height:22px}
+.st{margin:10px 0 0 44px;font-size:13.5px;display:flex;gap:8px;align-items:flex-start}
+.st.good{color:#0B6B62}.st.wait{color:var(--mu)}.st.bad{color:var(--red)}
+.st i{font-style:normal;font-weight:800}
+.typed{margin:14px 0 0 44px;display:flex;gap:10px;align-items:center}
+.typed input{width:140px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.typed span{color:var(--mu);font-size:13.5px}
+/* bottom bar */
+.go{position:fixed;left:260px;right:0;bottom:0;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:14px 40px calc(14px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:16px;z-index:20}
+.go p{font-size:14px;color:var(--mu);flex:1}
+.go p b{color:var(--ink)}
+.btn{background:var(--navy);color:#fff;font-weight:700;padding:13px 26px;border-radius:12px;font-size:15px;transition:opacity .2s}
+.btn[disabled]{opacity:.35;cursor:not-allowed}
+.btn.gold{background:var(--gold);color:var(--navy)}
+.btn.ghost{background:#EEF1F4;color:var(--ink)}
+/* other views */
+.list{display:grid;gap:10px;margin-top:20px}
+.rep{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;text-decoration:none;color:inherit}
+.rep .sc{width:46px;height:46px;border-radius:12px;background:var(--navy);color:#fff;font-weight:800;display:grid;place-items:center}
+.rep small{display:block;color:var(--mu);font-size:13px}
+.rep .ar{margin-left:auto;color:var(--teal);font-weight:700;font-size:14px}
+.empty{background:#fff;border:1px dashed #C9D1DA;border-radius:14px;padding:24px;color:var(--mu);text-align:center;margin-top:20px}
+.form{display:grid;gap:14px;margin-top:20px;max-width:520px}
+.form label{display:grid;gap:6px;font-size:13.5px;font-weight:600}
+.form input{padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;font-weight:400}
+.form small{color:var(--mu);font-weight:400}
+.steps{display:grid;gap:12px;margin-top:20px}
+.step{display:flex;gap:14px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}
+.step .num{background:var(--gold);color:var(--navy)}
+.step p{color:var(--mu);font-size:14px;margin-top:2px}
+/* overlays */
+.ov{position:fixed;inset:0;background:rgba(15,30,46,.72);display:none;align-items:center;justify-content:center;z-index:50;padding:20px}
+.ov.show{display:flex}
+.lb{background:#fff;border-radius:16px;max-width:760px;width:100%;overflow:hidden}
+.lb img{width:100%;display:block}
+.lb .cap{padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px}
+.load{background:#fff;border-radius:20px;max-width:420px;width:100%;padding:28px 26px;text-align:center}
+.spin{width:52px;height:52px;border-radius:50%;border:4px solid #E7ECEB;border-top-color:var(--teal);margin:0 auto 16px;animation:sp 0.9s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.load h2{font-size:20px}
+.load ul{list-style:none;text-align:left;margin-top:18px;display:grid;gap:9px;font-size:14px}
+.load li{display:flex;gap:10px;align-items:center;color:#A3ADB8}
+.load li i{width:20px;height:20px;border-radius:50%;border:2px solid #D5DCE3;flex:none;font-style:normal;font-size:11px;display:grid;place-items:center}
+.load li.on{color:var(--ink)}.load li.on i{border-color:var(--teal);border-top-color:transparent;animation:sp .8s linear infinite}
+.load li.ok{color:var(--ink)}.load li.ok i{background:var(--teal);border-color:var(--teal);color:#fff;animation:none}
+.load .done{display:none}
+.load.fin .spin,.load.fin ul,.load.fin .busy{display:none}.load.fin .done{display:block}
+.load .done p{color:var(--mu);margin:8px 0 18px;font-size:14.5px}
+.load .done .bt{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.drawer-bg{display:none}
+@media (max-width:860px){
+ .app{grid-template-columns:1fr}
+ .side{position:fixed;left:0;top:0;bottom:0;width:280px;z-index:60;transform:translateX(-100%);transition:transform .25s;height:100%}
+ .side.open{transform:none}
+ .drawer-bg{position:fixed;inset:0;background:rgba(15,30,46,.5);z-index:55}
+ .drawer-bg.show{display:block}
+ .topb{display:flex;align-items:center;gap:12px;background:var(--navy);color:#fff;padding:12px 16px;position:sticky;top:0;z-index:30}
+ .topb .wm{font-size:20px;padding:0}
+ .topb .vn{margin-left:auto;font-size:13px;font-weight:600;background:rgba(255,255,255,.1);border-radius:8px;padding:6px 10px;max-width:46vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .burger{width:36px;height:36px;display:grid;place-items:center;color:#fff}
+ main{padding:22px 16px 140px}
+ h1{font-size:24px}
+ .go{left:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+ .go p{font-size:13px}
+ .btn{padding:12px 18px}
+ .ch{flex-wrap:wrap}
+ .exb{width:96px}
+ .ct{flex-basis:calc(100% - 154px)}
+ .zone,.st,.typed{margin-left:0}
+ .add,.th{width:96px;height:68px}
+}
+</style>
+</head>
+<body>
+<div class="topb"><button class="burger" onclick="drawer(1)" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div class="wm"><em>M</em>avis<i>.</i></div><div class="vn" id="vnTop"></div></div>
+<div class="drawer-bg" id="dbg" onclick="drawer(0)"></div>
+<div class="app">
+ <aside class="side" id="side">
+  <div class="wm"><em>M</em>avis<i>.</i></div>
+  <div class="prod">MARKETING INTELLIGENCE</div>
+  <div><div class="lbl">VENUE</div><div class="venues" id="venues"></div></div>
+  <div><div class="lbl">MENU</div><div class="nav">
+   <button class="nv" data-v="new" onclick="show('new')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>New report</button>
+   <button class="nv" data-v="past" onclick="show('past')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Past reports</button>
+   <button class="nv" data-v="set" onclick="show('set')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Venue settings</button>
+   <button class="nv" data-v="how" onclick="show('how')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg>How it works</button>
+  </div></div>
+  <div class="sfoot">One team. One platform.</div>
+ </aside>
+ <main id="main"></main>
+</div>
+<div class="go" id="go"><p id="goTxt"></p><button class="btn" id="goBtn" onclick="analyse()">Analyse</button></div>
+<input type="file" id="file" accept="image/*" multiple hidden>
+<div class="ov" id="lb" onclick="if(event.target===this)closeTop()"><div class="lb"><img id="lbImg" alt=""><div class="cap"><span id="lbCap"></span><button class="btn ghost" onclick="closeTop()">Close</button></div></div></div>
+<div class="ov" id="ld"><div class="load" id="ldBox">
+ <div class="spin"></div><h2 class="busy">Building your report…</h2>
+ <ul id="ldList"></ul>
+ <div class="done"><h2 id="dnH"></h2><p id="dnP"></p><div class="bt" id="dnB"></div></div>
+</div></div>
+<script>
+const EX='/marketing/ex/';
+const SRC=[
+ {id:'meta',n:'Meta Ads Manager',req:1,ex:'meta-ads',w:'Ads Manager → <b>Ads</b> tab → date set to <b>Last 7 days</b>. Make sure Results, Cost per result and Amount spent are showing.',r:'3 ads · Spend · Results · Cost per result · Reach'},
+ {id:'ig',n:'Instagram insights',req:1,ex:'instagram',w:'Instagram → Professional dashboard → <b>Last 7 days</b>. Add a second screenshot of <b>Most active times</b> if you can.',r:'Reach · Followers · Link taps · Top post · Active times'},
+ {id:'gbp',n:'Google Business Profile',req:1,ex:'gbp',w:'Google your venue name → <b>Performance</b> → <b>Last 7 days</b>.',r:'Profile views · Calls · Directions · Website clicks'},
+ {id:'rev',n:'Google reviews',req:1,ex:'reviews',w:'Google Business Profile → <b>Reviews</b> → sort by <b>Newest</b>. Screenshot all reviews from this week.',r:'14 new reviews · Rating 4.6 · 2 still to reply to'},
+ {id:'book',n:'Bookings',req:1,ex:'bookings',w:'Your booking system (e.g. Chope) → <b>Reports</b> → this week, <b>by source</b> if it has it.',r:'412 bookings · By source'},
+ {id:'gads',n:'Google Ads',req:0,ex:'google-ads',w:'Only if you run Google Ads. Campaigns → <b>Last 7 days</b>, with Conversions and Cost showing.',r:'1 campaign · Cost · Conversions'},
+ {id:'fb',n:'Facebook insights',req:0,ex:'facebook',w:'Meta Business Suite → Insights → Facebook → <b>Last 7 days</b>.',r:'Reach'},
+ {id:'sales',n:'Weekly sales',req:0,ex:'sales',w:'Your till or POS → sales summary for the same 7 days. Only the total is needed.',r:'Net sales'},
+ {id:'tt',n:'TikTok',req:0,ex:'tiktok',w:'Only if you post on TikTok. TikTok Studio → Analytics → <b>Last 7 days</b>.',r:'Video views'}
+];
+const V=[
+ {id:'demo',n:'Sol Cantina',s:'SC',demo:1,web:'solcantina.com',avg:'525000',club:'Members club'},
+ {id:'bnc',n:"Boy'N'Cow",s:'BN',web:'boyncow.com',avg:'',club:'Boys Club'},
+ {id:'luca',n:'LUCA',s:'LU',web:'lucabali.com',avg:'',club:''},
+ {id:'tgb',n:'The Grumpy Butcher',s:'GB',web:'thegrumpybutcher.com',avg:'',club:'Grumpy Members Club'}
+];
+let cur='demo',view='new',up={},typed={},target=null;
+function ls(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem('mi_'+k)||'null');localStorage.setItem('mi_'+k,JSON.stringify(v))}catch(e){return null}}
+const saved=ls('venues')||{};V.forEach(v=>{if(saved[v.id])Object.assign(v,saved[v.id])});
+const ven=()=>V.find(v=>v.id===cur);
+function week(){if(ven().demo)return '29 Sep – 5 Oct';const e=new Date();e.setDate(e.getDate()-1);const s=new Date(e);s.setDate(e.getDate()-6);const f=d=>d.toLocaleDateString('en-GB',{day:'numeric',month:'short'});return f(s)+' – '+f(e);}
+function drawVenues(){document.getElementById('venues').innerHTML=V.map(v=>`<button class="ven${v.id===cur?' on':''}" onclick="pick('${v.id}')"><span class="dot">${v.s}</span>${v.n}${v.demo?'<small>DEMO</small>':''}</button>`).join('');document.getElementById('vnTop').textContent=ven().n+(ven().demo?' · Demo':'');}
+function pick(id){cur=id;if(!up[id])up[id]={};drawVenues();show(view==='past'||view==='set'?view:'new');drawer(0,1);}
+function demoFill(){if(up.demo&&up.demo.__f)return;up.demo={__f:1};SRC.forEach(s=>{up.demo[s.id]=[EX+s.ex+'.jpg']});typed.demo={members:'23'};}
+function show(v){view=v;document.querySelectorAll('.nv').forEach(b=>b.classList.toggle('on',b.dataset.v===v));const m=document.getElementById('main');
+ document.getElementById('go').style.display=v==='new'?'flex':'none';
+ if(v==='new')m.innerHTML=newView();else if(v==='past')m.innerHTML=pastView();else if(v==='set')m.innerHTML=setView();else m.innerHTML=howView();
+ if(v==='new')refresh();scrollTo(0,0);drawer(0,1);}
+function card(s,i){const files=(up[cur]||{})[s.id]||[];const ok=files.length>0;const demo=ven().demo;
+ return `<div class="card${ok?' ok':''}" id="c_${s.id}" ondragover="event.preventDefault();this.querySelector('.add')&&this.querySelector('.add').classList.add('drag')" ondragleave="this.querySelector('.add')&&this.querySelector('.add').classList.remove('drag')" ondrop="drop(event,'${s.id}')">
+ <div class="ch"><span class="num">${ok?'✓':i+1}</span><div class="ct"><h3>${s.n}<span class="tag ${s.req?'req':'opt'}">${s.req?'REQUIRED':'OPTIONAL'}</span></h3><p class="where">${s.w}</p></div>
+ <button class="exb" onclick="lightbox('${s.ex}','${s.n.replace(/'/g,"\\'")}')"><img src="${EX+s.ex}.jpg" alt="Example ${s.n} screenshot" loading="lazy"><span>Example</span></button></div>
+ <div class="zone">${files.map((f,j)=>`<div class="th"><img src="${f}" alt=""><button onclick="rm('${s.id}',${j})" aria-label="Remove">×</button></div>`).join('')}<button class="add" onclick="pickFile('${s.id}')"><span><b>+</b>${files.length?'Add another':'Add screenshot'}</span></button></div>
+ ${ok?(demo?`<p class="st good"><i>✓</i><span>Got it: ${s.r}</span></p>`:`<p class="st good"><i>✓</i><span>Added. Checked when you press Analyse.</span></p>`):`<p class="st wait"><i>○</i><span>Waiting for screenshot</span></p>`}
+ </div>`;}
+function newView(){const v=ven();if(v.demo)demoFill();const req=SRC.filter(s=>s.req),opt=SRC.filter(s=>!s.req);
+ return `<div class="kick">NEW WEEKLY REPORT</div><h1>${v.n}</h1><p class="sub">Week of ${week()} · same 7 days for every screenshot</p>
+ ${v.demo?`<div class="demo"><span>★</span><span><b>Demo venue.</b> Everything is already filled in, so you can see how it works. Just press <b>Analyse</b>.</span></div>`:''}
+ <div class="prog"><div class="row">Your screenshots<span id="pTxt"></span></div><div class="track"><i id="pBar"></i></div></div>
+ <div class="sect">REQUIRED</div><div class="cards">${req.map((s,i)=>card(s,i)).join('')}</div>
+ <div class="sect">OPTIONAL · ADD IF YOU HAVE THEM</div><div class="cards">${opt.map((s,i)=>card(s,i+req.length)).join('')}
+ <div class="card${(typed[cur]||{}).members?' ok':''}"><div class="ch"><span class="num">${(typed[cur]||{}).members?'✓':SRC.length+1}</span><div class="ct"><h3>New members${v.club?' · '+v.club:''}<span class="tag opt">OPTIONAL</span></h3><p class="where">No screenshot needed. Type how many people joined this week (from reception or WhatsApp).</p></div></div>
+ <div class="typed"><input type="number" min="0" inputmode="numeric" placeholder="e.g. 12" value="${(typed[cur]||{}).members||''}" oninput="typeMem(this.value)"><span>joined this week</span></div></div></div>`;}
+function typeMem(x){typed[cur]=typed[cur]||{};typed[cur].members=x;}
+function refresh(){const u=up[cur]||{};const req=SRC.filter(s=>s.req);const n=req.filter(s=>(u[s.id]||[]).length).length;const o=SRC.filter(s=>!s.req&&(u[s.id]||[]).length).length;
+ const pt=document.getElementById('pTxt');if(pt){pt.textContent=`${n} of ${req.length} required ready${o?' · '+o+' optional':''}`;document.getElementById('pBar').style.width=(n/req.length*100)+'%';}
+ document.getElementById('goTxt').innerHTML=n===req.length?`<b>All required screenshots in.</b> Ready to analyse.`:`<b>${req.length-n} required still to add</b> before you can analyse.`;
+ document.getElementById('goBtn').disabled=n!==req.length;}
+function pickFile(id){target=id;document.getElementById('file').value='';document.getElementById('file').click();}
+document.getElementById('file').addEventListener('change',e=>addFiles(target,e.target.files));
+function drop(e,id){e.preventDefault();addFiles(id,e.dataTransfer.files);}
+function addFiles(id,fl){const imgs=[...fl].filter(f=>f.type.startsWith('image/'));if(!imgs.length)return;up[cur]=up[cur]||{};up[cur][id]=(up[cur][id]||[]).concat(imgs.map(f=>URL.createObjectURL(f)));redraw(id);}
+function rm(id,j){up[cur][id].splice(j,1);redraw(id);}
+function redraw(id){const s=SRC.find(x=>x.id===id);const el=document.getElementById('c_'+id);el.outerHTML=card(s,SRC.indexOf(s));refresh();}
+function pastView(){const v=ven();return `<div class="kick">PAST REPORTS</div><h1>${v.n}</h1>`+(v.demo?`<div class="list"><a class="rep" href="/sample/marketing-report/"><span class="sc">78</span><div><b>Week 40 · 29 Sep – 5 Oct</b><small>Marketing score 78 · ▲ 6 vs last week</small></div><span class="ar">Open →</span></a><div class="rep" style="opacity:.6"><span class="sc">72</span><div><b>Week 39 · 22 – 28 Sep</b><small>Marketing score 72</small></div><span class="ar">Open →</span></div><div class="rep" style="opacity:.6"><span class="sc">70</span><div><b>Week 38 · 15 – 21 Sep</b><small>Marketing score 70</small></div><span class="ar">Open →</span></div></div>`:`<div class="empty">No reports yet for ${v.n}. Your first one will show here.</div>`);}
+function setView(){const v=ven();return `<div class="kick">VENUE SETTINGS</div><h1>${v.n}</h1><p class="sub">Set once. Used in every report for this venue.</p>
+ <div class="form"><label>Venue name<input id="sN" value="${v.n}"></label><label>Website<input id="sW" value="${v.web||''}"><small>Checked once a month for speed, Google basics and keywords.</small></label>
+ <label>Average spend per guest (Rp)<input id="sA" inputmode="numeric" value="${v.avg||''}" placeholder="e.g. 750000"><small>Used to work out what your ads brought back: bookings from ads × average spend.</small></label>
+ <label>Members club name<input id="sC" value="${v.club||''}" placeholder="e.g. Boys Club"></label>
+ <div><button class="btn" onclick="saveSet()">Save</button></div></div>`;}
+function saveSet(){const v=ven();v.n=document.getElementById('sN').value.trim()||v.n;v.web=document.getElementById('sW').value.trim();v.avg=document.getElementById('sA').value.replace(/[^0-9]/g,'');v.club=document.getElementById('sC').value.trim();const all=ls('venues')||{};all[v.id]={n:v.n,web:v.web,avg:v.avg,club:v.club};ls('venues',all);drawVenues();show('set');}
+function howView(){return `<div class="kick">HOW IT WORKS</div><h1>Once a week, about 10 minutes</h1>
+ <div class="steps"><div class="step"><span class="num">1</span><div><b>Take the screenshots</b><p>Open each place listed in New report, set the dates to the last 7 days and screenshot it. Each card shows an example of exactly what to grab.</p></div></div>
+ <div class="step"><span class="num">2</span><div><b>Drop them in</b><p>Tap Add screenshot on each card. A tick shows when it's in. The required ones must be there before you can analyse.</p></div></div>
+ <div class="step"><span class="num">3</span><div><b>Press Analyse</b><p>It reads the numbers, compares them with last week and writes a one-page report: what happened, what worked, what didn't, and three things to do next week.</p></div></div>
+ <div class="step"><span class="num">4</span><div><b>Share it</b><p>Open the report on any phone or download it as a PDF for the owner.</p></div></div></div>`;}
+/* overlays + back button */
+let stack=[];
+function openOv(id){document.getElementById(id).classList.add('show');stack.push(id);history.pushState({ov:id},'');}
+function closeTop(fromPop){const id=stack.pop();if(!id)return;if(id==='drawer'){document.getElementById('side').classList.remove('open');document.getElementById('dbg').classList.remove('show');}else document.getElementById(id).classList.remove('show','fin');if(!fromPop)history.back();}
+addEventListener('popstate',()=>{if(stack.length)closeTop(1);});
+function lightbox(ex,n){document.getElementById('lbImg').src=EX+ex+'.jpg';document.getElementById('lbCap').textContent='Example: '+n;openOv('lb');}
+function drawer(o,quiet){const s=document.getElementById('side');if(o){s.classList.add('open');document.getElementById('dbg').classList.add('show');stack.push('drawer');history.pushState({ov:'drawer'},'');}else if(s.classList.contains('open')){if(stack[stack.length-1]==='drawer')closeTop();}}
+const STEPS=['Reading your screenshots','Checking the dates all match','Comparing with last week','Working out what your ads brought back','Writing next week\'s to-do'];
+function analyse(){const v=ven();const box=document.getElementById('ldBox');box.classList.remove('fin');const L=document.getElementById('ldList');L.innerHTML=STEPS.map(t=>`<li><i></i>${t}</li>`).join('');openOv('ld');
+ const li=[...L.children];let k=0;const tick=()=>{if(k>0){li[k-1].className='ok';li[k-1].querySelector('i').textContent='✓';}if(k<li.length){li[k].className='on';k++;setTimeout(tick,v.demo?1100:700);}else setTimeout(finish,500);};tick();}
+function finish(){const v=ven();const box=document.getElementById('ldBox');
+ if(v.demo){location.href='/sample/marketing-report/';return;}
+ document.getElementById('dnH').textContent='Screenshots ready';
+ document.getElementById('dnP').innerHTML=`Live analysis isn't switched on in this preview yet, so no report was made for ${v.n}. Everything you added is still here.`;
+ document.getElementById('dnB').innerHTML=`<button class="btn" onclick="closeTop()">Back to screenshots</button><a class="btn ghost" href="/sample/marketing-report/" style="text-decoration:none">See a sample report</a>`;
+ box.classList.add('fin');}
+addEventListener('keydown',e=>{if(e.key==='Escape'&&stack.length)closeTop();});
+drawVenues();show('new');
+</script>
+</body>
+</html>

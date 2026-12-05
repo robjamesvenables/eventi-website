@@ -214,22 +214,34 @@ html,body{overflow-x:hidden}
 .adgrid span{font-size:12px;color:var(--muted);font-weight:700}.adgrid b{font-size:19px}
 .adtip{margin-top:10px;background:#ECF1EF;color:#0F1E2E;border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.55}
 @media (max-width:600px){.adtop{grid-template-columns:1fr}.adgrid{grid-template-columns:1fr 1fr}.adv{font-size:26px}}
+
+.mib{display:inline-block;font-size:13px;font-weight:700;color:var(--teal);text-decoration:none;margin-bottom:10px}
+@media print{.mib{display:none}}
+.sbk{margin-top:12px;font-size:13.5px}.sbk summary{cursor:pointer;color:rgba(255,255,255,.7);font-weight:600}
+.sbk ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:4px}.sbk li{display:flex;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.1);padding:5px 0;color:rgba(255,255,255,.85)}.sbk b{color:#fff}
+.todo.nx label{cursor:default}.okc.n{background:#C4973B!important;color:#0F1E2E!important;font-weight:800}
+@media(min-width:700px){.tdl.src{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:900px){.kpis{grid-template-columns:repeat(5,1fr)!important}}
 </style></head><body>
 <div class="top"><div class="wm"><em>M</em>avis<i>.</i></div><button class="tag pdfbtn" onclick="window.print()">Download PDF</button></div>
 <main class="wrap">
  <div class="head">
-  <div><div class="rk">WEEKLY MARKETING REPORT · SAMPLE</div><h1>Week 40 · 29 Sep – 5 Oct</h1><p class="sub">Sol Cantina · Mexican kitchen &amp; bar · prepared by Mavis on Fri 5 Oct</p></div>
+  <div><a class="mib" href="/marketing/">← Marketing Intelligence</a><div class="rk">WEEKLY MARKETING REPORT · SAMPLE</div><h1>Week 40 · 29 Sep – 5 Oct</h1><p class="sub">Sol Cantina · Mexican kitchen &amp; bar · prepared by Mavis on Fri 5 Oct</p></div>
  </div>
  <div class="grid">
-  <section class="card span12" aria-label="Checklist this week">
-   <div class="sect"><h3>Daily checklist this week</h3><small>7 of 7 days complete</small></div>
+  <section class="card span12" aria-label="What we looked at this week">
+   <div class="sect"><h3>What we looked at this week</h3><small>9 of 9 received · all for 29 Sep – 5 Oct</small></div>
    <div class="clbar"><i style="width:100%"></i></div>
-   <ul class="tdl rep">
-    <li class="on"><span class="tdn">✓</span><div class="tdt"><b>Google reviews uploaded</b><small>Every day · 14 reviews</small></div></li>
-    <li class="on"><span class="tdn">✓</span><div class="tdt"><b>Reviews replied to</b><small>14 of 14 replied</small></div></li>
-    <li class="on"><span class="tdn">✓</span><div class="tdt"><b>Instagram &amp; Facebook added</b><small>Every day</small></div></li>
-    <li class="on"><span class="tdn">✓</span><div class="tdt"><b>Google &amp; SEO added</b><small>Every day</small></div></li>
-    <li class="on"><span class="tdn">✓</span><div class="tdt"><b>Paid ads added</b><small>Meta &amp; Google · Rp 3.5M spent</small></div></li>
+   <ul class="tdl rep src">
+    <li class="on"><span class="tdn">✓</span><div class="tdt"><b>Meta Ads Manager</b><small>3 ads · Rp 2.6M spent</small></div></li>
+    <li class="on"><span class="tdn">✓</span><div class="tdt"><b>Google Ads</b><small>1 campaign · Rp 0.9M spent</small></div></li>
+    <li class="on"><span class="tdn">✓</span><div class="tdt"><b>Instagram insights</b><small>Reach, followers, top posts, active times</small></div></li>
+    <li class="on"><span class="tdn">✓</span><div class="tdt"><b>Facebook insights</b><small>Reach</small></div></li>
+    <li class="on"><span class="tdn">✓</span><div class="tdt"><b>Google Business Profile</b><small>Views, calls, directions, website clicks</small></div></li>
+    <li class="on"><span class="tdn">✓</span><div class="tdt"><b>Google reviews</b><small>14 new reviews</small></div></li>
+    <li class="on"><span class="tdn">✓</span><div class="tdt"><b>Bookings</b><small>412 bookings · 40 from ads</small></div></li>
+    <li class="on"><span class="tdn">✓</span><div class="tdt"><b>Weekly sales</b><small>From the till</small></div></li>
+    <li class="on"><span class="tdn">✓</span><div class="tdt"><b>TikTok</b><small>Video views</small></div></li>
    </ul>
   </section>
   <section class="hero span12" aria-label="This week's summary">
@@ -237,17 +249,26 @@ html,body{overflow-x:hidden}
     <div class="srow"><span class="sl">MARKETING SCORE</span><span class="sv">78<small>/100</small></span><span class="sd">▲ 6 vs last week</span></div>
     <div class="track"><div class="mk" style="left:78%"></div></div>
     <div class="scale"><span>Needs work</span><span>OK</span><span>Great</span></div>
+    <details class="sbk"><summary>How the score is worked out</summary>
+     <ul><li><span>Reviews replied to</span><b>20/20</b></li><li><span>Posting every week</span><b>16/20</b></li><li><span>Cost per booking from ads</span><b>17/20</b></li><li><span>Google views trend</span><b>10/20</b></li><li><span>Website health</span><b>15/20</b></li></ul>
+    </details>
    </div>
 
    <div class="k">MAVIS SAYS</div>
    <h2>Good week. Reels are working, Google is slipping.</h2>
-   <p>Instagram reach is up 24% thanks to the sunset DJ Reel. Google profile views dipped 11%, so the team replied to every review and added fresh terrace photos. All three actions for the week were completed:</p>
+   <p>Instagram reach is up 24% thanks to the sunset DJ Reel. Google profile views dipped 11%, so the team replied to every review and added fresh terrace photos.</p>
+   <div class="k" style="margin-top:16px">LAST WEEK'S TO-DO · 3 OF 3 DONE</div>
    <div class="todo" id="todo">
     <label class="done"><span class="okc">✓</span><span><em class="ch"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></em>Post 2 more Reels before Friday. Short sunset clips get 3× your normal reach.</span></label>
     <label class="done"><span class="okc">✓</span><span><em class="ch"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></em>Reply to the 4 new Google reviews and add 5 fresh photos of the terrace.</span></label>
     <label class="done"><span class="okc">✓</span><span><em class="ch"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10v11"/><path d="M15 5.9 14 10h5.8a2 2 0 0 1 1.9 2.6l-2.3 7A2 2 0 0 1 17.5 21H7V10l4.3-7.1A1.9 1.9 0 0 1 15 4.6z"/><rect x="2" y="10" width="5" height="11" rx="1"/></svg></em>Share Saturday's line-up on Thursday at 6pm, your best time this month.</span></label>
    </div>
-   
+   <div class="k" style="margin-top:16px">THIS WEEK'S TO-DO</div>
+   <div class="todo nx">
+    <label><span class="okc n">1</span><span>Stop the brunch ad and move its Rp 800k to the sunset DJ night ad.</span></label>
+    <label><span class="okc n">2</span><span>Reply to Maria's review (suggested reply below) and fix Saturday drinks service.</span></label>
+    <label><span class="okc n">3</span><span>Add "Mexican restaurant Seminyak" to the homepage title.</span></label>
+   </div>
   </section>
 
   <section class="card span12" aria-label="Key numbers">
@@ -259,12 +280,12 @@ html,body{overflow-x:hidden}
    <div class="sect"><h3>Paid ads</h3><small>Meta &amp; Google · last 7 days</small></div>
    <div class="adtop">
     <div class="adspend"><span class="adl">Spent this week</span><span class="adv">Rp 3.5M</span><span class="adsplit">Meta Rp 2.6M · Google Rp 0.9M</span></div>
-    <div class="adroi"><span class="adl">Was it worth it?</span><span class="adv g">6× return</span><span class="adsplit">Every Rp 1 brought back about Rp 6</span></div>
+    <div class="adroi"><span class="adl">Was it worth it?</span><span class="adv g">6× return</span><span class="adsplit">40 bookings × Rp 525k average spend = about Rp 21M back</span></div>
    </div>
    <div class="adgrid">
     <div><span>Reached</span><b>38.4k</b></div>
     <div><span>Clicks</span><b>1,240</b></div>
-    <div><span>Bookings</span><b>40</b></div>
+    <div><span>Bookings from ads</span><b>40</b></div>
     <div><span>Cost per booking</span><b>Rp 87.5k</b></div>
    </div>
    <div class="adtip"><b>Best ad:</b> Sunset DJ night (Meta) · 31 bookings for Rp 1.4M.<br><b>Tip:</b> Stop the brunch ad (0 bookings for Rp 800k) and move that budget to the DJ night ad.</div>
@@ -272,8 +293,8 @@ html,body{overflow-x:hidden}
   <section class="card span8" aria-label="Marketing versus revenue">
    <div class="sect"><h3>Does marketing bring in money?</h3><small>Last 8 weeks</small></div>
    <svg class="chart" id="chart" viewBox="0 0 640 220" role="img" aria-label="Instagram reach and revenue over 8 weeks rising together"></svg>
-   <div class="legend"><span><i style="background:#C4973B"></i>Instagram reach</span><span><i style="background:#0D9488"></i>Revenue (from Mavis Analytics)</span></div>
-   <p class="sub" style="margin-top:10px">Weeks with more Reels had <b style="color:var(--ink)">+12% revenue</b> on average. Mavis links your marketing to your real sales.</p>
+   <div class="legend"><span><i style="background:#C4973B"></i>Instagram reach</span><span><i style="background:#0D9488"></i>Weekly sales (from your till)</span></div>
+   <p class="sub" style="margin-top:10px">Weeks with more Reels had <b style="color:var(--ink)">+12% sales</b> on average.</p>
   </section>
 
   <section class="card span4" aria-label="Best post">
@@ -295,25 +316,25 @@ html,body{overflow-x:hidden}
     <div class="big">4.6</div>
     <div><div class="stars" aria-label="4.6 out of 5">★★★★★</div><div class="sub" style="margin:2px 0 0">312 reviews</div></div>
    </div>
-   <div class="waitpill ok">All reviews replied ✓</div>
+   <div class="waitpill">2 new reviews to reply to</div>
    <div class="mm"><span class="mml">Most mentioned this week</span>
     <div class="chipsr"><span class="cg">sunset</span><span class="cg">cocktails</span><span class="cb">slow service ×2</span></div></div>
   </section>
 
   <section class="card span12" id="rh" aria-label="Review helper">
-   <div class="sect"><h3>Review replies</h3><small>All replied this week</small></div>
+   <div class="sect"><h3>Suggested replies</h3><small>Copy, check and post</small></div>
    <div class="rvgrp bad">Needs attention · 1–3 stars</div>
    <div class="rv"><div class="rvh"><b>Maria G.</b><span class="st">★★☆☆☆</span><small>Google · yesterday</small></div><p>"Great tacos but we waited 40 minutes for drinks on Saturday night."</p>
-    <div class="draft"><small>REPLY SENT ✓</small>Hi Maria, thank you for the kind words about our tacos, and we're really sorry about the wait for drinks on Saturday. That's not the experience we want for you. We've added an extra bartender on weekends, and we'd love to welcome you back. Please message us and the first round is on us.</div>
+    <div class="draft"><small>SUGGESTED REPLY</small>Hi Maria, thank you for the kind words about our tacos, and we're really sorry about the wait for drinks on Saturday. That's not the experience we want for you. We've added an extra bartender on weekends, and we'd love to welcome you back. Please message us and the first round is on us.</div>
     </div>
    <div class="rvgrp good">Say thanks · 4–5 stars</div>
    <div class="rv"><div class="rvh"><b>James T.</b><span class="st">★★★★★</span><small>Google · yesterday</small></div><p>"Best margaritas in town and such a friendly team!"</p>
-    <div class="draft"><small>REPLY SENT ✓</small>Thank you James! We'll pass your kind words on to the bar team. See you again soon for another margarita! 🍹</div>
+    <div class="draft"><small>SUGGESTED REPLY</small>Thank you James! We'll pass your kind words on to the bar team. See you again soon for another margarita! 🍹</div>
     </div>
   </section>
   
   <section class="card span12" aria-label="Website check">
-   <div class="sect"><h3 style="display:flex;align-items:center;gap:8px"><span class="si"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18z"/></svg></span>Website check</h3><small>solcantina.com · last checked 2 Sep</small></div>
+   <div class="sect"><h3 style="display:flex;align-items:center;gap:8px"><span class="si"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18z"/></svg></span>Website check</h3><small>solcantina.com · checked monthly · last checked 2 Oct</small></div>
    <div class="wrow">
     <div class="wscore"><div class="sv" style="font-size:38px">64<small>/100</small></div>
      <div class="track" style="margin-top:8px"><div class="mk" style="left:64%"></div></div>
@@ -339,7 +360,7 @@ html,body{overflow-x:hidden}
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
-const IC={"ig": "<rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"5\"/><circle cx=\"12\" cy=\"12\" r=\"4\"/><circle cx=\"17.5\" cy=\"6.5\" r=\"1\" fill=\"currentColor\"/>", "fb": "<path d=\"M7 10v11\"/><path d=\"M15 5.9 14 10h5.8a2 2 0 0 1 1.9 2.6l-2.3 7A2 2 0 0 1 17.5 21H7V10l4.3-7.1A1.9 1.9 0 0 1 15 4.6z\"/><rect x=\"2\" y=\"10\" width=\"5\" height=\"11\" rx=\"1\"/>", "gg": "<path d=\"M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z\"/><circle cx=\"12\" cy=\"10\" r=\"3\"/>", "tt": "<path d=\"M9 18V5l12-2v13\"/><circle cx=\"6\" cy=\"18\" r=\"3\"/><circle cx=\"18\" cy=\"16\" r=\"3\"/>", "web": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M3 12h18\"/><path d=\"M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18z\"/>", "link": "<path d=\"M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7\"/><path d=\"M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7\"/>"};
+const IC={"ig": "<rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"5\"/><circle cx=\"12\" cy=\"12\" r=\"4\"/><circle cx=\"17.5\" cy=\"6.5\" r=\"1\" fill=\"currentColor\"/>", "fb": "<path d=\"M7 10v11\"/><path d=\"M15 5.9 14 10h5.8a2 2 0 0 1 1.9 2.6l-2.3 7A2 2 0 0 1 17.5 21H7V10l4.3-7.1A1.9 1.9 0 0 1 15 4.6z\"/><rect x=\"2\" y=\"10\" width=\"5\" height=\"11\" rx=\"1\"/>", "gg": "<path d=\"M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z\"/><circle cx=\"12\" cy=\"10\" r=\"3\"/>", "tt": "<path d=\"M9 18V5l12-2v13\"/><circle cx=\"6\" cy=\"18\" r=\"3\"/><circle cx=\"18\" cy=\"16\" r=\"3\"/>", "web": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M3 12h18\"/><path d=\"M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18z\"/>", "cal": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"17\" rx=\"3\"/><path d=\"M8 2v4M16 2v4M3 10h18\"/>", "usr": "<circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21a8 8 0 0 1 16 0\"/>", "link": "<path d=\"M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7\"/><path d=\"M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7\"/>"};
 function icn(k){return `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${IC[k]}</svg>`;}
 const K=[
  {s:'Instagram reach',i:'ig',c:'#E1306C',v:'42.8k',d:+24,t:[20,22,21,26,25,30,34,43]},
@@ -350,6 +371,8 @@ const K=[
  {s:'Calls from Google',i:'gg',c:'#34A853',v:'47',d:+4,t:[38,40,41,39,44,43,45,47]},
  {s:'Directions',i:'gg',c:'#34A853',v:'386',d:+2,t:[350,360,370,365,372,378,380,386]},
  {s:'TikTok views',i:'tt',c:'#111111',v:'23.5k',d:+41,t:[8,9,11,10,13,15,16.7,23.5]},
+ {s:'Bookings',i:'cal',c:'#0F1E2E',v:'412',d:+5,t:[360,372,365,380,388,395,392,412]},
+ {s:'New members',i:'usr',c:'#0F1E2E',v:'+23',d:+15,t:[12,15,14,18,16,19,20,23]},
 ];
 function spark(t,c){const mx=Math.max(...t),mn=Math.min(...t),r=mx-mn||1;return `<svg viewBox="0 0 70 28"><polyline fill="none" stroke="${c}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="${t.map((v,i)=>`${i*10},${26-(v-mn)/r*22}`).join(' ')}"/></svg>`;}
 document.getElementById('kpis').innerHTML=K.map(k=>`<div class="kpi"><div class="s"><span class="si">${icn(k.i)}</span>${k.s}</div><div class="v">${k.v}</div><div class="d ${k.d>=0?'up':'down'}">${k.d>=0?'▲':'▼'} ${Math.abs(k.d)}%</div>${spark(k.t,'#0D9488')}</div>`).join('');
