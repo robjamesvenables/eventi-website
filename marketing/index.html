@@ -77,8 +77,8 @@ h1{font-size:28px;line-height:1.2;letter-spacing:-.02em;margin-top:4px}
 .typed{margin:14px 0 0 44px;display:flex;gap:10px;align-items:center}
 .typed input{width:140px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff}
 .typed span{color:var(--mu);font-size:13.5px}
-.open{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-size:13.5px;font-weight:700;color:var(--teal);text-decoration:none;background:#EEF5F4;border-radius:9px;padding:8px 12px}
-.open:hover{background:#E2EFED}.open.set{color:var(--mu);background:#F1F3F5}
+.olink{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-size:13.5px;font-weight:700;color:var(--teal);text-decoration:none;background:#EEF5F4;border-radius:9px;padding:8px 12px}
+.olink:hover{background:#E2EFED}.olink.set{color:var(--mu);background:#F1F3F5}
 /* bottom bar */
 .go{position:fixed;left:260px;right:0;bottom:0;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:14px 40px calc(14px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:16px;z-index:20}
 .go p{font-size:14px;color:var(--mu);flex:1}
@@ -210,8 +210,8 @@ function card(s,i){const files=(up[cur]||{})[s.id]||[];const ok=files.length>0;c
  ${ok?(demo?`<p class="st good"><i>✓</i><span>Got it: ${s.r}</span></p>`:`<p class="st good"><i>✓</i><span>Added. Checked when you press Analyse.</span></p>`):`<p class="st wait"><i>○</i><span>Waiting for screenshot</span></p>`}
  </div>`;}
 function goLink(s){const v=ven();let u=s.u,missing=false;if(u==='@book'){u=v.book;missing=!u}if(u==='@pos'){u=v.pos;missing=!u}
- if(missing)return `<button class="open set" onclick="show('set')">Add the link in Venue settings</button>`;
- return `<a class="open" href="${u}" target="_blank" rel="noopener">${s.ut} <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>`;}
+ if(missing)return `<button class="olink set" onclick="show('set')">Add the link in Venue settings</button>`;
+ return `<a class="olink" href="${u}" target="_blank" rel="noopener">${s.ut} <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>`;}
 function newView(){const v=ven();if(v.demo)demoFill();const req=SRC.filter(s=>s.req),opt=SRC.filter(s=>!s.req);
  return `<div class="kick">NEW WEEKLY REPORT</div><h1>${v.n}</h1><p class="sub">Week of ${week()} · same 7 days for every screenshot</p>
  ${v.demo?`<div class="demo"><span>★</span><span><b>Demo venue.</b> Everything is already filled in, so you can see how it works. Just press <b>Analyse</b>.</span></div>`:''}
