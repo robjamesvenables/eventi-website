@@ -57,6 +57,11 @@ footer.w{padding-top:20px;padding-bottom:calc(170px + env(safe-area-inset-bottom
 .fz{margin-top:90px}
 .fr{font-size:13px;color:#8A7C6E;padding:3px 0}
 @media(min-width:900px){.shots{grid-template-columns:repeat(4,1fr);gap:28px 20px}.ba{gap:20px}.hero .w{padding-bottom:70px}}
+.eco{list-style:none;counter-reset:e;margin:14px 0 4px;padding:0;border-left:2px solid var(--cu);display:grid;gap:0}
+.eco li{counter-increment:e;position:relative;padding:8px 0 8px 46px}
+.eco li::before{content:counter(e);position:absolute;left:-15px;top:7px;width:28px;height:28px;border-radius:50%;background:var(--bk);border:2px solid var(--cu);color:var(--cu);font-family:LG,sans-serif;font-size:17px;display:grid;place-items:center;line-height:1}
+.eco b{font-family:LG,sans-serif;font-weight:400;font-size:24px;letter-spacing:.01em;color:var(--cr);display:block;line-height:1.1}
+.eco span{color:var(--mu)}
 </style>
 </head>
 <body>
@@ -114,7 +119,14 @@ footer.w{padding-top:20px;padding-bottom:calc(170px + env(safe-area-inset-bottom
  <p>From what I've seen, your team is already doing a great job here. The photos are warm and the feed feels like Boy'N'Cow. I wouldn't come in and change things for the sake of it.</p>
  <p>I'd work alongside the team, sharing a simple plan each month so Reels, Stories and guest posts all pull towards bookings and Boys Club sign-ups. And where a post is already doing well, put a little ad money behind it, so we only pay to push what's proven.</p>
  <h3>It's an ecosystem</h3>
- <p>Instagram makes people want to come. Google catches them when they search. Ads push what's already working. The website turns it into a booking, and the Boys Club brings them back. Each part feeds the next, so I'd run them all together, not one at a time.</p>
+ <ol class="eco">
+  <li><b>Instagram</b><span>makes people want to come</span></li>
+  <li><b>Google</b><span>catches them when they search</span></li>
+  <li><b>Ads</b><span>push what's already working</span></li>
+  <li><b>The website</b><span>turns it into a booking</span></li>
+  <li><b>The Boys Club</b><span>brings them back</span></li>
+ </ol>
+ <p>Each part feeds the next, so I'd run them all together, not one at a time.</p>
 </section>
 
 <div class="rule"></div>
