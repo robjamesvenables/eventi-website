@@ -65,12 +65,12 @@ h1{font-size:28px;line-height:1.2;letter-spacing:-.02em;margin-top:4px}
 .exb img{width:100%;display:block;aspect-ratio:600/420;object-fit:cover}
 .exb span{position:absolute;left:6px;bottom:6px;background:rgba(15,30,46,.85);color:#fff;font-size:10.5px;font-weight:700;padding:2px 6px;border-radius:5px}
 .zone{margin-top:14px;margin-left:44px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.add{width:118px;height:83px;border:2px dashed #C9D1DA;border-radius:10px;color:#8A96A3;display:grid;place-items:center;text-align:center;font-size:12.5px;font-weight:600;line-height:1.3;transition:border-color .2s,background .2s}
+.add{width:160px;height:112px;border:2px dashed #C9D1DA;border-radius:10px;color:#8A96A3;display:grid;place-items:center;text-align:center;font-size:12.5px;font-weight:600;line-height:1.3;transition:border-color .2s,background .2s}
 .add:hover,.add.drag{border-color:var(--teal);color:var(--teal);background:#F2F8F7}
 .add b{display:block;font-size:22px;font-weight:400;line-height:1}
-.th{width:118px;height:83px;border-radius:10px;overflow:hidden;position:relative;border:1px solid var(--line)}
+.th{width:160px;height:112px;border-radius:10px;overflow:hidden;position:relative;border:1px solid var(--line)}
 .th img{width:100%;height:100%;object-fit:cover;display:block}
-.th button{position:absolute;top:4px;right:4px;width:22px;height:22px;border-radius:50%;background:rgba(15,30,46,.8);color:#fff;font-size:13px;line-height:22px}
+.th button{position:absolute;top:6px;right:6px;width:28px;height:28px;border-radius:50%;background:rgba(15,30,46,.85);color:#fff;font-size:16px;line-height:28px}
 .st{margin:10px 0 0 44px;font-size:13.5px;display:flex;gap:8px;align-items:flex-start}
 .st.good{color:#0B6B62}.st.wait{color:var(--mu)}.st.bad{color:var(--red)}
 .st i{font-style:normal;font-weight:800}
@@ -139,7 +139,7 @@ h1{font-size:28px;line-height:1.2;letter-spacing:-.02em;margin-top:4px}
  .exb{width:96px}
  .ct{flex-basis:calc(100% - 154px)}
  .zone,.st,.typed{margin-left:0}
- .add,.th{width:96px;height:68px}
+ .add,.th{width:140px;height:98px}
 }
 </style>
 </head>
@@ -172,10 +172,10 @@ h1{font-size:28px;line-height:1.2;letter-spacing:-.02em;margin-top:4px}
 <script>
 const EX='/marketing/ex/';
 const SRC=[
- {id:'meta',n:'Meta Ads Manager',req:1,ex:'meta-ads',w:'Ads Manager → <b>Ads</b> tab → date set to <b>Last 7 days</b>. Make sure Results, Cost per result and Amount spent are showing.',r:'3 ads · Spend · Results · Cost per result · Reach'},
- {id:'ig',n:'Instagram insights',req:1,ex:'instagram',w:'Instagram → Professional dashboard → <b>Last 7 days</b>. Add a second screenshot of <b>Most active times</b> if you can.',r:'Reach · Followers · Link taps · Top post · Active times'},
+ {id:'meta',multi:1,n:'Meta Ads Manager',req:1,ex:'meta-ads',w:'Ads Manager → <b>Ads</b> tab → date set to <b>Last 7 days</b>. Make sure Results, Cost per result and Amount spent are showing.',r:'3 ads · Spend · Results · Cost per result · Reach'},
+ {id:'ig',multi:1,n:'Instagram insights',req:1,ex:'instagram',w:'Instagram → Professional dashboard → <b>Last 7 days</b>. Add a second screenshot of <b>Most active times</b> if you can.',r:'Reach · Followers · Link taps · Top post · Active times'},
  {id:'gbp',n:'Google Business Profile',req:1,ex:'gbp',w:'Google your venue name → <b>Performance</b> → <b>Last 7 days</b>.',r:'Profile views · Calls · Directions · Website clicks'},
- {id:'rev',n:'Google reviews',req:1,ex:'reviews',w:'Google Business Profile → <b>Reviews</b> → sort by <b>Newest</b>. Screenshot all reviews from this week.',r:'14 new reviews · Rating 4.6 · 2 still to reply to'},
+ {id:'rev',multi:1,n:'Google reviews',req:1,ex:'reviews',w:'Google Business Profile → <b>Reviews</b> → sort by <b>Newest</b>. Screenshot all reviews from this week.',r:'14 new reviews · Rating 4.6 · 2 still to reply to'},
  {id:'book',n:'Bookings',req:1,ex:'bookings',w:'Your booking system (e.g. Chope) → <b>Reports</b> → this week, <b>by source</b> if it has it.',r:'412 bookings · By source'},
  {id:'gads',n:'Google Ads',req:0,ex:'google-ads',w:'Only if you run Google Ads. Campaigns → <b>Last 7 days</b>, with Conversions and Cost showing.',r:'1 campaign · Cost · Conversions'},
  {id:'fb',n:'Facebook insights',req:0,ex:'facebook',w:'Meta Business Suite → Insights → Facebook → <b>Last 7 days</b>.',r:'Reach'},
@@ -204,7 +204,7 @@ function card(s,i){const files=(up[cur]||{})[s.id]||[];const ok=files.length>0;c
  return `<div class="card${ok?' ok':''}" id="c_${s.id}" ondragover="event.preventDefault();this.querySelector('.add')&&this.querySelector('.add').classList.add('drag')" ondragleave="this.querySelector('.add')&&this.querySelector('.add').classList.remove('drag')" ondrop="drop(event,'${s.id}')">
  <div class="ch"><span class="num">${ok?'✓':i+1}</span><div class="ct"><h3>${s.n}<span class="tag ${s.req?'req':'opt'}">${s.req?'REQUIRED':'OPTIONAL'}</span></h3><p class="where">${s.w}</p></div>
  <button class="exb" onclick="lightbox('${s.ex}','${s.n.replace(/'/g,"\\'")}')"><img src="${EX+s.ex}.jpg" alt="Example ${s.n} screenshot" loading="lazy"><span>Example</span></button></div>
- <div class="zone">${files.map((f,j)=>`<div class="th"><img src="${f}" alt=""><button onclick="rm('${s.id}',${j})" aria-label="Remove">×</button></div>`).join('')}<button class="add" onclick="pickFile('${s.id}')"><span><b>+</b>${files.length?'Add another':'Add screenshot'}</span></button></div>
+ <div class="zone">${files.map((f,j)=>`<div class="th"><img src="${f}" alt=""><button onclick="rm('${s.id}',${j})" aria-label="Remove">×</button></div>`).join('')}${!files.length||s.multi?`<button class="add" onclick="pickFile('${s.id}')"><span><b>+</b>${files.length?'Add another':'Add screenshot'}</span></button>`:''}</div>
  ${ok?(demo?`<p class="st good"><i>✓</i><span>Got it: ${s.r}</span></p>`:`<p class="st good"><i>✓</i><span>Added. Checked when you press Analyse.</span></p>`):`<p class="st wait"><i>○</i><span>Waiting for screenshot</span></p>`}
  </div>`;}
 function newView(){const v=ven();if(v.demo)demoFill();const req=SRC.filter(s=>s.req),opt=SRC.filter(s=>!s.req);
@@ -220,10 +220,10 @@ function refresh(){const u=up[cur]||{};const req=SRC.filter(s=>s.req);const n=re
  const pt=document.getElementById('pTxt');if(pt){pt.textContent=`${n} of ${req.length} required ready${o?' · '+o+' optional':''}`;document.getElementById('pBar').style.width=(n/req.length*100)+'%';}
  document.getElementById('goTxt').innerHTML=n===req.length?`<b>All required screenshots in.</b> Ready to analyse.`:`<b>${req.length-n} required still to add</b> before you can analyse.`;
  document.getElementById('goBtn').disabled=n!==req.length;}
-function pickFile(id){target=id;document.getElementById('file').value='';document.getElementById('file').click();}
+function pickFile(id){target=id;const f=document.getElementById('file');f.multiple=!!SRC.find(x=>x.id===id).multi;f.value='';document.getElementById('file').click();}
 document.getElementById('file').addEventListener('change',e=>addFiles(target,e.target.files));
 function drop(e,id){e.preventDefault();addFiles(id,e.dataTransfer.files);}
-function addFiles(id,fl){const imgs=[...fl].filter(f=>f.type.startsWith('image/'));if(!imgs.length)return;up[cur]=up[cur]||{};up[cur][id]=(up[cur][id]||[]).concat(imgs.map(f=>URL.createObjectURL(f)));redraw(id);}
+function addFiles(id,fl){let imgs=[...fl].filter(f=>f.type.startsWith('image/'));if(!imgs.length)return;const sx=SRC.find(x=>x.id===id);if(!sx.multi){imgs=imgs.slice(0,1);up[cur]=up[cur]||{};up[cur][id]=[];}up[cur]=up[cur]||{};up[cur][id]=(up[cur][id]||[]).concat(imgs.map(f=>URL.createObjectURL(f)));redraw(id);}
 function rm(id,j){up[cur][id].splice(j,1);redraw(id);}
 function redraw(id){const s=SRC.find(x=>x.id===id);const el=document.getElementById('c_'+id);el.outerHTML=card(s,SRC.indexOf(s));refresh();}
 function pastView(){const v=ven();return `<div class="kick">PAST REPORTS</div><h1>${v.n}</h1>`+(v.demo?`<div class="list"><a class="rep" href="/sample/marketing-report/"><span class="sc">78</span><div><b>Week 40 · 29 Sep – 5 Oct</b><small>Marketing score 78 · ▲ 6 vs last week</small></div><span class="ar">Open →</span></a><div class="rep" style="opacity:.6"><span class="sc">72</span><div><b>Week 39 · 22 – 28 Sep</b><small>Marketing score 72</small></div><span class="ar">Open →</span></div><div class="rep" style="opacity:.6"><span class="sc">70</span><div><b>Week 38 · 15 – 21 Sep</b><small>Marketing score 70</small></div><span class="ar">Open →</span></div></div>`:`<div class="empty">No reports yet for ${v.n}. Your first one will show here.</div>`);}
