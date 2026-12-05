@@ -77,6 +77,8 @@ h1{font-size:28px;line-height:1.2;letter-spacing:-.02em;margin-top:4px}
 .typed{margin:14px 0 0 44px;display:flex;gap:10px;align-items:center}
 .typed input{width:140px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff}
 .typed span{color:var(--mu);font-size:13.5px}
+.open{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-size:13.5px;font-weight:700;color:var(--teal);text-decoration:none;background:#EEF5F4;border-radius:9px;padding:8px 12px}
+.open:hover{background:#E2EFED}.open.set{color:var(--mu);background:#F1F3F5}
 /* bottom bar */
 .go{position:fixed;left:260px;right:0;bottom:0;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:14px 40px calc(14px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:16px;z-index:20}
 .go p{font-size:14px;color:var(--mu);flex:1}
@@ -172,15 +174,15 @@ h1{font-size:28px;line-height:1.2;letter-spacing:-.02em;margin-top:4px}
 <script>
 const EX='/marketing/ex/';
 const SRC=[
- {id:'meta',multi:1,n:'Meta Ads Manager',req:1,ex:'meta-ads',w:'Ads Manager → <b>Ads</b> tab → date set to <b>Last 7 days</b>. Make sure Results, Cost per result and Amount spent are showing.',r:'3 ads · Spend · Results · Cost per result · Reach'},
- {id:'ig',multi:1,n:'Instagram insights',req:1,ex:'instagram',w:'Instagram → Professional dashboard → <b>Last 7 days</b>. Add a second screenshot of <b>Most active times</b> if you can.',r:'Reach · Followers · Link taps · Top post · Active times'},
- {id:'gbp',n:'Google Business Profile',req:1,ex:'gbp',w:'Google your venue name → <b>Performance</b> → <b>Last 7 days</b>.',r:'Profile views · Calls · Directions · Website clicks'},
- {id:'rev',multi:1,n:'Google reviews',req:1,ex:'reviews',w:'Google Business Profile → <b>Reviews</b> → sort by <b>Newest</b>. Screenshot all reviews from this week.',r:'14 new reviews · Rating 4.6 · 2 still to reply to'},
- {id:'book',n:'Bookings',req:1,ex:'bookings',w:'Your booking system (e.g. Chope) → <b>Reports</b> → this week, <b>by source</b> if it has it.',r:'412 bookings · By source'},
- {id:'gads',n:'Google Ads',req:0,ex:'google-ads',w:'Only if you run Google Ads. Campaigns → <b>Last 7 days</b>, with Conversions and Cost showing.',r:'1 campaign · Cost · Conversions'},
- {id:'fb',n:'Facebook insights',req:0,ex:'facebook',w:'Meta Business Suite → Insights → Facebook → <b>Last 7 days</b>.',r:'Reach'},
- {id:'sales',n:'Weekly sales',req:0,ex:'sales',w:'Your till or POS → sales summary for the same 7 days. Only the total is needed.',r:'Net sales'},
- {id:'tt',n:'TikTok',req:0,ex:'tiktok',w:'Only if you post on TikTok. TikTok Studio → Analytics → <b>Last 7 days</b>.',r:'Video views'}
+ {id:'meta',u:'https://adsmanager.facebook.com/adsmanager/manage/ads',ut:'Open Ads Manager',multi:1,n:'Meta Ads Manager',req:1,ex:'meta-ads',w:'Ads Manager → <b>Ads</b> tab → date set to <b>Last 7 days</b>. Make sure Results, Cost per result and Amount spent are showing.',r:'3 ads · Spend · Results · Cost per result · Reach'},
+ {id:'ig',u:'https://business.facebook.com/latest/insights',ut:'Open Meta Business Suite',multi:1,n:'Instagram insights',req:1,ex:'instagram',w:'Meta Business Suite → <b>Insights</b> → Instagram → <b>Last 7 days</b> (or in the Instagram app: Professional dashboard). Add a second screenshot of <b>Most active times</b> if you can.',r:'Reach · Followers · Link taps · Top post · Active times'},
+ {id:'gbp',u:'https://business.google.com/',ut:'Open Google Business Profile',n:'Google Business Profile',req:1,ex:'gbp',w:'Pick the venue → <b>Performance</b> → <b>Last 7 days</b>. Or Google your venue name while signed in and tap Performance.',r:'Profile views · Calls · Directions · Website clicks'},
+ {id:'rev',u:'https://business.google.com/',ut:'Open Google Business Profile',multi:1,n:'Google reviews',req:1,ex:'reviews',w:'Pick the venue → <b>Reviews</b> → sort by <b>Newest</b>. Screenshot all reviews from this week.',r:'14 new reviews · Rating 4.6 · 2 still to reply to'},
+ {id:'book',u:'@book',ut:'Open your booking system',n:'Bookings',req:1,ex:'bookings',w:'Your booking system (e.g. Chope) → <b>Reports</b> → this week, <b>by source</b> if it has it.',r:'412 bookings · By source'},
+ {id:'gads',u:'https://ads.google.com/aw/campaigns',ut:'Open Google Ads',n:'Google Ads',req:0,ex:'google-ads',w:'Only if you run Google Ads. Campaigns → <b>Last 7 days</b>, with Conversions and Cost showing.',r:'1 campaign · Cost · Conversions'},
+ {id:'fb',u:'https://business.facebook.com/latest/insights',ut:'Open Meta Business Suite',n:'Facebook insights',req:0,ex:'facebook',w:'Meta Business Suite → Insights → Facebook → <b>Last 7 days</b>.',r:'Reach'},
+ {id:'sales',u:'@pos',ut:'Open your till / POS',n:'Weekly sales',req:0,ex:'sales',w:'Your till or POS → sales summary for the same 7 days. Only the total is needed.',r:'Net sales'},
+ {id:'tt',u:'https://www.tiktok.com/tiktokstudio/analytics',ut:'Open TikTok Studio',n:'TikTok',req:0,ex:'tiktok',w:'Only if you post on TikTok. TikTok Studio → Analytics → <b>Last 7 days</b>.',r:'Video views'}
 ];
 const V=[
  {id:'demo',n:'Sol Cantina',s:'SC',demo:1,web:'solcantina.com',avg:'525000',club:'Members club'},
@@ -202,11 +204,14 @@ function show(v){view=v;document.querySelectorAll('.nv').forEach(b=>b.classList.
  if(v==='new')refresh();scrollTo(0,0);drawer(0,1);}
 function card(s,i){const files=(up[cur]||{})[s.id]||[];const ok=files.length>0;const demo=ven().demo;
  return `<div class="card${ok?' ok':''}" id="c_${s.id}" ondragover="event.preventDefault();this.querySelector('.add')&&this.querySelector('.add').classList.add('drag')" ondragleave="this.querySelector('.add')&&this.querySelector('.add').classList.remove('drag')" ondrop="drop(event,'${s.id}')">
- <div class="ch"><span class="num">${ok?'✓':i+1}</span><div class="ct"><h3>${s.n}<span class="tag ${s.req?'req':'opt'}">${s.req?'REQUIRED':'OPTIONAL'}</span></h3><p class="where">${s.w}</p></div>
+ <div class="ch"><span class="num">${ok?'✓':i+1}</span><div class="ct"><h3>${s.n}<span class="tag ${s.req?'req':'opt'}">${s.req?'REQUIRED':'OPTIONAL'}</span></h3><p class="where">${s.w}</p>${goLink(s)}</div>
  <button class="exb" onclick="lightbox('${s.ex}','${s.n.replace(/'/g,"\\'")}')"><img src="${EX+s.ex}.jpg" alt="Example ${s.n} screenshot" loading="lazy"><span>Example</span></button></div>
  <div class="zone">${files.map((f,j)=>`<div class="th"><img src="${f}" alt=""><button onclick="rm('${s.id}',${j})" aria-label="Remove">×</button></div>`).join('')}${!files.length||s.multi?`<button class="add" onclick="pickFile('${s.id}')"><span><b>+</b>${files.length?'Add another':'Add screenshot'}</span></button>`:''}</div>
  ${ok?(demo?`<p class="st good"><i>✓</i><span>Got it: ${s.r}</span></p>`:`<p class="st good"><i>✓</i><span>Added. Checked when you press Analyse.</span></p>`):`<p class="st wait"><i>○</i><span>Waiting for screenshot</span></p>`}
  </div>`;}
+function goLink(s){const v=ven();let u=s.u,missing=false;if(u==='@book'){u=v.book;missing=!u}if(u==='@pos'){u=v.pos;missing=!u}
+ if(missing)return `<button class="open set" onclick="show('set')">Add the link in Venue settings</button>`;
+ return `<a class="open" href="${u}" target="_blank" rel="noopener">${s.ut} <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>`;}
 function newView(){const v=ven();if(v.demo)demoFill();const req=SRC.filter(s=>s.req),opt=SRC.filter(s=>!s.req);
  return `<div class="kick">NEW WEEKLY REPORT</div><h1>${v.n}</h1><p class="sub">Week of ${week()} · same 7 days for every screenshot</p>
  ${v.demo?`<div class="demo"><span>★</span><span><b>Demo venue.</b> Everything is already filled in, so you can see how it works. Just press <b>Analyse</b>.</span></div>`:''}
@@ -230,9 +235,11 @@ function pastView(){const v=ven();return `<div class="kick">PAST REPORTS</div><h
 function setView(){const v=ven();return `<div class="kick">VENUE SETTINGS</div><h1>${v.n}</h1><p class="sub">Set once. Used in every report for this venue.</p>
  <div class="form"><label>Venue name<input id="sN" value="${v.n}"></label><label>Website<input id="sW" value="${v.web||''}"><small>Checked once a month for speed, Google basics and keywords.</small></label>
  <label>Average spend per guest (Rp)<input id="sA" inputmode="numeric" value="${v.avg||''}" placeholder="e.g. 750000"><small>Used to work out what your ads brought back: bookings from ads × average spend.</small></label>
+ <label>Booking system link<input id="sB" value="${v.book||''}" placeholder="e.g. your Chope partner login page"><small>So the Bookings card can open it straight away.</small></label>
+ <label>Till / POS link<input id="sP" value="${v.pos||''}" placeholder="Optional"></label>
  <label>Members club name<input id="sC" value="${v.club||''}" placeholder="e.g. Boys Club"></label>
  <div><button class="btn" onclick="saveSet()">Save</button></div></div>`;}
-function saveSet(){const v=ven();v.n=document.getElementById('sN').value.trim()||v.n;v.web=document.getElementById('sW').value.trim();v.avg=document.getElementById('sA').value.replace(/[^0-9]/g,'');v.club=document.getElementById('sC').value.trim();const all=ls('venues')||{};all[v.id]={n:v.n,web:v.web,avg:v.avg,club:v.club};ls('venues',all);drawVenues();show('set');}
+function saveSet(){const v=ven();v.n=document.getElementById('sN').value.trim()||v.n;v.web=document.getElementById('sW').value.trim();v.avg=document.getElementById('sA').value.replace(/[^0-9]/g,'');v.club=document.getElementById('sC').value.trim();v.book=document.getElementById('sB').value.trim();v.pos=document.getElementById('sP').value.trim();const all=ls('venues')||{};all[v.id]={n:v.n,web:v.web,avg:v.avg,club:v.club,book:v.book,pos:v.pos};ls('venues',all);drawVenues();show('set');}
 function howView(){return `<div class="kick">HOW IT WORKS</div><h1>Once a week, about 10 minutes</h1>
  <div class="steps"><div class="step"><span class="num">1</span><div><b>Take the screenshots</b><p>Open each place listed in New report, set the dates to the last 7 days and screenshot it. Each card shows an example of exactly what to grab.</p></div></div>
  <div class="step"><span class="num">2</span><div><b>Drop them in</b><p>Tap Add screenshot on each card. A tick shows when it's in. The required ones must be there before you can analyse.</p></div></div>
