@@ -625,6 +625,7 @@ header.s{opacity:1!important;animation:none!important}
 .ci,.cj,.ct{opacity:0;will-change:opacity,transform;transition:opacity .9s ease,transform 1.2s cubic-bezier(.2,.7,.2,1)}
 .ci{transform:scale(1.1)}.cj{transform:scale(1.035)}.ct{transform:translate3d(0,20px,0)}
 .ci.in,.cj.in,.ct.in{opacity:1;transform:none}
+.co{opacity:0;transition:opacity .9s ease}.co.in{opacity:1}
 @media (prefers-reduced-motion:reduce){.ci,.cj,.ct{transform:none!important;transition:opacity .5s ease}}
 
 .mtile b{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:.95!important}
@@ -819,11 +820,11 @@ t[0].parentElement.insertBefore(mk('Food'),t[0]);t[ci].parentElement.insertBefor
 (function(){if(!('IntersectionObserver' in window))return;
 var Q=function(q){return [].slice.call(document.querySelectorAll(q))};
 var I=Q('section img').filter(function(i){return !i.closest('#top')&&!i.classList.contains('l')&&!i.classList.contains('bgb')&&!i.closest('.blogo')&&!i.closest('.strip2')});
-I.forEach(function(i){var c=getComputedStyle(i.parentElement);i.classList.add(c.overflow=='hidden'||c.overflowX=='hidden'?'ci':'cj')});
+I.forEach(function(i){if(i.closest('.mtile')||i.style.getPropertyValue('--z')){i.classList.add('co');return}var c=getComputedStyle(i.parentElement);i.classList.add(c.overflow=='hidden'||c.overflowX=='hidden'?'ci':'cj')});
 var T=Q('section h2,section .lead,.ldots,.f2h,.f2f figcaption,.perks li,.lbtns,.evbtn,.bcard,.faq details,.acts,.rv,.find .fi,.fam,.sh p,.dv,.mgh').filter(function(e){return !e.closest('#top')});
 T.forEach(function(e){e.classList.add('ct')});
 var A=I.concat(T);
-var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){var e=x.target,p=e.parentElement,k=[].indexOf.call(p.children,e);if(e.classList.contains('ci')||e.classList.contains('cj')){var t=e.closest('.mtile,figure,.fv,.lv');if(t&&t.parentElement)k=[].indexOf.call(t.parentElement.children,t)}e.style.transitionDelay=Math.min(Math.max(k,0),5)*80+'ms';e.classList.add('in');io.unobserve(e)}})},{threshold:.1,rootMargin:'0px 0px -5% 0px'});
+var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){var e=x.target,p=e.parentElement,k=[].indexOf.call(p.children,e);if(e.classList.contains('ci')||e.classList.contains('cj')||e.classList.contains('co')){var t=e.closest('.mtile,figure,.fv,.lv');if(t&&t.parentElement)k=[].indexOf.call(t.parentElement.children,t)}e.style.transitionDelay=Math.min(Math.max(k,0),5)*80+'ms';e.classList.add('in');io.unobserve(e)}})},{threshold:.1,rootMargin:'0px 0px -5% 0px'});
 A.forEach(function(e){io.observe(e)});})();
 </script>
 <script>/* hero: quick random photo flashes over the flames */
