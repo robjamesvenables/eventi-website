@@ -877,4 +877,4 @@ ids.forEach(function(id){var el=document.getElementById(id);if(!el)return;var wa
 addEventListener('popstate',function(){pop=true;ids.forEach(function(id){var el=document.getElementById(id);if(el&&el.classList.contains('on'))close(el)});setTimeout(function(){pop=false},0);if(window.__go){var g=window.__go;window.__go=null;setTimeout(function(){g.scrollIntoView()},30)}});
 })();
 </script>
-<script>try{navigator.sendBeacon("/api/hit",new Blob([JSON.stringify({p:location.pathname})],{type:"application/json"}))}catch(e){}</script></body></html>
+</body></html>
