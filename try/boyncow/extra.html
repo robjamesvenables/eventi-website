@@ -23,6 +23,8 @@ try { if (!localStorage.getItem('mavis_sticky_my_notes')) localStorage.setItem('
       VENUES.length = 0; V.forEach(function(v){ VENUES.push(v); });
       try { if (!VENUES.some(function(v){ return v.id === currentVenue; })) currentVenue = 'a'; } catch (e) {}
       try { renderVenueSwitcherButton(); renderVenueDropdown(); applyVenueBannerColor(); } catch (e) {}
+      /* Membership and Front desk are Mavis Plus: shown in the menu, but locked like for any client */
+      try { msUnlocked = function(){ return false; }; } catch (e) {}
       /* Analytics opens without a PIN in the demo */
       var unlock = function(){ try { analyticsPinMarkVerified(); } catch (e) {} };
       unlock(); setInterval(unlock, 20 * 60 * 1000);
