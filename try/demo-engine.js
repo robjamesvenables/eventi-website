@@ -199,15 +199,16 @@
   const J = (o, s) => new Response(JSON.stringify(o), { status: s || 200, headers: { 'Content-Type': 'application/json' } });
   window.fetch = function(u, opts){
     const url = typeof u === 'string' ? u : (u && u.url) || '';
+    const own = !/^https?:\/\//.test(url) || url.indexOf(location.origin + '/') === 0;   // only this site's own /api, never other websites
     const path = url.replace(/^https?:\/\/[^/]+/, '');
-    if (/^\/api\//.test(path)) {
+    if (own && /^\/api\//.test(path)) {
       if (/^\/api\/login/.test(path)) return Promise.resolve(J({ ok: true, ready: true }));
       if (/^\/api\/people/.test(path)) return Promise.resolve(J({ ok: true, people: tbl('profiles') }));
       if (/^\/api\/(owner|setup|account)/.test(path)) return Promise.resolve(J({ ok: false, message: 'This is a demo, so settings are locked.' }, 403));
       return Promise.resolve(J({ ok: false, demo: true }));
     }
     if (/supabase\.co\//.test(url)) return Promise.resolve(new Response('', { status: 404 }));
-    if (/^\/sw\.js/.test(path)) return Promise.resolve(new Response('', { status: 404 }));
+    if (own && /^\/sw\.js/.test(path)) return Promise.resolve(new Response('', { status: 404 }));
     return realFetch(u, opts);
   };
   // No service worker, no push notifications in the demo.
