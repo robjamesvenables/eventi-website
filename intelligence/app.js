@@ -13,6 +13,7 @@ function rp(n, d){ var a = Math.abs(n), s = n < 0 ? '-' : '';
   if (a >= 1e6) return s + (a/1e6).toFixed(d != null ? d : (a >= 1e8 ? 0 : a >= 1e7 ? 1 : 2)).replace(/\.0+$/,'') + 'M';
   if (a >= 1e3) return s + Math.round(a/1e3) + 'k';
   return s + Math.round(a); }
+function lc(n){ return /^[A-Z][a-z]/.test(n) ? n.charAt(0).toLowerCase() + n.slice(1) : n; }
 function num(n){ return Math.round(n).toLocaleString('en-US'); }
 function pct(a, b){ return b ? (a - b) / b * 100 : 0; }
 function chg(p, suffix){ var u = p >= 0; return '<span class="' + (u ? 'up' : 'dn') + '">' + (u ? '↑ ' : '↓ ') + Math.abs(p).toFixed(0) + '%</span>' + (suffix ? ' ' + suffix : ''); }
@@ -37,14 +38,14 @@ var VIDS = ['a','b','c'];
 
 /* menu: [name, section, sold per month, price (k), cost %, action k/p/r/t, photo] */
 var MENU = {
- a: [['Tomahawk 1.2kg','Food',412,2950,36,'k','p-bnc-4'],['Wagyu ribeye MB9','Food',236,2100,29,'k','p-bnc-14'],['Dry-aged striploin','Food',318,1850,34,'k','p-bnc-8'],['Burrata','Food',180,225,35,'k','p-bnc-9'],
-     ['Wagyu tartare','Food',64,395,31,'p','p-bnc-15'],['Porterhouse 1kg','Food',41,2400,37,'p','p-bnc-11'],['Oysters (6)','Food',52,240,40,'p','p-bnc-12'],
-     ['Burger','Food',540,245,42,'r','p-bnc-10'],['Fries & truffle','Food',610,95,45,'r','p-bnc-2'],['Caesar salad','Food',290,175,49,'r','p-bnc-1'],['Hanger steak','Food',196,650,44,'r','p-bnc-17'],
-     ['Lamb shoulder','Food',11,385,52,'t','p-bnc-7'],['Seafood linguine','Food',19,320,45,'t','p-bnc-6'],['Chicken thigh','Food',26,265,48,'t','p-bnc-13'],
-     ['Smoked Old Fashioned','Drinks',690,185,18,'k','p-bnc-oldfash'],['Barrel-aged Negroni','Drinks',520,175,19,'k','p-bnc-negroni'],['House red (glass)','Drinks',340,165,30,'k','p-bnc-3'],
-     ['Whisky flight','Drinks',58,450,26,'p','p-bnc-whisky'],['Hibiki 17 (30ml)','Drinks',34,620,38,'p','p-bnc-hibiki'],
-     ['Bintang','Drinks',880,55,40,'r','p-bnc-ck3'],['Espresso martini','Drinks',410,165,30,'r','p-bnc-ck2'],['Mocktails','Drinks',120,95,28,'r','p-bnc-ck1'],
-     ['Lychee martini','Drinks',22,165,33,'t','p-bnc-smoke']],
+ a: [['USDA Prime Tomahawk 1kg','Food',412,3000,36,'k','p-bnc-4'],['AUS Wagyu Ribeye MB9','Food',236,2700,31,'k','p-bnc-14'],['AUS Striploin 250g','Food',318,850,34,'k','p-bnc-8'],['Burrata','Food',180,180,35,'k','p-bnc-9'],
+     ['Steak tartare','Food',64,210,31,'p','p-bnc-15'],['JPN Wagyu Ribeye Hida A5','Food',28,5000,38,'p','p-bnc-11'],['Scallop','Food',52,240,30,'p','p-bnc-12'],
+     ['Dry-aged beef sliders','Food',540,230,42,'r','p-bnc-10'],['Truffle & parmesan chips','Food',610,95,45,'r','p-bnc-2'],['Garden salad','Food',290,75,49,'r','p-bnc-1'],['AUS Grass-fed Tenderloin','Food',196,710,44,'r','p-bnc-17'],
+     ['Mushroom risotto','Food',11,280,52,'t','p-bnc-7'],['Crab cake','Food',19,170,45,'t','p-bnc-6'],['Grilled spring chicken','Food',26,230,48,'t','p-bnc-13'],
+     ['The Buffalo Old Fashioned','Drinks',690,290,18,'k','p-bnc-oldfash'],['Barrel-aged Negroni','Drinks',520,190,19,'k','p-bnc-negroni'],['Crios Malbec (glass)','Drinks',340,220,30,'k','p-bnc-3'],
+     ['Flight to Japan','Drinks',58,450,26,'p','p-bnc-whisky'],['Don Julio 1942 (30ml)','Drinks',34,490,38,'p','p-bnc-hibiki'],
+     ['Kura Kura Lager','Drinks',880,90,40,'r','p-bnc-ck3'],['Coffee Cow','Drinks',410,170,30,'r','p-bnc-ck2'],['Lengkeng Lemonade','Drinks',120,85,28,'r','p-bnc-ck1'],
+     ['Vanilla Passion Martini','Drinks',22,195,33,'t','p-bnc-smoke']],
  b: [['Brisket plate','Food',380,265,38,'k','p-gb-night'],['Beef ribs','Food',210,420,40,'k',''],['Mac & cheese','Food',300,85,24,'k',''],
      ['Burnt ends','Food',90,195,33,'p',''],['Sharing tomahawk','Food',40,1650,37,'p',''],
      ['Pulled pork bun','Food',260,135,44,'r',''],['Smoked wings','Food',340,115,46,'r',''],['Fries','Food',520,55,40,'r',''],
@@ -58,7 +59,7 @@ var MENU = {
      ['Aperol spritz','Drinks',520,145,20,'k','p-lg-trio'],['Negroni','Drinks',300,155,19,'k','p-lg-redck'],
      ['Limoncello','Drinks',40,95,15,'p',''],['Prosecco (glass)','Drinks',380,120,38,'r',''],['Bellini','Drinks',12,140,34,'t','']]
 };
-var PAIRS = {a:[['Tomahawk 1.2kg','House red (glass)',62],['Wagyu ribeye MB9','Whisky flight',34],['Burger','Bintang',48]], b:[['Brisket plate','Craft beer (pint)',71],['Beef ribs','Mac & cheese',44],['Smoked wings','Craft beer (pint)',52]], c:[['Cacio e pepe','Aperol spritz',39],['Bistecca fiorentina','Truffle risotto',28],['Tagliatelle ragù','Negroni',33]]};
+var PAIRS = {a:[['USDA Prime Tomahawk 1kg','Crios Malbec (glass)',62],['AUS Wagyu Ribeye MB9','Flight to Japan',34],['Dry-aged beef sliders','Kura Kura Lager',48]], b:[['Brisket plate','Craft beer (pint)',71],['Beef ribs','Mac & cheese',44],['Smoked wings','Craft beer (pint)',52]], c:[['Cacio e pepe','Aperol spritz',39],['Bistecca fiorentina','Truffle risotto',28],['Tagliatelle ragù','Negroni',33]]};
 var ACT = {k:['Keep','Sells a lot and makes good money','#2DB3A6'], p:['Push','Makes good money, but doesn\'t sell much','#E0B252'], r:['Raise price','Sells loads, but makes little per plate','#8FA6C2'], t:['Take off','Doesn\'t sell, doesn\'t make money','#E5765F']};
 
 /* ---------------- daily history (2 years) ---------------- */
@@ -220,7 +221,7 @@ function render(){ var m = $('main');
 function actions(id){
   var v = V[id], out = [], menu = menuRows(id, 'Food').sort(function(a, b){ return a.profit - b.profit; }), off = menu.filter(function(x){ return x.act === 't'; });
   var L = lists(id), slip = +L[1][1].replace(/,/g,''), bdays = Math.round(V[id].members * .0026);
-  if (off.length) out.push({ty:'menu', v:off[0].price * 30, t:'<b>Take the ' + off[0].n.toLowerCase() + ' off the menu.</b> Only ' + off[0].sold + ' sold, and it makes the least of any dish.', go:id + '/menu', lbl:'See Menu'});
+  if (off.length) out.push({ty:'menu', v:off[0].price * 30, t:'<b>Take the ' + lc(off[0].n) + ' off the menu.</b> Only ' + off[0].sold + ' sold, and it makes the least of any dish.', go:id + '/menu', lbl:'See Menu'});
   out.push({ty:'slip', v:slip * .19 * v.spend * 2.6, t:'<b>' + num(slip) + ' regulars haven\'t been in for 60 days.</b> Send them a "we miss you" offer on WhatsApp.', go:id + '/guests', lbl:'See Guests'});
   var nx = [], best = null; for (var i = 0; i < 28; i++){ var d = addD(TODAY, i), f = forecastDay(id, d); nx.push(f); if (!best || f > best.f) best = {f:f, d:d}; }
   var avgSat = 0, c = 0; H[id].slice(-90).forEach(function(x){ if (x.d.getDay() === 6){ avgSat += x.cov; c++; } }); avgSat /= c || 1;
@@ -228,7 +229,7 @@ function actions(id){
   if (bdays) out.push({ty:'bd', v:bdays * v.spend * 3, t:'<b>' + bdays + ' Boys Club members have a birthday this week.</b> Send them a birthday offer.', go:id + '/guests', lbl:'See Guests'});
   out.push({ty:'rev', v:v.spend * 25, t:'<b>2 Google reviews are still waiting for a reply.</b> Replying within a day helps your ranking.', go:id + '/marketing', lbl:'See Marketing'});
   var raise = menu.filter(function(x){ return x.act === 'r'; }).sort(function(a, b){ return b.sold - a.sold; })[0];
-  if (raise) out.push({ty:'raise', v:raise.sold * 15000, t:'<b>Add Rp 15k to the ' + raise.n.toLowerCase() + '.</b> It sells ' + raise.sold + ' a month but makes little per plate.', go:id + '/menu', lbl:'See Menu'});
+  if (raise) out.push({ty:'raise', v:raise.sold * 15000, t:'<b>Add Rp 15k to the ' + lc(raise.n) + '.</b> It sells ' + raise.sold + ' a month but makes little per plate.', go:id + '/menu', lbl:'See Menu'});
   return out.sort(function(a, b){ return b.v - a.v; }).slice(0, 3);
 }
 
@@ -291,7 +292,7 @@ function pOverview(){
   var parts = COUNTRY.map(function(c, i){ return [c[0], c[1], CCOL[i]]; });
   var food = menuRows(id, 'All').sort(function(a, b){ return b.profit - a.profit; });
   h += '<div class="grid g3"><div class="card"><div class="ch"><div><h3>Top spenders</h3><div class="sub">The guests worth looking after</div></div><button class="lnk" data-go="' + id + '/guests">All →</button></div>' +
-    top.map(function(g, i){ return '<div class="lb"><span class="r' + (i < 3 ? ' g' : '') + '">' + (i + 1) + '</span><div><b>' + g.n + '</b><small>' + g.v + ' visits · loves the ' + g.love.toLowerCase() + '</small></div><b>' + rp(g.spent) + '</b></div>'; }).join('') + '</div>';
+    top.map(function(g, i){ return '<div class="lb"><span class="r' + (i < 3 ? ' g' : '') + '">' + (i + 1) + '</span><div><b>' + g.n + '</b><small>' + g.v + ' visits · loves ' + lc(g.love) + '</small></div><b>' + rp(g.spent) + '</b></div>'; }).join('') + '</div>';
   h += '<div class="card"><h3>Where your guests are from</h3><div class="sub">Boys Club members by country</div><div style="display:flex;gap:16px;align-items:center">' + donut(parts, num(v.members), 'members') +
     '<div style="flex:1;font-size:13px">' + parts.map(function(p){ return '<div style="display:flex;gap:8px;align-items:center;margin:5px 0"><i style="width:10px;height:10px;border-radius:3px;background:' + p[2] + '"></i>' + p[0] + '<b style="margin-left:auto">' + p[1] + '%</b></div>'; }).join('') + '</div></div>' +
     '<div class="ins">Koreans spend the most per visit: ' + rp(v.spend * 1.24) + ' a guest.</div></div>';
@@ -431,7 +432,7 @@ function pMarketing(){
   h += '<div class="card"><div class="ch"><div><h3>Latest reviews</h3><div class="sub">What guests are saying</div></div><span class="tg t-slip">2 need a reply</span></div>' +
     rv.map(function(r){ return '<div class="rv"><div class="rh"><b>' + r[1] + ' <span class="stars">' + '★'.repeat(r[0]) + '<span style="color:#D5DBE2">' + '★'.repeat(5 - r[0]) + '</span></span></b><span class="rep ' + (r[4] ? 't-reg' : 't-slip') + '">' + (r[4] ? 'Replied' : 'Reply') + '</span></div><p>' + r[3] + '</p><small style="color:var(--mu)">' + r[2] + ' · Google</small></div>'; }).join('') +
     '<div class="ins">What guests mention most: <b>tomahawk</b> (64), <b>service</b> (51), <b>whisky</b> (22). Only complaint that repeats: <b>waiting time on Saturdays</b> (9).</div></div></div>';
-  h += '<div class="cta" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><span>The full weekly marketing report, built from 10 screenshots in about 10 minutes.</span><a class="btnd" style="background:#fff;color:var(--navy)" href="/marketing/">Open the weekly report →</a></div>';
+  h += '<div class="cta">Updated every week from your Google, Instagram and ads numbers.</div>';
   h += '<div class="note">Example data. Google, Instagram and ads from the weekly screenshots or connected accounts; reviews from Google.</div>';
   return h;
 }
