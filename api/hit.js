@@ -13,6 +13,16 @@ function device(ua){
 
 module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
+  if (req.method === 'GET' && req.query && req.query.check === '1') {
+    const out = { url: !!URL_, key: !!KEY, project: URL_ ? URL_.replace(/^https?:\/\//, '').split('.')[0] : '' };
+    if (URL_ && KEY) {
+      try {
+        const r = await fetch(URL_ + '/rest/v1/page_visits', { method: 'POST', headers: { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify({ page: 'test (check)', country: String(req.headers['x-vercel-ip-country'] || ''), city: '', device: 'check' }) });
+        out.save = r.status; if (!r.ok) out.why = (await r.text()).slice(0, 200);
+      } catch (e) { out.save = 'error'; out.why = String(e).slice(0, 200); }
+    }
+    res.setHeader('Content-Type', 'application/json'); res.status(200).end(JSON.stringify(out)); return;
+  }
   if (req.method !== 'POST' || !URL_ || !KEY) { res.status(204).end(); return; }
   let body = req.body;
   if (typeof body === 'string') { try { body = JSON.parse(body); } catch (e) { body = {}; } }
