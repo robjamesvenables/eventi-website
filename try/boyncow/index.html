@@ -4796,7 +4796,7 @@ html:has(#menuDetailOverlay[style*="flex"]),html:has(#menuDetailOverlay[style*="
 .fd-howto{display:block;margin:14px auto 0;background:none;border:0;color:#64748B;font:600 14px Inter,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .mk-txt{display:inline-flex;flex-direction:column;line-height:1.05}.mk-sub{font-size:12.5px;font-weight:600;opacity:.72;letter-spacing:.2px;margin-top:3px}
 </style>
-<script src="/try/boyncow/data.js?v=1"></script><script src="/try/demo-engine.js?v=2"></script>
+<script src="/try/boyncow/data.js?v=2"></script><script src="/try/demo-engine.js?v=2"></script>
 <script>
   // Mavis <-> Supabase connection. Anon key is safe to expose client-side (it's the
   // public key by design; row-level security policies do the actual protecting).
@@ -37319,6 +37319,15 @@ document.head.appendChild(reqStyle);
 /* Team demo: Membership has its own demo, install isn't needed here */
 #n-membership,#n-frontdesk,#installWarnIcon{display:none!important}
 </style>
+<script>
+/* My Notes start with a few demo stickies (kept in this browser, like the real app) */
+try { if (!localStorage.getItem('mavis_sticky_my_notes')) localStorage.setItem('mavis_sticky_my_notes', JSON.stringify([
+  {id:1, x:8,  y:10,  color:'gold',  title:'Call wine supplier', note_text:'2027 prices + champagne for NYE'},
+  {id:2, x:34, y:14,  color:'teal',  title:'Christmas staffing', note_text:'Wed with Daniel. Extra runners for 24th + 31st'},
+  {id:3, x:62, y:8,  color:'pink',  title:'Grumpy grill chef', note_text:'Interviews Thursday 2pm'},
+  {id:4, x:20, y:52, color:'coral', title:'Boys Club', note_text:'Till sign so guests can join at the bill'}
+])); } catch (e) {}
+</script>
 <script>
 /* Boy'N'Cow demo: the three venues in the top-right switch */
 (function(){

@@ -3,6 +3,15 @@
 #n-membership,#n-frontdesk,#installWarnIcon{display:none!important}
 </style>
 <script>
+/* My Notes start with a few demo stickies (kept in this browser, like the real app) */
+try { if (!localStorage.getItem('mavis_sticky_my_notes')) localStorage.setItem('mavis_sticky_my_notes', JSON.stringify([
+  {id:1, x:8,  y:10,  color:'gold',  title:'Call wine supplier', note_text:'2027 prices + champagne for NYE'},
+  {id:2, x:34, y:14,  color:'teal',  title:'Christmas staffing', note_text:'Wed with Daniel. Extra runners for 24th + 31st'},
+  {id:3, x:62, y:8,  color:'pink',  title:'Grumpy grill chef', note_text:'Interviews Thursday 2pm'},
+  {id:4, x:20, y:52, color:'coral', title:'Boys Club', note_text:'Till sign so guests can join at the bill'}
+])); } catch (e) {}
+</script>
+<script>
 /* Boy'N'Cow demo: the three venues in the top-right switch */
 (function(){
   var V = [{id:'a', name:"Boy'N'Cow", tag:'Seminyak', main:true, icon:'B'},
