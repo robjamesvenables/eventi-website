@@ -1,0 +1,25 @@
+<style>
+/* Team demo: Membership has its own demo, install isn't needed here */
+#n-membership,#n-frontdesk,#installWarnIcon{display:none!important}
+</style>
+<script>
+/* Boy'N'Cow demo: the three venues in the top-right switch */
+(function(){
+  var V = [{id:'a', name:"Boy'N'Cow", tag:'Seminyak', main:true, icon:'B'},
+           {id:'b', name:'The Grumpy Butcher', tag:'Petitenget', icon:'G'},
+           {id:'c', name:'LUCA', tag:'Sanur', icon:'L'}];
+  var n = 0;
+  (function wait(){
+    if (typeof myProfile !== 'undefined' && myProfile && typeof VENUES !== 'undefined' && document.getElementById('venue-switcher-name')) {
+      VENUES.length = 0; V.forEach(function(v){ VENUES.push(v); });
+      try { if (!VENUES.some(function(v){ return v.id === currentVenue; })) currentVenue = 'a'; } catch (e) {}
+      try { renderVenueSwitcherButton(); renderVenueDropdown(); applyVenueBannerColor(); } catch (e) {}
+      /* Analytics opens without a PIN in the demo */
+      var unlock = function(){ try { analyticsPinMarkVerified(); } catch (e) {} };
+      unlock(); setInterval(unlock, 20 * 60 * 1000);
+      return;
+    }
+    if (n++ < 200) setTimeout(wait, 100);
+  })();
+})();
+</script>
