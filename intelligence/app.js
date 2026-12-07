@@ -18,11 +18,20 @@ function pct(a, b){ return b ? (a - b) / b * 100 : 0; }
 function chg(p, suffix){ var u = p >= 0; return '<span class="' + (u ? 'up' : 'dn') + '">' + (u ? '↑ ' : '↓ ') + Math.abs(p).toFixed(0) + '%</span>' + (suffix ? ' ' + suffix : ''); }
 function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
 
+
+/* Mavis icons (same weather set as the Mavis app forecast) */
+function wxIcon(k, size){ var s2 = size || 40;
+  var sun = '<circle cx="12" cy="12" r="5" fill="#FCD34D"/>', cloud = '<path d="M17.5 19H9a5 5 0 1 1 4.8-6.4h1.7a3.2 3.2 0 1 1 0 6.4Z" fill="#CBD5E1"/>', dark = '<path d="M17.5 17H9a5 5 0 1 1 4.8-6.4h1.7a3.2 3.2 0 1 1 0 6.4Z" fill="#94A3B8"/>', drops = '<path d="M9 19l-1 2M13 19l-1 2M17 19l-1 2" stroke="#3B82F6" stroke-width="1.8" stroke-linecap="round"/>';
+  var body = k === 'sun' ? sun : k === 'part' ? '<circle cx="9" cy="10" r="4" fill="#FCD34D"/>' + cloud : k === 'cloud' ? cloud : dark + drops;
+  return '<svg width="' + s2 + '" height="' + s2 + '" viewBox="0 0 24 24" style="display:inline-block;vertical-align:middle">' + body + '</svg>'; }
+function ic(path, col, size){ return '<svg width="' + (size || 16) + '" height="' + (size || 16) + '" viewBox="0 0 24 24" fill="none" stroke="' + (col || 'currentColor') + '" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-3px">' + path + '</svg>'; }
+var IC = {cake:'<path d="M4 21h16M5 21v-7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v7M5 16c2 1.5 4 1.5 7 0s5-1.5 7 0M12 12V8M12 5.5v.01"/>', plate:'<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="3"/>', link:'<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>', check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>'};
+
 /* ---------------- venues ---------------- */
 var V = {
- a: {id:'a', name:"Boy'N'Cow", area:'Seminyak', short:'BN', col:'#1E3A5F', grad:'linear-gradient(135deg,#0F1E2E,#1E3A5F 70%,#2C5282)', base:150, spend:1380000, rating:4.7, reviews:1840, members:3412, food:.64, photo:'p-bnc-dining'},
- b: {id:'b', name:'The Grumpy Butcher', area:'Petitenget', short:'GB', col:'#0B6E66', grad:'linear-gradient(135deg,#073F3B,#0B6E66 70%,#12897F)', base:122, spend:640000, rating:4.6, reviews:960, members:2108, food:.58, photo:'p-gb-night'},
- c: {id:'c', name:'LUCA', area:'Sanur', short:'LU', col:'#9A7426', grad:'linear-gradient(135deg,#4A3812,#9A7426 70%,#B88D35)', base:84, spend:960000, rating:4.8, reviews:710, members:1460, food:.6, photo:'p-luca-table'}
+ a: {id:'a', name:"Boy'N'Cow", area:'Seminyak', short:'BN', col:'#1E3A5F', grad:'#1E3A5F', base:150, spend:1380000, rating:4.7, reviews:1840, members:3412, food:.64, photo:'p-bnc-dining'},
+ b: {id:'b', name:'The Grumpy Butcher', area:'Petitenget', short:'GB', col:'#0B6E66', grad:'#0B6E66', base:122, spend:640000, rating:4.6, reviews:960, members:2108, food:.58, photo:'p-gb-night'},
+ c: {id:'c', name:'LUCA', area:'Sanur', short:'LU', col:'#9A7426', grad:'#9A7426', base:84, spend:960000, rating:4.8, reviews:710, members:1460, food:.6, photo:'p-luca-table'}
 };
 var VIDS = ['a','b','c'];
 
@@ -109,7 +118,7 @@ VIDS.forEach(function(id, vi){
   G[id] = out;
 });
 function gTag(g){
-  if (g.bd !== null) return '<span class="tg t-bd">🎂 ' + dayName(g.bd) + '</span>';
+  if (g.bd !== null) return '<span class="tg t-bd">Birthday ' + dayName(g.bd) + '</span>';
   if (g.spent >= 15e6) return '<span class="tg t-vip">VIP</span>';
   if (g.last >= 60) return '<span class="tg t-slip">Slipping</span>';
   if (g.v === 1) return '<span class="tg t-new">New</span>';
@@ -119,7 +128,7 @@ function ago(d){ return d === 0 ? 'Today' : d === 1 ? 'Yesterday' : d < 7 ? d + 
 function ini(n){ return n.replace(/[^A-Za-z -]/g,'').split(/[ -]/).filter(Boolean).map(function(x){ return x[0]; }).join('').slice(0,2).toUpperCase(); }
 function dshort(o){ var d = addD(TODAY, o); return d.getDate() + ' ' + MN[d.getMonth()]; }
 function lists(id){ var m = V[id].members;
-  return [['bd','🎂 ' + Math.round(m * .0026), 'Birthdays this week', function(g){ return g.bd !== null; }],
+  return [['bd', ic(IC.cake, '#7D3478', 18) + ' ' + Math.round(m * .0026), 'Birthdays this week', function(g){ return g.bd !== null; }],
     ['slip', num(m * .0434), "Haven't been in 60 days", function(g){ return g.last >= 60; }],
     ['once', num(m * .118), 'Came once, never back', function(g){ return g.v === 1 && g.last > 14; }],
     ['big', num(m * .016), 'Big spenders (10M+)', function(g){ return g.spent >= 10e6 * (V[id].spend / 1380000); }],
@@ -130,19 +139,22 @@ function menuRows(id, sec){ var mult = RANGE[S.range].n / 30;
   return MENU[id].filter(function(m){ return !sec || sec === 'All' || m[1] === sec; }).map(function(m){
     var sold = Math.max(1, Math.round(m[2] * mult)), price = m[3] * 1000, margin = 100 - m[4];
     return {n:m[0], sec:m[1], sold:sold, price:price, margin:margin, profit:sold * price * margin / 100, act:m[5], ph:m[6]}; }); }
-function phImg(p, cls){ return p ? '<img class="ph' + (cls ? ' ' + cls : '') + '" src="' + IMG + p + '.jpg" alt="" loading="lazy">' : '<span class="ph' + (cls ? ' ' + cls : '') + '">🍽️</span>'; }
+function phImg(p, cls){ return p ? '<img class="ph' + (cls ? ' ' + cls : '') + '" src="' + IMG + p + '.jpg" alt="" loading="lazy">' : '<span class="ph' + (cls ? ' ' + cls : '') + '">' + ic(IC.plate, '#9AA6B5', 20) + '</span>'; }
 
 /* ---------------- charts (SVG) ---------------- */
 function bars(o){
   var W = o.w || 640, Hh = o.h || 200, pad = {l:o.noAxis ? 4 : 42, r:6, t:10, b:24}, n = o.labels.length, ns = o.series.length;
   var max = 0; for (var i = 0; i < n; i++){ var s = 0; o.series.forEach(function(se){ s = o.stacked ? s + se.vals[i] : Math.max(s, se.vals[i]); }); max = Math.max(max, s); }
-  max = max * 1.08 || 1; var iw = W - pad.l - pad.r, ih = Hh - pad.t - pad.b, gw = iw / n, bw = o.stacked ? gw * .62 : gw * .74 / ns, out = '';
+  max = max * 1.08 || 1; var iw = W - pad.l - pad.r, ih = Hh - pad.t - pad.b, gw = iw / n, bw = o.stacked ? Math.min(gw * .42, 26) : gw * .74 / ns, out = '';
   for (var g = 0; g <= 3; g++){ var y = pad.t + ih - ih * g / 3; out += '<line x1="' + pad.l + '" x2="' + (W - pad.r) + '" y1="' + y + '" y2="' + y + '" stroke="' + (o.dark ? 'rgba(255,255,255,.08)' : '#EEF1F4') + '"/>';
     if (!o.noAxis) out += '<text class="ax" x="' + (pad.l - 6) + '" y="' + (y + 3) + '" text-anchor="end">' + (o.fmt || rp)(max * g / 3) + '</text>'; }
   for (i = 0; i < n; i++){ var base = 0;
+    var last = -1; o.series.forEach(function(se, si){ if (se.vals[i] > 0) last = si; });
     o.series.forEach(function(se, si){ var v = se.vals[i], bh = ih * v / max, x = pad.l + gw * i + (o.stacked ? (gw - bw) / 2 : gw * .13 + bw * si), y = pad.t + ih - bh - (o.stacked ? base : 0);
-      var col = typeof se.color === 'function' ? se.color(i) : se.color;
-      out += '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + Math.max(0, bh).toFixed(1) + '" rx="3" fill="' + col + '"><title>' + o.labels[i] + ': ' + (o.fmt || rp)(v) + '</title></rect>';
+      var col = typeof se.color === 'function' ? se.color(i) : se.color, gap = o.stacked && si < last ? 0 : 0, hh = Math.max(0, bh - (o.stacked && si > 0 ? 2 : 0));
+      var title = '<title>' + o.labels[i] + ': ' + (o.fmt || rp)(v) + '</title>';
+      if (o.stacked && si !== last) out += '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + hh.toFixed(1) + '" fill="' + col + '">' + title + '</rect>';
+      else { var r = Math.min(4, bw / 2, hh); out += '<path d="M' + x.toFixed(1) + ' ' + (y + hh).toFixed(1) + 'V' + (y + r).toFixed(1) + 'Q' + x.toFixed(1) + ' ' + y.toFixed(1) + ' ' + (x + r).toFixed(1) + ' ' + y.toFixed(1) + 'H' + (x + bw - r).toFixed(1) + 'Q' + (x + bw).toFixed(1) + ' ' + y.toFixed(1) + ' ' + (x + bw).toFixed(1) + ' ' + (y + r).toFixed(1) + 'V' + (y + hh).toFixed(1) + 'Z" fill="' + col + '">' + title + '</path>'; }
       if (o.stacked) base += bh; });
     if (!o.skip || i % o.skip === 0) out += '<text class="ax" x="' + (pad.l + gw * i + gw / 2) + '" y="' + (Hh - 6) + '" text-anchor="middle">' + o.labels[i] + '</text>'; }
   return '<svg viewBox="0 0 ' + W + ' ' + Hh + '" width="100%">' + out + '</svg>'; }
@@ -207,7 +219,7 @@ function render(){ var m = $('main');
 /* ---------------- 3 things to do (rules) ---------------- */
 function actions(id){
   var v = V[id], out = [], menu = menuRows(id, 'Food').sort(function(a, b){ return a.profit - b.profit; }), off = menu.filter(function(x){ return x.act === 't'; });
-  var L = lists(id), slip = +L[1][1].replace(/,/g,''), bdays = +L[0][1].replace(/\D/g,'');
+  var L = lists(id), slip = +L[1][1].replace(/,/g,''), bdays = Math.round(V[id].members * .0026);
   if (off.length) out.push({ty:'menu', v:off[0].price * 30, t:'<b>Take the ' + off[0].n.toLowerCase() + ' off the menu.</b> Only ' + off[0].sold + ' sold, and it makes the least of any dish.', go:id + '/menu', lbl:'See Menu'});
   out.push({ty:'slip', v:slip * .19 * v.spend * 2.6, t:'<b>' + num(slip) + ' regulars haven\'t been in for 60 days.</b> Send them a "we miss you" offer on WhatsApp.', go:id + '/guests', lbl:'See Guests'});
   var nx = [], best = null; for (var i = 0; i < 28; i++){ var d = addD(TODAY, i), f = forecastDay(id, d); nx.push(f); if (!best || f > best.f) best = {f:f, d:d}; }
@@ -321,7 +333,7 @@ function pGuests(){
   h += '<div class="card"><h3>New vs returning guests</h3><div class="sub">Guests per week · last 8 weeks</div>' + bars({w:560, labels:wl, series:[{vals:wr, color:'#0D9488'}, {vals:wn, color:'#C4973B'}], stacked:true, h:220, fmt:num}) +
     '<div class="lg"><span><i style="background:#0D9488"></i>Returning</span><span><i style="background:#C4973B"></i>New</span></div><div class="ins">More guests are coming back every week since the Boys Club started.</div></div></div>';
   // offers results
-  var off = [['🎂 Birthday offers', 41, 23, 61e6, 3.2e6], ['💬 "We miss you"', 162, 31, 48e6, 2.1e6], ['✈️ Back in Bali', 37, 12, 22e6, .9e6], ['🥩 Tomahawk Tuesday', 220, 54, 71e6, 4.4e6]];
+  var off = [['Birthday offers', 41, 23, 61e6, 3.2e6], ['"We miss you"', 162, 31, 48e6, 2.1e6], ['Back in Bali', 37, 12, 22e6, .9e6], ['Tomahawk Tuesday', 220, 54, 71e6, 4.4e6]];
   var f = v.spend / 1380000, tr = 0, tc = 0; off.forEach(function(o){ tr += o[3] * f; tc += o[4] * f; });
   h += '<div class="grid g21"><div class="card"><h3>Did the offers work?</h3><div class="sub">WhatsApp offers sent last month, and who came back because of them</div><table><tr><th>OFFER</th><th>SENT</th><th>CAME BACK</th><th class="hide-m">SPENT</th><th class="hide-m">DISCOUNT</th></tr>' +
     off.map(function(o){ return '<tr><td><b>' + o[0] + '</b></td><td>' + o[1] + '</td><td><b>' + o[2] + '</b> <span style="color:var(--mu)">(' + Math.round(o[2] / o[1] * 100) + '%)</span></td><td class="hide-m">Rp ' + rp(o[3] * f) + '</td><td class="hide-m">Rp ' + rp(o[4] * f) + '</td></tr>'; }).join('') + '</table>' +
@@ -352,10 +364,10 @@ function bindGuests(){ var id = S.v, L = lists(id);
 function prof(open){ var id = S.v, g = G[id][S.sel], pv = g.spent / g.v, vis = [], d = g.last;
   for (var j = 0; j < Math.min(4, g.v); j++){ vis.push('<div><b>' + dshort(-d) + '</b> <span>· party of ' + Math.max(2, g.party - (j % 2)) + ' · Rp ' + rp(pv * (j === 1 ? 1.2 : j === 2 ? .85 : 1)) + '</span></div>'); d += g.last >= 60 ? 41 : 16 + j * 9; }
   var btn = g.bd !== null ? 'Send birthday offer on WhatsApp' : g.last >= 60 ? 'Send a "we miss you" offer' : 'Send a message on WhatsApp';
-  var good = (g.bd !== null ? ['🎂 Birthday ' + dayName(g.bd) + ' ' + dshort(g.bd)] : []).concat([g.note, 'From ' + g.city]);
+  var good = (g.bd !== null ? ['Birthday ' + dayName(g.bd) + ' ' + dshort(g.bd)] : []).concat([g.note, 'From ' + g.city]);
   $('prof').innerHTML = '<div class="top"><span class="av" style="background:' + AVC[g.i % 7] + '">' + ini(g.n) + '</span><div><h2>' + g.n + '</h2><div class="m">Boys Club since ' + g.since + ' · ' + g.country + '</div></div><button class="pclose" data-close aria-label="Close">×</button></div>' +
     '<div class="st"><div><b>' + g.v + '</b><span>visits</span></div><div><b>' + rp(g.spent) + '</b><span>spent</span></div><div><b>' + g.party + '</b><span>avg party</span></div></div>' +
-    '<div class="sec">LOVES</div><div class="fav"><span>🍽️ ' + g.love + '</span><span>🍸 ' + g.drink + '</span></div>' +
+    '<div class="sec">LOVES</div><div class="fav"><span>' + g.love + '</span><span>' + g.drink + '</span></div>' +
     '<div class="sec">GOOD TO KNOW</div><div class="fav">' + good.map(function(x){ return '<span>' + x + '</span>'; }).join('') + '</div>' +
     '<div class="sec">LAST VISITS · CAME FROM ' + g.src.toUpperCase() + '</div><div class="tl">' + vis.join('') + '</div>' +
     '<button class="btn" data-toast="Demo: this opens WhatsApp with the offer ready to send">' + btn + '</button><button class="btn2" data-toast="Demo: notes are not saved">Add a note</button>';
@@ -375,7 +387,7 @@ function pMenu(){
   h += '<div class="dk" style="margin-top:16px"><h3>Every ' + (S.dish === 'Drinks' ? 'drink' : 'dish') + ', sorted by what to do</h3><div class="sub">Based on how many sell and how much each one makes</div><div class="c4">' +
     ['k','p','r','t'].map(function(a){ var it = rows.filter(function(r){ return r.act === a; }).sort(function(x, y){ return y.sold - x.sold; });
       return '<div class="cc4"><div class="ct"><i style="background:' + ACT[a][2] + '"></i>' + ACT[a][0] + '<span>' + it.length + '</span></div><div class="cd">' + ACT[a][1] + '</div>' +
-        (it.length ? it.map(function(r){ return '<div class="cr">' + phImg(r.ph) + '<div><b>' + r.n + '</b><small>' + num(r.sold) + ' sold · ' + r.margin + '% margin</small></div></div>'; }).join('') : '<div class="cr"><small>Nothing here 👍</small></div>') + '</div>'; }).join('') + '</div></div>';
+        (it.length ? it.map(function(r){ return '<div class="cr">' + phImg(r.ph) + '<div><b>' + r.n + '</b><small>' + num(r.sold) + ' sold · ' + r.margin + '% margin</small></div></div>'; }).join('') : '<div class="cr"><small>Nothing here</small></div>') + '</div>'; }).join('') + '</div></div>';
   var byP = rows.slice().sort(function(a, b){ return b.profit - a.profit; }), mx = byP[0].profit;
   h += '<div class="grid g2"><div class="card"><h3>Top 5 by profit</h3><div class="sub">This ' + R.lbl + '</div>' + byP.slice(0, 5).map(function(r){ return '<div class="pb">' + phImg(r.ph) + '<div class="pm"><div class="pt"><b>' + r.n + '</b><span>Rp ' + rp(r.profit) + '</span></div><div class="trk"><i style="width:' + (r.profit / mx * 100) + '%;background:var(--teal)"></i></div><small>' + num(r.sold) + ' sold · ' + r.margin + '% margin</small></div></div>'; }).join('') + '</div>';
   h += '<div class="card"><h3>Bottom 5 by profit</h3><div class="sub">This ' + R.lbl + '</div>' + byP.slice(-5).reverse().map(function(r){ var tg = {t:['t-slip','Take off'], p:['t-vip','Push'], r:['t-new','+ Rp 15k'], k:['t-reg','Keep']}[r.act];
@@ -389,7 +401,7 @@ function pMenu(){
     '<div class="ins">Drinks make ' + Math.round(menuRows(id, 'Drinks').reduce(function(a, r){ return a + r.margin; }, 0) / menuRows(id, 'Drinks').length) + '% margin on average, so every extra round is worth more than an extra side.</div></div>';
   h += '<div class="card"><h3>What people order together</h3><div class="sub">Most common pairs on the same bill</div>' +
     PAIRS[id].map(function(p){
-      return '<div class="lb"><span class="r">🔗</span><div><b>' + p[0] + ' + ' + p[1] + '</b><small>on ' + p[2] + '% of bills with the ' + p[0].toLowerCase() + '</small></div><span class="tg t-reg">Pair it</span></div>'; }).join('') +
+      return '<div class="lb"><span class="r">' + ic(IC.link, '#0D9488') + '</span><div><b>' + p[0] + ' + ' + p[1] + '</b><small>on ' + p[2] + '% of bills with the ' + p[0].toLowerCase() + '</small></div><span class="tg t-reg">Pair it</span></div>'; }).join('') +
     '<div class="ins">Train the team to suggest the pair. It\'s the easiest upsell there is.</div></div></div>';
   h += '<div class="note">Example data. Sales from the till (nightly upload); margins from the food costs in Mavis Recipes.</div>';
   return h;
@@ -429,13 +441,13 @@ function pForecast(){
   var id = S.v, v = V[id];
   var h = head('FORECAST · NEXT 7 DAYS', 'What\'s coming at ' + v.name, '');
   var days = [], tot = 0, totT = 0, wr = rng(5);
-  for (var i = 0; i < 7; i++){ var d = addD(TODAY, i), f = forecastDay(id, d), r = wr(); days.push({d:d, f:f, wx:r < .45 ? ['🌧️','Showers'] : r < .75 ? ['⛅','Cloudy'] : ['☀️','Sunny'], t:f * v.spend}); tot += f; totT += f * v.spend; }
+  for (var i = 0; i < 7; i++){ var d = addD(TODAY, i), f = forecastDay(id, d), r = wr(); days.push({d:d, f:f, wx:r < .45 ? 'rain' : r < .75 ? 'part' : 'sun', t:f * v.spend}); tot += f; totT += f * v.spend; }
   var ly = per(id, 7, 365 - 7);
   h += '<div class="hero">' + k('EXPECTED GUESTS', num(tot), chg(pct(tot, ly.cov), 'on this week last year')) + k('EXPECTED TAKINGS', rp(totT), 'next 7 days') + k('BUSIEST DAY', DN[days.reduce(function(a, b){ return b.f > a.f ? b : a; }).d.getDay()], 'around ' + days.reduce(function(a, b){ return b.f > a.f ? b : a; }).f + ' guests', true) +
-    k('WEATHER', '🌧️ Wet season', 'rain most afternoons', true) + k('IN BALI NOW', 'Christmas', 'Aussie school holidays start soon', true) + '</div>';
+    k('WEATHER', wxIcon('rain', 26) + ' Wet season', 'rain most afternoons', true) + k('IN BALI NOW', 'Christmas', 'Aussie school holidays start soon', true) + '</div>';
   var avg = tot / 7;
   h += '<div class="days" style="margin-top:16px">' + days.map(function(x, i){ var busy = x.f > avg * 1.15, quiet = x.f < avg * .8;
-    return '<div class="day' + (i === 0 ? ' today' : '') + '"><div class="dn2">' + (i === 0 ? 'TODAY' : DN[x.d.getDay()].toUpperCase()) + '</div><div class="dd">' + x.d.getDate() + ' ' + MN[x.d.getMonth()] + '</div><div class="wx">' + x.wx[0] + '</div><div class="gv">' + x.f + '</div><div class="gl">guests</div><div class="tk">Rp ' + rp(x.t) + '</div>' +
+    return '<div class="day' + (i === 0 ? ' today' : '') + '"><div class="dn2">' + (i === 0 ? 'TODAY' : DN[x.d.getDay()].toUpperCase()) + '</div><div class="dd">' + x.d.getDate() + ' ' + MN[x.d.getMonth()] + '</div><div class="wx">' + wxIcon(x.wx, 34) + '</div><div class="gv">' + x.f + '</div><div class="gl">guests</div><div class="tk">Rp ' + rp(x.t) + '</div>' +
       (busy ? '<span class="tag t-reg" style="background:#DDF3EF;color:#0B6E66">Busy</span>' : quiet ? '<span class="tag t-slip">Quiet</span>' : '<span class="tag" style="background:#EEF1F4;color:#5B6573">Normal</span>') + '</div>'; }).join('') + '</div>';
   // this week vs last years line
   var lbl = [], a = [], b = [], c = []; for (i = 0; i < 7; i++){ var dd = addD(TODAY, i); lbl.push(DN[dd.getDay()]); a.push(days[i].f); var x1 = H[id][H[id].length - 364 + i], x2 = H[id][H[id].length - 728 + i]; b.push(x1 ? x1.cov : null); c.push(x2 ? x2.cov : null); }
@@ -506,9 +518,9 @@ function pData(){
   h += '<div><div class="card"><h3>Upload today\'s till file</h3><div class="sub">Export "Sales by bill" from Quinos, drop it here. About 30 seconds.</div><div class="drop" data-toast="Demo: in the real version the file is read and matched to guests"><b>Drop the file here</b>or tap to choose · .csv or .xlsx</div>' +
     '<div class="ins">Once Quinos can connect directly, this step goes away and it\'s live.</div></div>' +
     '<div class="card" style="margin-top:16px"><h3>Guest privacy</h3><div class="sub">Indonesia\'s data protection law (UU PDP)</div>' +
-    '<div class="lb"><span class="r">✓</span><div><b>Consent on sign-up</b><small>Every member ticks a box to join and get offers</small></div><b>100%</b></div>' +
-    '<div class="lb"><span class="r">✓</span><div><b>Opted out of WhatsApp offers</b><small>They stay members, they just don\'t get offers</small></div><b>' + num(v.members * .062) + '</b></div>' +
-    '<div class="lb"><span class="r">✓</span><div><b>Delete on request</b><small>A member can ask to be removed at any time</small></div><b>On</b></div></div></div></div>';
+    '<div class="lb"><span class="r">' + ic(IC.check, '#0D9488') + '</span><div><b>Consent on sign-up</b><small>Every member ticks a box to join and get offers</small></div><b>100%</b></div>' +
+    '<div class="lb"><span class="r">' + ic(IC.check, '#0D9488') + '</span><div><b>Opted out of WhatsApp offers</b><small>They stay members, they just don\'t get offers</small></div><b>' + num(v.members * .062) + '</b></div>' +
+    '<div class="lb"><span class="r">' + ic(IC.check, '#0D9488') + '</span><div><b>Delete on request</b><small>A member can ask to be removed at any time</small></div><b>On</b></div></div></div></div>';
   h += '<div class="note">Example screen. Which sources are live depends on what each venue uses.</div>';
   return h;
 }
