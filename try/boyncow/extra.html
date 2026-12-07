@@ -4,6 +4,8 @@
 </style>
 <script>
 /* My Notes start with a few demo stickies (kept in this browser, like the real app) */
+/* Clear a bad holiday list saved by an older copy of this demo (it left Forecast empty) */
+try { Object.keys(localStorage).forEach(function(k){ if (k.indexOf('mvPred_hol') === 0) { var v = JSON.parse(localStorage.getItem(k) || 'null'); var d = v && v.d; if (!d || Object.keys(d).some(function(c){ return !Array.isArray(d[c]); })) localStorage.removeItem(k); } }); } catch (e) {}
 try { if (!localStorage.getItem('mavis_sticky_my_notes')) localStorage.setItem('mavis_sticky_my_notes', JSON.stringify([
   {id:1, x:8,  y:10,  color:'gold',  title:'Call wine supplier', note_text:'2027 prices + champagne for NYE'},
   {id:2, x:34, y:14,  color:'teal',  title:'Christmas staffing', note_text:'Wed with Daniel. Extra runners for 24th + 31st'},
