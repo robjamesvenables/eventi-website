@@ -202,6 +202,7 @@ body{background:var(--navy)}
 .more.on{opacity:1;pointer-events:auto;animation:bob 1.8s ease-in-out infinite}
 @keyframes bob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,5px)}}
 @media print{.more{display:none}}
+@media(max-width:374px){.top-in{gap:8px;padding-left:10px;padding-right:10px}.parts{gap:4px;min-width:0}.parts button{padding:7px 7px;font-size:11px;min-width:0}}
 </style>
 </head>
 <body>
@@ -226,7 +227,7 @@ body{background:var(--navy)}
 const tap = () => '';   // no tap dots (Robbie 1 Dec: they can see what to tap)
 const phone = inner => `<div class="dev"><div class="phone"><div class="notch"></div><div class="scr">${inner}</div></div></div>`;
 const lap = (menu, main, preview) => `<div class="dev"><div class="lap"><div class="lid"><div class="lscr">
-  <div class="side"><b>Mavis<span style="color:var(--gold)">.</span></b>${['Members Club', 'Design your page', 'People', 'Members', 'Reports'].map(m => `<div class="${m === menu ? 'on' : ''}">${m}</div>`).join('')}</div>
+  <div class="side"><b>Mavis<span style="color:var(--gold)">.</span></b>${['Membership', 'Design your page', 'People', 'Members', 'Reports'].map(m => `<div class="${m === menu ? 'on' : ''}">${m}</div>`).join('')}</div>
   <div class="main">${main}</div>${preview ? `<div class="prev"><div class="mp"><div>${preview}</div></div></div>` : ''}</div></div><div class="base"></div></div></div>`;
 const head = (t, s) => `<div class="ah"><div>${t}${s ? `<small>${s}</small>` : ''}</div></div>`;
 const desk = `${head('Front desk', 'The Trans Surabaya')}
@@ -257,7 +258,7 @@ const S = [
    dev:`<div class="big" style="grid-template-columns:1fr"><div class="tr"><div class="ic">${I_DESK}</div><b>Super Admin</b><span>Runs everything: the page, perks, who can log in. 1 or 2 people.</span></div><div class="tr"><div class="ic t">${I_CHART}</div><b>Manager</b><span>Sees members and stats. Gets the 3-star alerts.</span></div><div class="tr"><div class="ic t">${I_PHONE}</div><b>Staff</b><span>Only the front desk: scan keyrings, count visits, sign up members.</span></div></div>` },
 
  { p:'start', who:'all', k:'Start · 3', t:'Log in and save the app',
-   body:`<ol><li><span>Open <b>app.getmavis.co</b> on the front desk phone or tablet.</span></li><li><span>Type the <b>username</b> and <b>password</b> your Super Admin gave you.</span></li><li><span>Tap <b>Add</b> on "Save to your phone". The <b>Mavis Club</b> icon sits on the home screen, like any app.</span></li></ol>`,
+   body:`<ol><li><span>Open <b>app.getmavis.co</b> on the front desk phone or tablet.</span></li><li><span>Type the <b>username</b> and <b>password</b> your Super Admin gave you.</span></li><li><span>Tap <b>Add</b> on "Save to your phone". The <b>Members</b> icon sits on the home screen, like any app.</span></li></ol>`,
    tip:`Forgot your password? Ask your Super Admin to reset it.`,
    dev: phone(`<div style="padding:70px 0 0"><div style="text-align:center;font-weight:900;font-size:26px;color:var(--navy);margin-bottom:26px">Mavis<span style="color:var(--gold)">.</span></div>
      <div class="fld"><span>USERNAME</span><div>TRANS-DEWI-PUTRI</div></div><div class="fld"><span>PASSWORD</span><div>••••••••</div></div><div class="btn t">Sign in</div>
@@ -273,7 +274,7 @@ const S = [
  { p:'fd', who:'fd', k:'Front desk · 1', t:'Your front desk screen',
    body:`<ol><li><span><b>Paying</b>: the big gold button. Use it every time a member pays.</span></li><li><span><b>Check card</b>: see their card and perks without counting a visit.</span></li><li><span><b>New member</b>: sign up a guest.</span></li><li><span><b>Search</b>: find a member by phone, code or surname.</span></li></ol>`,
    tip:`<b>Show QR to guest</b> is for guests with no keyring or a lost app.`,
-   dev: ph('mem2/f-home.jpg', 22, 37, 'Use this most', 46, 26) },
+   dev: ph('mem2/f-home-v2.jpg', 22, 37, 'Use this most', 46, 26) },
  { p:'fd', who:'fd', k:'Front desk · 2', t:'Paying: scan their keyring',
    body:`<ol><li><span>Tap <b>Paying</b>.</span></li><li><span>Hold their <b>keyring</b>, card or app up to the camera.</span></li><li><span>Won't scan? Tap <b>Nothing to scan?</b> and type the last 4 digits of their phone.</span></li></ol>`,
    tip:`Scan at the bill, not on arrival, so the visit counts once.`,
@@ -321,7 +322,7 @@ const S = [
  { p:'fd', who:'fd', k:'Front desk · 13', t:'Practise once, together',
    body:`<ol><li><span>The front desk trainer signs up a <b>pretend member</b> with their own WhatsApp.</span></li><li><span>Scan them with <b>Paying</b> and count a visit.</span></li><li><span>Each new staff member does it once.</span></li></ol>`,
    tip:`Tell your Super Admin which members are pretend, so they can remove them.`,
-   dev: ph('mem2/f-home.jpg', 60, 54, 'New member', 44, 63) },
+   dev: ph('mem2/f-home-v2.jpg', 60, 54, 'New member', 44, 63) },
 
  // ---- BACK OFFICE (real screens) ----
  { p:'bo', who:'bo', k:'Back office · 1', t:'Design your page',
@@ -343,11 +344,11 @@ const S = [
  { p:'bo', who:'bo', k:'Back office · 5', t:'Your members and report',
    body:`<ol><li><span><b>Members</b>: everyone by name, and who's in today.</span></li><li><span><b>Report</b>: visits, new members, top members, busiest nights.</span></li></ol>`,
    tip:`Download the weekly report as a PDF or spreadsheet.`,
-   dev: lp('mem2/b-stats.jpg') },
+   dev: lp('mem2/b-stats-v2.jpg') },
  { p:'bo', who:'bo', k:'Back office · 6', t:'Running low on keyrings',
-   body:`<p>At <b>15 keyrings left</b> a yellow box shows. Tap <b>Order more keyrings</b>, pick how many, send.</p><p>When they arrive, tap <b>They've arrived</b>.</p>`,
-   tip:`New keyrings take 1 to 2 weeks, so order when the yellow box shows.`,
-   dev: `<div class="dev"><div style="width:100%;max-width:400px;display:grid;gap:12px">${['club/k-low.jpg','club/k-order.jpg'].map(f => `<img src="/img/${f}" alt="" style="width:100%;max-height:calc((100vh - 330px) / 2);object-fit:contain;border-radius:14px;box-shadow:0 8px 24px rgba(15,30,46,.15)">`).join('')}</div></div>` },
+   body:`<p>Just <b>WhatsApp us</b>, any time. Keyrings come in packs of 50.</p><p>At <b>15 left</b>, a yellow box also shows in Mavis. Tap <b>Order more keyrings</b> and it writes the WhatsApp for you. When they arrive, tap <b>They've arrived</b>.</p>`,
+   tip:`Run out? New members still get their app on WhatsApp.`,
+   dev: `<div class="dev"><div style="width:100%;max-width:400px"><div style="background:#fff;border-radius:14px;padding:12px 14px;display:flex;gap:12px;align-items:center;box-shadow:0 3px 12px rgba(15,30,46,.1)"><span style="flex:none;width:32px;height:32px;border-radius:50%;background:var(--navy);color:#fff;font-weight:800;display:grid;place-items:center">1</span><span style="font-size:14px;line-height:1.4;color:#475569"><b style="display:block;font-size:16px;color:var(--navy)">You WhatsApp us</b>"Hi, we need 50 more keyrings please"</span></div><div style="text-align:center;color:var(--gold);font-weight:800;font-size:20px;line-height:26px">↓</div><div style="background:#fff;border-radius:14px;padding:12px 14px;display:flex;gap:12px;align-items:center;box-shadow:0 3px 12px rgba(15,30,46,.1)"><span style="flex:none;width:32px;height:32px;border-radius:50%;background:var(--navy);color:#fff;font-weight:800;display:grid;place-items:center">2</span><span style="font-size:14px;line-height:1.4;color:#475569"><b style="display:block;font-size:16px;color:var(--navy)">We send an invoice</b>Just for the keyrings, separate from your monthly fee</span></div><div style="text-align:center;color:var(--gold);font-weight:800;font-size:20px;line-height:26px">↓</div><div style="background:#fff;border-radius:14px;padding:12px 14px;display:flex;gap:12px;align-items:center;box-shadow:0 3px 12px rgba(15,30,46,.1)"><span style="flex:none;width:32px;height:32px;border-radius:50%;background:var(--navy);color:#fff;font-weight:800;display:grid;place-items:center">3</span><span style="font-size:14px;line-height:1.4;color:#475569"><b style="display:block;font-size:16px;color:var(--navy)">You pay</b>We start making them once payment arrives</span></div><div style="text-align:center;color:var(--gold);font-weight:800;font-size:20px;line-height:26px">↓</div><div style="background:#fff;border-radius:14px;padding:12px 14px;display:flex;gap:12px;align-items:center;box-shadow:0 3px 12px rgba(15,30,46,.1)"><span style="flex:none;width:32px;height:32px;border-radius:50%;background:var(--teal);color:#fff;font-weight:800;display:grid;place-items:center">4</span><span style="font-size:14px;line-height:1.4;color:#475569"><b style="display:block;font-size:16px;color:var(--navy)">Keyrings delivered</b>1 to 2 weeks after payment</span></div></div></div>` },
  { p:'bo', who:'all', k:'All done', t:"You're ready",
    body:`<p>That's it. Your trainers know the front desk and the back office, and your team has practised once.</p><p>Anything you want changed, just message us. We'll do it for you.</p>`,
    tip:`Bookmark this page. New staff can do <b>Front desk</b> on their own in 5 minutes.`,
