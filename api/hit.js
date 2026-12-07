@@ -1,8 +1,11 @@
 // Tiny visit counter for private pages (proposal, demo sites).
 // Stores page, country, city and a short device type in public.page_visits (RLS on, no policies -
 // only the service key can write/read). No cookies, no IP stored.
-const URL_ = (process.env.MAVIS_SUPABASE_URL || '').replace(/\/+$/, '');
-const KEY = process.env.MAVIS_SUPABASE_SERVICE_KEY || '';
+// Falls back to the app's public (publishable) key: page_visits has an insert-only policy for anon, so it can add rows but never read them.
+const URL_ = (process.env.MAVIS_SUPABASE_URL || 'https://qjxcpmkiyfrukxicdwkl.supabase.co').replace(/\/+$/, '');
+const SERVICE = process.env.MAVIS_SUPABASE_SERVICE_KEY || '';
+const KEY = SERVICE || 'sb_publishable_bHRgdmEZPalEJSMBBr8prQ_Qhu_h1X9';
+function hdr(){ const o = { apikey: KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' }; if (SERVICE) o.Authorization = 'Bearer ' + SERVICE; return o; }
 
 function device(ua){
   ua = String(ua || '');
@@ -17,7 +20,7 @@ module.exports = async (req, res) => {
     const out = { url: !!URL_, key: !!KEY, project: URL_ ? URL_.replace(/^https?:\/\//, '').split('.')[0] : '' };
     if (URL_ && KEY) {
       try {
-        const r = await fetch(URL_ + '/rest/v1/page_visits', { method: 'POST', headers: { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify({ page: 'test (check)', country: String(req.headers['x-vercel-ip-country'] || ''), city: '', device: 'check' }) });
+        const r = await fetch(URL_ + '/rest/v1/page_visits', { method: 'POST', headers: hdr(), body: JSON.stringify({ page: 'test (check)', country: String(req.headers['x-vercel-ip-country'] || ''), city: '', device: 'check' }) });
         out.save = r.status; if (!r.ok) out.why = (await r.text()).slice(0, 200);
       } catch (e) { out.save = 'error'; out.why = String(e).slice(0, 200); }
     }
@@ -42,7 +45,7 @@ module.exports = async (req, res) => {
   try {
     await fetch(URL_ + '/rest/v1/page_visits', {
       method: 'POST',
-      headers: { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+      headers: hdr(),
       body: JSON.stringify(row)
     });
   } catch (e) {}
