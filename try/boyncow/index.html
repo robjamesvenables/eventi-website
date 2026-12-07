@@ -4796,7 +4796,7 @@ html:has(#menuDetailOverlay[style*="flex"]),html:has(#menuDetailOverlay[style*="
 .fd-howto{display:block;margin:14px auto 0;background:none;border:0;color:#64748B;font:600 14px Inter,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .mk-txt{display:inline-flex;flex-direction:column;line-height:1.05}.mk-sub{font-size:12.5px;font-weight:600;opacity:.72;letter-spacing:.2px;margin-top:3px}
 </style>
-<script src="/try/boyncow/data.js?v=3"></script><script src="/try/demo-engine.js?v=2"></script>
+<script src="/try/boyncow/data.js?v=4"></script><script src="/try/demo-engine.js?v=2"></script>
 <script>
   // Mavis <-> Supabase connection. Anon key is safe to expose client-side (it's the
   // public key by design; row-level security policies do the actual protecting).
@@ -37345,6 +37345,34 @@ try { if (!localStorage.getItem('mavis_sticky_my_notes')) localStorage.setItem('
       /* Analytics opens without a PIN in the demo */
       var unlock = function(){ try { analyticsPinMarkVerified(); } catch (e) {} };
       unlock(); setInterval(unlock, 20 * 60 * 1000);
+      return;
+    }
+    if (n++ < 200) setTimeout(wait, 100);
+  })();
+})();
+</script>
+<script>
+/* Boy'N'Cow demo: each venue has its own Team Feed (A = Boy'N'Cow only) */
+(function(){
+  var VEN = {};
+  try { (window.MV_DEMO_DATA.tables.announcements || []).forEach(function(r){ VEN[r.id] = r.venue || 'a'; }); } catch (e) {}
+  var n = 0;
+  (function wait(){
+    if (typeof announceRender === 'function' && typeof selectVenue === 'function' && typeof announcements !== 'undefined') {
+      var orig = announceRender, hidden = [];
+      announceRender = function(){
+        var cv = (typeof currentVenue !== 'undefined' && currentVenue) || 'a';
+        hidden.forEach(function(a){ announcements.push(a); }); hidden = [];
+        for (var i = announcements.length - 1; i >= 0; i--) {
+          var a = announcements[i], k = a.dbId != null ? a.dbId : a.id;
+          if (!(k in VEN)) VEN[k] = cv;               /* a new post belongs to the venue it was made in */
+          if (VEN[k] !== cv) hidden.push(announcements.splice(i, 1)[0]);
+        }
+        return orig.apply(this, arguments);
+      };
+      var sv = selectVenue;
+      selectVenue = function(){ var r = sv.apply(this, arguments); try { announceRender(); } catch (e) {} return r; };
+      try { announceRender(); } catch (e) {}
       return;
     }
     if (n++ < 200) setTimeout(wait, 100);
