@@ -245,5 +245,7 @@ a.go svg{flex:none;margin-top:-2px}
  <a class="go" href="/boyncow/" target="_blank" rel="noopener">See the Boy'N'Cow demo <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
 </footer>
 
-<script>try{navigator.sendBeacon("/api/hit",new Blob([JSON.stringify({p:location.pathname})],{type:"application/json"}))}catch(e){}</script></body>
+<script>(function(){function s(x){try{navigator.sendBeacon("/api/hit",new Blob([JSON.stringify({p:location.pathname+(x?" · "+x:"")})],{type:"application/json"}))}catch(e){}}s("");var sent={};
+try{var f=document.querySelector("footer");if(f&&"IntersectionObserver"in window){new IntersectionObserver(function(e,o){if(e[0].isIntersecting&&!sent.end){sent.end=1;s("read to the end");o.disconnect()}}).observe(f)}}catch(e){}
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a)return;var t=(a.textContent||"").trim().replace(/\s+/g," ").slice(0,40);if(!sent[t]){sent[t]=1;s("clicked: "+t)}},true)})();</script></body>
 </html>
