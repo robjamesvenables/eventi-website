@@ -184,14 +184,17 @@ function shell(){
     VIDS.map(function(id){ return '<button class="ven' + (S.v === id ? ' on' : '') + '" data-v="' + id + '"><span class="dot">' + V[id].short + '</span>' + V[id].name + '</button>'; }).join('');
   $('nav').innerHTML = TABS.map(function(t){ var on = S.v !== 'all' && S.tab === t[0];
     return '<button class="nv' + (on ? ' on' : '') + '" data-t="' + t[0] + '"><svg viewBox="0 0 24 24"><path d="' + ICON[t[0]] + '"/></svg>' + t[1] + (t[0] === 'data' ? '' : '') + '</button>'; }).join('');
+  $('nav2').innerHTML = BOT.map(function(t){ var on = S.v !== 'all' && S.tab === t[0];
+    return '<button class="nv' + (on ? ' on' : '') + '" data-t="' + t[0] + '"><svg viewBox="0 0 24 24"><path d="' + BOICON[t[0]] + '"/></svg>' + t[1] + '</button>'; }).join('');
   $('vtop').textContent = S.v === 'all' ? 'All venues' : V[S.v].name;
 }
 function go(v, tab){ var h = '#' + v + '/' + (v === 'all' ? 'group' : tab || S.tab); if (location.hash !== h) location.hash = h; else route(); }
 function route(){ var m = (location.hash || '').replace('#','').split('/');
   S.v = V[m[0]] || m[0] === 'all' ? m[0] : 'a';
-  S.tab = TABS.some(function(t){ return t[0] === m[1]; }) ? m[1] : 'overview';
+  S.tab = TABS.concat(BOT).some(function(t){ return t[0] === m[1]; }) ? m[1] : 'overview';
   closeAll(true); shell(); render(); window.scrollTo(0, 0); }
 $('venues').addEventListener('click', function(e){ var b = e.target.closest('[data-v]'); if (b){ drawer(false); go(b.dataset.v, S.v === 'all' ? 'overview' : S.tab); } });
+$('nav2').addEventListener('click', function(e){ var b = e.target.closest('[data-t]'); if (b){ drawer(false); go(S.v === 'all' ? 'a' : S.v, b.dataset.t); } });
 $('nav').addEventListener('click', function(e){ var b = e.target.closest('[data-t]'); if (b){ drawer(false); go(S.v === 'all' ? 'a' : S.v, b.dataset.t); } });
 $('burger').onclick = $('vtop').onclick = function(){ drawer(true); };
 var overlayOpen = null;
@@ -208,13 +211,15 @@ function seg(){ return '<div class="seg" id="seg">' + ['w','m','y'].map(function
 function head(ey, title, right){ return '<div class="hd"><div><div class="ey">' + ey + '</div><h1>' + title + '</h1></div>' + (right == null ? seg() : right) + '</div>'; }
 function k(l, v, s, sm){ return '<div class="k"><div class="l">' + l + '</div><div class="v' + (sm ? ' sm' : '') + '">' + v + '</div><div class="s">' + s + '</div></div>'; }
 function render(){ var m = $('main');
-  m.innerHTML = S.v === 'all' ? pGroup() : ({overview:pOverview, guests:pGuests, menu:pMenu, marketing:pMarketing, forecast:pForecast, analytics:pAnalytics, data:pData})[S.tab]();
+  m.innerHTML = S.v === 'all' ? pGroup() : ({overview:pOverview, guests:pGuests, menu:pMenu, marketing:pMarketing, forecast:pForecast, analytics:pAnalytics, data:pData, offers:pOffers, rewards:pRewards, members:pMembers, send:pSend})[S.tab]();
+  m.oninput = null;
   var sg = $('seg'); if (sg) sg.onclick = function(e){ var b = e.target.closest('[data-r]'); if (b){ S.range = b.dataset.r; render(); } };
   if (S.tab === 'guests' && S.v !== 'all') bindGuests();
   if (S.tab === 'menu' && S.v !== 'all') { var ms = $('mseg'); if (ms) ms.onclick = function(e){ var b = e.target.closest('[data-s]'); if (b){ S.dish = b.dataset.s; render(); } }; }
   m.querySelectorAll('[data-go]').forEach(function(b){ b.onclick = function(){ var p = b.dataset.go.split('/'); go(p[0], p[1]); }; });
   m.querySelectorAll('[data-toast]').forEach(function(b){ b.onclick = function(){ toast(b.dataset.toast); }; });
   var wa = $('waBtn'); if (wa) wa.onclick = function(){ openSheet(whatsapp()); };
+  if (S.v !== 'all' && BOT.some(function(t){ return t[0] === S.tab; })) boBind();
 }
 
 /* ---------------- 3 things to do (rules) ---------------- */
@@ -524,6 +529,162 @@ function pData(){
     '<div class="lb"><span class="r">' + ic(IC.check, '#0D9488') + '</span><div><b>Delete on request</b><small>A member can ask to be removed at any time</small></div><b>On</b></div></div></div></div>';
   h += '<div class="note">Example screen. Which sources are live depends on what each venue uses.</div>';
   return h;
+}
+
+
+/* ---------------- BACK OFFICE (demo) ---------------- */
+var BOT = [['offers','Offers'],['rewards','Rewards'],['members','Members'],['send','Send a message']];
+var BOICON = {offers:'M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7z',
+  rewards:'M12 15a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM8.2 13.9L7 23l5-3 5 3-1.2-9.1',
+  members:'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM19 8v6M22 11h-6',
+  send:'M22 2L11 13M22 2l-7 20-4-9-9-4z'};
+var WHO = [['all','Everyone'],['bd','Birthdays'],['slip',"Haven't been in 60 days"],['big','Big spenders'],['tour','Tourists back in Bali'],['vip','VIP level only']];
+function whoName(k){ for (var i = 0; i < WHO.length; i++) if (WHO[i][0] === k) return WHO[i][1]; return 'Everyone'; }
+var BO = {};
+function bo(id){
+  if (BO[id]) return BO[id];
+  var f = MENU[id].filter(function(m){ return m[1] === 'Food'; }), d = MENU[id].filter(function(m){ return m[1] === 'Drinks'; });
+  var big = f[0][0], small = (f[4] || f[1])[0], drink = (d[5] || d[0])[0];
+  BO[id] = {
+    offers:[
+      {t:'Birthday dinner', d:'Dessert and a glass of bubbles on us for the birthday guest', who:'bd', until:'Always on', on:true},
+      {t:'Tomahawk Tuesday', d:'15% off the ' + big + ' every Tuesday', who:'all', until:'31 Mar', on:true},
+      {t:'We miss you', d:'A free ' + drink + ' on your next visit', who:'slip', until:'31 Jan', on:true},
+      {t:'Back in Bali', d:small + ' on us when you\'re back', who:'tour', until:'Always on', on:false}],
+    per:10000, pts:1,
+    tiers:[{n:'Member', r:'When you join', x:0, p:'Birthday dessert and members\' offers'}, {n:'Regular', r:'After', x:5, u:'visits', p:'Priority bookings on busy nights'}, {n:'VIP', r:'After Rp', x:15, u:'M spent', p:'A welcome drink every visit and first look at new dishes'}],
+    rw:[{n:'Glass of house wine', p:300}, {n:small, p:600}, {n:'Rp 1M off your bill', p:1500}],
+    edit:{}, extra:[], sel:0, open:-1, send:{aud:'slip', off:2, msg:'Hi {name}, it\'s been a while! Come and see us at ' + V[id].name + ' this month.'}
+  };
+  return BO[id];
+}
+function gm(id, i){ var b = bo(id), base = i < 1000 ? G[id][i] : b.extra[i - 1000]; var e = b.edit[i] || {}; var o = {}; for (var x in base) o[x] = base[x]; if (o.bday === undefined && o.bd !== null && o.bd !== undefined) o.bday = dshort(o.bd);
+  if (o.wa === undefined && i < 1000){ var cc = {Australia:'+61 4', Indonesia:'+62 81', UK:'+44 7', Singapore:'+65 9', Japan:'+81 90', Korea:'+82 10'}[o.country] || '+1 4'; o.wa = cc + (10 + i * 7 % 89) + ' ••• ' + (100 + i * 37 % 899); }
+  for (var y in e) o[y] = e[y]; return o; }
+function allM(id){ var b = bo(id); return G[id].map(function(g){ return gm(id, g.i); }).concat(b.extra.map(function(g, j){ return gm(id, 1000 + j); })); }
+function ptsOf(id, g){ var b = bo(id); return Math.floor(g.spent / b.per * b.pts) + (g.bonus || 0); }
+function tierOf(id, g){ var b = bo(id), t = b.tiers; if (g.spent >= t[2].x * 1e6 || g.tier === 'VIP') return t[2]; if (g.v >= t[1].x || g.tier === 'Regular') return t[1]; return t[0]; }
+function first(n){ return String(n).split(' ')[0]; }
+
+/* phone preview */
+function phone(id, inner, label, bare){
+  var v = V[id];
+  return '<div class="pvw"><div class="pvl">' + (label || 'What your guests see') + '</div><div class="pvf">' + (bare ? '' : '<div class="pvh" style="background:' + v.col + '"><b>' + v.name + '</b><span>BOYS CLUB</span></div>') + '<div class="pvb" id="pvb">' + inner + '</div></div></div>';
+}
+function gCard(id, g){
+  var b = bo(id), t = tierOf(id, g), p = ptsOf(id, g), nx = b.rw.filter(function(r){ return r.p > p; }).sort(function(a, c){ return a.p - c.p; })[0];
+  return '<div class="pvhi">Hi ' + esc(first(g.n)) + '</div><div class="pvc"><div class="pvtier"><span>' + esc(t.n) + '</span><b>' + num(p) + ' <small>points</small></b></div>' +
+    (nx ? '<div class="pvbar"><i style="width:' + Math.min(100, p / nx.p * 100) + '%"></i></div><div class="pvsm">' + num(nx.p - p) + ' points to ' + esc(nx.n) + '</div>' : '<div class="pvsm">Every reward unlocked</div>') + '</div>';
+}
+function offerCards(id, hi, g){
+  var b = bo(id), L = lists(id);
+  var on = b.offers.map(function(o, i){ o._i = i; return o; }).filter(function(o){ return o.on && (o.t || o.d); });
+  if (g) on = on.filter(function(o){ if (o.who === 'all') return true; if (o.who === 'vip') return tierOf(id, g).n === b.tiers[2].n; var f = L.filter(function(l){ return l[0] === o.who; })[0]; return f ? f[3](g) : false; });
+  if (!on.length) return '<div class="pvempty">No offers turned on yet</div>';
+  return on.map(function(o){ return '<div class="pvo' + (o._i === hi ? ' hi' : '') + '"><b>' + esc(o.t || 'New offer') + '</b><p>' + esc(o.d) + '</p><span>' + (g ? '' : 'For: ' + esc(whoName(o.who)) + ' · ') + esc(o.until) + '</span></div>'; }).join('');
+}
+
+/* screens */
+function boHead(title, sub){ var v = V[S.v]; return head('BACK OFFICE · ' + v.name.toUpperCase(), title, '') + '<div class="bosub">' + sub + '</div>'; }
+function pOffers(){ var id = S.v, b = bo(id);
+  var h = boHead('Offers', 'Your team adds and changes offers here. Members see them on their Boys Club page straight away.');
+  h += '<div class="bo"><div class="card boL"><div class="ch"><div><h3>Your offers</h3><div class="sub">Tap an offer to change it</div></div><button class="bbtn" id="addO">+ New offer</button></div><div id="olist">' + oList(id) + '</div></div>' +
+    phone(id, oPrev(id), 'What everyone sees') + '</div>';
+  return h; }
+function oList(id){ var b = bo(id);
+  return b.offers.map(function(o, i){
+    var row = '<div class="orow' + (b.open === i ? ' open' : '') + '"><button class="ohd" data-o="' + i + '"><div><b>' + esc(o.t || 'New offer') + '</b><span>' + esc(whoName(o.who)) + ' · ' + esc(o.until) + '</span></div></button><button class="tgl' + (o.on ? ' on' : '') + '" data-tg="' + i + '" aria-label="On or off"><i></i></button></div>';
+    if (b.open === i) row += '<div class="ofm"><label>Name<input data-f="t" value="' + esc(o.t) + '" placeholder="e.g. Steak night"></label><label>What they get<textarea data-f="d" rows="2" placeholder="e.g. 20% off all steaks">' + esc(o.d) + '</textarea></label>' +
+      '<div class="two"><label>Who gets it<select data-f="who">' + WHO.map(function(w){ return '<option value="' + w[0] + '"' + (o.who === w[0] ? ' selected' : '') + '>' + w[1] + '</option>'; }).join('') + '</select></label><label>Until<input data-f="until" value="' + esc(o.until) + '" placeholder="e.g. 31 Jan"></label></div>' +
+      '<div class="frow"><button class="bbtn" data-done>Done</button><button class="lnk del" data-del="' + i + '">Delete offer</button></div></div>';
+    return row; }).join(''); }
+function oPrev(id){ var b = bo(id); return '<div class="pvhi">Offers for you</div>' + offerCards(id, b.open); }
+
+function pRewards(){ var id = S.v, b = bo(id);
+  var h = boHead('Rewards', 'Set how guests earn points, the levels and what points can buy. Change it any time.');
+  h += '<div class="bo"><div class="boL"><div class="card"><h3>Points</h3><div class="sub">How guests earn them</div><div class="ptl">Guests earn <input class="nin" data-p="pts" type="number" min="1" value="' + b.pts + '"> point' + (b.pts > 1 ? 's' : '') + ' for every Rp <input class="nin w" data-p="per" type="number" min="1000" step="1000" value="' + b.per + '"> spent</div></div>' +
+    '<div class="card"><h3>Levels</h3><div class="sub">Guests move up on their own</div>' + b.tiers.map(function(t, i){ return '<div class="tier"><div class="trow"><input class="tn" data-t="' + i + '" data-k="n" value="' + esc(t.n) + '"><span class="tr">' + esc(t.r) + (i ? ' <input class="nin" type="number" min="1" data-t="' + i + '" data-k="x" value="' + t.x + '"> ' + t.u : '') + '</span></div><input class="tp" data-t="' + i + '" data-k="p" value="' + esc(t.p) + '" placeholder="What they get"></div>'; }).join('') + '</div>' +
+    '<div class="card"><div class="ch"><div><h3>Rewards</h3><div class="sub">What points can buy</div></div><button class="bbtn" id="addR">+ Add</button></div><div id="rlist">' + rList(id) + '</div></div></div>' +
+    phone(id, rPrev(id), 'What ' + first(gm(id, 0).n) + ' sees') + '</div>';
+  return h; }
+function rList(id){ return bo(id).rw.map(function(r, i){ return '<div class="rrow"><input data-r="' + i + '" data-k="n" value="' + esc(r.n) + '" placeholder="Reward"><input class="nin" type="number" min="1" data-r="' + i + '" data-k="p" value="' + r.p + '"><span>pts</span><button class="x" data-rd="' + i + '" aria-label="Remove">×</button></div>'; }).join(''); }
+function rPrev(id){ var b = bo(id), g = gm(id, 0), p = ptsOf(id, g);
+  return gCard(id, g) + '<div class="pvsec">YOUR LEVEL</div>' + b.tiers.map(function(t){ var me = t.n === tierOf(id, g).n; return '<div class="pvt' + (me ? ' me' : '') + '"><b>' + esc(t.n) + (me ? ' · you' : '') + '</b><span>' + esc(t.p) + '</span></div>'; }).join('') +
+    '<div class="pvsec">SPEND YOUR POINTS</div>' + b.rw.slice().sort(function(a, c){ return a.p - c.p; }).map(function(r){ var ok = p >= r.p; return '<div class="pvr' + (ok ? ' ok' : '') + '"><b>' + esc(r.n || 'Reward') + '</b><span>' + (ok ? 'Ready to use' : num(r.p - p) + ' to go') + '</span></div>'; }).join(''); }
+
+function pMembers(){ var id = S.v, b = bo(id);
+  var h = boHead('Members', 'Find a member, fix their details or give them points. New members can be added by the team too.');
+  h += '<div class="bo"><div class="card boL"><div class="ch"><div><h3>' + num(V[id].members + b.extra.length) + ' members</h3><div class="sub">Showing a sample of 60</div></div><button class="bbtn" id="addM">+ Add member</button></div>' +
+    '<input class="srch" id="mq" placeholder="Search by name or country…"><div class="mlist" id="mlist"></div><div id="mform"></div></div>' +
+    phone(id, mPrev(id), 'What ' + esc(first(gm(id, b.sel).n)) + ' sees') + '</div>';
+  return h; }
+function mRows(id, q){ q = (q || '').toLowerCase(); var b = bo(id);
+  return allM(id).filter(function(g){ return !q || (g.n + ' ' + g.country).toLowerCase().indexOf(q) >= 0; }).slice(0, 40).map(function(g){ var t = tierOf(id, g);
+    return '<button class="mrow' + (g.i === b.sel ? ' on' : '') + '" data-m="' + g.i + '"><span class="av" style="background:' + AVC[g.i % 7] + '">' + ini(g.n) + '</span><b>' + esc(g.n) + '</b><span class="mm">' + num(ptsOf(id, g)) + ' pts</span><span class="tg ' + (t === bo(id).tiers[2] ? 't-vip' : t === bo(id).tiers[1] ? 't-reg' : 't-new') + '">' + esc(t.n) + '</span></button>'; }).join(''); }
+function mForm(id){ var b = bo(id), g = gm(id, b.sel);
+  return '<div class="ofm mf"><div class="sec">EDIT ' + esc(first(g.n)).toUpperCase() + '</div><label>Name<input data-mf="n" value="' + esc(g.n) + '"></label>' +
+    '<div class="two"><label>Birthday<input data-mf="bday" value="' + esc(g.bday || '') + '" placeholder="e.g. 14 Mar"></label><label>WhatsApp<input data-mf="wa" value="' + esc(g.wa || '') + '" placeholder="+61 …"></label></div>' +
+    '<label>Good to know<input data-mf="note" value="' + esc(g.note || '') + '"></label>' +
+    '<div class="two"><label>Level<select data-mf="tier"><option value="">Automatic</option>' + b.tiers.slice(1).map(function(t){ return '<option' + (g.tier === t.n ? ' selected' : '') + '>' + esc(t.n) + '</option>'; }).join('') + '</select></label><label>Give points<div class="pp"><button data-pt="-50">−50</button><b>' + (g.bonus ? (g.bonus > 0 ? '+' : '') + g.bonus : '0') + '</b><button data-pt="50">+50</button></div></label></div>' +
+    '<button class="bbtn" data-save>Save</button></div>'; }
+function mPrev(id){ var b = bo(id), g = gm(id, b.sel); return gCard(id, g) + '<div class="pvsec">YOUR OFFERS</div>' + offerCards(id, -1, g) + (g.note ? '<div class="pvsm" style="margin-top:10px">Only the team sees "Good to know" notes</div>' : ''); }
+
+function pSend(){ var id = S.v, b = bo(id), s = b.send, L = lists(id);
+  var aud = [['all', num(V[id].members + b.extra.length), 'All members']].concat(L.map(function(l){ return [l[0], String(l[1]).replace(/<[^>]+>/g, '').trim(), l[2]]; }));
+  var h = boHead('Send a message', 'Pick who, add an offer if you like, write the message. It goes out on WhatsApp with each guest\'s first name.');
+  h += '<div class="bo"><div class="boL"><div class="card"><h3>1. Who gets it</h3><div class="sub">Lists update on their own every night</div><div class="aud" id="aud">' + aud.map(function(a){ return '<button class="au' + (s.aud === a[0] ? ' on' : '') + '" data-a="' + a[0] + '" data-n="' + a[1] + '"><b>' + a[1] + '</b><span>' + a[2] + '</span></button>'; }).join('') + '</div></div>' +
+    '<div class="card"><h3>2. Add an offer</h3><div class="sub">Optional. Comes from your Offers page</div><select class="sel" id="soff"><option value="-1">No offer</option>' + b.offers.map(function(o, i){ return o.on ? '<option value="' + i + '"' + (s.off === i ? ' selected' : '') + '>' + esc(o.t) + '</option>' : ''; }).join('') + '</select></div>' +
+    '<div class="card"><h3>3. Write the message</h3><div class="sub">{name} turns into each guest\'s first name</div><textarea class="msg" id="smsg" rows="4">' + esc(s.msg) + '</textarea>' +
+    '<button class="bbtn big" id="sgo"></button></div></div>' + phone(id, sPrev(id), 'What they get on WhatsApp', true) + '</div>';
+  return h; }
+function sPrev(id){ var b = bo(id), s = b.send, L = lists(id), f = L.filter(function(l){ return l[0] === s.aud; })[0];
+  var g = allM(id).filter(function(x){ return !f || f[3](x); })[0] || gm(id, 0), o = b.offers[s.off];
+  var msg = esc(s.msg).replace(/\{name\}/g, '<b>' + esc(first(g.n)) + '</b>');
+  return '<div class="wa"><div class="wah">' + V[id].name + '</div><div class="wab">' + msg + (o && o.on && s.off >= 0 ? '<div class="wao"><b>' + esc(o.t) + '</b><span>' + esc(o.d) + '</span><i>Show this at the table · ' + esc(o.until) + '</i></div>' : '') + '<em>' + ('0' + TODAY.getHours()).slice(-2) + ':00</em></div></div>'; }
+
+/* binding */
+function boBind(){ var id = S.v, b = bo(id), m = $('main');
+  function pv(html){ var p = $('pvb'); if (p) p.innerHTML = html; }
+  if (S.tab === 'offers'){
+    function redraw(){ $('olist').innerHTML = oList(id); pv(oPrev(id)); var f = $('olist').querySelector('.ofm input'); }
+    $('addO').onclick = function(){ b.offers.push({t:'', d:'', who:'all', until:'Always on', on:true}); b.open = b.offers.length - 1; redraw(); var f = $('olist').querySelector('.ofm input'); if (f) f.focus(); };
+    $('olist').onclick = function(e){ var t;
+      if ((t = e.target.closest('[data-tg]'))){ var o = b.offers[+t.dataset.tg]; o.on = !o.on; redraw(); toast(o.on ? 'Offer turned on. Members can see it now' : 'Offer turned off'); return; }
+      if ((t = e.target.closest('[data-o]'))){ b.open = b.open === +t.dataset.o ? -1 : +t.dataset.o; redraw(); return; }
+      if (e.target.closest('[data-done]')){ b.open = -1; redraw(); toast('Saved'); return; }
+      if ((t = e.target.closest('[data-del]'))){ b.offers.splice(+t.dataset.del, 1); b.open = -1; redraw(); toast('Offer deleted'); } };
+    $('olist').oninput = $('olist').onchange = function(e){ var f = e.target.dataset.f; if (!f || b.open < 0) return; b.offers[b.open][f] = e.target.value; pv(oPrev(id));
+      var hd = $('olist').querySelectorAll('.orow')[b.open]; if (hd) hd.querySelector('.ohd').innerHTML = '<div><b>' + esc(b.offers[b.open].t || 'New offer') + '</b><span>' + esc(whoName(b.offers[b.open].who)) + ' · ' + esc(b.offers[b.open].until) + '</span></div>'; };
+  }
+  if (S.tab === 'rewards'){
+    m.oninput = function(e){ var t = e.target, d = t.dataset;
+      if (d.p){ var n = Math.max(+t.min || 1, +t.value || 0); b[d.p] = n; }
+      else if (d.t){ b.tiers[+d.t][d.k] = d.k === 'x' ? Math.max(1, +t.value || 1) : t.value; }
+      else if (d.r){ b.rw[+d.r][d.k] = d.k === 'p' ? Math.max(1, +t.value || 1) : t.value; }
+      else return; pv(rPrev(id)); };
+    function rd(){ $('rlist').innerHTML = rList(id); pv(rPrev(id)); }
+    $('addR').onclick = function(){ b.rw.push({n:'', p:500}); rd(); var f = $('rlist').querySelectorAll('input[data-k="n"]'); f[f.length - 1].focus(); };
+    $('rlist').onclick = function(e){ var t = e.target.closest('[data-rd]'); if (t){ b.rw.splice(+t.dataset.rd, 1); rd(); } };
+  }
+  if (S.tab === 'members'){
+    function list(){ $('mlist').innerHTML = mRows(id, $('mq').value); }
+    function form(){ $('mform').innerHTML = mForm(id); pv(mPrev(id)); var l = document.querySelector('.pvl'); if (l) l.textContent = 'What ' + first(gm(id, b.sel).n) + ' sees'; }
+    $('mq').oninput = list;
+    $('mlist').onclick = function(e){ var r = e.target.closest('[data-m]'); if (!r) return; b.sel = +r.dataset.m; list(); form(); if (innerWidth <= 860) $('mform').scrollIntoView({behavior:'smooth', block:'start'}); };
+    $('addM').onclick = function(){ b.extra.push({i:1000 + b.extra.length, n:'New member', country:'', city:'', v:0, party:2, spent:0, last:0, src:'Walk-in', love:'', drink:'', bd:null, since:MN[TODAY.getMonth()], note:''}); b.sel = 1000 + b.extra.length - 1; $('mq').value = ''; list(); form(); var f = $('mform').querySelector('input'); if (f){ f.select(); f.focus(); } };
+    $('mform').oninput = $('mform').onchange = function(e){ var k = e.target.dataset.mf; if (!k) return; var ed = b.edit[b.sel] = b.edit[b.sel] || {}; ed[k] = e.target.value; pv(mPrev(id)); var l = document.querySelector('.pvl'); if (l) l.textContent = 'What ' + first(gm(id, b.sel).n) + ' sees'; };
+    $('mform').onclick = function(e){ var t = e.target.closest('[data-pt]'); if (t){ e.preventDefault(); var ed = b.edit[b.sel] = b.edit[b.sel] || {}; ed.bonus = (ed.bonus || 0) + (+t.dataset.pt); form(); list(); return; }
+      if (e.target.closest('[data-save]')){ list(); toast('Saved. ' + first(gm(id, b.sel).n) + '\'s page is updated'); } };
+    list(); form();
+  }
+  if (S.tab === 'send'){ var s = b.send;
+    function btn(){ var a = $('aud').querySelector('.on'); $('sgo').textContent = 'Send to ' + (a ? a.dataset.n : '') + ' guests'; }
+    $('aud').onclick = function(e){ var a = e.target.closest('[data-a]'); if (!a) return; s.aud = a.dataset.a; $('aud').querySelectorAll('.au').forEach(function(x){ x.classList.toggle('on', x === a); }); btn(); pv(sPrev(id)); };
+    $('soff').onchange = function(){ s.off = +this.value; pv(sPrev(id)); };
+    $('smsg').oninput = function(){ s.msg = this.value; pv(sPrev(id)); };
+    $('sgo').onclick = function(){ toast('Demo only. The real one sends this on WhatsApp to ' + $('aud').querySelector('.on').dataset.n + ' guests'); };
+    btn();
+  }
 }
 
 route();
