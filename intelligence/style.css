@@ -357,3 +357,13 @@ tr.g{cursor:pointer}tr.g:hover td{background:#F7F9FA}tr.sel td{background:#EEF8F
 .vt.lg.all{flex-wrap:nowrap}.vsel .vt.lg.all i{width:14px;height:14px;margin-left:-4px}.vsel .vt.lg.all i:first-child{margin-left:0}
 .vdd{top:80px}
 @media (max-width:860px){.vdd{top:60px}}
+/* venue colour (option 2) */
+.tbar{border-top:4px solid transparent}
+body.vcol .tbar{border-top-color:var(--vc)}
+body.vcol .hero{background:var(--vc)}
+body.vcol .hero .up,body.vcol .hero .dn{color:#fff!important;opacity:.95}
+@media (max-width:860px){body.vcol .topb{box-shadow:inset 0 -4px 0 var(--vc)}}
+body.vcol .hero,body.vcol .hero *{color:#fff}
+body.vcol .hero .t,body.vcol .hero small,body.vcol .hero .s,body.vcol .hero span{color:rgba(255,255,255,.82)!important}
+body.vcol .hero .bar,body.vcol .hero .pbar{background:rgba(255,255,255,.22)!important}
+body.vcol .hero .bar i,body.vcol .hero .pbar i,body.vcol .hero .bar>div{background:#fff!important}
