@@ -186,14 +186,17 @@ function shell(){
     return '<button class="nv' + (on ? ' on' : '') + '" data-t="' + t[0] + '"><svg viewBox="0 0 24 24"><path d="' + ICON[t[0]] + '"/></svg>' + t[1] + (t[0] === 'data' ? '' : '') + '</button>'; }).join('');
   $('nav2').innerHTML = BOT.map(function(t){ var on = S.v !== 'all' && S.tab === t[0];
     return '<button class="nv' + (on ? ' on' : '') + '" data-t="' + t[0] + '"><svg viewBox="0 0 24 24"><path d="' + BOICON[t[0]] + '"/></svg>' + t[1] + '</button>'; }).join('');
+  if ($('nav3')) $('nav3').innerHTML = ADD.map(function(t){ var on = S.v !== 'all' && S.tab === t[0];
+    return '<button class="nv later' + (on ? ' on' : '') + '" data-t="' + t[0] + '"><svg viewBox="0 0 24 24"><path d="' + ADDICON[t[0]] + '"/></svg>' + t[1] + '<span class="soon">Add later</span></button>'; }).join('');
   $('vtop').textContent = S.v === 'all' ? 'All venues' : V[S.v].name;
 }
 function go(v, tab){ var h = '#' + v + '/' + (v === 'all' ? 'group' : tab || S.tab); if (location.hash !== h) location.hash = h; else route(); }
 function route(){ var m = (location.hash || '').replace('#','').split('/');
   S.v = V[m[0]] || m[0] === 'all' ? m[0] : 'a';
-  S.tab = TABS.concat(BOT).some(function(t){ return t[0] === m[1]; }) ? m[1] : 'overview';
+  S.tab = TABS.concat(BOT, ADD).some(function(t){ return t[0] === m[1]; }) ? m[1] : 'overview';
   closeAll(true); shell(); render(); window.scrollTo(0, 0); }
 $('venues').addEventListener('click', function(e){ var b = e.target.closest('[data-v]'); if (b){ drawer(false); go(b.dataset.v, S.v === 'all' ? 'overview' : S.tab); } });
+if ($('nav3')) $('nav3').addEventListener('click', function(e){ var b = e.target.closest('[data-t]'); if (b){ drawer(false); go(S.v === 'all' ? 'a' : S.v, b.dataset.t); } });
 $('nav2').addEventListener('click', function(e){ var b = e.target.closest('[data-t]'); if (b){ drawer(false); go(S.v === 'all' ? 'a' : S.v, b.dataset.t); } });
 $('nav').addEventListener('click', function(e){ var b = e.target.closest('[data-t]'); if (b){ drawer(false); go(S.v === 'all' ? 'a' : S.v, b.dataset.t); } });
 $('burger').onclick = $('vtop').onclick = function(){ drawer(true); };
@@ -211,7 +214,7 @@ function seg(){ return '<div class="seg" id="seg">' + ['w','m','y'].map(function
 function head(ey, title, right){ return '<div class="hd"><div><div class="ey">' + ey + '</div><h1>' + title + '</h1></div>' + (right == null ? seg() : right) + '</div>'; }
 function k(l, v, s, sm){ return '<div class="k"><div class="l">' + l + '</div><div class="v' + (sm ? ' sm' : '') + '">' + v + '</div><div class="s">' + s + '</div></div>'; }
 function render(){ var m = $('main');
-  m.innerHTML = S.v === 'all' ? pGroup() : ({overview:pOverview, guests:pGuests, menu:pMenu, marketing:pMarketing, forecast:pForecast, analytics:pAnalytics, data:pData, offers:pOffers, rewards:pRewards, members:pMembers, send:pSend})[S.tab]();
+  m.innerHTML = S.v === 'all' ? pGroup() : ({overview:pOverview, guests:pGuests, menu:pMenu, marketing:pMarketing, forecast:pForecast, analytics:pAnalytics, data:pData, offers:pOffers, rewards:pRewards, members:pMembers, send:pSend, team:pAdd, bookings:pAdd})[S.tab]();
   m.oninput = null;
   var sg = $('seg'); if (sg) sg.onclick = function(e){ var b = e.target.closest('[data-r]'); if (b){ S.range = b.dataset.r; render(); } };
   if (S.tab === 'guests' && S.v !== 'all') bindGuests();
@@ -546,6 +549,16 @@ function pData(){
 
 
 /* ---------------- BACK OFFICE (demo) ---------------- */
+var MODE = window.MV || null;
+var ADD = MODE ? [['team','Team'],['bookings','Bookings']] : [];
+var ADDICON = {team:'M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8', bookings:'M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z'};
+function pAdd(){ var v = V[S.v], t = S.tab === 'team';
+  var it = t ? [['One app for the whole team','Announcements, shift notes and highlights for all three venues, in one place.'],['Recipes and training','Every recipe with photos, so new staff learn the dishes the same way.'],['Events and forecast','What\'s on, who\'s working and how busy it\'ll be, a week ahead.'],['Maintenance and requests','Report a broken fridge with a photo, see when it\'s fixed.']]
+    : [['Book a table online','Guests pick the date, time and party size. No app to download.'],['Your own floor plan','Staff drag bookings onto tables and mark arrivals.'],['Members first','Boys Club members get first pick on busy nights.'],['No booking fees','Your own system, not a fee per guest.']];
+  var h = '<div class="hd"><div><div class="ey">ADD WHEN YOU\'RE READY</div><h1>' + (t ? 'Team' : 'Bookings') + '</h1></div></div><div class="bosub">' + (t ? 'Part of Mavis. Switch it on for ' + v.name + ' whenever you want it.' : 'Part of Mavis. Could sit alongside Chope, or replace it later.') + '</div>';
+  h += '<div class="grid g2" style="margin-top:0">' + it.map(function(x){ return '<div class="card"><h3>' + x[0] + '</h3><div class="sub" style="margin-bottom:0">' + x[1] + '</div></div>'; }).join('') + '</div>';
+  if (t) h += '<div class="cta" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><span>See it set up for Boy\'N\'Cow</span><a class="bbtn" style="background:#fff;color:var(--navy)" href="/try/boyncow/" target="_blank" rel="noopener">Open the Team demo</a></div>';
+  return h; }
 var BOT = [['offers','Offers'],['rewards','Rewards'],['members','Members'],['send','Send a message']];
 var BOICON = {offers:'M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7z',
   rewards:'M12 15a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM8.2 13.9L7 23l5-3 5 3-1.2-9.1',
@@ -598,7 +611,7 @@ function offerCards(id, hi, g){
 }
 
 /* screens */
-function boHead(title, sub){ var v = V[S.v]; return head('BACK OFFICE · ' + v.name.toUpperCase(), title, '') + '<div class="bosub">' + sub + '</div>'; }
+function boHead(title, sub){ var v = V[S.v]; return head((MODE ? 'MEMBERS · ' : 'BACK OFFICE · ') + v.name.toUpperCase(), title, '') + '<div class="bosub">' + sub + '</div>'; }
 function pOffers(){ var id = S.v, b = bo(id);
   var h = boHead('Offers', 'Your team adds and changes offers here. Members see them on their Boys Club page straight away.');
   h += '<div class="bo"><div class="card boL"><div class="ch"><div><h3>Your offers</h3><div class="sub">Tap an offer to change it</div></div><button class="bbtn" id="addO">+ New offer</button></div><div id="olist">' + oList(id) + '</div></div>' +
