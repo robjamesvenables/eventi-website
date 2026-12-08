@@ -46,13 +46,13 @@ var MENU = {
      ['Flight to Japan','Drinks',58,450,26,'p','p-bnc-whisky'],['Don Julio 1942 (30ml)','Drinks',34,490,38,'p','p-bnc-hibiki'],
      ['Kura Kura Lager','Drinks',880,90,40,'r','p-bnc-ck3'],['Coffee Cow','Drinks',410,170,30,'r','p-bnc-ck2'],['Lengkeng Lemonade','Drinks',120,85,28,'r','p-bnc-ck1'],
      ['Vanilla Passion Martini','Drinks',22,195,33,'t','p-bnc-smoke']],
- b: [['Brisket plate','Food',380,265,38,'k','p-gb-night'],['Beef ribs','Food',210,420,40,'k',''],['Mac & cheese','Food',300,85,24,'k',''],
+ b: [['Brisket plate','Food',380,265,38,'k',''],['Beef ribs','Food',210,420,40,'k',''],['Mac & cheese','Food',300,85,24,'k',''],
      ['Burnt ends','Food',90,195,33,'p',''],['Sharing tomahawk','Food',40,1650,37,'p',''],
      ['Pulled pork bun','Food',260,135,44,'r',''],['Smoked wings','Food',340,115,46,'r',''],['Fries','Food',520,55,40,'r',''],
      ['Corn ribs','Food',45,65,50,'t',''],['Smoked salmon plate','Food',18,185,47,'t',''],
-     ['Craft beer (pint)','Drinks',900,95,32,'k','p-gb-garden'],['Smoked margarita','Drinks',220,135,21,'k',''],
+     ['Craft beer (pint)','Drinks',900,95,32,'k',''],['Smoked margarita','Drinks',220,135,21,'k',''],
      ['Bourbon flight','Drinks',30,380,27,'p',''],['Iced tea','Drinks',400,35,22,'r',''],['Frozen daiquiri','Drinks',15,120,35,'t','']],
- c: [['Cacio e pepe','Food',330,185,22,'k',''],['Tagliatelle ragù','Food',280,215,27,'k','p-luca-table'],['Burrata','Food',210,195,34,'k',''],
+ c: [['Cacio e pepe','Food',330,185,22,'k',''],['Tagliatelle ragù','Food',280,215,27,'k',''],['Burrata','Food',210,195,34,'k',''],
      ['Bistecca fiorentina','Food',30,1450,38,'p',''],['Truffle risotto','Food',45,345,30,'p',''],
      ['Lasagne','Food',300,175,41,'r',''],['Tiramisu','Food',260,85,36,'r',''],['Margherita','Food',340,125,39,'r',''],
      ['Fried calamari','Food',25,145,48,'t',''],['Gnocchi gorgonzola','Food',20,185,44,'t',''],
@@ -118,8 +118,8 @@ VIDS.forEach(function(id, vi){
   out[1].n = id === 'a' ? 'James M.' : out[1].n; out[1].v = 14; out[1].spent = 31.2e6 * (v.spend / 1380000); out[1].last = 1; out[1].bd = null;
   G[id] = out;
 });
-function gTag(g){
-  if (g.bd !== null) return '<span class="tg t-bd">Birthday ' + dayName(g.bd) + '</span>';
+function gTag(g, sh){
+  if (g.bd !== null) return '<span class="tg t-bd">' + (sh ? 'Birthday' : 'Birthday ' + dayName(g.bd)) + '</span>';
   if (g.spent >= 15e6) return '<span class="tg t-vip">VIP</span>';
   if (g.last >= 60) return '<span class="tg t-slip">Slipping</span>';
   if (g.v === 1) return '<span class="tg t-new">New</span>';
@@ -140,7 +140,7 @@ function menuRows(id, sec){ var mult = RANGE[S.range].n / 30;
   return MENU[id].filter(function(m){ return !sec || sec === 'All' || m[1] === sec; }).map(function(m){
     var sold = Math.max(1, Math.round(m[2] * mult)), price = m[3] * 1000, margin = 100 - m[4];
     return {n:m[0], sec:m[1], sold:sold, price:price, margin:margin, profit:sold * price * margin / 100, act:m[5], ph:m[6]}; }); }
-function phImg(p, cls){ return p ? '<img class="ph' + (cls ? ' ' + cls : '') + '" src="' + IMG + p + '.jpg" alt="" loading="lazy">' : '<span class="ph' + (cls ? ' ' + cls : '') + '">' + ic(IC.plate, '#9AA6B5', 20) + '</span>'; }
+function phImg(p, cls){ return p ? '<img class="ph' + (cls ? ' ' + cls : '') + '" src="' + IMG + p + '.jpg" alt="" loading="lazy">' : (function(){ var c = V[S.v] ? V[S.v].col : '#0D9488'; return '<span class="ph tile' + (cls ? ' ' + cls : '') + '" style="background:' + c + '1F">' + ic('<path d="' + ICON.menu + '"/>', c, 22) + '</span>'; })(); }
 
 /* ---------------- charts (SVG) ---------------- */
 function bars(o){
@@ -214,6 +214,10 @@ $('burger').onclick = function(){ drawer(true); };
 function venueMenu(){ if (overlayOpen === 'vdd'){ history.back(); return; } closeAll(); $('vdd').classList.add('on'); $('vdd').classList.toggle('m', innerWidth <= 860); overlayOpen = 'vdd'; history.pushState({ov:1}, ''); }
 $('vsel').onclick = $('vtop').onclick = venueMenu;
 document.addEventListener('click', function(e){ if (overlayOpen === 'vdd' && !e.target.closest('#vdd,#vsel,#vtop')) history.back(); });
+function fitAx(){ document.querySelectorAll('main svg[viewBox]').forEach(function(sv){ var vb = sv.viewBox.baseVal, w = sv.getBoundingClientRect().width; if (!vb || !vb.width || !w) return; var k = vb.width / w; sv.style.overflow = 'visible'; sv.querySelectorAll('.ax').forEach(function(t){ t.style.fontSize = ((t.getAttribute('text-anchor') === 'end' ? 10.5 : 11.5) * k).toFixed(1) + 'px'; t.style.display = ''; });
+    var rows = {}; sv.querySelectorAll('text.ax').forEach(function(t){ if (t.getAttribute('text-anchor') === 'end' && !t.nextSibling) return; var y = t.getAttribute('y'); (rows[y] = rows[y] || []).push(t); });
+    Object.keys(rows).forEach(function(y){ var r = rows[y]; if (r.length < 4) return; var last = -1e9; r.forEach(function(t, i){ var b = t.getBBox(); if (b.x < last + 4 * k && i !== r.length - 1){ t.style.display = 'none'; } else { if (i === r.length - 1 && b.x < last + 4 * k){ var pv = r[i - 1]; if (pv) pv.style.display = 'none'; } last = b.x + b.width; } }); }); }); }
+var fitT; addEventListener('resize', function(){ clearTimeout(fitT); fitT = setTimeout(fitAx, 120); });
 var overlayOpen = null;
 function drawer(on){ $('side').classList.toggle('open', on); $('dim').classList.toggle('on', on); if (on){ overlayOpen = 'drawer'; history.pushState({ov:1}, ''); } else if (overlayOpen === 'drawer') { overlayOpen = null; } }
 function openSheet(html, cls){ $('sheet').className = 'sheet' + (cls ? ' ' + cls : ''); $('sheet').innerHTML = html; $('sheet').querySelectorAll('[data-toast]').forEach(function(b){ b.onclick = function(){ toast(b.dataset.toast); }; }); var au = $('wauto'); if (au) au.onclick = function(){ au.classList.toggle('on'); toast(au.classList.contains('on') ? 'Demo: it will now go out on its own every Monday at 8am' : 'Automatic sending off. You check it first'); }; $('sheet').classList.add('on'); $('dim').classList.add('on'); overlayOpen = 'sheet'; history.pushState({ov:1}, ''); }
@@ -229,7 +233,7 @@ function head(ey, title, right){ return '<div class="hd"><div><div class="ey">' 
 function k(l, v, s, sm){ return '<div class="k"><div class="l">' + l + '</div><div class="v' + (sm ? ' sm' : '') + '">' + v + '</div><div class="s">' + s + '</div></div>'; }
 function render(){ var m = $('main');
   m.innerHTML = S.v === 'all' ? pGroup() : ({overview:pOverview, guests:pGuests, menu:pMenu, marketing:pMarketing, forecast:pForecast, analytics:pAnalytics, data:pData, offers:pOffers, rewards:pRewards, members:pMembers, send:pSend, team:pAdd, bookings:pAdd})[S.tab]();
-  m.oninput = null;
+  m.oninput = null; setTimeout(fitAx, 0);
   var sg = $('seg'); if (sg) sg.onclick = function(e){ var b = e.target.closest('[data-r]'); if (b){ S.range = b.dataset.r; render(); } };
   if (S.tab === 'guests' && S.v !== 'all') bindGuests();
   if (S.tab === 'menu' && S.v !== 'all') { var ms = $('mseg'); if (ms) ms.onclick = function(e){ var b = e.target.closest('[data-s]'); if (b){ S.dish = b.dataset.s; render(); } }; }
@@ -266,16 +270,19 @@ function pGroup(){
   h += '<div class="grid g3">' + VIDS.map(function(id){ var s = st[id], v = V[id];
     return '<div class="vc" style="background:' + v.grad + '"><div class="vn">' + v.name + '</div><div class="va">' + v.area + '</div><div class="vs">' +
       '<div><b>' + rp(s.c.tk) + '</b><span>takings · ' + (pct(s.c.tk, s.ly.tk) >= 0 ? '↑' : '↓') + Math.abs(pct(s.c.tk, s.ly.tk)).toFixed(0) + '%</span></div><div><b>' + num(s.c.cov) + '</b><span>covers</span></div>' +
-      '<div><b>' + rp(s.c.avg) + '</b><span>avg spend</span></div><div><b>' + v.rating + ' ★</b><span>Google</span></div></div><button class="go" data-go="' + id + '/overview">Open ' + v.name + ' →</button></div>'; }).join('') + '</div>';
+      '<div><b>' + rp(s.c.avg) + '</b><span>avg spend</span></div><div><b>' + v.rating + ' ★</b><span>Google</span></div></div><button class="go" data-go="' + id + '/overview" style="color:' + v.col + '">Open ' + v.name + ' →</button></div>'; }).join('') + '</div>';
   // takings by month stacked
   var labels = [], ser = VIDS.map(function(id){ return {vals:[], color:V[id].col}; });
   for (var i = 11; i >= 0; i--){ var mm = new Date(TODAY.getFullYear(), TODAY.getMonth() - i, 1); labels.push(MN[mm.getMonth()]);
     VIDS.forEach(function(id, vi){ var s = 0; H[id].forEach(function(x){ if (x.d.getMonth() === mm.getMonth() && x.d.getFullYear() === mm.getFullYear()) s += x.tk; }); ser[vi].vals.push(s); }); }
   h += '<div class="grid g21"><div class="card"><h3>Takings by month</h3><div class="sub">Last 12 months · this month is so far</div>' + bars({w:820, labels:labels, series:ser, stacked:true, h:260}) +
-    '<div class="lg">' + VIDS.map(function(id){ return '<span><i style="background:' + V[id].col + '"></i>' + V[id].name + '</span>'; }).join('') + '</div></div>';
+    '<div class="lg">' + VIDS.map(function(id){ return '<span><i style="background:' + V[id].col + '"></i>' + V[id].name + '</span>'; }).join('') + '</div>' +
+    (function(){ var n = RANGE[S.range].n, tot = 0, pv = VIDS.map(function(id){ var x = per(id, n).tk; tot += x; return [id, x]; });
+      return '<div class="sec" style="margin-top:18px">SHARE OF TAKINGS · THIS ' + RANGE[S.range].lbl.toUpperCase() + '</div>' + pv.map(function(x){ return hbar(V[x[0]].name.replace(/^The /, ''), x[1] / tot * 100, V[x[0]].col, Math.round(x[1] / tot * 100) + '% · Rp ' + rp(x[1])); }).join('') +
+        '<div class="ins">Boy\'N\'Cow brings in over half the money. The Grumpy Butcher is growing fastest, so it\'s where extra marketing goes furthest.</div>'; })() + '</div>';
   // rankings
   function rk(t, f, fmt){ var a = VIDS.slice().sort(function(x, y){ return f(y) - f(x); });
-    return '<div class="sec">' + t + '</div>' + a.map(function(id, i){ return '<div class="rank"><span class="lb"><span class="r' + (i === 0 ? ' g' : '') + '">' + (i + 1) + '</span></span><span><i class="vdot" style="background:' + V[id].col + '"></i>' + V[id].name + '</span><b>' + fmt(f(id)) + '</b><span></span></div>'; }).join(''); }
+    return '<div class="sec">' + t + '</div>' + a.map(function(id, i){ return '<div class="rank"><span class="rkn' + (i === 0 ? ' g' : '') + '">' + (i + 1) + '</span><span><i class="vdot" style="background:' + V[id].col + '"></i>' + V[id].name + '</span><b>' + fmt(f(id)) + '</b><span></span></div>'; }).join(''); }
   h += '<div class="card"><h3>Who\'s winning</h3><div class="sub">' + R.name + ' to yesterday</div>' +
     rk('GROWTH ON LAST YEAR', function(id){ return pct(st[id].c.tk, st[id].ly.tk); }, function(x){ return (x >= 0 ? '+' : '') + x.toFixed(0) + '%'; }) +
     rk('AVG SPEND PER GUEST', function(id){ return st[id].c.avg; }, function(x){ return rp(x); }) +
@@ -283,7 +290,7 @@ function pGroup(){
   // group to-do
   var all = []; VIDS.forEach(function(id){ actions(id).forEach(function(a){ a.vn = V[id].name; a.id = id; all.push(a); }); });
   all.sort(function(a, b){ return b.v - a.v; }); var seen = {}; all = all.filter(function(a){ if (seen[a.ty]) return false; seen[a.ty] = 1; return true; });
-  h += '<div class="grid g2"><div class="card todo"><h3>Top 5 things to do across the group</h3><div class="sub">Worked out from each venue\'s numbers, biggest first</div>' +
+  h += '<div class="grid g2"><div class="card todo"><h3>Top ' + Math.min(5, all.length) + ' things to do across the group</h3><div class="sub">Worked out from each venue\'s numbers, biggest first</div>' +
     all.slice(0, 5).map(function(a, i){ return '<div class="td"><span class="n">' + (i + 1) + '</span><div><small style="color:var(--mu);font-weight:700">' + a.vn.toUpperCase() + '</small><br>' + a.t + '</div><button class="gobtn" data-go="' + a.go + '">' + a.lbl.replace(/^See /, 'Open ') + '<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>'; }).join('') + '</div>';
   // best across group
   var dishes = []; VIDS.forEach(function(id){ menuRows(id, 'All').forEach(function(d){ d.vn = V[id].name; dishes.push(d); }); });
@@ -374,7 +381,7 @@ function pGuests(){
     '<div class="sec">HOW FAR AHEAD THEY BOOK</div>' + hbar('Same day', 38, '#C4973B', '38%') + hbar('1–3 days', 41, '#C4973B', '41%') + hbar('4+ days', 21, '#C4973B', '21%') + '</div></div>';
   // list + profile
   h += '<div class="grid g21"><div class="card"><div class="ch"><div><h3 id="lt">All guests</h3><div class="sub">Tap a guest to see their profile</div></div><button class="lnk" id="clr" style="display:none">Show all</button></div>' +
-    '<input class="srch" id="q" placeholder="Search by name, country or dish…" value="' + esc(S.q) + '"><div class="tw"><table><thead><tr><th>GUEST</th><th>VISITS</th><th>SPENT</th><th class="hide-m">LAST VISIT</th><th class="hide-m">LOVES</th><th class="hide-m">FROM</th><th></th></tr></thead><tbody id="tb"></tbody></table></div>' +
+    '<input class="srch" id="q" placeholder="Search by name, country or dish…" value="' + esc(S.q) + '"><div class="tw"><table><thead><tr><th>GUEST</th><th>VISITS</th><th>SPENT</th><th class="hide-m">LAST VISIT</th><th class="hide-m">LOVES</th><th></th></tr></thead><tbody id="tb"></tbody></table></div>' +
     '<div class="note">Showing a sample of 60 members. Spend and dishes come from the till; visits, birthdays and WhatsApp from the Boys Club sign-up.</div></div><div class="card prof" id="prof"></div></div>';
   return h;
 }
@@ -384,7 +391,7 @@ function bindGuests(){ var id = S.v, L = lists(id);
     $('lt').textContent = f ? f[2] : 'All guests'; $('clr').style.display = f ? '' : 'none';
     var rs = G[id].filter(function(g){ return (!f || f[3](g)) && (!q || (g.n + ' ' + g.love + ' ' + g.drink + ' ' + g.country + ' ' + g.city).toLowerCase().indexOf(q) >= 0); });
     rs.sort(function(a, b){ return f && f[0] === 'bd' ? a.bd - b.bd : f && f[0] === 'big' ? b.spent - a.spent : a.last - b.last; });
-    $('tb').innerHTML = rs.length ? rs.map(function(g){ return '<tr class="g' + (g.i === S.sel ? ' sel' : '') + '" data-i="' + g.i + '"><td><div class="nm"><span class="av" style="background:' + AVC[g.i % 7] + '">' + ini(g.n) + '</span>' + g.n + '</div></td><td>' + g.v + '</td><td>' + rp(g.spent) + '</td><td class="hide-m">' + ago(g.last) + '</td><td class="hide-m">' + g.love + '</td><td class="hide-m">' + g.country + '</td><td>' + gTag(g) + '</td></tr>'; }).join('') : '<tr><td colspan="7" class="empty">No guests match.</td></tr>'; }
+    $('tb').innerHTML = rs.length ? rs.map(function(g){ return '<tr class="g' + (g.i === S.sel ? ' sel' : '') + '" data-i="' + g.i + '"><td><div class="nm"><span class="av" style="background:' + AVC[g.i % 7] + '">' + ini(g.n) + '</span><div><b>' + g.n + '</b><small>' + g.country + '</small></div></div></td><td>' + g.v + '</td><td>' + rp(g.spent) + '</td><td class="hide-m">' + ago(g.last) + '</td><td class="hide-m">' + g.love + '</td><td>' + gTag(g, 1) + '</td></tr>'; }).join('') : '<tr><td colspan="6" class="empty">No guests match.</td></tr>'; }
   $('lists').onclick = function(e){ var c = e.target.closest('.chip'); if (!c) return; S.guestList = S.guestList === c.dataset.l ? null : c.dataset.l; rows(); };
   $('clr').onclick = function(){ S.guestList = null; rows(); };
   $('q').oninput = function(){ S.q = this.value; rows(); };
@@ -431,9 +438,9 @@ function pMenu(){
     '<div class="ins">Drinks make ' + Math.round(menuRows(id, 'Drinks').reduce(function(a, r){ return a + r.margin; }, 0) / menuRows(id, 'Drinks').length) + '% margin on average, so every extra round is worth more than an extra side.</div></div>';
   h += '<div class="card"><h3>What people order together</h3><div class="sub">Most common pairs on the same bill</div>' +
     PAIRS[id].map(function(p){
-      return '<div class="lb"><span class="r">' + ic(IC.link, '#0D9488') + '</span><div><b>' + p[0] + ' + ' + p[1] + '</b><small>on ' + p[2] + '% of bills with the ' + p[0].toLowerCase() + '</small></div><span class="tg t-reg">Pair it</span></div>'; }).join('') +
+      return '<div class="lb"><span class="r">' + ic(IC.link, '#0D9488') + '</span><div><b>' + p[0] + ' + ' + p[1] + '</b><small>on ' + p[2] + '% of bills with the ' + p[0] + '</small></div><span class="tg t-reg">Pair it</span></div>'; }).join('') +
     '<div class="ins">Train the team to suggest the pair. It\'s the easiest upsell there is.</div></div></div>';
-  h += '<div class="note">Example data. Sales from the till (nightly upload); margins from the food costs in Mavis Recipes.</div>';
+  h += '<div class="note">Example data. Sales from the till (nightly upload); margins from your food costs.</div>';
   return h;
 }
 
@@ -474,7 +481,7 @@ function pMarketing(){
     '<div class="mt" style="grid-template-columns:repeat(3,minmax(0,1fr));margin:0 0 12px">' + [['Old pages', id === 'a' ? '46' : '28', 'all found'], ['Moved', id === 'a' ? '46' : '28', 'to a new page'], ['Broken links', '0', 'this week']].map(function(x){ return '<div class="mtc"><div class="t">' + x[0] + '</div><div class="v">' + x[1] + '</div><div class="s">' + x[2] + '</div></div>'; }).join('') + '</div>' +
     '<table><tr><th>OLD PAGE</th><th class="hide-m">NOW GOES TO</th><th>CLICKS</th></tr>' + pg.map(function(x){ return '<tr><td><b>' + x[0] + '</b></td><td class="hide-m">' + x[1] + '</td><td>' + (x[3] >= 0 ? '<b style="color:#0B6E66">↑ ' + x[3] + '%</b>' : '<b style="color:#B3412F">↓ ' + (-x[3]) + '%</b>') + '</td></tr>'; }).join('') + '</table>' +
     '<div class="ins">One page to watch: <b>' + pg.filter(function(x){ return x[3] < 0; })[0][0] + '</b> is down a little. Adding more to the new page this week.</div></div></div>';
-  h += '<div class="cta">Updated every week from your Google, Instagram and ads numbers.</div>';
+  h += '<div class="upd">' + ic('<path d="M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5"/>', '#0D9488', 16) + 'Updated every week from your Google, Instagram and ads numbers.</div>';
   h += '<div class="note">Example data. Google, Instagram and ads from the weekly screenshots or connected accounts; reviews from Google; website clicks and links from Google Search Console.</div>';
   return h;
 }
@@ -500,8 +507,8 @@ function pForecast(){
   h += '<div class="card"><h3>Big nights coming up</h3><div class="sub">Plan staff and stock now</div>' + (evs.length ? evs.map(function(e){ return '<div class="ev"><div class="dt"><b>' + e.d.getDate() + '</b><span>' + MN[e.d.getMonth()].toUpperCase() + '</span></div><div><b>' + e.n + '</b><div style="font-size:12px;color:var(--mu)">' + e.s + '</div></div><div class="x"><b>~' + e.f + '</b>guests · Rp ' + rp(e.f * v.spend * 1.1) + '</div></div>'; }).join('') : '<div class="empty">No big nights in the next few weeks.</div>') + '</div></div>';
   // heatmap
   var hrs = [12,13,14,15,16,17,18,19,20,21,22,23], prof2 = [.25,.35,.2,.1,.08,.15,.45,.8,1,.85,.5,.25], ord = [1,2,3,4,5,6,0];
-  h += '<div class="grid g2"><div class="card"><h3>When it\'s busy</h3><div class="sub">Guests by hour and day · darker = busier</div><div class="hm"><span></span>' + ord.map(function(d){ return '<span class="hh">' + DN[d] + '</span>'; }).join('') +
-    hrs.map(function(hh, hi){ return '<span>' + (hh > 12 ? hh - 12 : hh) + (hh >= 12 ? 'pm' : 'am') + '</span>' + ord.map(function(d){ var val = prof2[hi] * DOW[d] / 1.38; return '<i style="background:rgba(13,148,136,' + Math.max(.05, val).toFixed(2) + ')" title="' + DN[d] + ' ' + hh + ':00"></i>'; }).join(''); }).join('') + '</div></div>';
+  h += '<div class="grid g2"><div class="card"><h3>When it\'s busy</h3><div class="ch"><div class="sub">Guests by hour and day</div><div class="hml">Quiet<span></span>Busy</div></div><div class="hm"><span></span>' + ord.map(function(d){ return '<span class="hh">' + DN[d] + '</span>'; }).join('') +
+    hrs.map(function(hh, hi){ return '<span>' + (hh > 12 ? hh - 12 : hh) + (hh >= 12 ? 'pm' : 'am') + '</span>' + ord.map(function(d){ var val = prof2[hi] * DOW[d] / 1.38; return '<i style="background:rgba(13,148,136,' + Math.min(1, .1 + Math.pow(Math.max(0, val), .8) * .95).toFixed(2) + ')" title="' + DN[d] + ' ' + hh + ':00"></i>'; }).join(''); }).join('') + '</div></div>';
   var mon = Array(12).fill(0), mc = Array(12).fill(0); H[id].forEach(function(x){ mon[x.d.getMonth()] += x.tk; mc[x.d.getMonth()]++; });
   h += '<div class="card"><h3>Best times of year</h3><div class="sub">Average takings a day, by month</div>' + bars({w:560, labels:MN, series:[{vals:mon.map(function(x, i){ return x / (mc[i] || 1); }), color:function(i){ return [6,7,11].indexOf(i) >= 0 ? '#0D9488' : [2,10].indexOf(i) >= 0 ? '#E8B7AC' : '#C9D3DE'; }}], h:200}) +
     '<div class="ins">Your quietest months are March and November. Plan offers and events there, not in August when you\'re full anyway.</div></div></div>';
@@ -560,8 +567,8 @@ function pData(){
     ['web','#33506F','Website','Visits, menu views, clicks to book','live','Live','Updated 2 minutes ago'],
     ['g','#2F7D4F','Google','Searches, calls, directions, reviews','daily','Daily','Updated today 06:00'],
     ['ig','#8E3E8C','Instagram & Meta ads','Reach, followers, ad spend and results','daily','Daily','Updated today 06:00'],
-    ['rec','#0D9488','Mavis Recipes','Food cost and photo for every dish','live','Live','23 dishes costed']];
-  h += '<div class="grid g21" style="margin-top:0"><div class="card"><h3>Connected sources</h3><div class="sub">Everything Intelligence reads from</div>' +
+    ['rec','#0D9488','Food costs','From your kitchen costing sheet','live','Live','23 dishes costed']];
+  h += '<div class="grid g21" style="margin-top:0"><div class="card"><h3>Connected sources</h3><div class="sub">Everything ' + (MODE ? 'Mavis' : 'Intelligence') + ' reads from</div>' +
     src.map(function(x){ return '<div class="src"><div class="ic" style="background:' + x[1] + '"><svg viewBox="0 0 24 24"><path d="' + I[x[0]] + '"/></svg></div><div><div class="t">' + x[2] + '</div><div class="d">' + x[3] + '</div></div><div class="stt"><span class="pill ' + x[4] + '">' + x[5].toUpperCase() + '</span><br>' + x[6] + '</div></div>'; }).join('') + '</div>';
   h += '<div><div class="card"><h3>Upload today\'s till file</h3><div class="sub">Export "Sales by bill" from Quinos, drop it here. About 30 seconds.</div><div class="drop" data-toast="Demo: in the real version the file is read and matched to guests"><b>Drop the file here</b>or tap to choose · .csv or .xlsx</div>' +
     '<div class="ins">If we can connect Quinos and Chope directly, this step goes away and it\'s live.</div></div>' +
@@ -659,7 +666,7 @@ function pRewards(){ var id = S.v, b = bo(id);
     '<div class="card"><div class="ch"><div><h3>Rewards</h3><div class="sub">What points can buy</div></div><button class="bbtn" id="addR">+ Add</button></div><div id="rlist">' + rList(id) + '</div></div></div>' +
     phone(id, rPrev(id), 'What ' + first(gm(id, 0).n) + ' sees') + '</div>';
   return h; }
-function rList(id){ return bo(id).rw.map(function(r, i){ return '<div class="rrow"><input data-r="' + i + '" data-k="n" value="' + esc(r.n) + '" placeholder="Reward"><input class="nin" type="number" min="1" data-r="' + i + '" data-k="p" value="' + r.p + '"><span>pts</span><button class="x" data-rd="' + i + '" aria-label="Remove">×</button></div>'; }).join(''); }
+function rList(id){ return bo(id).rw.map(function(r, i){ return '<div class="rrow"><input data-r="' + i + '" data-k="n" value="' + esc(r.n) + '" placeholder="Reward"><input class="nin" type="number" min="1" data-r="' + i + '" data-k="p" value="' + r.p + '"><span>pts</span><button class="xbtn" data-rd="' + i + '" aria-label="Remove">×</button></div>'; }).join(''); }
 function rPrev(id){ var b = bo(id), g = gm(id, 0), p = ptsOf(id, g);
   return gCard(id, g) + '<div class="pvsec">YOUR LEVEL</div>' + b.tiers.map(function(t){ var me = t.n === tierOf(id, g).n; return '<div class="pvt' + (me ? ' me' : '') + '"><b>' + esc(t.n) + (me ? ' · you' : '') + '</b><span>' + esc(t.p) + '</span></div>'; }).join('') +
     '<div class="pvsec">SPEND YOUR POINTS</div>' + b.rw.slice().sort(function(a, c){ return a.p - c.p; }).map(function(r){ var ok = p >= r.p; return '<div class="pvr' + (ok ? ' ok' : '') + '"><b>' + esc(r.n || 'Reward') + '</b><span>' + (ok ? 'Ready to use' : num(r.p - p) + ' to go') + '</span></div>'; }).join(''); }
