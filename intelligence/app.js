@@ -687,7 +687,7 @@ function capOf(id){ return SET.cap[id] || Math.round(per(id, 30).cov / 30 * 3.4 
 function pSet(){ var id = S.v, v = V[id], t0 = monthLY(id, TODAY.getFullYear(), TODAY.getMonth()) * 1.1;
   var on = function(x){ return '<span class="son">Shows on: ' + x + '</span>'; };
   var h = head('SETTINGS · ' + v.name.toUpperCase(), 'Your settings', '') + '';
-  h += '<div class="lockw"><div class="lockbox"><div class="ey">TO BE DESIGNED WITH YOU</div><h3>Settings, made super easy</h3><p>This is where your team sets the few things a person decides, like monthly targets and who sees what. Everything else comes in by itself.</p><p>We\'ll design it together so anyone on your team can use it without training.</p></div><div class="lockin" aria-hidden="true">';
+  h += '<div class="lockw"><div class="lockbox"><h3>To be designed with you</h3></div><div class="lockin" aria-hidden="true">';
   h += '<div class="grid g2" style="margin-bottom:16px">';
   h += '<div class="card"><h3>Monthly targets</h3>' + on('Overview, the target bar') + ['Dec', 'Jan', 'Feb'].map(function(m, i){ return '<div class="srow"><b>' + m + (i ? ' 2027' : ' 2026') + '</b><label class="sin">Rp<input' + (i ? '' : ' data-st0') + ' value="' + (i ? rp(t0 * [1, .82, .78][i]) : rp(TGT[id] || t0)) + '"></label></div>'; }).join('') + '</div>';
   h += '<div class="card"><h3>Most guests in a night</h3>' + on('Forecast, how full each day is') + '<div class="srow"><div><b>' + v.name + '</b><small>All tables, both sittings</small></div><label class="sin"><input data-cap value="' + capOf(id) + '"> guests</label></div>' +
