@@ -216,7 +216,7 @@ $('vsel').onclick = $('vtop').onclick = venueMenu;
 document.addEventListener('click', function(e){ if (overlayOpen === 'vdd' && !e.target.closest('#vdd,#vsel,#vtop')) history.back(); });
 var overlayOpen = null;
 function drawer(on){ $('side').classList.toggle('open', on); $('dim').classList.toggle('on', on); if (on){ overlayOpen = 'drawer'; history.pushState({ov:1}, ''); } else if (overlayOpen === 'drawer') { overlayOpen = null; } }
-function openSheet(html){ $('sheet').innerHTML = html; $('sheet').classList.add('on'); $('dim').classList.add('on'); overlayOpen = 'sheet'; history.pushState({ov:1}, ''); }
+function openSheet(html, cls){ $('sheet').className = 'sheet' + (cls ? ' ' + cls : ''); $('sheet').innerHTML = html; $('sheet').querySelectorAll('[data-toast]').forEach(function(b){ b.onclick = function(){ toast(b.dataset.toast); }; }); $('sheet').classList.add('on'); $('dim').classList.add('on'); overlayOpen = 'sheet'; history.pushState({ov:1}, ''); }
 function closeAll(silent){ $('vdd').classList.remove('on'); $('side').classList.remove('open'); $('sheet').classList.remove('on'); $('dim').classList.remove('on'); var p = document.querySelector('.prof.open'); if (p) p.classList.remove('open'); overlayOpen = null; }
 $('dim').onclick = function(){ if (overlayOpen) history.back(); };
 addEventListener('popstate', function(){ if (overlayOpen) { closeAll(); } });
@@ -235,7 +235,7 @@ function render(){ var m = $('main');
   if (S.tab === 'menu' && S.v !== 'all') { var ms = $('mseg'); if (ms) ms.onclick = function(e){ var b = e.target.closest('[data-s]'); if (b){ S.dish = b.dataset.s; render(); } }; }
   m.querySelectorAll('[data-go]').forEach(function(b){ b.onclick = function(){ var p = b.dataset.go.split('/'); go(p[0], p[1]); }; });
   m.querySelectorAll('[data-toast]').forEach(function(b){ b.onclick = function(){ toast(b.dataset.toast); }; });
-  var wa = $('waBtn'); if (wa) wa.onclick = function(){ openSheet(whatsapp()); };
+  var wa = $('waBtn'); if (wa) wa.onclick = function(){ openSheet(whatsapp(), 'wide'); };
   if (S.v !== 'all' && BOT.some(function(t){ return t[0] === S.tab; })) boBind();
 }
 
@@ -284,7 +284,7 @@ function pGroup(){
   var all = []; VIDS.forEach(function(id){ actions(id).forEach(function(a){ a.vn = V[id].name; a.id = id; all.push(a); }); });
   all.sort(function(a, b){ return b.v - a.v; }); var seen = {}; all = all.filter(function(a){ if (seen[a.ty]) return false; seen[a.ty] = 1; return true; });
   h += '<div class="grid g2"><div class="card todo"><h3>Top 5 things to do across the group</h3><div class="sub">Worked out from each venue\'s numbers, biggest first</div>' +
-    all.slice(0, 5).map(function(a, i){ return '<div class="td"><span class="n">' + (i + 1) + '</span><div><small style="color:var(--mu);font-weight:700">' + a.vn.toUpperCase() + '</small><br>' + a.t + '</div><button class="lnk" data-go="' + a.go + '">' + a.lbl + ' →</button></div>'; }).join('') + '</div>';
+    all.slice(0, 5).map(function(a, i){ return '<div class="td"><span class="n">' + (i + 1) + '</span><div><small style="color:var(--mu);font-weight:700">' + a.vn.toUpperCase() + '</small><br>' + a.t + '</div><button class="gobtn" data-go="' + a.go + '">' + a.lbl.replace(/^See /, 'Open ') + '<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>'; }).join('') + '</div>';
   // best across group
   var dishes = []; VIDS.forEach(function(id){ menuRows(id, 'All').forEach(function(d){ d.vn = V[id].name; dishes.push(d); }); });
   dishes.sort(function(a, b){ return b.profit - a.profit; });
@@ -308,7 +308,7 @@ function pOverview(){
     k('AVG SPEND PER GUEST', rp(s.c.avg), chg(pct(s.c.avg, s.p.avg), 'on last ' + R.lbl)) + k('CAME BACK', s.back + '%', chg(s.backCh, 'since the Boys Club')) + k('GOOGLE RATING', v.rating + ' ★', Math.round(38 * s.mult) + ' new reviews') +
     '<div class="tgt" style="grid-column:1/-1"><div class="row"><span>' + MN[TODAY.getMonth()] + ' target <b>' + rp(target) + '</b></span><span>So far <b>' + rp(mtd) + '</b> · ' + (mtd >= exp ? '<span class="up">on track</span>' : '<span class="dn">' + rp(exp - mtd) + ' behind</span>') + '</span></div><div class="bar"><i style="width:' + Math.min(100, mtd / target * 100).toFixed(1) + '%"></i><u style="left:' + (md / dim * 100).toFixed(1) + '%"></u></div></div></div>';
   h += '<div class="card todo" style="margin-top:16px"><div class="ch"><div><h3>3 things to do this week</h3><div class="sub">Worked out from your numbers, biggest money first</div></div><button class="btnd" id="waBtn"><svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>Monday WhatsApp</button></div>' +
-    actions(id).map(function(a, i){ return '<div class="td"><span class="n">' + (i + 1) + '</span><div>' + a.t + '</div><div class="rp"><b>~Rp ' + rp(a.v) + '</b>at stake</div><button class="lnk" data-go="' + a.go + '">' + a.lbl + ' →</button></div>'; }).join('') + '</div>';
+    actions(id).map(function(a, i){ return '<div class="td"><span class="n">' + (i + 1) + '</span><div>' + a.t + '</div><div class="rp"><b>~Rp ' + rp(a.v) + '</b>at stake</div><button class="gobtn" data-go="' + a.go + '">' + a.lbl.replace(/^See /, 'Open ') + '<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>'; }).join('') + '</div>';
   var top = G[id].slice().sort(function(a, b){ return b.spent - a.spent; }).slice(0, 5);
   var cn = {}; COUNTRY.forEach(function(c){ cn[c[0]] = 0; }); G[id].forEach(function(g){ cn[g.country]++; });
   var parts = COUNTRY.map(function(c, i){ return [c[0], c[1], CCOL[i]]; });
@@ -335,11 +335,18 @@ function pOverview(){
   h += '<div class="note">Example data. Takings, covers and dishes come from the till; guests and countries from the Boys Club sign-up; reviews from Google.</div>';
   return h;
 }
-function whatsapp(){ var id = S.v === 'all' ? 'a' : S.v, v = V[id], w = per(id, 7), lw = per(id, 7, 364), a = actions(id), d = addD(TODAY, (8 - TODAY.getDay()) % 7 || 7);
-  return '<div class="wa"><div class="wh"><span class="av">M</span><div><b>Mavis Intelligence</b><span>Every Monday, 8am</span></div><button class="wx2" data-close>×</button></div>' +
-   '<div class="bub">Morning Ashley 👋 Here\'s <b>' + v.name + '</b> last week:<br><br>💰 Takings <b>Rp ' + rp(w.tk) + '</b> (' + (pct(w.tk, lw.tk) >= 0 ? '+' : '') + pct(w.tk, lw.tk).toFixed(0) + '% on last year)<br>👥 <b>' + num(w.cov) + '</b> guests · avg spend <b>' + rp(w.avg) + '</b><br>⭐ Google ' + v.rating + ' · 9 new reviews<br>🆕 ' + Math.round(v.members * .02) + ' new Boys Club members<div class="tm">' + DN[d.getDay()] + ' 08:00</div></div>' +
-   '<div class="bub"><b>3 things for this week:</b><br>' + a.map(function(x, i){ return (i + 1) + '. ' + x.t.replace(/<\/?b>/g, ''); }).join('<br>') + '<div class="tm">08:00</div></div>' +
-   '<div class="bub">Full report 👉 mavis.app/intelligence<div class="tm">08:00</div></div></div>'; }
+function whatsapp(){ var id = S.v === 'all' ? 'a' : S.v, v = V[id], w = per(id, 7), lw = per(id, 7, 364), a = actions(id), d = addD(TODAY, (8 - TODAY.getDay()) % 7 || 7), ch = pct(w.tk, lw.tk);
+  var tick = '<svg class="tk2" viewBox="0 0 18 12"><path d="M1 6.5l3 3L11 2M7 9.5l1 0.8L16 2"/></svg>';
+  function bub(html, t, first){ return '<div class="wb' + (first ? ' first' : '') + '">' + html + '<span class="wt">' + t + '</span></div>'; }
+  var lines = [['Takings', 'Rp ' + rp(w.tk), (ch >= 0 ? '+' : '') + ch.toFixed(0) + '% on last year'], ['Guests', num(w.cov), 'avg spend ' + rp(w.avg)], ['Google', v.rating + ' stars', '9 new reviews'], ['Boys Club', '+' + Math.round(v.members * .02), 'new members']];
+  return '<div class="wapp"><div class="wtop"><button class="wback" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><span class="wlogo"><i></i><i></i><i></i></span><div><b>Mavis</b><span>Business account</span></div><button class="wx2" data-close aria-label="Close">×</button></div>' +
+   '<div class="wchat"><div class="wday">' + DN[d.getDay()].toUpperCase() + ' ' + d.getDate() + ' ' + MN[d.getMonth()].toUpperCase() + '</div>' +
+   bub('Morning Ashley 👋<br>Here\'s <b>' + v.name + '</b> last week:<div class="wstats">' + lines.map(function(l){ return '<div><span>' + l[0] + '</span><b>' + l[1] + '</b><small>' + l[2] + '</small></div>'; }).join('') + '</div>', '08:00', true) +
+   bub('<b>3 things for this week</b><ol>' + a.map(function(x){ return '<li>' + x.t.replace(/<\/?b>/g, '') + '</li>'; }).join('') + '</ol>', '08:00') +
+   bub('Full report: <span class="wl">getmavis.vercel.app/' + (MODE ? 'boyncow-group' : 'intelligence') + '</span>', '08:00') + '</div>' +
+   '<div class="wset"><div class="wsh">HOW IT\'S SENT</div><p>Goes out on its own <b>every Monday at 8am</b>, straight to WhatsApp. Nobody has to press anything.</p>' +
+   '<div class="wsh">WHO GETS IT</div><div class="wppl"><span class="wp"><i>A</i>Ashley</span><button class="wp add" data-toast="Demo: add a manager or the marketing team here">+ Add someone</button></div>' +
+   '<div class="wbtns"><button class="wgo" data-toast="Demo: a test copy is sent to your WhatsApp now">Send me a test now</button><button class="wgo2" data-toast="Demo: pick the day and time it goes out">Change day or time</button></div></div></div>'; }
 
 /* ---------------- GUESTS ---------------- */
 function pGuests(){
@@ -685,7 +692,7 @@ function pSend(){ var id = S.v, b = bo(id), s = b.send, L = lists(id);
 function sPrev(id){ var b = bo(id), s = b.send, L = lists(id), f = L.filter(function(l){ return l[0] === s.aud; })[0];
   var g = allM(id).filter(function(x){ return !f || f[3](x); })[0] || gm(id, 0), o = b.offers[s.off];
   var msg = esc(s.msg).replace(/\{name\}/g, '<b>' + esc(first(g.n)) + '</b>');
-  return '<div class="wa"><div class="wah">' + V[id].name + '</div><div class="wab">' + msg + (o && o.on && s.off >= 0 ? '<div class="wao"><b>' + esc(o.t) + '</b><span>' + esc(o.d) + '</span><i>Show this at the table · ' + esc(o.until) + '</i></div>' : '') + '<em>' + ('0' + TODAY.getHours()).slice(-2) + ':00</em></div></div>'; }
+  return '<div class="wsend"><div class="wah">' + V[id].name + '</div><div class="wab">' + msg + (o && o.on && s.off >= 0 ? '<div class="wao"><b>' + esc(o.t) + '</b><span>' + esc(o.d) + '</span><i>Show this at the table · ' + esc(o.until) + '</i></div>' : '') + '<em>' + ('0' + TODAY.getHours()).slice(-2) + ':00</em></div></div>'; }
 
 /* binding */
 function boBind(){ var id = S.v, b = bo(id), m = $('main');
