@@ -343,3 +343,8 @@ tr.g{cursor:pointer}tr.g:hover td{background:#F7F9FA}tr.sel td{background:#EEF8F
 .bsub{font-size:10px;font-weight:700;letter-spacing:.1em;color:rgba(255,255,255,.45);margin-top:10px}
 .bgrp{font-size:12px;font-weight:800;letter-spacing:.16em;color:var(--gold)}
 .blogos{display:flex;align-items:center;gap:14px;margin-top:12px}.blogos img{opacity:.9;max-width:33%;object-fit:contain}
+.todo .td>div:nth-child(2){flex:1;min-width:0}
+.todo .td .gobtn{margin-left:auto;min-width:168px;justify-content:center}
+.todo .td .rp+.gobtn{margin-left:12px}
+@media (max-width:860px){.todo .td .gobtn{min-width:0;margin-left:0}}
+@media (max-width:860px){.todo .td .rp+.gobtn,.todo .td .gobtn{margin-left:0!important}}
