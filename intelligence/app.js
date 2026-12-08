@@ -201,7 +201,7 @@ function shell(){
   $('nav2').innerHTML = BOT.map(function(t){ var on = S.v !== 'all' && S.tab === t[0];
     return '<button class="nv' + (on ? ' on' : '') + '" data-t="' + t[0] + '"><svg viewBox="0 0 24 24"><path d="' + BOICON[t[0]] + '"/></svg>' + t[1] + '</button>'; }).join('');
   if ($('nav3')) $('nav3').innerHTML = ADD.map(function(t){ var on = S.v !== 'all' && S.tab === t[0];
-    return '<button class="nv later' + (on ? ' on' : '') + '" data-t="' + t[0] + '"><svg viewBox="0 0 24 24"><path d="' + ADDICON[t[0]] + '"/></svg>' + t[1] + '<span class="soon">' + 'Add later' + '</span></button>'; }).join('');
+    return '<button class="nv later' + (on ? ' on' : '') + '" data-t="' + t[0] + '"><svg viewBox="0 0 24 24"><path d="' + ADDICON[t[0]] + '"/></svg>' + t[1] + '<span class="soon">' + 'To discuss' + '</span></button>'; }).join('');
   var LOGO = {a:['/intelligence/bnc-logo-w.svg', 40], b:['/intelligence/gb-logo-w.svg', 50], c:['/intelligence/luca-logo-w.png', 22]};
   if ($('brand')) $('brand').innerHTML = S.v === 'all' ? '<div class="bgrp">BOY\'N\'COW GROUP</div><div class="blogos">' + VIDS.map(function(id){ return '<img src="' + LOGO[id][0] + '" alt="' + V[id].name + '" style="height:' + Math.round(LOGO[id][1] * .55) + 'px">'; }).join('') + '</div>'
     : '<img class="blogo" src="' + LOGO[S.v][0] + '" alt="' + V[S.v].name + '" style="height:' + LOGO[S.v][1] + 'px"><div class="bsub">' + V[S.v].area.toUpperCase() + '</div>';
@@ -590,7 +590,7 @@ var ADDICON = {club:'M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L
 function pAdd(){ var v = V[S.v], t = S.tab === 'team';
   var it = t ? [['One app for the whole team','Announcements, shift notes and highlights for all three venues, in one place.'],['Recipes and training','Every recipe with photos, so new staff learn the dishes the same way.'],['Events and forecast','What\'s on, who\'s working and how busy it\'ll be, a week ahead.'],['Maintenance and requests','Report a broken fridge with a photo, see when it\'s fixed.']]
     : [['Book a table online','Guests pick the date, time and party size. No app to download.'],['Your own floor plan','Staff drag bookings onto tables and mark arrivals.'],['Members first','Boys Club members get first pick on busy nights.'],['No booking fees','Your own system, not a fee per guest.']];
-  var h = '<div class="hd"><div><div class="ey">ADD WHEN YOU\'RE READY</div><h1>' + (t ? 'Team' : 'Bookings') + '</h1></div></div><div class="bosub">' + (t ? 'Part of Mavis. Switch it on for ' + v.name + ' whenever you want it.' : 'Part of Mavis. Could sit alongside Chope, or replace it later.') + '</div>';
+  var h = '<div class="hd"><div><div class="ey">TO DISCUSS</div><h1>' + (t ? 'Team' : 'Bookings') + '</h1></div></div><div class="bosub">' + (t ? 'Part of Mavis. Switch it on for ' + v.name + ' whenever you want it.' : 'Part of Mavis. Could sit alongside Chope, or replace it later.') + '</div>';
   h += '<div class="grid g2" style="margin-top:0">' + it.map(function(x){ return '<div class="card"><h3>' + x[0] + '</h3><div class="sub" style="margin-bottom:0">' + x[1] + '</div></div>'; }).join('') + '</div>';
   if (t) h += '<div class="cta" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><span>See it set up for Boy\'N\'Cow</span><a class="bbtn" style="background:#fff;color:var(--navy)" href="/try/boyncow/" target="_blank" rel="noopener">Open the Team demo</a></div>';
   return h; }
