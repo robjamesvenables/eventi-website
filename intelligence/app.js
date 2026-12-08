@@ -159,7 +159,7 @@ function bars(o){
       if (o.stacked) base += bh; });
     if (!o.skip || i % o.skip === 0) out += '<text class="ax" x="' + (pad.l + gw * i + gw / 2) + '" y="' + (Hh - 6) + '" text-anchor="middle">' + o.labels[i] + '</text>'; }
   return '<svg viewBox="0 0 ' + W + ' ' + Hh + '" width="100%">' + out + '</svg>'; }
-function line(o){ var W = o.w || 640, Hh = o.h || 200, pad = {l:42, r:8, t:10, b:24}, n = o.labels.length, max = 0, min = Infinity;
+function line(o){ var W = o.w || 640, Hh = o.h || 200, pad = {l:42, r:o.pr || 8, t:10, b:24}, n = o.labels.length, max = 0, min = Infinity;
   o.series.forEach(function(se){ se.vals.forEach(function(v){ if (v != null){ max = Math.max(max, v); min = Math.min(min, v); } }); });
   min = o.zero ? 0 : min * .85; max = max * 1.06; var iw = W - pad.l - pad.r, ih = Hh - pad.t - pad.b, out = '';
   function X(i){ return pad.l + iw * i / (n - 1); } function Y(v){ return pad.t + ih - ih * (v - min) / (max - min || 1); }
@@ -437,8 +437,21 @@ function pMarketing(){
   h += '<div class="card"><div class="ch"><div><h3>Latest reviews</h3><div class="sub">What guests are saying</div></div><span class="tg t-slip">2 need a reply</span></div>' +
     rv.map(function(r){ return '<div class="rv"><div class="rh"><b>' + r[1] + ' <span class="stars">' + '★'.repeat(r[0]) + '<span style="color:#D5DBE2">' + '★'.repeat(5 - r[0]) + '</span></span></b><span class="rep ' + (r[4] ? 't-reg' : 't-slip') + '">' + (r[4] ? 'Replied' : 'Reply') + '</span></div><p>' + r[3] + '</p><small style="color:var(--mu)">' + r[2] + ' · Google</small></div>'; }).join('') +
     '<div class="ins">What guests mention most: <b>tomahawk</b> (64), <b>service</b> (51), <b>whisky</b> (22). Only complaint that repeats: <b>waiting time on Saturdays</b> (9).</div></div></div>';
+  // website health after the move
+  var wk = [], clk = [], base = [], b0 = 1180 * (v.base / 150);
+  [.98,1.02,.99,1.01,.93,.97,1.03,1.06].forEach(function(f, i){ wk.push(i === 4 ? 'New site' : i === 7 ? 'Now' : dshort(-(7 - i) * 7)); clk.push(Math.round(b0 * f)); base.push(Math.round(b0)); });
+  var pg = id === 'a' ? [['/menu', '/menu', 'Moved', 4], ['/steaks', '/menu#steaks', 'Moved', 2], ['/private-dining', '/private-dining', 'Moved', 9], ['/whisky-bar', '/bar', 'Moved', -6], ['/blog/best-steak-in-bali', '/articles/best-steak-in-bali', 'Moved', 11]] :
+    [['/menu', '/menu', 'Moved', 5], ['/events', '/events', 'Moved', 3], ['/about', '/', 'Moved', -4], ['/gallery', '/#photos', 'Moved', 1], ['/contact', '/#find-us', 'Moved', 2]];
+  h += '<div class="grid g2"><div class="card"><h3>Website: did the move keep your Google traffic?</h3><div class="sub">Clicks from Google each week, before and after the new site</div>' +
+    line({w:520, pr:22, labels:wk, series:[{vals:base, color:'#9AA6B5'}, {vals:clk, color:'#0D9488', fill:true}], h:200, fmt:num}) +
+    '<div class="lg"><span><i style="background:#0D9488"></i>Clicks from Google</span><span><i style="background:#9AA6B5"></i>Before the move</span></div>' +
+    '<div class="ins">A small dip the week it went live, normal while Google catches up. Now 6% above where it was before.</div></div>' +
+    '<div class="card"><h3>Old pages, moved across</h3><div class="sub">Every old link goes to its new page, checked every week</div>' +
+    '<div class="mt" style="grid-template-columns:repeat(3,minmax(0,1fr));margin:0 0 12px">' + [['Old pages', id === 'a' ? '46' : '28', 'all found'], ['Moved', id === 'a' ? '46' : '28', 'to a new page'], ['Broken links', '0', 'this week']].map(function(x){ return '<div class="mtc"><div class="t">' + x[0] + '</div><div class="v">' + x[1] + '</div><div class="s">' + x[2] + '</div></div>'; }).join('') + '</div>' +
+    '<table><tr><th>OLD PAGE</th><th class="hide-m">NOW GOES TO</th><th>CLICKS</th></tr>' + pg.map(function(x){ return '<tr><td><b>' + x[0] + '</b></td><td class="hide-m">' + x[1] + '</td><td>' + (x[3] >= 0 ? '<b style="color:#0B6E66">↑ ' + x[3] + '%</b>' : '<b style="color:#B3412F">↓ ' + (-x[3]) + '%</b>') + '</td></tr>'; }).join('') + '</table>' +
+    '<div class="ins">One page to watch: <b>' + pg.filter(function(x){ return x[3] < 0; })[0][0] + '</b> is down a little. Adding more to the new page this week.</div></div></div>';
   h += '<div class="cta">Updated every week from your Google, Instagram and ads numbers.</div>';
-  h += '<div class="note">Example data. Google, Instagram and ads from the weekly screenshots or connected accounts; reviews from Google.</div>';
+  h += '<div class="note">Example data. Google, Instagram and ads from the weekly screenshots or connected accounts; reviews from Google; website clicks and links from Google Search Console.</div>';
   return h;
 }
 
