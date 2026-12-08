@@ -371,3 +371,4 @@ body.vcol .hero .bar i,body.vcol .hero .pbar i,body.vcol .hero .bar>div{backgrou
 .prodn{font-size:12px;font-weight:800;letter-spacing:.2em;color:var(--teal2);margin:-10px 0 0 2px}
 .wm .w360{font-weight:800;color:#fff;margin-left:6px;letter-spacing:-.01em}
 .wm .wprod{font-weight:800;color:var(--teal2);margin-left:6px;letter-spacing:-.01em}
+.wm .wprod{color:var(--gold)}
