@@ -338,3 +338,8 @@ tr.g{cursor:pointer}tr.g:hover td{background:#F7F9FA}tr.sel td{background:#EEF8F
 .mtc .up{color:#0B7F74!important}.mtc .dn{color:#B3412F!important}
 .day .gv small{font-size:13px;font-weight:700;color:var(--mu);margin-left:1px}.day .gv{margin-bottom:2px}
 .cpy{padding:0 36px 28px;font-size:12px;color:var(--mu)}main{padding-bottom:24px!important}@media (max-width:860px){.cpy{padding:0 14px 24px}}
+.brand{padding:4px 8px 2px;border-bottom:1px solid rgba(255,255,255,.08);padding-bottom:16px}
+.blogo{display:block;max-width:100%;object-fit:contain;object-position:left}
+.bsub{font-size:10px;font-weight:700;letter-spacing:.1em;color:rgba(255,255,255,.45);margin-top:10px}
+.bgrp{font-size:12px;font-weight:800;letter-spacing:.16em;color:var(--gold)}
+.blogos{display:flex;align-items:center;gap:14px;margin-top:12px}.blogos img{opacity:.9;max-width:33%;object-fit:contain}

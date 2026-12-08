@@ -199,6 +199,9 @@ function shell(){
     return '<button class="nv' + (on ? ' on' : '') + '" data-t="' + t[0] + '"><svg viewBox="0 0 24 24"><path d="' + BOICON[t[0]] + '"/></svg>' + t[1] + '</button>'; }).join('');
   if ($('nav3')) $('nav3').innerHTML = ADD.map(function(t){ var on = S.v !== 'all' && S.tab === t[0];
     return '<button class="nv later' + (on ? ' on' : '') + '" data-t="' + t[0] + '"><svg viewBox="0 0 24 24"><path d="' + ADDICON[t[0]] + '"/></svg>' + t[1] + '<span class="soon">Add later</span></button>'; }).join('');
+  var LOGO = {a:['/intelligence/bnc-logo-w.svg', 40], b:['/intelligence/gb-logo-w.svg', 50], c:['/intelligence/luca-logo-w.png', 22]};
+  if ($('brand')) $('brand').innerHTML = S.v === 'all' ? '<div class="bgrp">BOY\'N\'COW GROUP</div><div class="blogos">' + VIDS.map(function(id){ return '<img src="' + LOGO[id][0] + '" alt="' + V[id].name + '" style="height:' + Math.round(LOGO[id][1] * .55) + 'px">'; }).join('') + '</div>'
+    : '<img class="blogo" src="' + LOGO[S.v][0] + '" alt="' + V[S.v].name + '" style="height:' + LOGO[S.v][1] + 'px"><div class="bsub">' + V[S.v].area.toUpperCase() + '</div>';
   $('vtop').textContent = S.v === 'all' ? 'All venues' : V[S.v].name;
 }
 function go(v, tab){ var h = '#' + v + '/' + (v === 'all' ? 'group' : tab || S.tab); if (location.hash !== h) location.hash = h; else route(); }
