@@ -348,3 +348,4 @@ tr.g{cursor:pointer}tr.g:hover td{background:#F7F9FA}tr.sel td{background:#EEF8F
 .todo .td .rp+.gobtn{margin-left:12px}
 @media (max-width:860px){.todo .td .gobtn{min-width:0;margin-left:0}}
 @media (max-width:860px){.todo .td .rp+.gobtn,.todo .td .gobtn{margin-left:0!important}}
+.wm{text-decoration:none;cursor:pointer;display:inline-block}

@@ -214,6 +214,7 @@ function navGo(e){ var b = e.target.closest('[data-t]'); if (!b) return; var t =
   if (S.v === 'all'){ if (t === 'overview'){ go('all'); return; } if (t !== 'team' && t !== 'bookings') setTimeout(function(){ toast('Showing Boy\'N\'Cow. Change venue at the top right'); }, 150); go('a', t); return; }
   go(S.v, t); }
 ['nav','nav2','nav3'].forEach(function(n){ if ($(n)) $(n).addEventListener('click', navGo); });
+document.querySelectorAll('.wm').forEach(function(w){ w.addEventListener('click', function(e){ e.preventDefault(); drawer(false); go('all'); }); });
 $('burger').onclick = function(){ drawer(true); };
 function venueMenu(){ if (overlayOpen === 'vdd'){ history.back(); return; } closeAll(); $('vdd').classList.add('on'); $('vdd').classList.toggle('m', innerWidth <= 860); overlayOpen = 'vdd'; history.pushState({ov:1}, ''); }
 $('vsel').onclick = $('vtop').onclick = venueMenu;
