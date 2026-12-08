@@ -188,7 +188,9 @@ var ICON = {group:'M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6', overview:'M3 12l9-8 
 var TABS = [['overview','Overview'],['guests','Guests'],['menu','Menu'],['marketing','Marketing'],['forecast','Forecast'],['analytics','Analytics'],['data','Data']];
 function shell(){
   var VSUB = {a:'Main venue · Seminyak', b:'Petitenget', c:'Sanur'};
-  function tile(id){ return id === 'all' ? '<span class="vt" style="background:var(--teal)">3</span>' : '<span class="vt" style="background:' + V[id].col + '">' + V[id].name.replace(/^The /, '').charAt(0) + '</span>'; }
+  var VLG = {a:'/intelligence/bnc-logo-w.svg', b:'/intelligence/gb-logo-w.svg', c:'/intelligence/luca-logo-w.png'};
+  function tile(id){ if (id === 'all') return '<span class="vt lg all"><i style="background:' + V.a.col + '"></i><i style="background:' + V.b.col + '"></i><i style="background:' + V.c.col + '"></i></span>';
+    return '<span class="vt lg" style="background:' + V[id].col + '"><img src="' + VLG[id] + '" alt=""></span>'; }
   var cur = S.v;
   $('vsel').innerHTML = tile(cur) + '<span class="vn"><b>' + (cur === 'all' ? 'All venues' : V[cur].name) + '</b><small>' + (cur === 'all' ? 'Group view' : VSUB[cur]).toUpperCase() + '</small></span><svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>';
   $('vdd').innerHTML = [['all','All venues','Group view']].concat(VIDS.map(function(id){ return [id, V[id].name, VSUB[id]]; })).map(function(x){
