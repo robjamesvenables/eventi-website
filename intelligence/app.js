@@ -497,7 +497,7 @@ function pForecast(){
     k('WEATHER', wxIcon('rain', 26) + ' Wet season', 'rain most afternoons', true) + k('IN BALI NOW', 'Christmas', 'Aussie school holidays start soon', true) + '</div>';
   var avg = tot / 7;
   h += '<div class="days" style="margin-top:16px">' + days.map(function(x, i){ var busy = x.f > avg * 1.15, quiet = x.f < avg * .8;
-    return '<div class="day' + (i === 0 ? ' today' : '') + '"><div class="dn2">' + (i === 0 ? 'TODAY' : DN[x.d.getDay()].toUpperCase()) + '</div><div class="dd">' + x.d.getDate() + ' ' + MN[x.d.getMonth()] + '</div><div class="wx">' + wxIcon(x.wx, 34) + '</div><div class="gv">' + x.f + '</div><div class="gl">guests</div><div class="tk">Rp ' + rp(x.t) + '</div>' +
+    return '<div class="day' + (i === 0 ? ' today' : '') + '"><div class="dn2">' + (i === 0 ? 'TODAY' : DN[x.d.getDay()].toUpperCase()) + '</div><div class="dd">' + x.d.getDate() + ' ' + MN[x.d.getMonth()] + '</div><div class="wx">' + wxIcon(x.wx, 34) + '</div><div class="gv">' + x.f + ' <small>pax</small></div><div class="tk">Rp ' + rp(x.t) + '</div>' +
       (busy ? '<span class="tag t-reg" style="background:#DDF3EF;color:#0B6E66">Busy</span>' : quiet ? '<span class="tag t-slip">Quiet</span>' : '<span class="tag" style="background:#EEF1F4;color:#5B6573">Normal</span>') + '</div>'; }).join('') + '</div>';
   // this week vs last years line
   var lbl = [], a = [], b = [], c = []; for (i = 0; i < 7; i++){ var dd = addD(TODAY, i); lbl.push(DN[dd.getDay()]); a.push(days[i].f); var x1 = H[id][H[id].length - 364 + i], x2 = H[id][H[id].length - 728 + i]; b.push(x1 ? x1.cov : null); c.push(x2 ? x2.cov : null); }
