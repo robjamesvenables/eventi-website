@@ -562,6 +562,7 @@ function pData(){
   var h = head('DATA · ' + v.name.toUpperCase(), 'Where the numbers come from', '');
   var I = {qr:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zM20 20h1', till:'M4 2h16v20H4zM8 6h8M8 10h8M8 14h5', cal:'M3 4h18v17H3zM3 9h18M8 2v4M16 2v4', web:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3a14 14 0 0 1 0 18', g:'M21 21l-4.3-4.3M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14z', ig:'M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4zM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8z', rec:'M5 3v18M3 3v5a2 2 0 0 0 4 0V3M16 3c-2 0-3 3-3 6s1 4 3 4v8'};
   var src = [['qr','#0F1E2E','Member sign-up','Name, phone, birthday, country, every visit','live','Live','Last sign-up 12 minutes ago'],
+    ['qr','#8E3E8C','Table questionnaire','Rating, where from, age range, phone or email','live','Live','Last answer 4 minutes ago'],
     ['till','#B3412F','Till (Quinos POS)','What every table spent and ordered','night','Nightly upload','Last upload ' + DN[yd.getDay()] + ' 23:48 · direct link if the API works out'],
     ['cal','#C4973B','Bookings (Chope)','Party size, dates, no-shows','night','Nightly upload','Last upload ' + DN[yd.getDay()] + ' 23:50 · direct link if the API works out'],
     ['web','#33506F','Website','Visits, menu views, clicks to book','live','Live','Updated 2 minutes ago'],
