@@ -385,13 +385,12 @@ function bindGuests(){ var id = S.v, L = lists(id);
     $('lt').textContent = f ? f[2] : 'All guests'; $('clr').style.display = f ? '' : 'none';
     var rs = G[id].filter(function(g){ return (!f || f[3](g)) && (!q || (g.n + ' ' + g.love + ' ' + g.drink + ' ' + g.country + ' ' + g.city).toLowerCase().indexOf(q) >= 0); });
     rs.sort(function(a, b){ return f && f[0] === 'bd' ? a.bd - b.bd : f && f[0] === 'big' ? b.spent - a.spent : a.last - b.last; });
-    if (S.sel === null && rs.length) S.sel = rs[0].i;
     $('tb').innerHTML = rs.length ? rs.map(function(g){ return '<tr class="g' + (g.i === S.sel ? ' sel' : '') + '" data-i="' + g.i + '"><td><div class="nm"><span class="av" style="background:' + AVC[g.i % 7] + '">' + ini(g.n) + '</span><div><b>' + g.n + '</b><small>' + g.country + '</small></div></div></td><td>' + g.v + '</td><td>' + rp(g.spent) + '</td><td class="hide-m">' + ago(g.last) + '</td><td class="hide-m">' + g.love + '</td><td>' + gTag(g, 1) + '</td></tr>'; }).join('') : '<tr><td colspan="6" class="empty">No guests match.</td></tr>'; }
   $('lists').onclick = function(e){ var c = e.target.closest('.chip'); if (!c) return; S.guestList = S.guestList === c.dataset.l ? null : c.dataset.l; rows(); };
   $('clr').onclick = function(){ S.guestList = null; rows(); };
   $('q').oninput = function(){ S.q = this.value; rows(); };
   $('tb').onclick = function(e){ var r = e.target.closest('tr.g'); if (!r) return; S.sel = +r.dataset.i; rows(); prof(true); };
-  rows(); if (S.sel !== null) prof(false);
+  rows(); if (S.sel !== null) prof(false); else $('prof').innerHTML = '<div class="pempty"><b>Look anyone up</b><p>Tap a guest to see what they order, how often they come, their birthday and notes for the team.</p><p>Handy before a regular or a big table comes in.</p></div>';
 }
 function prof(open){ var id = S.v, g = G[id][S.sel], pv = g.spent / g.v, vis = [], d = g.last;
   for (var j = 0; j < Math.min(4, g.v); j++){ vis.push('<div><b>' + dshort(-d) + '</b> <span>· party of ' + Math.max(2, g.party - (j % 2)) + ' · Rp ' + rp(pv * (j === 1 ? 1.2 : j === 2 ? .85 : 1)) + '</span></div>'); d += g.last >= 60 ? 41 : 16 + j * 9; }

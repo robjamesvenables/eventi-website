@@ -407,3 +407,5 @@ body.vcol .hero .bar i,body.vcol .hero .pbar i,body.vcol .hero .bar>div{backgrou
 .dk-img{height:92px;background-size:cover;background-position:center}
 .dk-t{padding:10px 12px 12px}.dk-t small{font-size:10px;font-weight:700;letter-spacing:.06em;color:#D9A46F}.dk-t b{display:block;font-size:14px;margin-top:2px}.dk-t p{font-size:12.5px;color:#C9BFB6;margin-top:2px}
 .pvf.dark .pvempty{color:#9A8F86}
+.pempty{padding:28px 6px;text-align:center;color:var(--mu);font-size:13.5px;line-height:1.5}.pempty b{display:block;color:var(--ink,#0F1E2E);font-size:16px;margin-bottom:8px}.pempty p{margin:0 0 8px}
+@media(max-width:860px){.prof:has(.pempty){display:none}}
