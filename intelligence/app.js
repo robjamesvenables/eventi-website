@@ -376,7 +376,7 @@ function pGuests(){
   // list + profile
   h += '<div class="grid g21"><div class="card"><div class="ch"><div><h3 id="lt">All guests</h3><div class="sub">Tap a guest to see their profile</div></div><button class="lnk" id="clr" style="display:none">Show all</button></div>' +
     '<input class="srch" id="q" placeholder="Search by name, country or dish…" value="' + esc(S.q) + '"><div class="tw"><table><thead><tr><th>GUEST</th><th>VISITS</th><th>SPENT</th><th class="hide-m">LAST VISIT</th><th class="hide-m">LOVES</th><th></th></tr></thead><tbody id="tb"></tbody></table></div>' +
-    '<div class="note">Showing a sample of 60 members. Spend and dishes come from the till; visits and birthdays from member sign-up.</div></div><div class="card prof" id="prof"></div></div>';
+    '<div class="note">Showing a sample of 60 members. Spend and dishes come from the till, phone and email from Chope (nightly upload), visits and birthdays from member sign-up.</div></div><div class="card prof" id="prof"></div></div>';
   return h;
 }
 function bindGuests(){ var id = S.v, L = lists(id);
@@ -399,6 +399,8 @@ function prof(open){ var id = S.v, g = G[id][S.sel], pv = g.spent / g.v, vis = [
     '<div class="st"><div><b>' + g.v + '</b><span>visits</span></div><div><b>' + rp(g.spent) + '</b><span>spent</span></div><div><b>' + g.party + '</b><span>avg party</span></div></div>' +
     '<div class="sec">LOVES</div><div class="fav"><span>' + g.love + '</span><span>' + g.drink + '</span></div>' +
     '<div class="sec">GOOD TO KNOW</div><div class="fav">' + good.map(function(x){ return '<span>' + x + '</span>'; }).join('') + '</div>' +
+    '<div class="sec">CONTACT · FROM CHOPE</div><div class="pct">' + (function(){ var cc = {Australia:'+61 4', Indonesia:'+62 81', UK:'+44 7', Singapore:'+65 9', Japan:'+81 90', 'South Korea':'+82 10'}[g.country] || '+1 4', d = String(10000000 + (g.i * 7919) % 89999999), nm = g.n.split(' '), ok = g.i % 3 !== 0;
+      return '<div><span>Phone</span><b>' + cc + d.slice(1, 3) + ' ' + d.slice(3, 6) + ' ' + d.slice(5, 8) + '</b></div><div><span>Email</span><b>' + nm[0].toLowerCase() + '.' + nm[1].charAt(0).toLowerCase() + (g.i % 90 + 10) + '@gmail.com</b></div><div><span>Happy to get offers</span><b class="' + (ok ? 'y' : 'n') + '">' + (ok ? 'Yes' : 'No') + '</b></div>'; })() + '</div>' +
     '<div class="sec">LAST VISITS · CAME FROM ' + g.src.toUpperCase() + '</div><div class="tl">' + vis.join('') + '</div>' +
     '<button class="btn2" data-toast="Demo: notes are not saved">Add a note</button>';
   $('prof').querySelectorAll('[data-toast]').forEach(function(b){ b.onclick = function(){ toast(b.dataset.toast); }; });
