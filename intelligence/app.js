@@ -233,7 +233,7 @@ function head(ey, title, right){ return '<div class="hd"><div><div class="ey">' 
 function k(l, v, s, sm){ return '<div class="k"><div class="l">' + l + '</div><div class="v' + (sm ? ' sm' : '') + '">' + v + '</div><div class="s">' + s + '</div></div>'; }
 function render(){ var m = $('main');
   m.innerHTML = S.v === 'all' ? pGroup() : ({overview:pOverview, guests:pGuests, menu:pMenu, marketing:pMarketing, forecast:pForecast, analytics:pAnalytics, data:pData, offers:pOffers, rewards:pRewards, members:pMembers, send:pSend, team:pAdd, bookings:pAdd})[S.tab]();
-  m.oninput = null; setTimeout(fitAx, 0);
+  m.oninput = null; fitAx();
   var sg = $('seg'); if (sg) sg.onclick = function(e){ var b = e.target.closest('[data-r]'); if (b){ S.range = b.dataset.r; render(); } };
   if (S.tab === 'guests' && S.v !== 'all') bindGuests();
   if (S.tab === 'menu' && S.v !== 'all') { var ms = $('mseg'); if (ms) ms.onclick = function(e){ var b = e.target.closest('[data-s]'); if (b){ S.dish = b.dataset.s; render(); } }; }
