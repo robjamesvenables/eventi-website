@@ -391,3 +391,7 @@ body.vcol .hero .bar i,body.vcol .hero .pbar i,body.vcol .hero .bar>div{backgrou
 .stamps{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}.stamps i{aspect-ratio:1;border-radius:50%;border:2px dashed #D5DCE4}.stamps i.on{border:0;background:var(--teal)}
 .pvo.wk p{margin:2px 0 4px}
 .stamps{grid-template-columns:repeat(10,1fr);gap:5px}.stamps i{border-width:1.5px}
+/* member app: real phone size, scaled to fit */
+.pvf.app{width:328px;height:691px;max-width:none;position:relative;overflow:hidden;margin-left:auto}
+.pvf.app iframe{position:absolute;left:0;top:0;width:390px;height:844px;transform:scale(.8);transform-origin:0 0}
+@media (max-width:860px){.pvf.app{margin:0 auto;height:691px}}
