@@ -216,7 +216,7 @@ $('vsel').onclick = $('vtop').onclick = venueMenu;
 document.addEventListener('click', function(e){ if (overlayOpen === 'vdd' && !e.target.closest('#vdd,#vsel,#vtop')) history.back(); });
 var overlayOpen = null;
 function drawer(on){ $('side').classList.toggle('open', on); $('dim').classList.toggle('on', on); if (on){ overlayOpen = 'drawer'; history.pushState({ov:1}, ''); } else if (overlayOpen === 'drawer') { overlayOpen = null; } }
-function openSheet(html, cls){ $('sheet').className = 'sheet' + (cls ? ' ' + cls : ''); $('sheet').innerHTML = html; $('sheet').querySelectorAll('[data-toast]').forEach(function(b){ b.onclick = function(){ toast(b.dataset.toast); }; }); $('sheet').classList.add('on'); $('dim').classList.add('on'); overlayOpen = 'sheet'; history.pushState({ov:1}, ''); }
+function openSheet(html, cls){ $('sheet').className = 'sheet' + (cls ? ' ' + cls : ''); $('sheet').innerHTML = html; $('sheet').querySelectorAll('[data-toast]').forEach(function(b){ b.onclick = function(){ toast(b.dataset.toast); }; }); var au = $('wauto'); if (au) au.onclick = function(){ au.classList.toggle('on'); toast(au.classList.contains('on') ? 'Demo: it will now go out on its own every Monday at 8am' : 'Automatic sending off. You check it first'); }; $('sheet').classList.add('on'); $('dim').classList.add('on'); overlayOpen = 'sheet'; history.pushState({ov:1}, ''); }
 function closeAll(silent){ $('vdd').classList.remove('on'); $('side').classList.remove('open'); $('sheet').classList.remove('on'); $('dim').classList.remove('on'); var p = document.querySelector('.prof.open'); if (p) p.classList.remove('open'); overlayOpen = null; }
 $('dim').onclick = function(){ if (overlayOpen) history.back(); };
 addEventListener('popstate', function(){ if (overlayOpen) { closeAll(); } });
@@ -344,9 +344,9 @@ function whatsapp(){ var id = S.v === 'all' ? 'a' : S.v, v = V[id], w = per(id, 
    bub('Morning Ashley 👋<br>Here\'s <b>' + v.name + '</b> last week:<div class="wstats">' + lines.map(function(l){ return '<div><span>' + l[0] + '</span><b>' + l[1] + '</b><small>' + l[2] + '</small></div>'; }).join('') + '</div>', '08:00', true) +
    bub('<b>3 things for this week</b><ol>' + a.map(function(x){ return '<li>' + x.t.replace(/<\/?b>/g, '') + '</li>'; }).join('') + '</ol>', '08:00') +
    bub('Full report: <span class="wl">getmavis.vercel.app/' + (MODE ? 'boyncow-group' : 'intelligence') + '</span>', '08:00') + '</div>' +
-   '<div class="wset"><div class="wsh">HOW IT\'S SENT</div><p>Goes out on its own <b>every Monday at 8am</b>, straight to WhatsApp. Nobody has to press anything.</p>' +
+   '<div class="wset"><div class="wsh">HOW IT\'S SENT</div><p>Ready <b>every Monday at 8am</b>. You check the numbers, then press Send.</p><div class="wauto"><div><b>Send automatically</b><span>Turn on once you\'re happy it\'s always right</span></div><button class="tgl" id="wauto" aria-label="Send automatically"><i></i></button></div>' +
    '<div class="wsh">WHO GETS IT</div><div class="wppl"><span class="wp"><i>A</i>Ashley</span><button class="wp add" data-toast="Demo: add a manager or the marketing team here">+ Add someone</button></div>' +
-   '<div class="wbtns"><button class="wgo" data-toast="Demo: a test copy is sent to your WhatsApp now">Send me a test now</button><button class="wgo2" data-toast="Demo: pick the day and time it goes out">Change day or time</button></div></div></div>'; }
+   '<div class="wbtns"><button class="wgo" data-toast="Demo: sent to Ashley on WhatsApp">Checked, send it</button><button class="wgo2" data-toast="Demo: a test copy is sent to your WhatsApp only">Send me a test</button></div></div></div>'; }
 
 /* ---------------- GUESTS ---------------- */
 function pGuests(){

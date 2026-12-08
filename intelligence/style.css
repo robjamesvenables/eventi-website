@@ -312,3 +312,5 @@ tr.g{cursor:pointer}tr.g:hover td{background:#F7F9FA}tr.sel td{background:#EEF8F
 .gobtn:hover{background:var(--teal);color:#fff}
 .gobtn svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 @media (max-width:860px){.wback{display:block}.wtop .wx2{display:none}.wapp{max-height:90vh}.sheet.wide{width:100%}.todo .td{flex-wrap:wrap}.todo .td .gobtn{margin-left:40px}}
+
+.wauto{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#F5F6F6;border-radius:10px;padding:10px 12px;margin:-2px 0 14px}.wauto b{display:block;font-size:13.5px}.wauto span{font-size:12px;color:var(--mu)}
