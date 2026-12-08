@@ -164,10 +164,17 @@ function line(o){ var W = o.w || 640, Hh = o.h || 200, pad = {l:42, r:o.pr || 8,
   min = o.zero ? 0 : min * .85; max = max * 1.06; var iw = W - pad.l - pad.r, ih = Hh - pad.t - pad.b, out = '';
   function X(i){ return pad.l + iw * i / (n - 1); } function Y(v){ return pad.t + ih - ih * (v - min) / (max - min || 1); }
   for (var g = 0; g <= 3; g++){ var vv = min + (max - min) * g / 3, y = Y(vv); out += '<line x1="' + pad.l + '" x2="' + (W - pad.r) + '" y1="' + y + '" y2="' + y + '" stroke="#EEF1F4"/><text class="ax" x="' + (pad.l - 6) + '" y="' + (y + 3) + '" text-anchor="end">' + (o.fmt || rp)(vv) + '</text>'; }
-  o.series.forEach(function(se){ var d = '', a = ''; se.vals.forEach(function(v, i){ if (v == null) return; d += (d ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(v).toFixed(1); });
+  function smooth(P){ var k = P.length; if (k < 3) return P.map(function(p, i){ return (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join('');
+    var dx = [], m = [], t = []; for (var i = 0; i < k - 1; i++){ dx[i] = P[i+1][0] - P[i][0]; m[i] = (P[i+1][1] - P[i][1]) / dx[i]; }
+    t[0] = m[0]; t[k-1] = m[k-2]; for (i = 1; i < k - 1; i++) t[i] = m[i-1] * m[i] <= 0 ? 0 : (m[i-1] + m[i]) / 2;
+    for (i = 0; i < k - 1; i++){ if (m[i] === 0){ t[i] = t[i+1] = 0; continue; } var a = t[i] / m[i], b = t[i+1] / m[i], h = a * a + b * b; if (h > 9){ var r = 3 / Math.sqrt(h); t[i] = r * a * m[i]; t[i+1] = r * b * m[i]; } }
+    var d = 'M' + P[0][0].toFixed(1) + ' ' + P[0][1].toFixed(1);
+    for (i = 0; i < k - 1; i++){ var c = dx[i] / 3; d += 'C' + (P[i][0] + c).toFixed(1) + ' ' + (P[i][1] + t[i] * c).toFixed(1) + ' ' + (P[i+1][0] - c).toFixed(1) + ' ' + (P[i+1][1] - t[i+1] * c).toFixed(1) + ' ' + P[i+1][0].toFixed(1) + ' ' + P[i+1][1].toFixed(1); }
+    return d; }
+  o.series.forEach(function(se){ var a = '', P = []; se.vals.forEach(function(v, i){ if (v != null) P.push([X(i), Y(v)]); }); var d = smooth(P);
     if (se.fill){ a = d + 'L' + X(n - 1) + ' ' + (pad.t + ih) + 'L' + X(0) + ' ' + (pad.t + ih) + 'Z'; out += '<path d="' + a + '" fill="' + se.color + '" opacity=".1"/>'; }
     out += '<path d="' + d + '" fill="none" stroke="' + se.color + '" stroke-width="2.4"' + (se.dash ? ' stroke-dasharray="5 5"' : '') + ' stroke-linejoin="round"/>'; });
-  for (var i = 0; i < n; i++) if (!o.skip || i % o.skip === 0 || i === n - 1) out += '<text class="ax" x="' + X(i) + '" y="' + (Hh - 6) + '" text-anchor="middle">' + o.labels[i] + '</text>';
+  for (var i = 0; i < n; i++) if (!o.skip || i % o.skip === 0 || i === n - 1) out += '<text class="ax" x="' + X(i) + '" y="' + (Hh - 6) + '" text-anchor="' + (i === 0 ? 'start' : i === n - 1 ? 'end' : 'middle') + '">' + o.labels[i] + '</text>';
   return '<svg viewBox="0 0 ' + W + ' ' + Hh + '" width="100%">' + out + '</svg>'; }
 function donut(parts, center, sub){ var tot = 0, off = 0, out = ''; parts.forEach(function(p){ tot += p[1]; });
   parts.forEach(function(p, i){ var l = p[1] / tot * 100; out += '<circle cx="21" cy="21" r="15.9" fill="none" stroke="' + (p[2] || CCOL[i]) + '" stroke-width="6.5" stroke-dasharray="' + l.toFixed(2) + ' ' + (100 - l).toFixed(2) + '" stroke-dashoffset="' + (-off).toFixed(2) + '" transform="rotate(-90 21 21)"/>'; off += l; });
