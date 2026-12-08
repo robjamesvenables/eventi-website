@@ -619,7 +619,7 @@ function bo(id){
     per:10000, pts:1,
     tiers:[{n:'Member', r:'When you join', x:0, p:'Birthday dessert and members\' offers'}, {n:'Regular', r:'After', x:5, u:'visits', p:'Priority bookings on busy nights'}, {n:'VIP', r:'After Rp', x:15, u:'M spent', p:'A welcome drink every visit and first look at new dishes'}],
     rw:[{n:'Glass of house wine', p:300}, {n:small, p:600}, {n:'Rp 1M off your bill', p:1500}],
-    week:[{k:'Deal', t:'Members\' happy hour', d:'2-for-1 cocktails at the bar', w:'Mon-Fri, 5-7pm', on:true}, {k:'Deal', t:'Tomahawk Tuesday', d:'15% off the ' + big + ' for two', w:'Every Tuesday', on:true}, {k:'Event', t:'Christmas Eve set menu', d:'Four courses with a glass of bubbles', w:'Thu 24 Dec', on:true}, {k:'Event', t:'New Year\'s Eve', d:'Countdown in the lounge with a DJ', w:'Thu 31 Dec', on:true}], wopen:-1,
+    week:[{k:'Event', t:'New Year\'s Eve', d:'Countdown in the lounge with a DJ', w:'Thu 31 Dec, from 7pm', on:true, img:'p-age-fire.jpg'}, {k:'Event', t:'Christmas Eve set menu', d:'Four courses with a glass of bubbles', w:'Thu 24 Dec', on:true, img:'p-bnc-10-s.jpg'}, {k:'Deal', t:'Members\' happy hour', d:'2-for-1 cocktails at the bar', w:'Mon-Fri, 5-7pm', on:true, img:'p-bnc-3-s.jpg'}, {k:'Deal', t:'Tomahawk Tuesday', d:'15% off the ' + big + ' for two', w:'Every Tuesday', on:true, img:'p-bnc-4-s.jpg'}], wopen:-1,
     edit:{}, extra:[], sel:0, open:-1, send:{aud:'slip', off:2, msg:'Hi {name}, it\'s been a while! Come and see us at ' + V[id].name + ' this month.'}
   };
   return BO[id];
@@ -672,7 +672,8 @@ function pClub(){ var v = V[S.v];
     '<div class="lb"><span class="r">' + ic(IC.check, '#0D9488') + '</span><div><b>Move it onto Mavis Membership</b><small>Members get the app, with your card or a keyring. See The member app above.</small></div></div></div>';
   return h; }
 
-function boHead(title, sub){ var v = V[S.v]; return head((MODE ? 'MEMBERSHIP · ' : 'BACK OFFICE · ') + v.name.toUpperCase(), title, '') + '<div class="bosub">' + sub + '</div>' + '<div class="exnote"><b>This is how it works with Mavis Membership.</b> We\'d set it up to fit your Boys Club once we\'ve worked out how it runs today.</div>'; }
+function boHead(title, sub){ var v = V[S.v]; return head((MODE ? 'MEMBERSHIP · ' : 'BACK OFFICE · ') + v.name.toUpperCase(), title, '') + '<div class="bosub">' + sub + '</div>'; }
+var EXN = '<div class="exnote"><b>This is how it works with Mavis Membership.</b> We\'d set it up to fit your Boys Club once we\'ve worked out how it runs today.</div>';
 function pOffers(){ var id = S.v, b = bo(id);
   var h = boHead('Offers', 'Your team adds and changes offers here. Members see them on their Boys Club page straight away.');
   h += '<div class="bo"><div class="card boL"><div class="ch"><div><h3>Your offers</h3><div class="sub">Tap an offer to change it</div></div><button class="bbtn" id="addO">+ New offer</button></div><div id="olist">' + oList(id) + '</div></div>' +
@@ -702,8 +703,8 @@ function rPrev(id){ var b = bo(id), g = gm(id, 0), p = ptsOf(id, g);
 
 function pDesign(){ var id = S.v, b = bo(id);
   var h = boHead('Design your page', 'Change deals and events here. The phone on the right shows exactly what members see, straight away.');
-  h += '<div class="bo"><div class="card boL"><div class="ch"><div><h3>This week</h3><div class="sub">Deals and events on the members\' page. Tap one to change it</div></div><button class="bbtn" id="addW">+ Add</button></div><div id="wlist">' + wList(id) + '</div></div>' +
-    phone(id, wPrev(id), 'What members see') + '</div>';
+  h += '<div class="bo"><div class="boL">' + EXN + '<div class="card"><div class="ch"><div><h3>This week</h3><div class="sub">Deals and events on the members\' page. Tap one to change it</div></div><button class="bbtn" id="addW">+ Add</button></div><div id="wlist">' + wList(id) + '</div></div></div>' +
+    phone(id, wPrev(id), 'What members see', true).replace('class="pvf"', 'class="pvf dark"') + '</div>';
   return h; }
 function wList(id){ var b = bo(id);
   return b.week.map(function(o, i){
@@ -712,13 +713,16 @@ function wList(id){ var b = bo(id);
       '<label>Name<input data-wf="t" value="' + esc(o.t) + '" placeholder="e.g. Steak night"></label><label>Details<textarea data-wf="d" rows="2" placeholder="e.g. 20% off all steaks">' + esc(o.d) + '</textarea></label>' +
       '<div class="frow"><button class="bbtn" data-wdone>Done</button><button class="lnk del" data-wdel="' + i + '">Delete</button></div></div>';
     return row; }).join(''); }
-function wPrev(id){ var b = bo(id), on = b.week.map(function(o, i){ o._i = i; return o; }).filter(function(o){ return o.on; });
-  var grp = function(k){ var L = on.filter(function(o){ return o.k === k; }); return L.length ? '<div class="pvsec">' + (k === 'Deal' ? 'DEALS' : 'EVENTS') + '</div>' + L.map(function(o){ return '<div class="pvo wk' + (o._i === b.wopen ? ' hi' : '') + '"><b>' + esc(o.t || 'New') + '</b><p>' + esc(o.d) + '</p><span>' + esc(o.w) + '</span></div>'; }).join('') : ''; };
-  return '<div class="pvhi">This week</div>' + (on.length ? grp('Deal') + grp('Event') : '<div class="pvempty">Nothing on this week yet</div>'); }
+function wPrev(id){ var b = bo(id), v = V[id], on = b.week.map(function(o, i){ o._i = i; return o; }).filter(function(o){ return o.on; });
+  var card = function(o){ return '<div class="dk-c' + (o._i === b.wopen ? ' hi' : '') + '">' + (o.img ? '<div class="dk-img" style="background-image:url(/boyncow/img/' + o.img + ')"></div>' : '') + '<div class="dk-t"><small>' + (o.k === 'Event' ? 'EVENT' : 'DEAL') + ' · ' + esc(o.w) + '</small><b>' + esc(o.t || 'New') + '</b><p>' + esc(o.d) + '</p></div></div>'; };
+  var ev = on.filter(function(o){ return o.k === 'Event'; }), dl = on.filter(function(o){ return o.k === 'Deal'; });
+  return '<div class="dk-h"><img src="/intelligence/bnc-logo-w.svg" alt=""><div><b>' + v.name.toUpperCase() + '</b><span>MEMBERS CLUB</span></div></div><div class="dk-hi">Good evening, Sarah</div>' +
+    (on.length ? (ev.length ? '<div class="dk-s">EVENTS</div>' + ev.map(card).join('') : '') + (dl.length ? '<div class="dk-s">DEALS THIS WEEK</div>' + dl.map(card).join('') : '') : '<div class="pvempty">Nothing on this week yet</div>'); }
+
 function pMembers(){ var id = S.v, b = bo(id);
   var h = boHead('Members', MODE ? 'Find a member, fix their details or add a missed visit. New members can be added by the team too.' : 'Find a member, fix their details or give them points. New members can be added by the team too.');
-  h += '<div class="bo"><div class="card boL"><div class="ch"><div><h3>' + num(V[id].members + b.extra.length) + ' members</h3><div class="sub">Showing a sample of 60</div></div><button class="bbtn" id="addM">+ Add member</button></div>' +
-    '<input class="srch" id="mq" placeholder="Search by name or country…"><div class="mlist" id="mlist"></div><div id="mform"></div></div>' +
+  h += '<div class="bo"><div class="boL">' + (MODE ? EXN : '') + '<div class="card"><div class="ch"><div><h3>' + num(V[id].members + b.extra.length) + ' members</h3><div class="sub">Showing a sample of 60</div></div><button class="bbtn" id="addM">+ Add member</button></div>' +
+    '<input class="srch" id="mq" placeholder="Search by name or country…"><div class="mlist" id="mlist"></div><div id="mform"></div></div></div>' +
     phone(id, mPrev(id), 'What ' + esc(first(gm(id, b.sel).n)) + ' sees') + '</div>';
   return h; }
 function mRows(id, q){ q = (q || '').toLowerCase(); var b = bo(id);
