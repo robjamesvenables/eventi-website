@@ -367,3 +367,4 @@ body.vcol .hero,body.vcol .hero *{color:#fff}
 body.vcol .hero .t,body.vcol .hero small,body.vcol .hero .s,body.vcol .hero span{color:rgba(255,255,255,.82)!important}
 body.vcol .hero .bar,body.vcol .hero .pbar{background:rgba(255,255,255,.22)!important}
 body.vcol .hero .bar i,body.vcol .hero .pbar i,body.vcol .hero .bar>div{background:#fff!important}
+.stt,.stt *{white-space:normal!important;min-width:0}.stt{overflow-wrap:anywhere}
