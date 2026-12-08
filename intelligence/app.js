@@ -512,8 +512,8 @@ function pAnalytics(){
   // daily line
   var n = S.range === 'y' ? 52 : R.n, lbl = [], cur = [], prev = [];
   if (S.range === 'y'){ for (var w = 51; w >= 0; w--){ var a = per(id, 7, w * 7), b = per(id, 7, w * 7 + 364); lbl.push(dshort(-w * 7 - 6)); cur.push(a.tk); prev.push(b.tk); } }
-  else { var hh = H[id]; for (var i = R.n; i >= 1; i--){ var x = hh[hh.length - i], y = hh[hh.length - i - 364]; lbl.push(S.range === 'w' ? DN[x.d.getDay()] : x.d.getDate() + ' ' + MN[x.d.getMonth()]); cur.push(x.tk); prev.push(y.tk); } }
-  h += '<div class="card" style="margin-top:16px"><h3>Takings ' + (S.range === 'y' ? 'by week' : 'by day') + '</h3><div class="sub">This ' + R.lbl + ' vs the same time last year</div>' +
+  else { var hh = H[id], av = function(e){ var t = 0; for (var j = 0; j < 7; j++) t += hh[e - j].tk; return t / 7; }; for (var i = R.n; i >= 1; i--){ var e = hh.length - i, x = hh[e]; lbl.push(S.range === 'w' ? DN[x.d.getDay()] : x.d.getDate() + ' ' + MN[x.d.getMonth()]); cur.push(S.range === 'm' ? av(e) : x.tk); prev.push(S.range === 'm' ? av(e - 364) : hh[e - 364].tk); } }
+  h += '<div class="card" style="margin-top:16px"><h3>Takings ' + (S.range === 'y' ? 'by week' : S.range === 'm' ? 'per day, 7-day average' : 'by day') + '</h3><div class="sub">This ' + R.lbl + ' vs the same time last year' + (S.range === 'm' ? ' · averaged over 7 days so the weekend peaks don\'t hide the trend' : '') + '</div>' +
     line({w:1100, labels:lbl, series:[{vals:prev, color:'#C9D3DE', dash:true}, {vals:cur, color:'#0D9488', fill:true}], h:250, skip:S.range === 'm' ? 5 : S.range === 'y' ? 8 : 0}) +
     '<div class="lg"><span><i style="background:#0D9488"></i>This year</span><span><i style="background:#C9D3DE"></i>Last year</span></div></div>';
   // months vs target + spend per head
