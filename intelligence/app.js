@@ -243,7 +243,7 @@ function seg(){ return '<div class="seg" id="seg">' + ['w','m','y'].map(function
 function head(ey, title, right){ return '<div class="hd"><div><div class="ey">' + ey + '</div><h1>' + title + '</h1></div>' + (right == null ? seg() : right) + '</div>'; }
 function k(l, v, s, sm){ return '<div class="k"><div class="l">' + l + '</div><div class="v' + (sm ? ' sm' : '') + '">' + v + '</div><div class="s">' + s + '</div></div>'; }
 function render(){ var m = $('main');
-  m.innerHTML = S.v === 'all' ? pGroup() : ({overview:pOverview, guests:pGuests, menu:pMenu, marketing:pMarketing, forecast:pForecast, analytics:pAnalytics, data:pData, offers:pOffers, rewards:pRewards, members:pMembers, send:pSend, team:pAdd, bookings:pAdd, club:pClub, app:pApp, design:pDesign})[S.tab]();
+  m.innerHTML = S.v === 'all' ? pGroup() : ({overview:pOverview, guests:pGuests, menu:pMenu, marketing:pMarketing, forecast:pForecast, analytics:pAnalytics, data:pData, offers:pOffers, rewards:pRewards, members:pMembers, send:pSend, team:pAdd, bookings:pAdd, club:pClub, quest:pQuest, app:pApp, design:pDesign})[S.tab]();
   m.oninput = null; fitAx();
   var sg = $('seg'); if (sg) sg.onclick = function(e){ var b = e.target.closest('[data-r]'); if (b){ S.range = b.dataset.r; render(); } };
   if (S.tab === 'guests' && S.v !== 'all') bindGuests();
@@ -596,7 +596,7 @@ var BOICON = {app:'M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 
   rewards:'M12 15a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM8.2 13.9L7 23l5-3 5 3-1.2-9.1',
   members:'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM19 8v6M22 11h-6',
   send:'M22 2L11 13M22 2l-7 20-4-9-9-4z'};
-if (MODE){ BOT = [['app','The member app'],['design','Design your page'],['members','Members']]; BOICON.design = 'M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z'; }
+if (MODE){ TABS.splice(2, 0, ['quest','Questionnaire']); ICON.quest = 'M9 3h6v3H9zM7 5H5v16h14V5h-2M8 11h8M8 15h5'; BOT = [['app','The member app'],['design','Design your page'],['members','Members']]; BOICON.design = 'M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z'; }
 var PERKS = ['15% off food and drinks', 'Members\' happy hour, 5-7pm Mon-Fri', 'Priority booking and the best tables', '2-for-1 cocktails on Tuesdays'], STAMPS = 10;
 var WHO = [['all','Everyone'],['bd','Birthdays'],['slip',"Haven't been in 60 days"],['big','Big spenders'],['tour','Tourists back in Bali'],['vip','VIP level only']];
 function whoName(k){ for (var i = 0; i < WHO.length; i++) if (WHO[i][0] === k) return WHO[i][1]; return 'Everyone'; }
@@ -658,6 +658,26 @@ function pApp(){ var v = V[S.v];
     '<a class="bbtn big" style="display:block;text-align:center;text-decoration:none" href="https://app.getmavis.co/k/B2NCOW" target="_blank" rel="noopener">Open it full screen</a></div>' +
     '<div class="pvw"><div class="pvl">The member app</div><div class="pvf app"><iframe src="https://app.getmavis.co/k/B2NCOW" title="Boys Club member app" loading="lazy"></iframe></div></div></div>';
   return h; }
+function pQuest(){ var id = S.v, v = V[id], c = per(id, 30), n = Math.round(c.cov * .14);
+  var h = head('QUESTIONNAIRE · ' + v.name.toUpperCase(), 'What guests tell you', '') + '<div class="bosub">A wooden cube on each table. Guests scan it, answer four quick questions, and the answers land here and on their guest profile.</div>';
+  h += '<div class="grid g4" style="margin-bottom:16px">' + [['Answers this month', num(n), '1 in 7 tables'], ['Average rating', '4.6 ★', 'out of 5'], ['Left phone or email', '61%', num(n * .61) + ' new contacts'], ['Happy to get offers', '48%', num(n * .48) + ' guests']].map(function(x){ return '<div class="card mini"><div class="mv">' + x[1] + '</div><div class="ml">' + x[0] + '</div><div class="ms">' + x[2] + '</div></div>'; }).join('') + '</div>';
+  var stp = [['Scan the cube', 'Logo on top, the same QR on all four sides, so one always faces the guest.'], ['Four questions, 30 seconds', 'Rating, where they\'re from, age range, how they found you.'], ['Leave a phone or email', 'Optional. They tick a box if they\'re happy to hear from you.']];
+  h += '<div class="bo"><div class="boL"><div class="card qcube"><img src="/intelligence/bnc-cube.jpg" alt="Boy\'N\'Cow table cube"><div><h3>How it works</h3>' + stp.map(function(x, i){ return '<div class="lb"><span class="r">' + (i + 1) + '</span><div><b>' + x[0] + '</b><small>' + x[1] + '</small></div></div>'; }).join('') + '</div></div>' +
+    '<div class="grid g2">' +
+    '<div class="card"><h3>Where they\'re from</h3><div class="sub">This month</div>' + [['Australia', 31], ['Indonesia', 22], ['Asia', 21], ['Europe', 17], ['Other', 9]].map(function(x){ return hbar(x[0], x[1] / .31, '#0D9488', x[1] + '%'); }).join('') + '</div>' +
+    '<div class="card"><h3>Age range</h3><div class="sub">This month</div>' + [['Under 25', 9], ['25-34', 34], ['35-44', 29], ['45-54', 18], ['55+', 10]].map(function(x){ return hbar(x[0], x[1] / .34, '#C4973B', x[1] + '%'); }).join('') + '</div></div>' +
+    '<div class="card"><h3>What they said</h3><div class="sub">Latest answers</div>' + [[5, 'Australia · 35-44', 'Best tomahawk in Bali. Will bring the family next time.'], [4, 'Indonesia · 25-34', 'Great steak, music a bit loud for us.'], [5, 'Asia · 45-54', 'Friend told us about it. Service was spot on.']].map(function(r){ return '<div class="rv"><div class="rh"><b><span class="stars">' + '★'.repeat(r[0]) + '<span style="color:#D5DBE2">' + '★'.repeat(5 - r[0]) + '</span></span></b><small style="color:var(--mu)">' + r[1] + '</small></div><p>' + r[2] + '</p></div>'; }).join('') +
+    '<div class="ins">Guests aged 25-44 are two thirds of your tables. Worth aiming Instagram there.</div></div></div>' +
+    phone(id, qPrev(id), 'What guests see after scanning', true).replace('class="pvf"', 'class="pvf dark"') + '</div>';
+  h += '<div class="note">Example data. The answers also fill in where each guest is from and their age range on their profile in Guests.</div>';
+  return h; }
+function qPrev(id){ var v = V[id], ch = function(a, on){ return '<div class="qch">' + a.map(function(x){ return '<span' + (x === on ? ' class="on"' : '') + '>' + x + '</span>'; }).join('') + '</div>'; };
+  return '<div class="dk-h"><img src="/intelligence/bnc-logo-w.svg" alt=""><div><b>' + v.name.toUpperCase() + '</b><span>30 SECONDS</span></div></div><div class="dk-hi">How was your night?</div>' +
+    '<div class="qst">★★★★<span>★</span></div>' +
+    '<div class="dk-s">WHERE ARE YOU FROM?</div>' + ch(['Australia', 'Indonesia', 'Europe', 'Asia', 'Other'], 'Australia') +
+    '<div class="dk-s">AGE RANGE</div>' + ch(['Under 25', '25-34', '35-44', '45-54', '55+'], '35-44') +
+    '<div class="dk-s">HOW DID YOU FIND US?</div>' + ch(['Instagram', 'Google', 'Friend', 'Hotel', 'Walking by'], 'Friend') +
+    '<div class="dk-s">STAY IN TOUCH (OPTIONAL)</div><div class="qin">Phone or email</div><div class="qok"><i></i>Happy to hear about events and offers</div><div class="qgo">Send</div>'; }
 function pClub(){ var v = V[S.v];
   var q = [['How do people join today?','A sign-up form, at the table, online, or not at all yet?'],['What do members get?','A card, a discount, points, or something else?'],['Do you have their details?','Phone numbers or emails, and are they happy to get offers?'],['How do offers go out now?','WhatsApp, email blasts, Instagram, or nothing yet?'],['Who looks after it?','Marketing, the managers, or nobody in particular?']];
   var h = '<div class="hd"><div><div class="ey">BOYS CLUB · TO AGREE TOGETHER</div><h1>Let\'s work out your Boys Club</h1></div></div><div class="bosub">Every business is different, so before building anything we\'d sit down and agree how yours should work.</div>';
