@@ -206,7 +206,7 @@ function shell(){
   if ($('brand')) $('brand').innerHTML = S.v === 'all' ? '<div class="bgrp">BOY\'N\'COW GROUP</div><div class="blogos">' + VIDS.map(function(id){ return '<img src="' + LOGO[id][0] + '" alt="' + V[id].name + '" style="height:' + Math.round(LOGO[id][1] * .55) + 'px">'; }).join('') + '</div>'
     : '<img class="blogo" src="' + LOGO[S.v][0] + '" alt="' + V[S.v].name + '" style="height:' + LOGO[S.v][1] + 'px"><div class="bsub">' + V[S.v].area.toUpperCase() + '</div>';
   if ($('nav4')) $('nav4').innerHTML = CLUB.map(function(t){ var on = S.v !== 'all' && S.tab === t[0]; return '<button class="nv' + (on ? ' on' : '') + '" data-t="' + t[0] + '"><svg viewBox="0 0 24 24"><path d="' + ADDICON[t[0]] + '"/></svg>' + t[1] + '</button>'; }).join('');
-  if ($('nav5')) $('nav5').innerHTML = SETS.map(function(t){ var on = S.v !== 'all' && S.tab === t[0]; return '<button class="nv later' + (on ? ' on' : '') + '" data-t="' + t[0] + '"><svg viewBox="0 0 24 24"><path d="' + ADDICON[t[0]] + '"/></svg>' + t[1] + '<span class="soon">To design</span></button>'; }).join('');
+  if ($('nav5')) $('nav5').innerHTML = MODE ? '<div class="nv later nvoff" aria-disabled="true"><svg viewBox="0 0 24 24"><path d="' + ADDICON.settings + '"/></svg>Settings<span class="soon">To design</span></div>' : '';
   $('vtop').textContent = S.v === 'all' ? 'All venues' : V[S.v].name;
 }
 function go(v, tab){ var h = '#' + v + '/' + (v === 'all' ? 'group' : tab || S.tab); if (location.hash !== h) location.hash = h; else route(); }
@@ -586,7 +586,7 @@ function pData(){
 /* ---------------- BACK OFFICE (demo) ---------------- */
 var MODE = window.MV || null;
 var ADD = MODE ? [['team','Team'],['bookings','Bookings']] : [];
-var CLUB = MODE ? [['club','Your Boys Club']] : [], SETS = MODE ? [['settings','Settings']] : [], TGT = {};
+var CLUB = MODE ? [['club','Your Boys Club']] : [], SETS = [], TGT = {};
 var ADDICON = {settings:'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z', club:'M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z', team:'M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8', bookings:'M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z'};
 function pAdd(){ var v = V[S.v], t = S.tab === 'team';
   var it = t ? [['One app for the whole team','Announcements, shift notes and highlights for all three venues, in one place.'],['Recipes and training','Every recipe with photos, so new staff learn the dishes the same way.'],['Events and forecast','What\'s on, who\'s working and how busy it\'ll be, a week ahead.'],['Maintenance and requests','Report a broken fridge with a photo, see when it\'s fixed.']]
