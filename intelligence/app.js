@@ -180,8 +180,12 @@ var ICON = {group:'M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6', overview:'M3 12l9-8 
   menu:'M5 3v18M3 3v5a2 2 0 0 0 4 0V3M16 3c-2 0-3 3-3 6s1 4 3 4v8', marketing:'M3 11l16-6v14L3 13zM7 13v5', forecast:'M3 17l6-6 4 4 8-8M15 7h6v6', analytics:'M4 20V10M10 20V4M16 20v-7M22 20H2', data:'M12 3c4.4 0 8 1.3 8 3s-3.6 3-8 3-8-1.3-8-3 3.6-3 8-3zM4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6'};
 var TABS = [['overview','Overview'],['guests','Guests'],['menu','Menu'],['marketing','Marketing'],['forecast','Forecast'],['analytics','Analytics'],['data','Data']];
 function shell(){
-  $('venues').innerHTML = '<button class="ven grp' + (S.v === 'all' ? ' on' : '') + '" data-v="all"><span class="dot">3</span>All venues</button>' +
-    VIDS.map(function(id){ return '<button class="ven' + (S.v === id ? ' on' : '') + '" data-v="' + id + '"><span class="dot">' + V[id].short + '</span>' + V[id].name + '</button>'; }).join('');
+  var VSUB = {a:'Main venue · Seminyak', b:'Petitenget', c:'Sanur'};
+  function tile(id){ return id === 'all' ? '<span class="vt" style="background:var(--teal)">3</span>' : '<span class="vt" style="background:' + V[id].col + '">' + V[id].name.replace(/^The /, '').charAt(0) + '</span>'; }
+  var cur = S.v;
+  $('vsel').innerHTML = tile(cur) + '<span class="vn"><b>' + (cur === 'all' ? 'All venues' : V[cur].name) + '</b><small>' + (cur === 'all' ? 'Group view' : VSUB[cur]).toUpperCase() + '</small></span><svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>';
+  $('vdd').innerHTML = [['all','All venues','Group view']].concat(VIDS.map(function(id){ return [id, V[id].name, VSUB[id]]; })).map(function(x){
+    return '<button class="vo' + (cur === x[0] ? ' on' : '') + '" data-v="' + x[0] + '">' + tile(x[0]) + '<span class="vn"><b>' + x[1] + '</b><small>' + x[2].toUpperCase() + '</small></span>' + (cur === x[0] ? '<svg class="tick" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>' : '') + '</button>'; }).join('');
   $('nav').innerHTML = TABS.map(function(t){ var on = S.v !== 'all' && S.tab === t[0];
     return '<button class="nv' + (on ? ' on' : '') + '" data-t="' + t[0] + '"><svg viewBox="0 0 24 24"><path d="' + ICON[t[0]] + '"/></svg>' + t[1] + (t[0] === 'data' ? '' : '') + '</button>'; }).join('');
   $('nav2').innerHTML = BOT.map(function(t){ var on = S.v !== 'all' && S.tab === t[0];
@@ -195,15 +199,18 @@ function route(){ var m = (location.hash || '').replace('#','').split('/');
   S.v = V[m[0]] || m[0] === 'all' ? m[0] : 'a';
   S.tab = TABS.concat(BOT, ADD).some(function(t){ return t[0] === m[1]; }) ? m[1] : 'overview';
   closeAll(true); shell(); render(); window.scrollTo(0, 0); }
-$('venues').addEventListener('click', function(e){ var b = e.target.closest('[data-v]'); if (b){ drawer(false); go(b.dataset.v, S.v === 'all' ? 'overview' : S.tab); } });
+$('vdd').addEventListener('click', function(e){ var b = e.target.closest('[data-v]'); if (b){ closeAll(); overlayOpen = null; go(b.dataset.v, S.v === 'all' ? 'overview' : S.tab); } });
 if ($('nav3')) $('nav3').addEventListener('click', function(e){ var b = e.target.closest('[data-t]'); if (b){ drawer(false); go(S.v === 'all' ? 'a' : S.v, b.dataset.t); } });
 $('nav2').addEventListener('click', function(e){ var b = e.target.closest('[data-t]'); if (b){ drawer(false); go(S.v === 'all' ? 'a' : S.v, b.dataset.t); } });
 $('nav').addEventListener('click', function(e){ var b = e.target.closest('[data-t]'); if (b){ drawer(false); go(S.v === 'all' ? 'a' : S.v, b.dataset.t); } });
-$('burger').onclick = $('vtop').onclick = function(){ drawer(true); };
+$('burger').onclick = function(){ drawer(true); };
+function venueMenu(){ if (overlayOpen === 'vdd'){ history.back(); return; } closeAll(); $('vdd').classList.add('on'); $('vdd').classList.toggle('m', innerWidth <= 860); overlayOpen = 'vdd'; history.pushState({ov:1}, ''); }
+$('vsel').onclick = $('vtop').onclick = venueMenu;
+document.addEventListener('click', function(e){ if (overlayOpen === 'vdd' && !e.target.closest('#vdd,#vsel,#vtop')) history.back(); });
 var overlayOpen = null;
 function drawer(on){ $('side').classList.toggle('open', on); $('dim').classList.toggle('on', on); if (on){ overlayOpen = 'drawer'; history.pushState({ov:1}, ''); } else if (overlayOpen === 'drawer') { overlayOpen = null; } }
 function openSheet(html){ $('sheet').innerHTML = html; $('sheet').classList.add('on'); $('dim').classList.add('on'); overlayOpen = 'sheet'; history.pushState({ov:1}, ''); }
-function closeAll(silent){ $('side').classList.remove('open'); $('sheet').classList.remove('on'); $('dim').classList.remove('on'); var p = document.querySelector('.prof.open'); if (p) p.classList.remove('open'); overlayOpen = null; }
+function closeAll(silent){ $('vdd').classList.remove('on'); $('side').classList.remove('open'); $('sheet').classList.remove('on'); $('dim').classList.remove('on'); var p = document.querySelector('.prof.open'); if (p) p.classList.remove('open'); overlayOpen = null; }
 $('dim').onclick = function(){ if (overlayOpen) history.back(); };
 addEventListener('popstate', function(){ if (overlayOpen) { closeAll(); } });
 addEventListener('hashchange', route);
