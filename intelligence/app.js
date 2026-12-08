@@ -509,13 +509,18 @@ function pAnalytics(){
   var best = H[id].slice(-R.n).reduce(function(a, b){ return b.tk > a.tk ? b : a; });
   h += '<div class="hero">' + k('TAKINGS', rp(s.c.tk), chg(pct(s.c.tk, s.ly.tk), 'on last year')) + k('FOOD', rp(s.c.food), Math.round(s.c.food / s.c.tk * 100) + '% of takings') + k('DRINKS', rp(s.c.tk - s.c.food), Math.round(100 - s.c.food / s.c.tk * 100) + '% of takings') +
     k('AVG SPEND PER GUEST', rp(s.c.avg), chg(pct(s.c.avg, s.ly.avg), 'on last year')) + k('BEST DAY', DN[best.d.getDay()] + ' ' + best.d.getDate() + ' ' + MN[best.d.getMonth()], 'Rp ' + rp(best.tk), true) + '</div>';
-  // daily line
-  var n = S.range === 'y' ? 52 : R.n, lbl = [], cur = [], prev = [];
-  if (S.range === 'y'){ for (var w = 51; w >= 0; w--){ var a = per(id, 7, w * 7), b = per(id, 7, w * 7 + 364); lbl.push(dshort(-w * 7 - 6)); cur.push(a.tk); prev.push(b.tk); } }
-  else { var hh = H[id], av = function(e){ var t = 0; for (var j = 0; j < 7; j++) t += hh[e - j].tk; return t / 7; }; for (var i = R.n; i >= 1; i--){ var e = hh.length - i, x = hh[e]; lbl.push(S.range === 'w' ? DN[x.d.getDay()] : x.d.getDate() + ' ' + MN[x.d.getMonth()]); cur.push(S.range === 'm' ? av(e) : x.tk); prev.push(S.range === 'm' ? av(e - 364) : hh[e - 364].tk); } }
-  h += '<div class="card" style="margin-top:16px"><h3>Takings ' + (S.range === 'y' ? 'by week' : S.range === 'm' ? 'per day, 7-day average' : 'by day') + '</h3><div class="sub">This ' + R.lbl + ' vs the same time last year' + (S.range === 'm' ? ' · averaged over 7 days so the weekend peaks don\'t hide the trend' : '') + '</div>' +
-    line({w:1100, labels:lbl, series:[{vals:prev, color:'#C9D3DE', dash:true}, {vals:cur, color:'#0D9488', fill:true}], h:250, skip:S.range === 'm' ? 5 : S.range === 'y' ? 8 : 0}) +
-    '<div class="lg"><span><i style="background:#0D9488"></i>This year</span><span><i style="background:#C9D3DE"></i>Last year</span></div></div>';
+  // takings chart: bars per day (week/month) or per month (year)
+  var lbl = [], cur = [], prev = [], hh = H[id], L0 = hh.length;
+  if (S.range === 'y'){
+    var ly = TODAY.getFullYear(), lm = TODAY.getMonth();
+    for (var q = 11; q >= 0; q--){ var mm = (lm - q + 12) % 12, yy = ly - (lm - q < 0 ? 1 : 0), t1 = 0, t0 = 0;
+      hh.forEach(function(x){ var dm = x.d.getMonth(), dy = x.d.getFullYear(); if (dm === mm && dy === yy) t1 += x.tk; });
+      for (var j = 0; j < L0; j++){ var x0 = hh[j]; if (x0.d.getMonth() === mm && x0.d.getFullYear() === yy - 1 && (q > 0 || x0.d.getDate() < TODAY.getDate())) t0 += x0.tk; }
+      lbl.push(MN[mm] + (q === 0 ? ' (so far)' : '')); cur.push(t1); prev.push(t0); } }
+  else { for (var i = R.n; i >= 1; i--){ var e = L0 - i, x = hh[e]; lbl.push(S.range === 'w' ? DN[x.d.getDay()] : String(x.d.getDate())); cur.push(x.tk); prev.push(hh[e - 364].tk); } }
+  h += '<div class="card" style="margin-top:16px"><h3>Takings ' + (S.range === 'y' ? 'by month' : 'by day') + '</h3><div class="sub">' + (S.range === 'y' ? 'Last 12 months vs the year before' : S.range === 'm' ? 'Last 30 days vs the same days last year · Fridays and Saturdays are your big nights' : 'Last 7 days vs the same days last year') + '</div>' +
+    bars({w:innerWidth <= 860 ? 520 : 1100, labels:lbl, series:[{vals:prev, color:'#D5DCE4'}, {vals:cur, color:'#0D9488'}], h:innerWidth <= 860 ? 300 : 250, skip:innerWidth <= 860 && S.range === 'm' ? 3 : innerWidth <= 860 && S.range === 'y' ? 2 : 0}) +
+    '<div class="lg"><span><i style="background:#0D9488"></i>This year</span><span><i style="background:#D5DCE4"></i>Last year</span></div></div>';
   // months vs target + spend per head
   var ml = [], mv = [], mt = [], sp = [];
   for (i = 11; i >= 0; i--){ var mm = new Date(TODAY.getFullYear(), TODAY.getMonth() - i, 1), t = 0, c = 0; H[id].forEach(function(x){ if (x.d.getMonth() === mm.getMonth() && x.d.getFullYear() === mm.getFullYear()){ t += x.tk; c += x.cov; } });
