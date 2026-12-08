@@ -185,7 +185,7 @@ function hbar(lbl, w, col, right){ return '<div class="hb"><b>' + lbl + '</b><di
 /* ---------------- shell ---------------- */
 var ICON = {group:'M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6', overview:'M3 12l9-8 9 8M5 10v10h14V10', guests:'M9 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21c0-4 3-6 7-6s7 2 7 6M17 11a3 3 0 1 0 0-6M22 21c0-3-2-5-5-5.5',
   menu:'M5 3v18M3 3v5a2 2 0 0 0 4 0V3M16 3c-2 0-3 3-3 6s1 4 3 4v8', marketing:'M3 11l16-6v14L3 13zM7 13v5', forecast:'M3 17l6-6 4 4 8-8M15 7h6v6', analytics:'M4 20V10M10 20V4M16 20v-7M22 20H2', data:'M12 3c4.4 0 8 1.3 8 3s-3.6 3-8 3-8-1.3-8-3 3.6-3 8-3zM4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6'};
-var TABS = [['overview','Overview'],['guests','Guests'],['menu','Menu'],['marketing','Marketing'],['forecast','Forecast'],['analytics','Analytics'],['data','Data']];
+var TABS = [['overview','Overview'],['guests','Guests'],['menu','Menu'],['marketing','Marketing'],['forecast','Forecast'],['analytics','Sales'],['data','Data']];
 function shell(){
   var VSUB = {a:'Main venue · Seminyak', b:'Petitenget', c:'Sanur'};
   document.body.style.setProperty('--vc', S.v === 'all' ? '' : V[S.v].col); document.body.classList.toggle('vcol', S.v !== 'all');
@@ -527,7 +527,7 @@ function pForecast(){
 /* ---------------- ANALYTICS ---------------- */
 function pAnalytics(){
   var id = S.v, v = V[id], s = stats(id), R = RANGE[S.range];
-  var h = head('ANALYTICS · ' + R.name.toUpperCase() + ' TO YESTERDAY', 'Takings and spend');
+  var h = head('SALES · ' + R.name.toUpperCase() + ' TO YESTERDAY', 'Takings and spend');
   var best = H[id].slice(-R.n).reduce(function(a, b){ return b.tk > a.tk ? b : a; });
   h += '<div class="hero">' + k('TAKINGS', rp(s.c.tk), chg(pct(s.c.tk, s.ly.tk), 'on last year')) + k('FOOD', rp(s.c.food), Math.round(s.c.food / s.c.tk * 100) + '% of takings') + k('DRINKS', rp(s.c.tk - s.c.food), Math.round(100 - s.c.food / s.c.tk * 100) + '% of takings') +
     k('AVG SPEND PER GUEST', rp(s.c.avg), chg(pct(s.c.avg, s.ly.avg), 'on last year')) + k('BEST DAY', DN[best.d.getDay()] + ' ' + best.d.getDate() + ' ' + MN[best.d.getMonth()], 'Rp ' + rp(best.tk), true) + '</div>';

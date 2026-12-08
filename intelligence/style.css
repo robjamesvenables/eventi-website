@@ -368,3 +368,6 @@ body.vcol .hero .t,body.vcol .hero small,body.vcol .hero .s,body.vcol .hero span
 body.vcol .hero .bar,body.vcol .hero .pbar{background:rgba(255,255,255,.22)!important}
 body.vcol .hero .bar i,body.vcol .hero .pbar i,body.vcol .hero .bar>div{background:#fff!important}
 .stt,.stt *{white-space:normal!important;min-width:0}.stt{overflow-wrap:anywhere}
+.prodn{font-size:12px;font-weight:800;letter-spacing:.2em;color:var(--teal2);margin:-10px 0 0 2px}
+.wm .w360{font-weight:800;color:#fff;margin-left:6px;letter-spacing:-.01em}
+.wm .wprod{font-weight:800;color:var(--teal2);margin-left:6px;letter-spacing:-.01em}
