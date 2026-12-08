@@ -83,7 +83,7 @@ function monthLY(id, y, m){ var t = 0; H[id].forEach(function(x){ if (x.d.getFul
 function forecastDay(id, d){ var v = V[id]; return Math.round(v.base * SEAS[d.getMonth()] * DOW[d.getDay()] * hol(d) * 1.01); }
 
 /* ---------------- state ---------------- */
-var S = { v:'a', tab:'overview', range:'m', dish:'Food', guestList:null, q:'', sel:0 };
+var S = { v:'a', tab:'overview', range:'m', dish:'Food', guestList:null, q:'', sel:null };
 var RANGE = {w:{n:7, lbl:'week', name:'Week'}, m:{n:30, lbl:'month', name:'Month'}, y:{n:365, lbl:'year', name:'Year'}};
 function per(id, n, off){ var h = H[id], e = h.length - (off || 0), s = Math.max(0, e - n), cov = 0, tk = 0, food = 0;
   for (var i = s; i < e; i++){ cov += h[i].cov; tk += h[i].tk; food += h[i].tk * h[i].food; } return {cov:cov, tk:tk, avg:tk / (cov || 1), food:food}; }
@@ -210,7 +210,9 @@ function shell(){
 }
 function go(v, tab){ var h = '#' + v + '/' + (v === 'all' ? 'group' : tab || S.tab); if (location.hash !== h) location.hash = h; else route(); }
 function route(){ var m = (location.hash || '').replace('#','').split('/');
+  var pv0 = S.v;
   S.v = V[m[0]] || m[0] === 'all' ? m[0] : 'a';
+  if (S.v !== pv0) S.sel = null;
   S.tab = TABS.concat(BOT, ADD, CLUB).some(function(t){ return t[0] === m[1]; }) ? m[1] : 'overview';
   closeAll(true); shell(); render(); window.scrollTo(0, 0); }
 $('vdd').addEventListener('click', function(e){ var b = e.target.closest('[data-v]'); if (b){ closeAll(); overlayOpen = null; go(b.dataset.v, S.v === 'all' ? 'overview' : S.tab); } });
@@ -383,12 +385,13 @@ function bindGuests(){ var id = S.v, L = lists(id);
     $('lt').textContent = f ? f[2] : 'All guests'; $('clr').style.display = f ? '' : 'none';
     var rs = G[id].filter(function(g){ return (!f || f[3](g)) && (!q || (g.n + ' ' + g.love + ' ' + g.drink + ' ' + g.country + ' ' + g.city).toLowerCase().indexOf(q) >= 0); });
     rs.sort(function(a, b){ return f && f[0] === 'bd' ? a.bd - b.bd : f && f[0] === 'big' ? b.spent - a.spent : a.last - b.last; });
+    if (S.sel === null && rs.length) S.sel = rs[0].i;
     $('tb').innerHTML = rs.length ? rs.map(function(g){ return '<tr class="g' + (g.i === S.sel ? ' sel' : '') + '" data-i="' + g.i + '"><td><div class="nm"><span class="av" style="background:' + AVC[g.i % 7] + '">' + ini(g.n) + '</span><div><b>' + g.n + '</b><small>' + g.country + '</small></div></div></td><td>' + g.v + '</td><td>' + rp(g.spent) + '</td><td class="hide-m">' + ago(g.last) + '</td><td class="hide-m">' + g.love + '</td><td>' + gTag(g, 1) + '</td></tr>'; }).join('') : '<tr><td colspan="6" class="empty">No guests match.</td></tr>'; }
   $('lists').onclick = function(e){ var c = e.target.closest('.chip'); if (!c) return; S.guestList = S.guestList === c.dataset.l ? null : c.dataset.l; rows(); };
   $('clr').onclick = function(){ S.guestList = null; rows(); };
   $('q').oninput = function(){ S.q = this.value; rows(); };
   $('tb').onclick = function(e){ var r = e.target.closest('tr.g'); if (!r) return; S.sel = +r.dataset.i; rows(); prof(true); };
-  rows(); prof(false);
+  rows(); if (S.sel !== null) prof(false);
 }
 function prof(open){ var id = S.v, g = G[id][S.sel], pv = g.spent / g.v, vis = [], d = g.last;
   for (var j = 0; j < Math.min(4, g.v); j++){ vis.push('<div><b>' + dshort(-d) + '</b> <span>· party of ' + Math.max(2, g.party - (j % 2)) + ' · Rp ' + rp(pv * (j === 1 ? 1.2 : j === 2 ? .85 : 1)) + '</span></div>'); d += g.last >= 60 ? 41 : 16 + j * 9; }
