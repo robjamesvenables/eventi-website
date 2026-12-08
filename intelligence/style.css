@@ -373,3 +373,12 @@ body.vcol .hero .bar i,body.vcol .hero .pbar i,body.vcol .hero .bar>div{backgrou
 .wm .wprod{font-weight:800;color:var(--teal2);margin-left:6px;letter-spacing:-.01em}
 .wm .wprod{color:var(--gold)}
 .bgrp{color:rgba(255,255,255,.55)!important}
+/* sidebar matched to Mavis Team */
+.side .nv{position:relative;font-size:14px!important;font-weight:500;color:rgba(255,255,255,.85);padding:8px 12px!important;border-radius:8px}
+.side .nv:hover{color:#fff;background:rgba(255,255,255,.06)}
+.side .nv.on{color:#2DD4BF;background:rgba(255,255,255,.1);font-weight:600}
+.side .nv.on::before{content:'';position:absolute;left:-6px;top:6px;bottom:6px;width:3px;background:#0D9488;border-radius:0 3px 3px 0}
+.side .nv.later{color:rgba(255,255,255,.55)}
+.side .nv.later.on{color:#2DD4BF}
+.side .lbl{font-size:10.5px;color:rgba(255,255,255,.5)}
+@media (min-width:861px) and (max-height:800px){.side .nv{padding:6px 12px!important}}
