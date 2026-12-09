@@ -368,7 +368,7 @@ function pGuests(){
     SRC.map(function(x){ return hbar(x[0], x[1] / 34 * 100, x[2], x[1] + '% · ' + rp(v.spend * x[3] / 1.3) + ' avg'); }).join('') +
     '<div class="ins">Google guests spend 34% more than Instagram guests. Worth more of the ad budget.</div></div>';
   var wl = [], wn = [], wr = []; for (var i = 7; i >= 0; i--){ var a = per(id, 7, i * 7); wl.push(dshort(-(i * 7) - 6)); wr.push(Math.round(a.cov * (.33 + (7 - i) * .012) / 7 * 7)); wn.push(Math.round(a.cov * .3)); }
-  h += '<div class="card"><h3>New vs returning guests</h3><div class="sub">Guests per week · last 8 weeks</div>' + bars({w:560, labels:wl, series:[{vals:wr, color:'#0D9488'}, {vals:wn, color:'#C4973B'}], stacked:true, h:220, fmt:num}) +
+  h += '<div class="card"><h3>New vs returning guests</h3><div class="sub">Guests per week · last 8 weeks</div>' + bars({w:560, labels:wl, series:[{vals:wr, color:'#0D9488'}, {vals:wn, color:'#C4973B'}], stacked:true, h:150, fmt:num}) +
     '<div class="lg"><span><i style="background:#0D9488"></i>Returning</span><span><i style="background:#C4973B"></i>New</span></div><div class="ins">More guests are coming back each week.</div></div></div>';
   // bookings
   h += '<div class="grid g2"><div class="card"><h3>Bookings</h3><div class="sub">From Chope · this ' + R.lbl + '</div>' + hbar('Booked', 58, '#0D9488', '58% of tables') + hbar('Walk-in', 42, '#9AA6B5', '42% of tables') +
@@ -397,7 +397,7 @@ function prof(open){ var id = S.v, g = G[id][S.sel], pv = g.spent / g.v, vis = [
   for (var j = 0; j < Math.min(4, g.v); j++){ vis.push('<div><b>' + dshort(-d) + '</b> <span>· party of ' + Math.max(2, g.party - (j % 2)) + ' · Rp ' + rp(pv * (j === 1 ? 1.2 : j === 2 ? .85 : 1)) + '</span></div>'); d += g.last >= 60 ? 41 : 16 + j * 9; }
     var good = (g.bd !== null ? ['Birthday ' + dayName(g.bd) + ' ' + dshort(g.bd)] : []).concat([g.note, 'From ' + g.city]);
   $('prof').innerHTML = '<div class="top"><span class="av" style="background:' + AVC[g.i % 7] + '">' + ini(g.n) + '</span><div><h2>' + g.n + '</h2><div class="m">Member since ' + g.since + ' · ' + g.country + '</div></div><button class="pclose" data-close aria-label="Close">×</button></div>' +
-    '<div class="st"><div><b>' + g.v + '</b><span>visits</span></div><div><b>' + rp(g.spent) + '</b><span>spent</span></div><div><b>' + g.party + '</b><span>avg party</span></div></div>' +
+    '<div class="st"><div><b>' + g.v + '</b><span>' + (g.v === 1 ? 'visit' : 'visits') + '</span></div><div><b>' + rp(g.spent) + '</b><span>spent</span></div><div><b>' + g.party + '</b><span>avg party</span></div></div>' +
     '<div class="sec">LOVES</div><div class="fav"><span>' + g.love + '</span><span>' + g.drink + '</span></div>' +
     '<div class="sec">GOOD TO KNOW</div><div class="fav">' + good.map(function(x){ return '<span>' + x + '</span>'; }).join('') + '</div>' +
     '<div class="sec">CONTACT · FROM CHOPE</div><div class="pct">' + (function(){ var cc = {Australia:'+61 4', Indonesia:'+62 81', UK:'+44 7', Singapore:'+65 9', Japan:'+81 90', 'South Korea':'+82 10'}[g.country] || '+1 4', d = String(10000000 + (g.i * 7919) % 89999999), nm = g.n.split(' '), ok = g.i % 3 !== 0;
