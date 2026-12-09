@@ -290,7 +290,7 @@ function pGroup(){
   var labels = [], ser = VIDS.map(function(id){ return {vals:[], color:V[id].col}; });
   for (var i = 11; i >= 0; i--){ var mm = new Date(TODAY.getFullYear(), TODAY.getMonth() - i, 1); labels.push(MN[mm.getMonth()]);
     VIDS.forEach(function(id, vi){ var s = 0; H[id].forEach(function(x){ if (x.d.getMonth() === mm.getMonth() && x.d.getFullYear() === mm.getFullYear()) s += x.tk; }); ser[vi].vals.push(s); }); }
-  h += '<div class="grid g21"><div class="card"><h3>Takings by month</h3><div class="sub">Last 12 months · this month is so far</div>' + bars({w:820, labels:labels, series:ser, stacked:true, h:260}) +
+  h += '<div style="margin:16px 0"><div class="card"><h3>Takings by month</h3><div class="sub">Last 12 months · this month is so far</div>' + bars({w:820, labels:labels, series:ser, stacked:true, h:260}) +
     '<div class="lg">' + VIDS.map(function(id){ return '<span><i style="background:' + V[id].col + '"></i>' + V[id].name + '</span>'; }).join('') + '</div>' +
     (function(){ var n = RANGE[S.range].n, tot = 0, pv = VIDS.map(function(id){ var x = per(id, n).tk; tot += x; return [id, x]; });
       return '<div class="sec" style="margin-top:18px">SHARE OF TAKINGS · THIS ' + RANGE[S.range].lbl.toUpperCase() + '</div>' + pv.map(function(x){ return hbar(V[x[0]].name.replace(/^The /, ''), x[1] / tot * 100, V[x[0]].col, Math.round(x[1] / tot * 100) + '% · Rp ' + rp(x[1])); }).join('') +
@@ -298,10 +298,7 @@ function pGroup(){
   // rankings
   function rk(t, f, fmt){ var a = VIDS.slice().sort(function(x, y){ return f(y) - f(x); });
     return '<div class="sec">' + t + '</div>' + a.map(function(id, i){ return '<div class="rank"><span class="rkn' + (i === 0 ? ' g' : '') + '">' + (i + 1) + '</span><span><i class="vdot" style="background:' + V[id].col + '"></i>' + V[id].name + '</span><b>' + fmt(f(id)) + '</b><span></span></div>'; }).join(''); }
-  h += '<div class="card"><h3>Who\'s winning</h3><div class="sub">' + R.name + ' to yesterday</div>' +
-    rk('GROWTH ON LAST YEAR', function(id){ return pct(st[id].c.tk, st[id].ly.tk); }, function(x){ return (x >= 0 ? '+' : '') + x.toFixed(0) + '%'; }) +
-    rk('AVG SPEND PER GUEST', function(id){ return st[id].c.avg; }, function(x){ return rp(x); }) +
-    rk('GOOGLE RATING', function(id){ return V[id].rating; }, function(x){ return x + ' ★'; }) + '</div></div>';
+  h += '</div>';
   // group to-do
   var all = []; VIDS.forEach(function(id){ actions(id).forEach(function(a){ a.vn = V[id].name; a.id = id; all.push(a); }); });
   all.sort(function(a, b){ return b.v - a.v; }); var seen = {}; all = all.filter(function(a){ if (seen[a.ty]) return false; seen[a.ty] = 1; return true; });
@@ -364,7 +361,7 @@ function pGuests(){
   var id = S.v, v = V[id], s = stats(id), L = lists(id), R = RANGE[S.range];
   var h = head('GUESTS · BOYS CLUB', v.name + ' guests');
   h += '<div class="hero">' + k('MEMBERS', num(v.members), '<span class="up">↑ ' + num(s.newM) + '</span> new this ' + R.lbl) + k('CAME BACK', s.back + '%', chg(s.backCh, 'on the ' + R.lbl + ' before')) +
-    k('REGULARS (3+ VISITS)', num(v.members * .179), 'bring in 48% of takings') + k('VISITS PER GUEST', '2.4', 'a year, on average') + k('SLIPPING AWAY', L[1][1], '<span class="dn">no visit in 60+ days</span>') + '</div>';
+    k('REGULARS (3+ VISITS)', num(v.members * .179), 'bring in 48% of takings') + k('VISITS PER GUEST', '2.4', 'a year, on average') + '</div>';
   h += '<div class="chips" id="lists">' + L.map(function(l, i){ return '<button class="chip' + (S.guestList === l[0] ? ' on' : '') + '" data-l="' + l[0] + '"><b>' + l[1] + '</b><span>' + l[2] + '</span></button>'; }).join('') + '</div>';
   var nm = s.newM;
   h += '<div class="grid g2"><div class="card"><h3>How new guests found you</h3><div class="sub">' + num(nm) + ' new members this ' + R.lbl + ', and what they spend per visit</div>' +
@@ -425,9 +422,6 @@ function pMenu(){
       return '<div class="cc4"><div class="ct"><i style="background:' + ACT[a][2] + '"></i>' + ACT[a][0] + '<span>' + it.length + '</span></div><div class="cd">' + ACT[a][1] + '</div>' +
         (it.length ? it.map(function(r){ return '<div class="cr">' + phImg(r.ph) + '<div><b>' + r.n + '</b><small>' + num(r.sold) + ' sold · ' + r.margin + '% margin</small></div></div>'; }).join('') : '<div class="cr"><small>Nothing here</small></div>') + '</div>'; }).join('') + '</div></div>';
   var byP = rows.slice().sort(function(a, b){ return b.profit - a.profit; }), mx = byP[0].profit;
-  h += '<div class="grid g2"><div class="card"><h3>Top 5 by profit</h3><div class="sub">This ' + R.lbl + '</div>' + byP.slice(0, 5).map(function(r){ return '<div class="pb">' + phImg(r.ph) + '<div class="pm"><div class="pt"><b>' + r.n + '</b><span>Rp ' + rp(r.profit) + '</span></div><div class="trk"><i style="width:' + (r.profit / mx * 100) + '%;background:var(--teal)"></i></div><small>' + num(r.sold) + ' sold · ' + r.margin + '% margin</small></div></div>'; }).join('') + '</div>';
-  h += '<div class="card"><h3>Bottom 5 by profit</h3><div class="sub">This ' + R.lbl + '</div>' + byP.slice(-5).reverse().map(function(r){ var tg = {t:['t-slip','Take off'], p:['t-vip','Push'], r:['t-new','+ Rp 15k'], k:['t-reg','Keep']}[r.act];
-    return '<div class="pb">' + phImg(r.ph) + '<div class="pm"><div class="pt"><b>' + r.n + '</b><span class="tg ' + tg[0] + '">' + tg[1] + '</span></div><div class="trk"><i style="width:' + Math.max(2, r.profit / mx * 100) + '%;background:#B3412F"></i></div><small>Rp ' + rp(r.profit) + ' profit · ' + num(r.sold) + ' sold · ' + r.margin + '% margin</small></div></div>'; }).join('') + '</div></div>';
   // price rise calculator line
   var raise = rows.filter(function(r){ return r.act === 'r'; }), gain = 0; raise.forEach(function(r){ gain += r.sold * 15000; });
   h += '<div class="cta">Add Rp 15k to the ' + raise.length + ' "raise price" items and it\'s about <b>Rp ' + rp(gain) + ' more this ' + R.lbl + '</b>, with the same number sold. Take off the ' + to.length + ' slow ones to free up the kitchen and the menu.</div>';
@@ -530,7 +524,7 @@ function pAnalytics(){
   h += '<div class="card" style="margin-top:16px"><h3>Running total vs last year</h3><div class="sub">Takings added up day by day · this ' + R.lbl + ' against the same days last year</div>' +
     line({w:mob ? 520 : 1100, pr:20, labels:lbl, series:[{vals:lyv, color:'#9AA6B5', dash:true}, {vals:ty, color:'#0D9488', fill:true}], h:mob ? 280 : 250, zero:true}) +
     '<div class="lg"><span><i style="background:#0D9488"></i>This year</span><span><i style="background:#9AA6B5"></i>Last year</span></div>' +
-    '<div class="ins">' + (diff >= 0 ? 'You\'re <b>Rp ' + rp(diff) + ' ahead</b> of the same point last year (' + pct(cur, lyT).toFixed(0) + '% up).' : 'You\'re <b>Rp ' + rp(-diff) + ' behind</b> the same point last year.') + ' The gap between the lines is the extra money made.</div></div>';
+    '</div>';
   // 2. month by month + spend per guest, both vs last year
   var ml = [], m1 = [], m0 = [], s1 = [], s0 = [];
   for (var q = 11; q >= 0; q--){ var md = new Date(TODAY.getFullYear(), TODAY.getMonth() - q, 1), t1 = 0, t0 = 0, c1 = 0, c0 = 0;
@@ -670,8 +664,7 @@ function pQuest(){ var id = S.v, v = V[id], c = per(id, 30), n = Math.round(c.co
   h += '<div class="grid g4" style="margin-bottom:16px">' + [['Answers this month', num(n), '1 in 7 tables'], ['Average rating', '4.6 ★', 'out of 5'], ['Left phone or email', '61%', num(n * .61) + ' new contacts'], ['Happy to get offers', '48%', num(n * .48) + ' guests']].map(function(x){ return '<div class="card mini"><div class="mv">' + x[1] + '</div><div class="ml">' + x[0] + '</div><div class="ms">' + x[2] + '</div></div>'; }).join('') + '</div>';
   var stp = [['Scan the cube', 'Logo on top, the same QR on all four sides, so one always faces the guest.'], ['Four questions, 30 seconds', 'Rating, where they\'re from, age range, how they found you.'], ['Leave a phone or email', 'Optional. They tick a box if they\'re happy to hear from you.']];
   h += '<div class="bo"><div class="boL"><div class="card qcube"><img src="/intelligence/bnc-cube.jpg" alt="Boy\'N\'Cow table cube"><div><h3>How it works</h3>' + stp.map(function(x, i){ return '<div class="lb"><span class="r">' + (i + 1) + '</span><div><b>' + x[0] + '</b><small>' + x[1] + '</small></div></div>'; }).join('') + '</div></div>' +
-    '<div class="grid g2">' +
-    '<div class="card"><h3>Where they\'re from</h3><div class="sub">This month</div>' + [['Australia', 31], ['Indonesia', 22], ['Asia', 21], ['Europe', 17], ['Other', 9]].map(function(x){ return hbar(x[0], x[1] / .31, '#0D9488', x[1] + '%'); }).join('') + '</div>' +
+    '<div>' +
     '<div class="card"><h3>Age range</h3><div class="sub">This month</div>' + [['Under 25', 9], ['25-34', 34], ['35-44', 29], ['45-54', 18], ['55+', 10]].map(function(x){ return hbar(x[0], x[1] / .34, '#C4973B', x[1] + '%'); }).join('') + '</div></div>' +
     '<div class="card"><h3>What they said</h3><div class="sub">Latest answers</div>' + [[5, 'Australia · 35-44', 'Best tomahawk in Bali. Will bring the family next time.'], [4, 'Indonesia · 25-34', 'Great steak, music a bit loud for us.'], [5, 'Asia · 45-54', 'Friend told us about it. Service was spot on.']].map(function(r){ return '<div class="rv"><div class="rh"><b><span class="stars">' + '★'.repeat(r[0]) + '<span style="color:#D5DBE2">' + '★'.repeat(5 - r[0]) + '</span></span></b><small style="color:var(--mu)">' + r[1] + '</small></div><p>' + r[2] + '</p></div>'; }).join('') +
     '<div class="ins">Guests aged 25-44 are two thirds of your tables. Worth aiming Instagram there.</div></div></div>' +
