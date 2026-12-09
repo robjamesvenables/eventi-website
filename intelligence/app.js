@@ -557,10 +557,11 @@ function pForecast(){
   // story cards
   var cards = [];
   if (sch) cards.push(['#0F1E2E', '#5EEAD4', '#CBD5E1', 'Heads up · ' + dnm(sch.d, true), schLabel(sch.k) + ' begin', 'Families travel in the first few days. Expect more ' + SCHOOL[sch.k].adj + ' from ' + dnm(sch.d, true) + '.']);
-  if (spikes.length) cards.push(['#FBF3E2', '#8A6420', '#6B4E1A', 'Spike warning · ' + nm(spikes[0]).replace(/^./, function(c){ return c.toUpperCase(); }), '+' + spikes[0].vsNorm + '% above a normal ' + dnm(spikes[0].d, true), (spikes[0].sy >= 2 ? 'This ' + dnm(spikes[0].d, true) + ' spiked in <b>' + spikes[0].sy + ' of the last ' + spikes[0].ny + ' years</b>. ' : '') + 'Expect around ' + spikes[0].cov + ' guests, when a ' + dnm(spikes[0].d, true) + ' lately is usually about ' + Math.round(spikes[0].cov / (1 + spikes[0].vsNorm / 100)) + '. Plan extra staff and stock.']);
+  var jn = function(a){ return a.length > 1 ? a.slice(0, -1).join(', ') + ' & ' + a[a.length - 1] : a[0]; }, spD = spikes.slice().sort(function(a, b){ return a.i - b.i; });
+  if (spikes.length) cards.push(['#FBF3E2', '#8A6420', '#6B4E1A', 'Spike warning · ' + jn(spD.map(function(x){ return dnm(x.d, true); })), spD.length > 1 ? spD.length + ' spike days this week' : '+' + spD[0].vsNorm + '% above a normal ' + dnm(spD[0].d, true), spD.map(function(x){ return (spD.length > 1 ? '<b>' + dnm(x.d, true) + ':</b> ' : '') + 'expect around ' + x.cov + ' guests, when a ' + dnm(x.d, true) + ' lately is usually about ' + Math.round(x.cov / (1 + x.vsNorm / 100)) + (x.sy >= 2 ? '. Spiked in ' + x.sy + ' of the last ' + x.ny + ' years' : '') + '.'; }).join(' ').replace(/^e/, 'E')]);
   var pSp = !spikes.length && week.find(function(x){ return x.i < 0 && x.kind === 'spike'; });
   if (pSp) cards.push(['#FBF3E2', '#8A6420', '#6B4E1A', 'Spike · ' + dnm(pSp.d, true), dnm(pSp.d, true) + ' spiked again', 'It brought ' + pSp.act + ' guests, when a ' + dnm(pSp.d, true) + ' is usually about ' + Math.round(pSp.cov / (1 + pSp.vsNorm / 100)) + '. The same week spiked in ' + pSp.sy + ' of the last ' + pSp.ny + ' years, so plan for it next year.']);
-  if (rainy.length && cards.length < 3) cards.push(['#EEF2F6', '#1E3A5F', '#334155', 'Rain · ' + rainy.slice(0, 2).map(function(x){ return x.i === 0 ? 'Today' : dnm(x.d, true); }).join(' & '), rainy.length > 1 ? 'A wet few days' : 'Rain on the way', 'Up to ' + Math.max.apply(null, rainy.map(function(x){ return x.w.mm; })) + 'mm expected. Covered seating ready, and a push on delivery.']);
+  if (rainy.length && cards.length < 3) cards.push(['#EEF2F6', '#1E3A5F', '#334155', 'Rain · ' + rainy.slice(0, 2).map(function(x){ return x.i === 0 ? 'Today' : dnm(x.d, true); }).join(' & '), rainy.length > 1 ? 'A wet few days' : 'Rain on the way', 'Up to ' + Math.max.apply(null, rainy.map(function(x){ return x.w.mm; })) + 'mm expected.']);
   if (cards.length) h += '<div class="fqst">' + cards.map(function(c){ return '<div class="fqsc" style="background:' + c[0] + '"><div class="k" style="color:' + c[1] + '">' + c[3].toUpperCase() + '</div><h4 style="color:' + (c[0] === '#0F1E2E' ? '#fff' : '#0F1E2E') + '">' + c[4] + '</h4><p style="color:' + c[2] + '">' + c[5] + '</p></div>'; }).join('') + '</div>';
   // who's travelling + season
   var who = schSoon(TODAY, 28);
@@ -571,10 +572,10 @@ function pForecast(){
     '<p class="fqp">' + sNow + ' season until ' + fmtD(addD(sNext.d, -1)) + ', then <b>' + sNext.s.toLowerCase() + ' season from ' + fmtD(sNext.d) + '</b>.</p></div></div>';
   // what to do
   var todo = [];
-  var bz = busy.slice().sort(function(a, b){ return (b.kind === 'spike') - (a.kind === 'spike') || b.cov - a.cov; }).slice(0, 2).sort(function(a, b){ return a.i - b.i; });
-  if (bz.length) todo.push(['Extra staff on ' + bz.map(function(x){ return dnm(x.d, true); }).join(' and '), bz.map(function(x){ return dnm(x.d, true) + ' around ' + x.cov + ' guests'; }).join(', ') + ', busier than usual lately']);
-  if (sch) todo.push(['Stock up before ' + dnm(sch.d, true), 'Families arriving: kids\' menu, juices and easy sharing plates']);
-  if (rainy.length) todo.push(['Rain plan for ' + rainy.slice(0, 2).map(nm).join(' and '), 'Covered seating, and a push on delivery']);
+  var top2 = busy.slice().sort(function(a, b){ return b.cov - a.cov; }).slice(0, 2), bz = busy.filter(function(x){ return top2.indexOf(x) >= 0 || x.kind === 'spike'; }).sort(function(a, b){ return a.i - b.i; });
+  if (bz.length) todo.push(['Extra staff on ' + jn(bz.map(function(x){ return dnm(x.d, true); })).replace(' & ', ' and '), bz.map(function(x){ return dnm(x.d, true) + ' around ' + x.cov + ' guests'; }).join(', ') + ', busier than usual lately']);
+  if (sch) todo.push(['More tourists from ' + dnm(sch.d, true), 'Expect more walk-ins']);
+  if (rainy.length) todo.push(['Rain on ' + rainy.slice(0, 2).map(function(x){ return dnm(x.d, true); }).join(' and '), 'Get covered seating ready']);
   if (quietDay && todo.length < 4) todo.push(['Use ' + dnm(quietDay.d, true) + ' for training', 'Usually one of the quieter days of the week']);
   h += '<div class="card" style="margin-top:16px"><h3>What to do this week</h3><div class="fqtd">' + todo.slice(0, 4).map(function(t){ return '<div><b>' + t[0] + '</b><span>' + t[1] + '</span></div>'; }).join('') + '</div></div>';
   h += '<div class="note">Example data. In the real app the weather is live for ' + v.area + ', school holidays come from official calendars that Mavis keeps up to date, and "expect" comes from the past years you upload on the Data page.</div>';
