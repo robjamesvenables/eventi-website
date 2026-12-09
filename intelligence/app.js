@@ -364,15 +364,14 @@ function pOverview(){
   var cn = {}; COUNTRY.forEach(function(c){ cn[c[0]] = 0; }); G[id].forEach(function(g){ cn[g.country]++; });
   var parts = COUNTRY.map(function(c, i){ return [c[0], c[1], CCOL[i]]; });
   var food = menuRows(id, 'All').sort(function(a, b){ return b.profit - a.profit; });
-  h += '<div class="grid g3"><div class="card"><div class="ch"><div><h3>Top spenders</h3><div class="sub">All time · the guests worth looking after</div></div><button class="lnk" data-go="' + id + '/guests">All →</button></div>' +
+  h += '<div class="grid g2"><div class="card"><div class="ch"><div><h3>Top spenders</h3><div class="sub">All time · the guests worth looking after</div></div><button class="lnk" data-go="' + id + '/guests">All →</button></div>' +
     top.map(function(g, i){ return '<div class="lb"><span class="r' + (i < 3 ? ' g' : '') + '">' + (i + 1) + '</span><div><b>' + g.n + '</b><small>' + g.v + ' visits · loves ' + lc(g.love) + '</small></div><b>' + rp(g.spent) + '</b></div>'; }).join('') + '</div>';
   h += '<div class="card"><h3>Where your guests are from</h3><div class="sub">Boys Club members by country</div><div style="display:flex;gap:16px;align-items:center">' + donut(parts, num(v.members), 'members') +
     '<div style="flex:1;font-size:13px">' + parts.map(function(p){ return '<div style="display:flex;gap:8px;align-items:center;margin:5px 0"><i style="width:10px;height:10px;border-radius:3px;background:' + p[2] + '"></i>' + p[0] + '<b style="margin-left:auto">' + p[1] + '%</b></div>'; }).join('') + '</div></div>' +
-    '<div class="ins">Koreans spend the most per visit: ' + rp(v.spend * 1.24) + ' a guest.</div></div>';
-  h += '<div class="card"><div class="ch"><div><h3>Menu · last ' + R.lbl + '</h3><div class="sub">Best and worst by profit</div></div><button class="lnk" data-go="' + id + '/menu">Menu →</button></div>' +
-    food.slice(0, 3).map(function(d){ return '<div class="pb">' + phImg(d.ph) + '<div class="pm"><div class="pt"><b>' + d.n + '</b><span class="tg t-reg">Keep</span></div><small>' + num(d.sold) + ' sold · Rp ' + rp(d.profit) + ' profit</small></div></div>'; }).join('') +
-    food.slice(-2).reverse().map(function(d){ return '<div class="pb">' + phImg(d.ph) + '<div class="pm"><div class="pt"><b>' + d.n + '</b><span class="tg t-slip">Take off</span></div><small>' + num(d.sold) + ' sold · Rp ' + rp(d.profit) + ' profit</small></div></div>'; }).join('') + '</div></div>';
-  h += '<div class="note">Example data. Takings, covers and dishes come from the till; guests and countries from member sign-up; reviews from Google.</div>';
+    (function(){ var sp = {}; G[id].forEach(function(g){ var c = g.country; if (!sp[c]) sp[c] = [0, 0]; sp[c][0] += g.spent; sp[c][1] += g.v; }); var best = null; Object.keys(sp).forEach(function(c){ if (c !== 'Other' && sp[c][1] >= 20 && (!best || sp[c][0] / sp[c][1] > sp[best][0] / sp[best][1])) best = c; });
+      var ts = 0, tv = 0; G[id].forEach(function(g){ ts += g.spent; tv += g.v; }); var d = best ? Math.round(pct(sp[best][0] / sp[best][1], ts / tv)) : 0;
+      return d >= 10 ? '<div class="ins">Guests from ' + best + ' spend ' + d + '% more per visit than the average guest.</div>' : ''; })() + '</div>';
+  h += '<div class="note">Example data. Takings and covers come from the till; guests and countries from member sign-up; reviews from Google.</div>';
   return h;
 }
 function whatsapp(){ var id = S.v === 'all' ? 'a' : S.v, v = V[id], w = per(id, 7), lw = per(id, 7, 364), a = actions(id), d = addD(TODAY, (8 - TODAY.getDay()) % 7 || 7), ch = pct(w.tk, lw.tk);
