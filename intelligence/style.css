@@ -477,3 +477,8 @@ body.vcol .hero .bar i,body.vcol .hero .pbar i,body.vcol .hero .bar>div{backgrou
 .fqtd{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}.fqtd div{background:#F6F5F1;border-radius:14px;padding:12px 14px}.fqtd b{display:block;font-size:14px}.fqtd span{display:block;font-size:12.5px;color:var(--mu);margin-top:3px}
 @media (max-width:860px){.fqh{grid-template-columns:1fr;padding:22px 20px}.fqv{font-size:27px}.fqw{justify-self:start}.fqn{grid-template-columns:1fr}.fqtd{grid-template-columns:1fr}.fqwr{grid-template-columns:34px 1fr 60px}}
 .btnwa{display:inline-flex;align-items:center;gap:8px;background:#25D366;color:#fff;font-weight:800;border-radius:12px;padding:10px 16px;font-size:13.5px}.btnwa:hover{background:#1EBE5A}
+
+/* Forecast stands out in the side menu */
+.side .nv[data-t=forecast]{color:#E9C46A;font-weight:700}
+.side .nv[data-t=forecast] svg{stroke:#E9C46A;stroke-width:2.4}
+.side .nv[data-t=forecast].on::before{background:#E9C46A}
