@@ -65,6 +65,9 @@ var ACT = {k:['Keep','Sells a lot and makes good money','#2DB3A6'], p:['Push','M
 /* ---------------- daily history (2 years) ---------------- */
 var SEAS = [.86,.72,.63,.69,.75,.89,1.08,1.12,.85,.75,.67,1.06];
 var DOW = [1.05,.62,.70,.78,.87,1.2,1.38];
+// Demo: this week's Thursday (Mon-Sun week) spikes, as the same week did on the same week in each of the last 3 years (something happens that week)
+var SPK = {}; (function(){ var t = addD(TODAY, 3 - (TODAY.getDay() + 6) % 7); SPK[t.toDateString()] = 1; for (var n = 1; n <= 3; n++){ var x = new Date(t.getFullYear() - n, t.getMonth(), t.getDate(), 12), df = (4 - x.getDay() + 7) % 7; if (df > 3) df -= 7; SPK[addD(x, df).toDateString()] = 1; } })();
+function spk(d){ return SPK[d.toDateString()] ? 1.55 : 1; }
 // Australian school holidays start mid-December every year, so past years were busier from then
 function sch(d){ return d.getMonth() === 11 && d.getDate() >= 12 && d.getDate() < 20 ? 1.22 : 1; }
 function hol(d){ var m = d.getMonth(), x = d.getDate();
@@ -75,13 +78,13 @@ VIDS.forEach(function(id, vi){
   var v = V[id], r = rng(91 + vi * 17), out = [];
   for (var i = 730; i >= 1; i--) {
     var d = addD(TODAY, -i), ago = i / 365;
-    var cov = v.base * SEAS[d.getMonth()] * DOW[d.getDay()] * hol(d) * sch(d) / (1 + .12 * ago) * (1 + (r() - .5) * .22);
+    var cov = v.base * SEAS[d.getMonth()] * DOW[d.getDay()] * hol(d) * sch(d) * spk(d) / (1 + .12 * ago) * (1 + (r() - .5) * .22);
     var sp = v.spend * (d.getMonth() === 11 ? 1.05 : 1) / (1 + .04 * ago) * (1 + (r() - .5) * .1);
     out.push({d:d, cov:Math.round(cov), tk:Math.round(cov) * sp, food:v.food + (r() - .5) * .04});
   }
   var r3 = rng(500 + vi * 13), old = [];
   for (i = 1120; i >= 731; i--) { d = addD(TODAY, -i); ago = i / 365;
-    cov = v.base * SEAS[d.getMonth()] * DOW[d.getDay()] * hol(d) * sch(d) / (1 + .12 * ago) * (1 + (r3() - .5) * .22); sp = v.spend * (d.getMonth() === 11 ? 1.05 : 1) / (1 + .04 * ago) * (1 + (r3() - .5) * .1);
+    cov = v.base * SEAS[d.getMonth()] * DOW[d.getDay()] * hol(d) * sch(d) * spk(d) / (1 + .12 * ago) * (1 + (r3() - .5) * .22); sp = v.spend * (d.getMonth() === 11 ? 1.05 : 1) / (1 + .04 * ago) * (1 + (r3() - .5) * .1);
     old.push({d:d, cov:Math.round(cov), tk:Math.round(cov) * sp, food:v.food + (r3() - .5) * .04}); }
   H[id] = old.concat(out);
 });
@@ -95,7 +98,7 @@ function fcPast(id, d){ var m = fcMap(id), cv = [], tk = [], ys = [];
     if (hol(d) === 1){ var df = (d.getDay() - t.getDay() + 7) % 7; if (df > 3) df -= 7; t = addD(t, df); }
     var k2 = t.toDateString(); if (m[k2] != null){ cv.push(m[k2]); tk.push(m.tk[k2]); ys.unshift(t.getFullYear()); } }
   var av = function(a){ return a.length ? a.reduce(function(x, y){ return x + y; }, 0) / a.length : null; };
-  return {cov:cv.length ? Math.round(av(cv)) : null, tk:av(tk), years:ys}; }
+  return {cov:cv.length ? Math.round(av(cv)) : null, tk:av(tk), years:ys, vals:cv}; }
 function forecastDay(id, d){ var p = fcPast(id, d); return p.cov != null ? p.cov : Math.round(V[id].base * SEAS[d.getMonth()] * DOW[d.getDay()] * hol(d)); }
 // Example weather for the wet season (live in the real app)
 function fcWx(d){ var g = rng(d.getDate() * 977 + d.getMonth() * 131 + 7); g(); var r = g(), wet = r < .35; return {k:wet ? 'rain' : r < .7 ? 'part' : 'sun', t:29 + Math.round(r * 3), wet:wet, mm:wet ? 3 + Math.round(r * 25) : 0}; }
@@ -508,7 +511,7 @@ function pForecast(){
     return {mean:xs.reduce(function(a, b){ return a + b; }, 0) / xs.length}; }
   function mk(i){ var d = addD(TODAY, i), p = fcPast(id, d), st = norm(d), z = p.cov != null ? (p.cov - st.mean) / st.sd : 0;
     var pc = p.cov != null ? (p.cov - st.mean) / st.mean * 100 : 0, kind = pc >= 40 ? 'spike' : pc >= 10 ? 'busy' : 'normal', act = i < 0 ? m[d.toDateString()] : null, w = fcWx(d);
-    return {d:d, i:i, cov:p.cov, tk:p.tk, years:p.years, z:z, kind:kind, quiet:pc <= -10, act:act, w:w, vsNorm:Math.round(pc)}; }
+    return {d:d, i:i, cov:p.cov, tk:p.tk, years:p.years, sy:p.vals.filter(function(c){ return c >= st.mean * 1.4; }).length, ny:p.vals.length, z:z, kind:kind, quiet:pc <= -10, act:act, w:w, vsNorm:Math.round(pc)}; }
   var days = []; for (var i = 0; i < 7; i++) days.push(mk(i));
   var wd = (TODAY.getDay() + 6) % 7, week = []; for (i = -wd; i < 7 - wd; i++) week.push(mk(i));
   var t0 = days[0], yrs = t0.years, dnm = function(d, long){ return long ? ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][d.getDay()] : DN[d.getDay()]; };
@@ -521,6 +524,7 @@ function pForecast(){
   var verdict = t0.kind === 'spike' ? 'A <em>big day</em> ahead.' : t0.kind === 'busy' ? 'A <em>busy day</em> ahead.' : t0.quiet ? 'A <em>quieter day</em> today.' : 'A <em>steady day</em> ahead.';
   if ([4, 5, 6].indexOf(TODAY.getDay()) >= 0 && days.filter(function(x){ return [5, 6].indexOf(x.d.getDay()) >= 0 && x.i <= 3; }).every(function(x){ return x.kind !== 'normal'; })) verdict = 'A <em>busy weekend</em> is on its way.';
   var story = ['On this ' + dnm(TODAY, true) + ' in past years you averaged <b>' + t0.cov + ' guests</b> and <b>Rp ' + rp(t0.tk) + '</b>.'];
+  if (spikes.length) story.push('<b>' + nm(spikes[0]).replace(/^./, function(c){ return c.toUpperCase(); }) + '</b> has spiked in past years, so expect around <b>' + spikes[0].cov + ' guests</b>.');
   if (sch) story.push('Queensland school holidays start on <b>' + nm(sch).replace(/^./, function(c){ return c.toUpperCase(); }) + '</b>, so expect <b>more Australians</b>.');
   var r3 = days.filter(function(x){ return x.i <= 3 && x.w.wet; });
   if (r3.length) story.push('Rain is likely ' + (r3.length >= 3 ? 'on <b>most of the next few days</b>' : 'on <b>' + r3.map(nm).join(' and ') + '</b>') + ', so plan for covered seating.');
@@ -552,7 +556,9 @@ function pForecast(){
   // story cards
   var cards = [];
   if (sch) cards.push(['#0F1E2E', '#5EEAD4', '#CBD5E1', 'Heads up · ' + dnm(sch.d, true), 'Queensland school holidays begin', 'Families travel in the first few days. Expect more Australians from ' + dnm(sch.d, true) + '.']);
-  if (spikes.length) cards.push(['#FBF3E2', '#8A6420', '#6B4E1A', 'Spike warning · ' + nm(spikes[0]).replace(/^./, function(c){ return c.toUpperCase(); }), '+' + spikes[0].vsNorm + '% above a normal ' + dnm(spikes[0].d, true), 'Around ' + spikes[0].cov + ' guests, when a ' + dnm(spikes[0].d, true) + ' lately is usually about ' + Math.round(spikes[0].cov / (1 + spikes[0].vsNorm / 100)) + '. Plan extra staff and stock.']);
+  if (spikes.length) cards.push(['#FBF3E2', '#8A6420', '#6B4E1A', 'Spike warning · ' + nm(spikes[0]).replace(/^./, function(c){ return c.toUpperCase(); }), '+' + spikes[0].vsNorm + '% above a normal ' + dnm(spikes[0].d, true), (spikes[0].sy >= 2 ? 'This ' + dnm(spikes[0].d, true) + ' spiked in <b>' + spikes[0].sy + ' of the last ' + spikes[0].ny + ' years</b>. ' : '') + 'Expect around ' + spikes[0].cov + ' guests, when a ' + dnm(spikes[0].d, true) + ' lately is usually about ' + Math.round(spikes[0].cov / (1 + spikes[0].vsNorm / 100)) + '. Plan extra staff and stock.']);
+  var pSp = !spikes.length && week.find(function(x){ return x.i < 0 && x.kind === 'spike'; });
+  if (pSp) cards.push(['#FBF3E2', '#8A6420', '#6B4E1A', 'Spike · ' + dnm(pSp.d, true), dnm(pSp.d, true) + ' spiked again', 'It brought ' + pSp.act + ' guests, when a ' + dnm(pSp.d, true) + ' is usually about ' + Math.round(pSp.cov / (1 + pSp.vsNorm / 100)) + '. The same week spiked in ' + pSp.sy + ' of the last ' + pSp.ny + ' years, so plan for it next year.']);
   if (rainy.length && cards.length < 3) cards.push(['#EEF2F6', '#1E3A5F', '#334155', 'Rain · ' + rainy.slice(0, 2).map(function(x){ return x.i === 0 ? 'Today' : dnm(x.d, true); }).join(' & '), rainy.length > 1 ? 'A wet few days' : 'Rain on the way', 'Up to ' + Math.max.apply(null, rainy.map(function(x){ return x.w.mm; })) + 'mm expected. Covered seating ready, and a push on delivery.']);
   if (cards.length) h += '<div class="fqst">' + cards.map(function(c){ return '<div class="fqsc" style="background:' + c[0] + '"><div class="k" style="color:' + c[1] + '">' + c[3].toUpperCase() + '</div><h4 style="color:' + (c[0] === '#0F1E2E' ? '#fff' : '#0F1E2E') + '">' + c[4] + '</h4><p style="color:' + c[2] + '">' + c[5] + '</p></div>'; }).join('') + '</div>';
   // who's travelling + season
