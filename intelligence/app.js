@@ -755,7 +755,7 @@ function offerCards(id, hi, g){
 
 function pApp(){ var v = V[S.v];
   var it = [['Their own app on their phone','Perks, deals and their member card in one place. No app store download.'],['Works with your card','Keep your Boys Club card and add a QR to it, or switch to a Mavis keyring.'],['Deals and events','Your team updates what\'s on this week, and members see it straight away.'],['Every visit counted','Scans feed straight into Insights, so you see who comes back and what they spend.']];
-  var h = head('MEMBERSHIP · ' + v.name.toUpperCase(), 'The member app', '') + '<div class="bosub">What a Boys Club member would see on their phone. Tap around, it\'s live.</div>';
+  var h = head('LOYALTY · ' + v.name.toUpperCase(), 'The member app', '') + '<div class="bosub">What a Boys Club member would see on their phone. Tap around, it\'s live.</div>';
   h += '<div class="bo"><div class="boL">' + it.map(function(x){ return '<div class="card"><h3>' + x[0] + '</h3><div class="sub" style="margin-bottom:0">' + x[1] + '</div></div>'; }).join('') +
     '<a class="bbtn big" style="display:block;text-align:center;text-decoration:none" href="https://app.getmavis.co/k/B2NCOW" target="_blank" rel="noopener">Open it full screen</a></div>' +
     '<div class="pvw"><div class="pvl">The member app</div><div class="pvf app"><iframe src="https://app.getmavis.co/k/B2NCOW" title="Boys Club member app" loading="lazy"></iframe></div></div></div>';
@@ -824,7 +824,7 @@ function pClub(){ var v = V[S.v];
     '<div class="lb"><span class="r">' + ic(IC.check, '#0D9488') + '</span><div><b>Move it onto Mavis Membership</b><small>Members get the app, with your card or a keyring. See The member app above.</small></div></div></div>';
   return h; }
 
-function boHead(title, sub){ var v = V[S.v]; return head((MODE ? 'MEMBERSHIP · ' : 'BACK OFFICE · ') + v.name.toUpperCase(), title, '') + '<div class="bosub">' + sub + '</div>'; }
+function boHead(title, sub){ var v = V[S.v]; return head((MODE ? 'LOYALTY · ' : 'BACK OFFICE · ') + v.name.toUpperCase(), title, '') + '<div class="bosub">' + sub + '</div>'; }
 var EXN = '<div class="exnote"><b>This is how it works with Mavis Membership.</b> We\'d set it up to fit your Boys Club once we\'ve worked out how it runs today.</div>';
 function pOffers(){ var id = S.v, b = bo(id);
   var h = boHead('Offers', 'Your team adds and changes offers here. Members see them on their Boys Club page straight away.');
