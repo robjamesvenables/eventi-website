@@ -964,3 +964,11 @@ document.addEventListener('click', function(e){ var b = e.target.closest('#tEdit
   var done = false, save = function(){ if (done) return; done = true; var t = i.value.trim().toUpperCase(), n = parseFloat(t.replace(/[^0-9.]/g, '')); if (n){ TGT[S.v] = n * (/M/.test(t) ? 1e6 : /K/.test(t) ? 1e3 : n < 1000 ? 1e9 : 1); toast('Target saved'); } render(); };
   i.addEventListener('keydown', function(k){ if (k.key === 'Enter') save(); if (k.key === 'Escape'){ done = true; render(); } }); i.addEventListener('blur', save); });
 })();
+
+/* Scrolling over the side panel only ever moves the side panel, never the page behind it */
+(function(){ var sd = document.querySelector('.side'); if (!sd) return; var ty = 0;
+  function stop(e, dy){ if (innerWidth <= 860 && !sd.classList.contains('open')) return; var top = sd.scrollTop <= 0, end = sd.scrollTop + sd.clientHeight >= sd.scrollHeight - 1; if ((dy < 0 && top) || (dy > 0 && end)) e.preventDefault(); }
+  sd.addEventListener('wheel', function(e){ stop(e, e.deltaY); }, {passive:false});
+  sd.addEventListener('touchstart', function(e){ ty = e.touches[0].clientY; }, {passive:true});
+  sd.addEventListener('touchmove', function(e){ stop(e, ty - e.touches[0].clientY); }, {passive:false});
+})();
