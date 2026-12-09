@@ -490,3 +490,11 @@ body.vcol .hero .bar i,body.vcol .hero .pbar i,body.vcol .hero .bar>div{backgrou
 .gh.on{background:rgba(255,255,255,.1);color:#2DD4BF;font-weight:600;border-color:transparent}
 .gh.on::before{content:'';position:absolute;left:-6px;top:6px;bottom:6px;width:3px;background:#0D9488;border-radius:0 3px 3px 0}
 .gh small{margin-left:auto;font-size:11px;color:rgba(255,255,255,.5);font-weight:600}
+
+/* Forecast weather box, like Teams: day and night */
+.fqw2{position:relative;justify-self:end;width:300px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:18px 20px;display:flex;flex-direction:column;gap:12px}
+.fqw2 .big{display:flex;align-items:center;gap:14px}.fqw2 .t{font-size:46px;font-weight:800;letter-spacing:-2px;line-height:1;color:#fff}
+.fqw2 .d{font-size:13px;color:rgba(255,255,255,.78);font-weight:600;margin-top:4px}
+.fqw2 .row{display:flex;gap:8px}.fqw2 .row div{flex:1;background:rgba(255,255,255,.08);border-radius:12px;padding:8px 10px;font-size:11px;color:rgba(255,255,255,.7);font-weight:700}
+.fqw2 .row b{display:block;font-size:16px;color:#fff;margin-top:2px}
+@media (max-width:860px){.fqw2{justify-self:stretch;width:auto}.fqw2 .t{font-size:40px}}

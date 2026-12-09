@@ -541,7 +541,12 @@ function pForecast(){
   else { var sat = days.find(function(x){ return x.i > 0 && x.d.getDay() === 6; }); if (sat && !sat.w.wet) story.push('Saturday looks dry - good sunset weather.'); }
   h += '<div class="fqh"><div class="fqglow"></div><div><div class="fqd">' + dnm(TODAY, true).toUpperCase() + ' ' + TODAY.getDate() + ' ' + MN[TODAY.getMonth()].toUpperCase() + '</div><div class="fqv">' + verdict + '</div>' +
     '<div class="fqc"><span>' + MN[cm] + ': ' + LVL[cm].toLowerCase() + ' month</span><span>' + MN[nxt] + ': ' + LVL[nxt].toLowerCase() + '</span>' + (sch ? '<span>' + SCHOOL[sch.k].who + ' holidays from ' + DN[sch.d.getDay()] + '</span>' : '') + '</div></div>' +
-    '<div class="fqw">' + wxIcon(t0.w.k, 64) + '<div><b>' + t0.w.t + '°</b><span>' + (t0.w.wet ? 'Showers later · ' + t0.w.mm + 'mm' : 'Dry') + '</span><span>Sunset 18:31</span></div></div></div>';
+    '' + (function(){ var now = new Date(), hm = now.getHours() * 60 + now.getMinutes(), night = hm >= 18 * 60 + 31 || hm < 6 * 60 + 2, w = t0.w;
+      var SUN = '<svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.5" fill="#FCD34D" stroke="#FCD34D"/><g stroke="#FCD34D"><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg>';
+      var MOON = '<svg width="64" height="64" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="#E2E8F0"/><g fill="#FCD34D"><circle cx="17.5" cy="4.5" r=".9"/><circle cx="21" cy="8.5" r=".6"/><circle cx="14.5" cy="8" r=".5"/></g></svg>';
+      var icon = w.wet ? wxIcon(w.k, 64) : night ? MOON : SUN, temp = night ? w.t - 5 : w.t;
+      var txt = (w.wet ? (night ? 'Showers tonight' : 'Showers later') : (night ? 'Clear tonight' : 'Dry')) + ' in ' + v.area;
+      return '<div class="fqw2"><div class="big">' + icon + '<div><div class="t">' + temp + '°</div><div class="d">' + txt + '</div></div></div><div class="row"><div>Rain<b>' + (w.wet ? w.mm + 'mm' : 'None') + '</b></div><div>' + (night ? 'Sunrise<b>06:02' : 'Sunset<b>18:31') + '</b></div></div></div>'; })() + '</div>';
   // three numbers
   var t7 = days.reduce(function(a, x){ return a + x.tk; }, 0);
   h += '<div class="fqn"><div class="card mini"><div class="ml">EXPECT TODAY</div><div class="mv">~' + t0.cov + ' guests</div><div class="ms ' + (t0.vsNorm >= 5 ? 'up' : t0.vsNorm <= -5 ? 'dn' : '') + '">' + (Math.abs(t0.vsNorm) < 5 ? 'About a normal ' + dnm(TODAY, true) + ' lately' : Math.abs(t0.vsNorm) + '% ' + (t0.vsNorm > 0 ? 'above' : 'below') + ' a normal ' + dnm(TODAY, true) + ' lately') + '</div></div>' +
