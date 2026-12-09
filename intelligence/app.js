@@ -282,16 +282,18 @@ function render(){ var m = $('main');
 function actions(id){
   var v = V[id], out = [], menu = menuRows(id, 'Food').sort(function(a, b){ return a.profit - b.profit; }), off = menu.filter(function(x){ return x.act === 't'; });
   var L = lists(id), slip = +L[1][1].replace(/,/g,''), bdays = Math.round(V[id].members * .0026);
-  if (off.length) out.push({ty:'menu', v:off[0].price * 30, t:'<b>Take the ' + lc(off[0].n) + ' off the menu.</b> Only ' + off[0].sold + ' sold, and it makes the least of any dish.', go:id + '/menu', lbl:'See Menu'});
-  out.push({ty:'slip', v:slip * .19 * v.spend * 2.6, t:'<b>' + num(slip) + ' regulars haven\'t been in for 60 days.</b> Worth a "we miss you" offer.', go:id + '/guests', lbl:'See Guests'});
-  var nx = [], best = null; for (var i = 0; i < 28; i++){ var d = addD(TODAY, i), f = forecastDay(id, d); nx.push(f); if (!best || f > best.f) best = {f:f, d:d}; }
-  var avgSat = 0, c = 0; H[id].slice(-90).forEach(function(x){ if (x.d.getDay() === 6){ avgSat += x.cov; c++; } }); avgSat /= c || 1;
-  if (best.f > avgSat * 1.15) out.push({ty:'busy', v:best.f * v.spend * .3, t:'<b>' + DN[best.d.getDay()] + ' ' + best.d.getDate() + ' ' + MN[best.d.getMonth()] + ' will be your busiest night of the year.</b> Expect around ' + best.f + ' guests, ' + Math.round(pct(best.f, avgSat)) + '% more than a normal Saturday. Add staff now.', go:id + '/forecast', lbl:'See Forecast'});
-  if (bdays) out.push({ty:'bd', v:bdays * v.spend * 3, t:'<b>' + bdays + ' Boys Club members have a birthday this week.</b> Send them a birthday offer.', go:id + '/guests', lbl:'See Guests'});
-  out.push({ty:'rev', v:v.spend * 25, t:'<b>2 Google reviews are still waiting for a reply.</b> Replying within a day helps your ranking.', go:id + '/marketing', lbl:'See Marketing'});
+  if (off.length) out.push({ty:'menu', v:4, t:'<b>Take the ' + lc(off[0].n) + ' off the menu.</b> Only ' + off[0].sold + ' sold, and it makes the least of any dish.', go:id + '/menu', lbl:'See Menu'});
+  out.push({ty:'slip', v:2, t:'<b>' + num(slip) + ' guests haven\'t been in for 60 days.</b> Worth a "we miss you" offer.', go:id + '/guests', lbl:'See Guests'});
+  // the busiest day left this week, worked out exactly like the Forecast strip
+  var wdl = 6 - (TODAY.getDay() + 6) % 7, best = null; for (var i = 0; i <= wdl; i++){ var d = addD(TODAY, i), f = forecastDay(id, d); if (!best || f > best.f) best = {f:f, d:d}; }
+  var nrm = H[id].slice(-56).filter(function(x){ return x.d.getDay() === best.d.getDay() && hol(x.d) === 1; }), avgN = nrm.reduce(function(a, x){ return a + x.cov; }, 0) / (nrm.length || 1), up = Math.round(pct(best.f, avgN));
+  var dayN = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][best.d.getDay()];
+  if (up >= 10) out.push({ty:'busy', v:1, t:'<b>' + (best.d.toDateString() === TODAY.toDateString() ? 'Today' : dayN) + ' will be your busiest day this week.</b> Expect around ' + best.f + ' guests, ' + up + '% more than a normal ' + dayN + ' lately. Add staff now.', go:id + '/forecast', lbl:'See Forecast'});
+  if (bdays) out.push({ty:'bd', v:3, t:'<b>' + bdays + ' Boys Club members have a birthday this week.</b> Send them a birthday offer.', go:id + '/guests', lbl:'See Guests'});
+  out.push({ty:'rev', v:6, t:'<b>2 Google reviews are still waiting for a reply.</b> Replying within a day helps your ranking.', go:id + '/marketing', lbl:'See Marketing'});
   var raise = menu.filter(function(x){ return x.act === 'r'; }).sort(function(a, b){ return b.sold - a.sold; })[0];
-  if (raise) out.push({ty:'raise', v:raise.sold * 15000, t:'<b>Add Rp 15k to the ' + lc(raise.n) + '.</b> It sells ' + raise.sold + ' a month but makes little per plate.', go:id + '/menu', lbl:'See Menu'});
-  return out.sort(function(a, b){ return b.v - a.v; }).slice(0, 3);
+  if (raise) out.push({ty:'raise', v:5, t:'<b>Add Rp 15k to the ' + lc(raise.n) + '.</b> It sells ' + raise.sold + ' a month but makes little per plate.', go:id + '/menu', lbl:'See Menu'});
+  return out.sort(function(a, b){ return a.v - b.v; }).slice(0, 3);
 }
 
 /* ---------------- GROUP ---------------- */
@@ -321,8 +323,8 @@ function pGroup(){
   h += '</div>';
   // group to-do
   var all = []; VIDS.forEach(function(id){ actions(id).forEach(function(a){ a.vn = V[id].name; a.id = id; all.push(a); }); });
-  all.sort(function(a, b){ return b.v - a.v; }); var seen = {}; all = all.filter(function(a){ if (seen[a.ty]) return false; seen[a.ty] = 1; return true; });
-  h += '<div class="grid g2"><div class="card todo"><h3>Top ' + Math.min(5, all.length) + ' things to do across the group</h3><div class="sub">Worked out from each venue\'s numbers, biggest first</div>' +
+  all.sort(function(a, b){ return a.v - b.v; }); var seen = {}; all = all.filter(function(a){ if (seen[a.ty]) return false; seen[a.ty] = 1; return true; });
+  h += '<div class="grid g2"><div class="card todo"><h3>Top ' + Math.min(5, all.length) + ' things to do across the group</h3><div class="sub">Worked out from each venue\'s numbers</div>' +
     all.slice(0, 5).map(function(a, i){ return '<div class="td"><span class="n">' + (i + 1) + '</span><div><small style="color:var(--mu);font-weight:700">' + a.vn.toUpperCase() + '</small><br>' + a.t + '</div><button class="gobtn" data-go="' + a.go + '">' + a.lbl.replace(/^See /, 'Open ') + '<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>'; }).join('') + '</div>';
   // best across group
   var dishes = []; VIDS.forEach(function(id){ menuRows(id, 'All').forEach(function(d){ d.vn = V[id].name; dishes.push(d); }); });
@@ -344,10 +346,10 @@ function pOverview(){
   var dim = new Date(TODAY.getFullYear(), TODAY.getMonth() + 1, 0).getDate(), t1 = monthLY(id, TODAY.getFullYear(), TODAY.getMonth()) * 1.1, target = TGT[id] || t1, exp = 0;
   H[id].slice(-md - 364, -364).forEach(function(x){ exp += x.tk * 1.1 * target / t1; });
   h += '<div class="hero">' + k('TAKINGS', rp(s.c.tk), chg(pct(s.c.tk, s.ly.tk), 'on last year')) + k('COVERS', num(s.c.cov), chg(pct(s.c.cov, s.ly.cov), '· ' + num(s.c.cov / R.n) + ' a day')) +
-    k('AVG SPEND PER GUEST', rp(s.c.avg), chg(pct(s.c.avg, s.p.avg), 'on last ' + R.lbl)) + k('CAME BACK', s.back + '%', chg(s.backCh, 'on the month before')) + k('GOOGLE RATING', v.rating + ' ★', Math.round(38 * s.mult) + ' new reviews') +
+    k('AVG SPEND PER GUEST', rp(s.c.avg), chg(pct(s.c.avg, s.ly.avg), 'on last year')) + k('CAME BACK', s.back + '%', chg(s.backCh, 'on the month before')) + k('GOOGLE RATING', v.rating + ' ★', Math.round(38 * s.mult) + ' new reviews') +
     '<div class="tgt" style="grid-column:1/-1"><div class="row"><span>' + MN[TODAY.getMonth()] + ' target <b>' + rp(target) + '</b></span><span>So far <b>' + rp(mtd) + '</b> · ' + (mtd >= exp ? '<span class="up">on track</span>' : '<span class="dn">' + rp(exp - mtd) + ' behind</span>') + '</span></div><div class="bar"><i style="width:' + Math.min(100, mtd / target * 100).toFixed(1) + '%"></i><u style="left:' + (md / dim * 100).toFixed(1) + '%"></u></div></div></div>';
-  h += '<div class="card todo" style="margin-top:16px"><div class="ch"><div><h3>3 things to do this week</h3><div class="sub">Worked out from your numbers, biggest money first</div></div><button class="btnd" id="waBtn"><svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>Monday WhatsApp</button></div>' +
-    actions(id).map(function(a, i){ return '<div class="td"><span class="n">' + (i + 1) + '</span><div>' + a.t + '</div><div class="rp"><b>~Rp ' + rp(a.v) + '</b>at stake</div><button class="gobtn" data-go="' + a.go + '">' + a.lbl.replace(/^See /, 'Open ') + '<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>'; }).join('') + '</div>';
+  h += '<div class="card todo" style="margin-top:16px"><div class="ch"><div><h3>3 things to do this week</h3><div class="sub">Worked out from your numbers</div></div><button class="btnwa" id="waBtn"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.13c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.36c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.54-3.7 8.22-8.23 8.22zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28z"/></svg>Weekly WhatsApp</button></div>' +
+    actions(id).map(function(a, i){ return '<div class="td"><span class="n">' + (i + 1) + '</span><div>' + a.t + '</div><button class="gobtn" data-go="' + a.go + '">' + a.lbl.replace(/^See /, 'Open ') + '<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>'; }).join('') + '</div>';
   var top = G[id].slice().sort(function(a, b){ return b.spent - a.spent; }).slice(0, 5);
   var cn = {}; COUNTRY.forEach(function(c){ cn[c[0]] = 0; }); G[id].forEach(function(g){ cn[g.country]++; });
   var parts = COUNTRY.map(function(c, i){ return [c[0], c[1], CCOL[i]]; });
@@ -366,13 +368,13 @@ function pOverview(){
 function whatsapp(){ var id = S.v === 'all' ? 'a' : S.v, v = V[id], w = per(id, 7), lw = per(id, 7, 364), a = actions(id), d = addD(TODAY, (8 - TODAY.getDay()) % 7 || 7), ch = pct(w.tk, lw.tk);
   var tick = '<svg class="tk2" viewBox="0 0 18 12"><path d="M1 6.5l3 3L11 2M7 9.5l1 0.8L16 2"/></svg>';
   function bub(html, t, first){ return '<div class="wb' + (first ? ' first' : '') + '">' + html + '<span class="wt">' + t + '</span></div>'; }
-  var lines = [['Takings', 'Rp ' + rp(w.tk), (ch >= 0 ? '+' : '') + ch.toFixed(0) + '% on last year'], ['Guests', num(w.cov), 'avg spend ' + rp(w.avg)], ['Google', v.rating + ' stars', '9 new reviews'], ['Boys Club', '+' + Math.round(v.members * .02), 'new members']];
+  var lines = [['Takings', 'Rp ' + rp(w.tk), (ch >= 0 ? '+' : '') + ch.toFixed(0) + '% on last year'], ['Guests', num(w.cov), 'avg spend ' + rp(w.avg)], ['Google', v.rating + ' stars', '9 new reviews'], ['Boys Club', '+' + Math.round(v.members * .084 * 7 / 30), 'new members']];
   return '<div class="wapp"><div class="wtop"><button class="wback" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><span class="wlogo"><i></i><i></i><i></i></span><div><b>Mavis</b><span>Business account</span></div><button class="wx2" data-close aria-label="Close">×</button></div>' +
    '<div class="wchat"><div class="wday">' + DN[d.getDay()].toUpperCase() + ' ' + d.getDate() + ' ' + MN[d.getMonth()].toUpperCase() + '</div>' +
    bub('Morning Ashley 👋<br>Here\'s <b>' + v.name + '</b> last week:<div class="wstats">' + lines.map(function(l){ return '<div><span>' + l[0] + '</span><b>' + l[1] + '</b><small>' + l[2] + '</small></div>'; }).join('') + '</div>', '08:00', true) +
    bub('<b>3 things for this week</b><ol>' + a.map(function(x){ return '<li>' + x.t.replace(/<\/?b>/g, '') + '</li>'; }).join('') + '</ol>', '08:00') +
    bub('Full report: <span class="wl">getmavis.vercel.app/' + (MODE ? 'boyncow-group' : 'intelligence') + '</span>', '08:00') + '</div>' +
-   '<div class="wset"><div class="wsh">HOW IT\'S SENT</div><p>Ready <b>every Monday at 8am</b>. You check the numbers, then press Send.</p><div class="wauto"><div><b>Send automatically</b><span>Turn on once you\'re happy it\'s always right</span></div><button class="tgl" id="wauto" aria-label="Send automatically"><i></i></button></div>' +
+   '<div class="wset"><div class="wsh">HOW IT\'S SENT</div><p>Ready <b>once a week</b>, on the day and time you choose (Monday 8am to start). You check the numbers, then press Send.</p><div class="wauto"><div><b>Send automatically</b><span>Turn on once you\'re happy it\'s always right</span></div><button class="tgl" id="wauto" aria-label="Send automatically"><i></i></button></div>' +
    '<div class="wsh">WHO GETS IT</div><div class="wppl"><span class="wp"><i>A</i>Ashley</span><button class="wp add" data-toast="Demo: add a manager or the marketing team here">+ Add someone</button></div>' +
    '<div class="wbtns"><button class="wgo" data-toast="Demo: sent to Ashley on WhatsApp">Checked, send it</button><button class="wgo2" data-toast="Demo: a test copy is sent to your WhatsApp only">Send me a test</button></div></div></div>'; }
 
@@ -757,7 +759,7 @@ function pSet(){ var id = S.v, v = V[id], t0 = monthLY(id, TODAY.getFullYear(), 
   var cols = ['Overview & Sales', 'Guests', 'Menu', 'Marketing', 'Settings'];
   h += '<div class="grid g2" style="margin-bottom:16px"><div class="card"><h3>Who sees what</h3>' + on('what each login can open') + '<table class="stab who"><tr><th></th>' + cols.map(function(c){ return '<th>' + c.toUpperCase() + '</th>'; }).join('') + '</tr>' +
     SET.ro.map(function(r, ri){ return '<tr><td><b>' + r[0] + '</b></td>' + r[1].map(function(o, ci){ return '<td><button class="stg' + (o ? ' on' : '') + '" data-sr="' + ri + '" data-sci="' + ci + '"' + (ri === 0 ? ' disabled' : '') + '></button></td>'; }).join('') + '</tr>'; }).join('') + '</table></div>';
-  h += '<div class="card"><h3>Monday summary</h3>' + on('the Monday WhatsApp on Overview') + '<div class="sub" style="margin-top:6px">Who gets it, every Monday at 8am</div>' + SET.wa.map(function(w, i){ return '<div class="srow"><b>' + w[0] + '</b><button class="stg' + (w[1] ? ' on' : '') + '" data-wr="' + i + '"' + (i === 0 ? ' disabled' : '') + '></button></div>'; }).join('') + '</div></div>';
+  h += '<div class="card"><h3>Weekly WhatsApp</h3>' + on('the Weekly WhatsApp on Overview') + '<div class="sub" style="margin-top:6px">Who gets it, once a week</div>' + SET.wa.map(function(w, i){ return '<div class="srow"><b>' + w[0] + '</b><button class="stg' + (w[1] ? ' on' : '') + '" data-wr="' + i + '"' + (i === 0 ? ' disabled' : '') + '></button></div>'; }).join('') + '</div></div>';
   h += '<div class="card"><h3>Food costs</h3>' + on('Menu, the profit on each dish') + '<div class="sub" style="margin-top:6px">Only if your chefs don\'t already cost recipes in Quinos.</div><table class="stab cost"><tr><th>DISH</th><th class="spc">PRICE</th><th>COST TO MAKE</th><th>PROFIT A PLATE</th></tr>' +
     MENU[id].filter(function(m){ return m[1] === 'Food'; }).slice(0, 6).map(function(m){ var mi = MENU[id].indexOf(m), pr = m[3] * 1000, c = Math.round(pr * m[4] / 100 / 1000) * 1000; return '<tr><td><b>' + esc(m[0]) + '</b><small class="spm">Rp ' + rp(pr) + '</small></td><td class="spc">Rp ' + rp(pr) + '</td><td><label class="sin">Rp<input data-sc="' + mi + '" data-pr="' + pr + '" value="' + num(c / 1000) + 'k"></label></td><td class="sp" id="sp' + mi + '">Rp ' + rp(pr - c) + ' <small>' + Math.round((pr - c) / pr * 100) + '%</small></td></tr>'; }).join('') + '</table></div>';
   h += '</div></div>';
