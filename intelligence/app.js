@@ -533,12 +533,6 @@ function pForecast(){
   // hero
   var verdict = t0.kind === 'spike' ? 'A <em>big day</em> ahead.' : t0.kind === 'busy' ? 'A <em>busy day</em> ahead.' : t0.quiet ? 'A <em>quieter day</em> today.' : 'A <em>steady day</em> ahead.';
   if ([4, 5, 6].indexOf(TODAY.getDay()) >= 0 && days.filter(function(x){ return [5, 6].indexOf(x.d.getDay()) >= 0 && x.i <= 3; }).every(function(x){ return x.kind !== 'normal'; })) verdict = 'A <em>busy weekend</em> is on its way.';
-  var story = ['On this ' + dnm(TODAY, true) + ' in past years you averaged <b>' + t0.cov + ' guests</b> and <b>Rp ' + rp(t0.tk) + '</b>.'];
-  if (spikes.length) story.push('<b>' + dnm(spikes[0].d, true) + '</b> has spiked in past years, so expect around <b>' + spikes[0].cov + ' guests</b>.');
-  if (sch) story.push(schLabel(sch.k) + ' start on <b>' + nm(sch) + '</b>, so expect <b>more ' + SCHOOL[sch.k].adj + '</b>.');
-  var r3 = days.filter(function(x){ return x.i <= 3 && x.w.wet; });
-  if (r3.length) story.push('Rain is likely ' + (r3.length >= 3 ? 'on <b>most of the next few days</b>' : 'on <b>' + r3.map(function(x){ return dnm(x.d, true); }).join(' and ') + '</b>') + ', so plan for covered seating.');
-  else { var sat = days.find(function(x){ return x.i > 0 && x.d.getDay() === 6; }); if (sat && !sat.w.wet) story.push('Saturday looks dry - good sunset weather.'); }
   h += '<div class="fqh"><div class="fqglow"></div><div><div class="fqd">' + dnm(TODAY, true).toUpperCase() + ' ' + TODAY.getDate() + ' ' + MN[TODAY.getMonth()].toUpperCase() + '</div><div class="fqv">' + verdict + '</div>' +
     '<div class="fqc"><span>' + MN[cm] + ': ' + LVL[cm].toLowerCase() + ' month</span><span>' + MN[nxt] + ': ' + LVL[nxt].toLowerCase() + '</span>' + (sch ? '<span>' + SCHOOL[sch.k].who + ' holidays from ' + DN[sch.d.getDay()] + '</span>' : '') + '</div></div>' +
     '' + (function(){ var now = new Date(), hm = now.getHours() * 60 + now.getMinutes(), night = hm >= 18 * 60 + 31 || hm < 6 * 60 + 2, w = t0.w;
