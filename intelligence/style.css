@@ -503,3 +503,5 @@ body.vcol .hero .bar i,body.vcol .hero .pbar i,body.vcol .hero .bar>div{backgrou
 .fcw .fwl{margin:4px 0 6px}
 @media (max-width:860px){.fcw .ch{flex-direction:column;align-items:flex-start;gap:6px}.fcw .fwk{white-space:normal}}
 .qin.qtx{min-height:54px}
+/* Navy box: spread evenly when it has fewer than 5 numbers */
+@media (min-width:1181px){.hero:has(> .k:nth-child(4):last-child){grid-template-columns:repeat(4,minmax(0,1fr))}.hero:has(> .k:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}}
