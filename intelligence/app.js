@@ -153,8 +153,7 @@ function lists(id){ var m = V[id].members;
   return [['bd', ic(IC.cake, '#7D3478', 18) + ' ' + Math.round(m * 7 / 365), 'Birthdays this week', function(g){ return g.bd !== null; }],
     ['slip', num(m * .0434), "Haven't been in 60 days", function(g){ return g.last >= 60; }],
     ['once', num(m * .118), 'Came once, never back', function(g){ return g.v === 1 && g.last > 14; }],
-    ['big', num(m * .016), 'Big spenders (10M+)', function(g){ return g.spent >= 10e6 * (V[id].spend / 1380000); }],
-    ['tour', num(m * .011), 'Tourists back in Bali', function(g){ return ['Indonesia'].indexOf(g.country) < 0 && g.v > 1 && g.last <= 10; }]]; }
+    ['big', num(m * .016), 'Big spenders (10M+)', function(g){ return g.spent >= 10e6 * (V[id].spend / 1380000); }]]; }
 
 /* ---------------- menu maths ---------------- */
 function menuRows(id, sec){ var mult = RANGE[S.range].n / 30;
@@ -399,9 +398,9 @@ function pGuests(){
   h += '<div class="card"><h3>New vs returning guests</h3><div class="sub">Guests per week · last 8 weeks</div>' + bars({w:560, labels:wl, series:[{vals:wr, color:'#0D9488'}, {vals:wn, color:'#C4973B'}], stacked:true, h:150, fmt:num}) +
     '<div class="lg"><span><i style="background:#0D9488"></i>Returning</span><span><i style="background:#C4973B"></i>New</span></div><div class="ins">More guests are coming back each week.</div></div></div>';
   // bookings
-  h += '<div class="grid g2"><div class="card"><h3>Bookings</h3><div class="sub">From Chope · last ' + R.lbl + '</div>' + hbar('Booked', 58, '#0D9488', '58% of tables') + hbar('Walk-in', 42, '#9AA6B5', '42% of tables') +
-    '<div class="sec">NO-SHOWS</div><div style="font-size:26px;font-weight:800">6.2%</div><div style="font-size:12.5px;color:var(--mu)">about ' + num(s.c.cov * .036) + ' empty seats · up to Rp ' + rp(Math.round(s.c.cov * .036) * s.c.avg) + ' if not refilled</div></div>' +
-    '<div class="card"><h3>How far ahead they book</h3><div class="sub">From Chope · last ' + R.lbl + '</div>' + hbar('Same day', 38, '#C4973B', '38%') + hbar('1–3 days', 41, '#C4973B', '41%') + hbar('4+ days', 21, '#C4973B', '21%') + '</div></div>';
+  h += '<div class="card bkc" style="margin-top:16px"><h3>Bookings</h3><div class="sub">From Chope · last ' + R.lbl + '</div><div class="bk3">' +
+    '<div><b>58%</b><span>of tables booked</span></div><div><b>42%</b><span>walk-ins</span></div>' +
+    '<div><b>6.2%</b><span>no-shows · about ' + num(s.c.cov * .036) + ' empty seats, up to Rp ' + rp(Math.round(s.c.cov * .036) * s.c.avg) + ' if not refilled</span></div></div></div>';
   // list + profile
   h += '<div class="grid g21"><div class="card"><div class="ch"><div><h3 id="lt">All guests</h3><div class="sub">Tap a guest to see their profile</div></div><button class="lnk" id="clr" style="display:none">Show all</button></div>' +
     '<input class="srch" id="q" placeholder="Search by name, country or dish…" value="' + esc(S.q) + '"><div class="tw"><table><thead><tr><th>GUEST</th><th>VISITS</th><th>SPENT</th><th class="hide-m">LAST VISIT</th><th class="hide-m">LOVES</th><th></th></tr></thead><tbody id="tb"></tbody></table></div>' +

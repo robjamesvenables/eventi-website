@@ -506,3 +506,6 @@ body.vcol .hero .bar i,body.vcol .hero .pbar i,body.vcol .hero .bar>div{backgrou
 /* Navy box: spread evenly when it has fewer than 5 numbers */
 @media (min-width:861px){.hero:has(> .k:nth-child(4):last-child){grid-template-columns:repeat(4,minmax(0,1fr))}.hero:has(> .k:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}}
 .hero + .bo{margin-top:16px}
+.bk3{display:grid;grid-template-columns:1fr 1fr 2fr;gap:14px;margin-top:12px}.bk3 b{display:block;font-size:26px;font-weight:800}.bk3 span{display:block;font-size:12.5px;color:var(--mu);margin-top:2px}
+.grid + .card{margin-top:16px}
+@media (max-width:860px){.bk3{grid-template-columns:1fr 1fr}.bk3 div:last-child{grid-column:1/-1}}
