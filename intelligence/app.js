@@ -698,7 +698,7 @@ var BOICON = {app:'M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 
   rewards:'M12 15a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM8.2 13.9L7 23l5-3 5 3-1.2-9.1',
   members:'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM19 8v6M22 11h-6',
   send:'M22 2L11 13M22 2l-7 20-4-9-9-4z'};
-if (MODE){ ICON.quest = BOICON.quest = 'M9 3h6v3H9zM7 5H5v16h14V5h-2M8 11h8M8 15h5'; BOT = [['app','The member app'],['design','Design your page'],['members','Members'],['quest','Questionnaire']]; BOICON.design = 'M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z'; }
+if (MODE){ ICON.quest = BOICON.quest = 'M9 3h6v3H9zM7 5H5v16h14V5h-2M8 11h8M8 15h5'; BOT = [['app','Member app'],['design','Edit member app'],['members','Members'],['quest','Questionnaire']]; BOICON.design = 'M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z'; }
 var PERKS = ['15% off food and drinks', 'Members\' happy hour, 5-7pm Mon-Fri', 'Priority booking and the best tables', '2-for-1 cocktails on Tuesdays'], STAMPS = 10;
 var WHO = [['all','Everyone'],['bd','Birthdays'],['slip',"Haven't been in 60 days"],['big','Big spenders'],['tour','Tourists back in Bali'],['vip','VIP level only']];
 function whoName(k){ for (var i = 0; i < WHO.length; i++) if (WHO[i][0] === k) return WHO[i][1]; return 'Everyone'; }
@@ -755,7 +755,7 @@ function offerCards(id, hi, g){
 
 function pApp(){ var v = V[S.v];
   var it = [['Their own app on their phone','Perks, deals and their member card in one place. No app store download.'],['Works with your card','Keep your Boys Club card and add a QR to it, or switch to a Mavis keyring.'],['Deals and events','Your team updates what\'s on this week, and members see it straight away.'],['Every visit counted','Scans feed straight into Insights, so you see who comes back and what they spend.']];
-  var h = head('LOYALTY · ' + v.name.toUpperCase(), 'The member app', '') + '<div class="bosub">What a Boys Club member would see on their phone. Tap around, it\'s live.</div>';
+  var h = head('LOYALTY · ' + v.name.toUpperCase(), 'Member app', '') + '<div class="bosub">What a Boys Club member would see on their phone. Tap around, it\'s live.</div>';
   h += '<div class="bo"><div class="boL">' + it.map(function(x){ return '<div class="card"><h3>' + x[0] + '</h3><div class="sub" style="margin-bottom:0">' + x[1] + '</div></div>'; }).join('') +
     '<a class="bbtn big" style="display:block;text-align:center;text-decoration:none" href="https://app.getmavis.co/k/B2NCOW" target="_blank" rel="noopener">Open it full screen</a></div>' +
     '<div class="pvw"><div class="pvl">The member app</div><div class="pvf app"><iframe src="https://app.getmavis.co/k/B2NCOW" title="Boys Club member app" loading="lazy"></iframe></div></div></div>';
@@ -821,7 +821,7 @@ function pClub(){ var v = V[S.v];
   h += '<div class="card"><h3>What we need to know</h3><div class="sub">A few questions for our first sit-down</div>' + q.map(function(x, i){ return '<div class="lb"><span class="r">' + (i + 1) + '</span><div><b>' + x[0] + '</b><small>' + x[1] + '</small></div></div>'; }).join('') + '</div>';
   h += '<div class="card" style="margin-top:16px"><h3>Then we can choose</h3><div class="sub">Keep it simple, or go all in</div>' +
     '<div class="lb"><span class="r">' + ic(IC.check, '#0D9488') + '</span><div><b>Keep your current club</b><small>We connect it to Insights so you can see who comes back.</small></div></div>' +
-    '<div class="lb"><span class="r">' + ic(IC.check, '#0D9488') + '</span><div><b>Move it onto Mavis Membership</b><small>Members get the app, with your card or a keyring. See The member app above.</small></div></div></div>';
+    '<div class="lb"><span class="r">' + ic(IC.check, '#0D9488') + '</span><div><b>Move it onto Mavis Membership</b><small>Members get the app, with your card or a keyring. See Member app above.</small></div></div></div>';
   return h; }
 
 function boHead(title, sub){ var v = V[S.v]; return head((MODE ? 'LOYALTY · ' : 'BACK OFFICE · ') + v.name.toUpperCase(), title, '') + '<div class="bosub">' + sub + '</div>'; }
@@ -854,7 +854,7 @@ function rPrev(id){ var b = bo(id), g = gm(id, 0), p = ptsOf(id, g);
 
 
 function pDesign(){ var id = S.v, b = bo(id);
-  var h = boHead('Design your page', 'Change deals and events here. The phone on the right shows exactly what members see, straight away.');
+  var h = boHead('Edit member app', 'Change deals and events here. The phone on the right shows exactly what members see, straight away.');
   h += '<div class="bo"><div class="boL">' + EXN + '<div class="card"><div class="ch"><div><h3>This week</h3><div class="sub">Deals and events on the members\' page. Tap one to change it</div></div><button class="bbtn" id="addW">+ Add</button></div><div id="wlist">' + wList(id) + '</div></div></div>' +
     phone(id, wPrev(id), 'What members see', true).replace('class="pvf"', 'class="pvf dark"') + '</div>';
   return h; }
