@@ -144,7 +144,7 @@ function phImg(p, cls){ return p ? '<img class="ph' + (cls ? ' ' + cls : '') + '
 
 /* ---------------- charts (SVG) ---------------- */
 function bars(o){
-  var W = o.w || 640, Hh = o.h || 200, pad = {l:o.noAxis ? 4 : 42, r:6, t:10, b:24}, n = o.labels.length, ns = o.series.length;
+  var W = innerWidth < 600 ? Math.min(o.w || 640, 400) : o.w || 640, Hh = o.h || 200, pad = {l:o.noAxis ? 4 : 42, r:6, t:10, b:24}, n = o.labels.length, ns = o.series.length;
   var max = 0; for (var i = 0; i < n; i++){ var s = 0; o.series.forEach(function(se){ s = o.stacked ? s + se.vals[i] : Math.max(s, se.vals[i]); }); max = Math.max(max, s); }
   max = max * 1.08 || 1; var iw = W - pad.l - pad.r, ih = Hh - pad.t - pad.b, gw = iw / n, bw = o.stacked ? Math.min(gw * .42, 26) : gw * .74 / ns, out = '';
   for (var g = 0; g <= 3; g++){ var y = pad.t + ih - ih * g / 3; out += '<line x1="' + pad.l + '" x2="' + (W - pad.r) + '" y1="' + y + '" y2="' + y + '" stroke="' + (o.dark ? 'rgba(255,255,255,.08)' : '#EEF1F4') + '"/>';
@@ -159,7 +159,7 @@ function bars(o){
       if (o.stacked) base += bh; });
     if (!o.skip || i % o.skip === 0) out += '<text class="ax" x="' + (pad.l + gw * i + gw / 2) + '" y="' + (Hh - 6) + '" text-anchor="middle">' + o.labels[i] + '</text>'; }
   return '<svg viewBox="0 0 ' + W + ' ' + Hh + '" width="100%">' + out + '</svg>'; }
-function line(o){ var W = o.w || 640, Hh = o.h || 200, pad = {l:42, r:o.pr || 8, t:10, b:24}, n = o.labels.length, max = 0, min = Infinity;
+function line(o){ var W = innerWidth < 600 ? Math.min(o.w || 640, 400) : o.w || 640, Hh = o.h || 200, pad = {l:42, r:o.pr || 8, t:10, b:24}, n = o.labels.length, max = 0, min = Infinity;
   o.series.forEach(function(se){ se.vals.forEach(function(v){ if (v != null){ max = Math.max(max, v); min = Math.min(min, v); } }); });
   min = o.zero ? 0 : min * .85; max = max * 1.06; var iw = W - pad.l - pad.r, ih = Hh - pad.t - pad.b, out = '';
   function X(i){ return pad.l + iw * i / (n - 1); } function Y(v){ return pad.t + ih - ih * (v - min) / (max - min || 1); }
@@ -228,7 +228,10 @@ $('vsel').onclick = $('vtop').onclick = venueMenu;
 document.addEventListener('click', function(e){ if (overlayOpen === 'vdd' && !e.target.closest('#vdd,#vsel,#vtop')) history.back(); });
 function fitAx(){ document.querySelectorAll('main svg[viewBox]').forEach(function(sv){ var vb = sv.viewBox.baseVal, w = sv.getBoundingClientRect().width; if (!vb || !vb.width || !w) return; var k = vb.width / w; sv.style.overflow = 'visible'; sv.querySelectorAll('.ax').forEach(function(t){ t.style.fontSize = ((t.getAttribute('text-anchor') === 'end' ? 10.5 : 11.5) * k).toFixed(1) + 'px'; t.style.display = ''; });
     var rows = {}; sv.querySelectorAll('text.ax').forEach(function(t){ if (!t.textContent.trim()) return; var y = t.getAttribute('y'); (rows[y] = rows[y] || []).push(t); });
-    Object.keys(rows).forEach(function(y){ var r = rows[y]; if (r.length < 4) return; var last = -1e9; r.forEach(function(t, i){ var b = t.getBBox(); if (b.x < last + 4 * k && i !== r.length - 1){ t.style.display = 'none'; } else { if (i === r.length - 1 && b.x < last + 4 * k){ var pv = r[i - 1]; if (pv) pv.style.display = 'none'; } last = b.x + b.width; } }); }); }); }
+    Object.keys(rows).forEach(function(y){ var r = rows[y]; if (r.length < 4) return; var bx = r.map(function(t){ return t.getBBox(); }), mw = 0, sp = (bx[bx.length - 1].x + bx[bx.length - 1].width / 2 - bx[0].x - bx[0].width / 2) / (r.length - 1);
+      bx.forEach(function(b){ mw = Math.max(mw, b.width); }); var step = Math.max(1, Math.ceil((mw + 8 * k) / sp)); r.forEach(function(t, i){ t.style.display = i % step === 0 ? '' : 'none'; }); });
+    var xs = [].slice.call(sv.querySelectorAll('text.ax[text-anchor="middle"]')).filter(function(t){ return t.style.display !== 'none' && t.textContent.trim(); });
+    sv.querySelectorAll('text.ax[text-anchor="end"]').forEach(function(t){ var a = t.getBBox(); xs.some(function(x){ var b = x.getBBox(); return a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height; }) && (t.style.display = 'none'); }); }); }
 var fitT; addEventListener('resize', function(){ clearTimeout(fitT); fitT = setTimeout(fitAx, 120); });
 var overlayOpen = null;
 function drawer(on){ $('side').classList.toggle('open', on); $('dim').classList.toggle('on', on); if (on){ overlayOpen = 'drawer'; history.pushState({ov:1}, ''); } else if (overlayOpen === 'drawer') { overlayOpen = null; } }
@@ -340,7 +343,7 @@ function pOverview(){
   h += '<div class="card"><div class="ch"><div><h3>Menu this ' + R.lbl + '</h3><div class="sub">Best and worst by profit</div></div><button class="lnk" data-go="' + id + '/menu">Menu →</button></div>' +
     food.slice(0, 3).map(function(d){ return '<div class="pb">' + phImg(d.ph) + '<div class="pm"><div class="pt"><b>' + d.n + '</b><span class="tg t-reg">Keep</span></div><small>' + num(d.sold) + ' sold · Rp ' + rp(d.profit) + ' profit</small></div></div>'; }).join('') +
     food.slice(-2).reverse().map(function(d){ return '<div class="pb">' + phImg(d.ph) + '<div class="pm"><div class="pt"><b>' + d.n + '</b><span class="tg t-slip">Take off</span></div><small>' + num(d.sold) + ' sold · Rp ' + rp(d.profit) + ' profit</small></div></div>'; }).join('') + '</div></div>';
-  h += '<div class="note">Example data. Takings, covers and dishes come from the till; guests and countries from the Boys Club sign-up; reviews from Google.</div>';
+  h += '<div class="note">Example data. Takings, covers and dishes come from the till; guests and countries from member sign-up; reviews from Google.</div>';
   return h;
 }
 function whatsapp(){ var id = S.v === 'all' ? 'a' : S.v, v = V[id], w = per(id, 7), lw = per(id, 7, 364), a = actions(id), d = addD(TODAY, (8 - TODAY.getDay()) % 7 || 7), ch = pct(w.tk, lw.tk);
