@@ -283,13 +283,13 @@ function actions(id){
   var v = V[id], out = [], menu = menuRows(id, 'Food').sort(function(a, b){ return a.profit - b.profit; }), off = menu.filter(function(x){ return x.act === 't'; });
   var L = lists(id), slip = +L[1][1].replace(/,/g,''), bdays = Math.round(V[id].members * .0026);
   if (off.length) out.push({ty:'menu', v:4, t:'<b>Take the ' + lc(off[0].n) + ' off the menu.</b> Only ' + off[0].sold + ' sold, and it makes the least of any dish.', go:id + '/menu', lbl:'See Menu'});
-  out.push({ty:'slip', v:2, t:'<b>' + num(slip) + ' guests haven\'t been in for 60 days.</b> Worth a "we miss you" offer.', go:id + '/guests', lbl:'See Guests'});
+  out.push({ty:'slip', v:2, m:slip, t:'<b>' + num(slip) + ' guests haven\'t been in for 60 days.</b> Worth a "we miss you" offer.', go:id + '/guests', lbl:'See Guests'});
   // the busiest day left this week, worked out exactly like the Forecast strip
   var wdl = 6 - (TODAY.getDay() + 6) % 7, best = null; for (var i = 0; i <= wdl; i++){ var d = addD(TODAY, i), f = forecastDay(id, d); if (!best || f > best.f) best = {f:f, d:d}; }
   var nrm = H[id].slice(-56).filter(function(x){ return x.d.getDay() === best.d.getDay() && hol(x.d) === 1; }), avgN = nrm.reduce(function(a, x){ return a + x.cov; }, 0) / (nrm.length || 1), up = Math.round(pct(best.f, avgN));
   var dayN = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][best.d.getDay()];
-  if (up >= 10) out.push({ty:'busy', v:1, t:'<b>' + (best.d.toDateString() === TODAY.toDateString() ? 'Today' : dayN) + ' will be your busiest day this week.</b> Expect around ' + best.f + ' guests, ' + up + '% more than a normal ' + dayN + ' lately. Add staff now.', go:id + '/forecast', lbl:'See Forecast'});
-  if (bdays) out.push({ty:'bd', v:3, t:'<b>' + bdays + ' Boys Club members have a birthday this week.</b> Send them a birthday offer.', go:id + '/guests', lbl:'See Guests'});
+  if (up >= 10) out.push({ty:'busy', v:1, m:up, t:'<b>' + (best.d.toDateString() === TODAY.toDateString() ? 'Today' : dayN) + ' will be your busiest day this week.</b> Expect around ' + best.f + ' guests, ' + up + '% more than a normal ' + dayN + ' lately. Add staff now.', go:id + '/forecast', lbl:'See Forecast'});
+  if (bdays) out.push({ty:'bd', v:3, m:bdays, t:'<b>' + bdays + ' Boys Club members have a birthday this week.</b> Send them a birthday offer.', go:id + '/guests', lbl:'See Guests'});
   out.push({ty:'rev', v:6, t:'<b>2 Google reviews are still waiting for a reply.</b> Replying within a day helps your ranking.', go:id + '/marketing', lbl:'See Marketing'});
   var raise = menu.filter(function(x){ return x.act === 'r'; }).sort(function(a, b){ return b.sold - a.sold; })[0];
   if (raise) out.push({ty:'raise', v:5, t:'<b>Add Rp 15k to the ' + lc(raise.n) + '.</b> It sells ' + raise.sold + ' a month but makes little per plate.', go:id + '/menu', lbl:'See Menu'});
@@ -323,7 +323,7 @@ function pGroup(){
   h += '</div>';
   // group to-do
   var all = []; VIDS.forEach(function(id){ actions(id).forEach(function(a){ a.vn = V[id].name; a.id = id; all.push(a); }); });
-  all.sort(function(a, b){ return a.v - b.v; }); var seen = {}; all = all.filter(function(a){ if (seen[a.ty]) return false; seen[a.ty] = 1; return true; });
+  all.sort(function(a, b){ return a.v - b.v || (b.m || 0) - (a.m || 0); }); var seen = {}; all = all.filter(function(a){ if (seen[a.ty]) return false; seen[a.ty] = 1; return true; });
   h += '<div class="grid g2"><div class="card todo"><h3>Top ' + Math.min(5, all.length) + ' things to do across the group</h3><div class="sub">Worked out from each venue\'s numbers</div>' +
     all.slice(0, 5).map(function(a, i){ return '<div class="td"><span class="n">' + (i + 1) + '</span><div><small style="color:var(--mu);font-weight:700">' + a.vn.toUpperCase() + '</small><br>' + a.t + '</div><button class="gobtn" data-go="' + a.go + '">' + a.lbl.replace(/^See /, 'Open ') + '<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>'; }).join('') + '</div>';
   // best across group
@@ -552,7 +552,7 @@ function pForecast(){
   // story cards
   var cards = [];
   if (sch) cards.push(['#0F1E2E', '#5EEAD4', '#CBD5E1', 'Heads up · ' + dnm(sch.d, true), 'Queensland school holidays begin', 'Families travel in the first few days. Expect more Australians from ' + dnm(sch.d, true) + '.']);
-  if (spikes.length) cards.push(['#FBF3E2', '#8A6420', '#6B4E1A', 'Spike warning · ' + nm(spikes[0]).replace(/^./, function(c){ return c.toUpperCase(); }), '+' + spikes[0].vsNorm + '% above a normal ' + dnm(spikes[0].d, true), 'Around ' + spikes[0].cov + ' guests. Plan extra staff and stock.']);
+  if (spikes.length) cards.push(['#FBF3E2', '#8A6420', '#6B4E1A', 'Spike warning · ' + nm(spikes[0]).replace(/^./, function(c){ return c.toUpperCase(); }), '+' + spikes[0].vsNorm + '% above a normal ' + dnm(spikes[0].d, true), 'Around ' + spikes[0].cov + ' guests, when a ' + dnm(spikes[0].d, true) + ' lately is usually about ' + Math.round(spikes[0].cov / (1 + spikes[0].vsNorm / 100)) + '. Plan extra staff and stock.']);
   if (rainy.length && cards.length < 3) cards.push(['#EEF2F6', '#1E3A5F', '#334155', 'Rain · ' + rainy.slice(0, 2).map(function(x){ return x.i === 0 ? 'Today' : dnm(x.d, true); }).join(' & '), rainy.length > 1 ? 'A wet few days' : 'Rain on the way', 'Up to ' + Math.max.apply(null, rainy.map(function(x){ return x.w.mm; })) + 'mm expected. Covered seating ready, and a push on delivery.']);
   if (cards.length) h += '<div class="fqst">' + cards.map(function(c){ return '<div class="fqsc" style="background:' + c[0] + '"><div class="k" style="color:' + c[1] + '">' + c[3].toUpperCase() + '</div><h4 style="color:' + (c[0] === '#0F1E2E' ? '#fff' : '#0F1E2E') + '">' + c[4] + '</h4><p style="color:' + c[2] + '">' + c[5] + '</p></div>'; }).join('') + '</div>';
   // who's travelling + season
@@ -564,7 +564,8 @@ function pForecast(){
     '<p class="fqp">Busy season is building: school holidays from mid-December, then the <b>peak from 20 December to 5 January</b>.</p></div></div>';
   // what to do
   var todo = [];
-  if (busy.length) todo.push(['Extra staff on ' + busy.slice(0, 2).map(nm).join(' and '), 'Busier than a normal ' + dnm(busy[0].d, true) + ' over the last 8 weeks']);
+  var bz = busy.slice().sort(function(a, b){ return b.cov - a.cov; }).slice(0, 2).sort(function(a, b){ return a.i - b.i; });
+  if (bz.length) todo.push(['Extra staff on ' + bz.map(nm).join(' and '), bz.map(function(x){ return dnm(x.d, true) + ' around ' + x.cov + ' guests'; }).join(', ') + ', busier than usual lately']);
   if (sch) todo.push(['Stock up before ' + dnm(sch.d, true), 'Families arriving: kids\' menu, juices and easy sharing plates']);
   if (rainy.length) todo.push(['Rain plan for ' + rainy.slice(0, 2).map(nm).join(' and '), 'Covered seating, and a push on delivery']);
   if (quietDay && todo.length < 4) todo.push(['Use ' + dnm(quietDay.d, true) + ' for training', 'Usually one of the quieter days of the week']);
