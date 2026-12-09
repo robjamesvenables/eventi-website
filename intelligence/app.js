@@ -372,7 +372,7 @@ function pGuests(){
     '<div class="lg"><span><i style="background:#0D9488"></i>Returning</span><span><i style="background:#C4973B"></i>New</span></div><div class="ins">More guests are coming back each week.</div></div></div>';
   // bookings
   h += '<div class="grid g2"><div class="card"><h3>Bookings</h3><div class="sub">From Chope · this ' + R.lbl + '</div>' + hbar('Booked', 58, '#0D9488', '58% of tables') + hbar('Walk-in', 42, '#9AA6B5', '42% of tables') +
-    '<div class="sec">NO-SHOWS</div><div style="font-size:26px;font-weight:800">6.2%</div><div style="font-size:12.5px;color:var(--mu)">about ' + num(s.c.cov * .036) + ' empty seats · Rp ' + rp(s.c.cov * .036 * v.spend) + ' lost</div></div>' +
+    '<div class="sec">NO-SHOWS</div><div style="font-size:26px;font-weight:800">6.2%</div><div style="font-size:12.5px;color:var(--mu)">about ' + num(s.c.cov * .036) + ' empty seats · up to Rp ' + rp(Math.round(s.c.cov * .036) * s.c.avg) + ' if not refilled</div></div>' +
     '<div class="card"><h3>How far ahead they book</h3><div class="sub">From Chope · this ' + R.lbl + '</div>' + hbar('Same day', 38, '#C4973B', '38%') + hbar('1–3 days', 41, '#C4973B', '41%') + hbar('4+ days', 21, '#C4973B', '21%') + '</div></div>';
   // list + profile
   h += '<div class="grid g21"><div class="card"><div class="ch"><div><h3 id="lt">All guests</h3><div class="sub">Tap a guest to see their profile</div></div><button class="lnk" id="clr" style="display:none">Show all</button></div>' +
