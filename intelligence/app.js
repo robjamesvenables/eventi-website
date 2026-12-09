@@ -294,7 +294,7 @@ function pGroup(){
     '<div class="lg">' + VIDS.map(function(id){ return '<span><i style="background:' + V[id].col + '"></i>' + V[id].name + '</span>'; }).join('') + '</div>' +
     (function(){ var n = RANGE[S.range].n, tot = 0, pv = VIDS.map(function(id){ var x = per(id, n).tk; tot += x; return [id, x]; });
       return '<div class="sec" style="margin-top:18px">SHARE OF TAKINGS · THIS ' + RANGE[S.range].lbl.toUpperCase() + '</div>' + pv.map(function(x){ return hbar(V[x[0]].name.replace(/^The /, ''), x[1] / tot * 100, V[x[0]].col, Math.round(x[1] / tot * 100) + '% · Rp ' + rp(x[1])); }).join('') +
-        '<div class="ins">Boy\'N\'Cow brings in over half the money. The Grumpy Butcher is growing fastest, so it\'s where extra marketing goes furthest.</div>'; })() + '</div>';
+        '<div class="ins">Boy\'N\'Cow brings in over half the money. The Grumpy Butcher is growing fastest.</div>'; })() + '</div>';
   // rankings
   function rk(t, f, fmt){ var a = VIDS.slice().sort(function(x, y){ return f(y) - f(x); });
     return '<div class="sec">' + t + '</div>' + a.map(function(id, i){ return '<div class="rank"><span class="rkn' + (i === 0 ? ' g' : '') + '">' + (i + 1) + '</span><span><i class="vdot" style="background:' + V[id].col + '"></i>' + V[id].name + '</span><b>' + fmt(f(id)) + '</b><span></span></div>'; }).join(''); }
@@ -446,7 +446,7 @@ function pMarketing(){
     return '<div class="mtc"><div class="ic" style="background:' + x[1] + '"><svg viewBox="0 0 24 24"><path d="' + I[x[0]] + '"/></svg></div><div class="t">' + x[2] + '</div><div class="v">' + x[3] + '</div><div class="s"><span class="up">' + x[4] + '</span> on last ' + R.lbl + '</div></div>'; }).join('') + '</div>';
   var kw = id === 'a' ? [['steakhouse seminyak', 3, 5], ['best steak bali', 7, 12], ['wagyu bali', 5, 6], ['dry aged beef bali', 2, 2], ['tomahawk steak bali', 4, 9]] : id === 'b' ? [['bbq seminyak', 2, 4], ['smokehouse bali', 3, 3], ['brisket bali', 1, 2], ['best burger petitenget', 6, 11], ['beer garden seminyak', 5, 8]] : [['italian restaurant sanur', 2, 3], ['best pasta sanur', 1, 2], ['pizza sanur', 6, 9], ['romantic dinner sanur', 4, 7], ['aperitivo sanur', 3, 5]];
   h += '<div class="grid g2"><div class="card"><h3>Google ranking</h3><div class="sub">Where you show up when people search · the lower the better</div><table><tr><th>SEARCH</th><th>NOW</th><th>3 MONTHS AGO</th></tr>' +
-    kw.map(function(x){ return '<tr><td><b>' + x[0] + '</b></td><td><b>#' + x[1] + '</b></td><td>#' + x[2] + ' ' + (x[2] > x[1] ? '<span class="up">↑ ' + (x[2] - x[1]) + '</span>' : '') + '</td></tr>'; }).join('') + '</table><div class="ins">Up on 4 of 5 searches. More food blogs and guides linking to the site is what moves these.</div></div>';
+    kw.map(function(x){ return '<tr><td><b>' + x[0] + '</b></td><td><b>#' + x[1] + '</b></td><td>#' + x[2] + ' ' + (x[2] > x[1] ? '<span class="up">↑ ' + (x[2] - x[1]) + '</span>' : '') + '</td></tr>'; }).join('') + '</table><div class="ins">Up on 4 of 5 searches in the last 3 months.</div></div>';
   var ads = [['Instagram: "Tomahawk Tuesday"', 6.2e6, 168], ['Google search: steak near me', 5.1e6, 141], ['Instagram: NYE launch', 4.4e6, 64], ['Facebook: Boys Club sign-up', 2.3e6, 39]];
   h += '<div class="card"><h3>Ads: what you got for the money</h3><div class="sub">Spend vs clicks this ' + R.lbl + '</div><table><tr><th>AD</th><th>SPENT</th><th>CLICKS</th><th>PER CLICK</th></tr>' +
     ads.map(function(a){ var sp = a[1] * m, b = Math.max(1, Math.round(a[2] * m * (a[0].indexOf('NYE') > 0 ? 6 : 9))); return '<tr><td><b>' + a[0] + '</b></td><td>Rp ' + rp(sp) + '</td><td>' + b + '</td><td><b>Rp ' + rp(sp / b) + '</b></td></tr>'; }).join('') + '</table>' +
@@ -539,7 +539,7 @@ function pAnalytics(){
     '<div class="ins">Up on last year in <b>' + up + ' of 12 months</b>. Biggest jump: ' + ml[bi] + ' (+' + pct(m1[bi], m0[bi]).toFixed(0) + '%).</div></div>';
   h += '<div class="card"><h3>Spend per guest</h3><div class="sub">Average by month vs last year</div>' + line({w:560, labels:ml, series:[{vals:s0, color:'#9AA6B5', dash:true}, {vals:s1, color:'#C4973B', fill:true}], h:210}) +
     '<div class="lg"><span><i style="background:#C4973B"></i>This year</span><span><i style="background:#9AA6B5"></i>Last year</span></div>' +
-    '<div class="ins">Guests spend ' + pct(s1[11], s0[11]).toFixed(0) + '% more than this time last year. Christmas set menus push it up in December.</div></div></div>';
+    '<div class="ins">' + (function(p){ return 'Guests spend ' + Math.abs(p).toFixed(0) + '% ' + (p >= 0 ? 'more' : 'less') + ' than this time last year.'; })(pct(s1[11], s0[11])) + '</div></div></div>';
   // 3. days of the week vs last year + where the money comes from
   var dw = Array(7).fill(0), dl = Array(7).fill(0), dc = Array(7).fill(0); for (i = L0 - 91; i < L0; i++){ var g = hh[i].d.getDay(); dw[g] += hh[i].tk; dl[g] += hh[i - 364].tk; dc[g]++; }
   var order = [1,2,3,4,5,6,0], mx = 0; order.forEach(function(g){ dw[g] /= dc[g] || 1; dl[g] /= dc[g] || 1; mx = Math.max(mx, dw[g]); });
@@ -549,7 +549,7 @@ function pAnalytics(){
   h += '<div class="card"><h3>Where the money comes from</h3><div class="sub">Share of takings this ' + R.lbl + '</div><div style="display:flex;gap:16px;align-items:center">' +
     donut(parts, rp(s.c.tk), 'takings') + '<div style="flex:1;font-size:13px">' + parts.map(function(p){ return '<div style="display:flex;gap:8px;align-items:center;margin:6px 0"><i style="width:10px;height:10px;border-radius:3px;background:' + p[2] + '"></i>' + p[0] + '<b style="margin-left:auto">' + p[1] + '%</b></div>'; }).join('') + '</div></div>' +
     '<div class="sec" style="margin-top:14px">FOOD VS DRINKS</div>' + hbar('Food', fd / (fd + dr) * 100, '#0D9488', Math.round(fd / (fd + dr) * 100) + '% · Rp ' + rp(fd)) + hbar('Drinks', dr / (fd + dr) * 100, '#C4973B', Math.round(dr / (fd + dr) * 100) + '% · Rp ' + rp(dr)) +
-    '<div class="ins">Private events are only 9% of takings but make the best margin. Worth a push in the quiet months.</div></div></div>';
+    '<div class="ins">Dinner brings in most of the money: 71% of takings.</div></div></div>';
   h += '<div class="note">Example data. From the till (nightly upload). Last year is lined up by weekday, so a Saturday is compared with a Saturday.</div>';
   return h;
 }
