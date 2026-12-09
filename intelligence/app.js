@@ -30,9 +30,9 @@ var IC = {cake:'<path d="M4 21h16M5 21v-7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v7M5 16c
 
 /* ---------------- venues ---------------- */
 var V = {
- a: {id:'a', name:"Boy'N'Cow", area:'Seminyak', short:'BN', col:'#1E3A5F', grad:'#1E3A5F', base:150, spend:1380000, rating:4.7, reviews:1840, newRev:38, unrep:2, members:3412, food:.64, photo:'p-bnc-dining'},
- b: {id:'b', name:'The Grumpy Butcher', area:'Petitenget', short:'GB', col:'#0B6E66', grad:'#0B6E66', base:122, spend:640000, rating:4.6, reviews:960, newRev:22, unrep:1, members:2108, food:.58, photo:'p-gb-night'},
- c: {id:'c', name:'LUCA', area:'Sanur', short:'LU', col:'#9A7426', grad:'#9A7426', base:84, spend:960000, rating:4.8, reviews:710, newRev:17, unrep:3, members:1460, food:.6, photo:'p-luca-table'}
+ a: {id:'a', name:"Boy'N'Cow", area:'Seminyak', short:'BN', col:'#1E3A5F', grad:'#1E3A5F', base:150, spend:1380000, rating:4.7, reviews:1840, newRev:38, unrep:2, members:140, food:.64, photo:'p-bnc-dining'},
+ b: {id:'b', name:'The Grumpy Butcher', area:'Petitenget', short:'GB', col:'#0B6E66', grad:'#0B6E66', base:122, spend:640000, rating:4.6, reviews:960, newRev:22, unrep:1, members:65, food:.58, photo:'p-gb-night'},
+ c: {id:'c', name:'LUCA', area:'Sanur', short:'LU', col:'#9A7426', grad:'#9A7426', base:84, spend:960000, rating:4.8, reviews:710, newRev:17, unrep:3, members:45, food:.6, photo:'p-luca-table'}
 };
 var VIDS = ['a','b','c'];
 
@@ -388,7 +388,7 @@ function pGuests(){
   var id = S.v, v = V[id], s = stats(id), L = lists(id), R = RANGE[S.range];
   var h = head('GUESTS · BOYS CLUB', v.name + ' guests');
   h += '<div class="hero">' + k('MEMBERS', num(v.members), '<span class="up">↑ ' + num(s.newM) + '</span> new in the last ' + R.lbl) + k('CAME BACK', s.back + '%', chg(s.backCh, 'on the ' + R.lbl + ' before')) +
-    k('REGULARS (3+ VISITS)', num(v.members * .179), 'bring in 48% of takings') + k('VISITS PER GUEST', '2.4', 'a year, on average') + '</div>';
+    k('REGULARS (3+ VISITS)', num(v.members * .179), Math.round(v.members * .179 / v.members * 100) + '% of members') + k('VISITS PER GUEST', '2.4', 'a year, on average') + '</div>';
   h += '<div class="chips" id="lists">' + L.map(function(l, i){ return '<button class="chip' + (S.guestList === l[0] ? ' on' : '') + '" data-l="' + l[0] + '"><b>' + l[1] + '</b><span>' + l[2] + '</span></button>'; }).join('') + '</div>';
   var nm = s.newM;
   h += '<div class="grid g2"><div class="card"><h3>How new guests found you</h3><div class="sub">' + num(nm) + ' new members in the last ' + R.lbl + ', and what they spend per visit</div>' +
