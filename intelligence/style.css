@@ -452,9 +452,9 @@ body.vcol .hero .bar i,body.vcol .hero .pbar i,body.vcol .hero .bar>div{backgrou
 .flg{display:flex;gap:16px;margin-top:14px;font-size:12px;font-weight:600;color:var(--mu)}.flg em{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
 @media (max-width:860px){.fcw .days{margin:14px -18px 0;padding:10px 18px 6px}}
 /* Forecast, matching Mavis Team */
-.fqh{border-radius:22px;padding:26px 28px;color:#fff;position:relative;overflow:hidden;background:linear-gradient(135deg,#0F1E2E 0%,#123B47 55%,#0D9488 130%);display:grid;grid-template-columns:1.6fr 1fr;gap:24px;align-items:center}
-.fqglow{position:absolute;right:-80px;top:-120px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(250,204,21,.28),rgba(250,204,21,0) 65%);pointer-events:none}
-.fqd{font-size:12px;font-weight:800;letter-spacing:1.4px;color:#5EEAD4}
+.fqh{border-radius:22px;padding:26px 28px;color:#fff;position:relative;overflow:hidden;background:var(--vc,#1E3A5F);display:grid;grid-template-columns:1.6fr 1fr;gap:24px;align-items:center}
+.fqglow{display:none}
+.fqd{font-size:12px;font-weight:800;letter-spacing:1.4px;color:rgba(255,255,255,.7)}
 .fqv{font-size:34px;font-weight:800;letter-spacing:-1px;line-height:1.1;margin-top:8px}.fqv em{font-style:normal;color:#E9C46A}
 .fqs{font-size:15px;line-height:1.6;color:rgba(255,255,255,.85);margin-top:10px;max-width:600px}.fqs b{color:#fff}
 .fqc{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.fqc span{font-size:12px;font-weight:700;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:5px 11px}
