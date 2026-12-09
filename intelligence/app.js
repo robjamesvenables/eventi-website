@@ -144,15 +144,15 @@ VIDS.forEach(function(id, vi){
 function gTag(g, sh){
   if (g.bd !== null) return '<span class="tg t-bd">' + (sh ? 'Birthday' : 'Birthday ' + dayName(g.bd)) + '</span>';
   if (g.spent >= 15e6) return '<span class="tg t-vip">VIP</span>';
-  if (g.last >= 60) return '<span class="tg t-slip">Slipping</span>';
-  if (g.v === 1) return '<span class="tg t-new">New</span>';
+  if (g.v >= 2 && g.last >= 60) return '<span class="tg t-slip">Slipping</span>';
+  if (g.v === 1) return '<span class="tg t-new">' + (g.last > 14 ? 'Came once' : 'New') + '</span>';
   return '<span class="tg t-reg">Regular</span>'; }
 function dayName(o){ return o === 0 ? 'Today' : o === 1 ? 'Tomorrow' : DN[addD(TODAY, o).getDay()]; }
 function ago(d){ return d === 0 ? 'Today' : d === 1 ? 'Yesterday' : d < 7 ? d + ' days ago' : d < 14 ? '1 week ago' : d < 60 ? Math.round(d / 7) + ' weeks ago' : d + ' days ago'; }
 function ini(n){ return n.replace(/[^A-Za-z -]/g,'').split(/[ -]/).filter(Boolean).map(function(x){ return x[0]; }).join('').slice(0,2).toUpperCase(); }
 function dshort(o){ var d = addD(TODAY, o); return d.getDate() + ' ' + MN[d.getMonth()]; }
 function bigT(id){ return Math.max(5e6, Math.round(25e6 * (V[id].spend / 1380000) / 5e6) * 5e6); }
-function lists(id){ var n = function(f){ return G[id].filter(f).length; }, F = [function(g){ return g.bd !== null; }, function(g){ return g.last >= 60; }, function(g){ return g.v === 1 && g.last > 14; }, function(g){ return g.spent >= bigT(id); }];
+function lists(id){ var n = function(f){ return G[id].filter(f).length; }, F = [function(g){ return g.bd !== null; }, function(g){ return g.v >= 2 && g.last >= 60; }, function(g){ return g.v === 1 && g.last > 14; }, function(g){ return g.spent >= bigT(id); }];
   return [['bd', ic(IC.cake, '#7D3478', 18) + ' ' + n(F[0]), 'Birthdays this week', F[0]],
     ['slip', num(n(F[1])), "Haven't been in 60 days", F[1]],
     ['once', num(n(F[2])), 'Came once, never back', F[2]],
@@ -404,7 +404,7 @@ function pGuests(){
   h += '<div class="grid g2"><div class="card"><h3>How members found you</h3><div class="sub">All ' + num(G[id].length) + ' members, and what they spend per guest each visit</div>' +
     MS.map(function(x){ return hbar(x[0], x[1] / mxs * 100, x[2], x[1] + '% · ' + rp(x[3]) + ' avg'); }).join('') +
     (function(){ var big = MS[0], rich = MS.filter(function(x){ return x[1] >= 10; }).sort(function(a, b){ return b[3] - a[3]; })[0], d = Math.round((rich[3] / big[3] - 1) * 100);
-      return rich !== big && d >= 15 ? '<div class="ins">' + rich[0] + ' guests spend ' + d + '% more per visit than ' + big[0] + ' guests. Worth more of the ad budget.</div>' : ''; })() + '</div>';
+      return rich !== big && d >= 15 ? '<div class="ins">' + rich[0] + ' guests spend ' + d + '% more per visit than ' + big[0] + ' guests.' + (['Instagram', 'Google', 'Website'].indexOf(rich[0]) >= 0 ? ' Worth more of the ad budget.' : '') + '</div>' : ''; })() + '</div>';
   h += '<div class="card bkc"><h3>Bookings</h3><div class="sub">From Chope · last ' + R.lbl + '</div>' +
     (function(){ var bk = {a:[58, 6.2], b:[35, 4.1], c:[52, 5]}[id], empty = Math.round(s.c.cov * bk[0] / 100 * bk[1] / 100);
       return '<div class="bkr"><div class="bkl"><b>' + bk[0] + '%</b><span>of tables booked ahead</span></div>' + '<div class="trk bkt"><i style="width:' + bk[0] + '%;background:#0D9488"></i></div>' + '</div>' +
