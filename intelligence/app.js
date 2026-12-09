@@ -300,7 +300,7 @@ function actions(id){
   var v = V[id], out = [], menu = menuRows(id, 'Food').sort(function(a, b){ return a.profit - b.profit; }), off = menu.filter(function(x){ return x.act === 't'; });
   var L = lists(id), slip = +L[1][1].replace(/,/g,''), bdays = G[id].filter(L[0][3]).length;
   if (off.length) out.push({ty:'menu', v:4, t:'<b>Take the ' + lc(off[0].n) + ' off the menu.</b> Only ' + off[0].sold + ' sold, and it makes the least of any dish.', go:id + '/menu', lbl:'See Menu'});
-  out.push({ty:'slip', v:2, m:slip, t:'<b>' + num(slip) + ' guests haven\'t been in for 60 days.</b> Worth a "we miss you" offer.', go:id + '/guests', lbl:'See Guests'});
+  if (slip > 0) out.push({ty:'slip', v:2, m:slip, t:'<b>' + num(slip) + ' guests haven\'t been in for 60 days.</b> Worth a "we miss you" offer.', go:id + '/guests', lbl:'See Guests'});
   // extra staff: exactly the Forecast's rule and wording
   var sd = staffDays(id), DNL = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'], dn = function(x){ return x.d.toDateString() === TODAY.toDateString() ? 'today' : DNL[x.d.getDay()]; };
   if (sd.length){ var names = sd.map(dn), lst = names.length > 1 ? names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1] : names[0];
@@ -308,7 +308,7 @@ function actions(id){
   if (bdays) out.push({ty:'bd', v:3, m:bdays, t:'<b>' + bdays + ' Boys Club ' + (bdays === 1 ? 'member has' : 'members have') + ' a birthday this week.</b> Send them a birthday offer.', go:id + '/guests', lbl:'See Guests'});
   if (v.unrep) out.push({ty:'rev', v:6, t:'<b>' + v.unrep + ' Google review' + (v.unrep > 1 ? 's are' : ' is') + ' still waiting for a reply.</b> Replying within a day helps your ranking.', go:id + '/marketing', lbl:'See Marketing'});
   var raise = menu.filter(function(x){ return x.act === 'r'; }).sort(function(a, b){ return b.sold - a.sold; })[0];
-  if (raise) out.push({ty:'raise', v:5, t:'<b>Add Rp 15k to the ' + lc(raise.n) + '.</b> It sells ' + raise.sold + ' a month but makes little per plate.', go:id + '/menu', lbl:'See Menu'});
+  if (raise) out.push({ty:'raise', v:5, t:'<b>Put the ' + lc(raise.n) + ' up 10% (Rp ' + rp(raise.price * .1) + ').</b> It sells ' + num(raise.sold) + ' every ' + RANGE[S.range].lbl + ' but makes little per plate.', go:id + '/menu', lbl:'See Menu'});
   return out.sort(function(a, b){ return a.v - b.v; }).slice(0, 3);
 }
 
@@ -466,7 +466,7 @@ function pMenu(){
   h += '<div class="card"><h3>What people order together</h3><div class="sub">Most common pairs on the same bill</div>' +
     PAIRS[id].map(function(p){
       return '<div class="lb"><span class="r">' + ic(IC.link, '#0D9488') + '</span><div><b>' + p[0] + ' + ' + p[1] + '</b><small>on ' + p[2] + '% of bills with the ' + p[0] + '</small></div><span class="tg t-reg">Pair it</span></div>'; }).join('') +
-    '<div class="ins">Train the team to suggest the pair. It\'s the easiest upsell there is.</div></div></div>';
+    (function(){ var t = PAIRS[id].slice().sort(function(a, b){ return b[2] - a[2]; })[0]; return t && t[2] >= 30 ? '<div class="ins">Suggest the <b>' + t[1] + '</b> with every <b>' + t[0] + '</b>: ' + t[2] + '% of those bills have both already.</div>' : ''; })() + '</div></div>';
   h += '<div class="note">Example data. Sales from the till (nightly upload); margins from your food costs.</div>';
   return h;
 }
