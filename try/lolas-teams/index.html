@@ -4796,7 +4796,7 @@ html:has(#menuDetailOverlay[style*="flex"]),html:has(#menuDetailOverlay[style*="
 .fd-howto{display:block;margin:14px auto 0;background:none;border:0;color:#64748B;font:600 14px Inter,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .mk-txt{display:inline-flex;flex-direction:column;line-height:1.05}.mk-sub{font-size:12.5px;font-weight:600;opacity:.72;letter-spacing:.2px;margin-top:3px}
 </style>
-<script src="/try/boyncow/data.js?v=4"></script><script src="/try/demo-engine.js?v=3"></script>
+<script src="/try/lolas-teams/data.js?v=1"></script><script src="/try/demo-engine.js?v=3"></script>
 <!-- Lola's Teams demo: everything that now lives in Mavis Insights is taken out (numbers, forecast, membership, surveys, CRM, marketing intelligence) -->
 <style>#n-analytics,#n-predictor,#n-reporting,#n-membership,#n-membership-soon,#n-survey,#n-customers,#n-mktintel,.mv-mem-only{display:none!important}</style>
 <script>
@@ -37339,19 +37339,18 @@ document.head.appendChild(reqStyle);
 /* My Notes start with a few demo stickies (kept in this browser, like the real app) */
 /* Clear a bad holiday list saved by an older copy of this demo (it left Forecast empty) */
 try { Object.keys(localStorage).forEach(function(k){ if (k.indexOf('mvPred_hol') === 0) { var v = JSON.parse(localStorage.getItem(k) || 'null'); var d = v && v.d; if (!d || Object.keys(d).some(function(c){ return !Array.isArray(d[c]); })) localStorage.removeItem(k); } }); } catch (e) {}
-try { if (!localStorage.getItem('mavis_sticky_my_notes')) localStorage.setItem('mavis_sticky_my_notes', JSON.stringify([
-  {id:1, x:8,  y:10,  color:'gold',  title:'Call wine supplier', note_text:'2027 prices + champagne for NYE'},
-  {id:2, x:34, y:14,  color:'teal',  title:'Christmas staffing', note_text:'Wed with Daniel. Extra runners for 24th + 31st'},
-  {id:3, x:62, y:8,  color:'pink',  title:'Grill chef', note_text:'Interviews Thursday 2pm'},
-  {id:4, x:20, y:52, color:'coral', title:'Boys Club', note_text:'Till sign so guests can join at the bill'}
-])); } catch (e) {}
+try { if (localStorage.getItem('mavis_sticky_seed') !== 'lolas') { localStorage.setItem('mavis_sticky_seed', 'lolas'); localStorage.setItem('mavis_sticky_my_notes', JSON.stringify([
+  {id:1, x:8,  y:10,  color:'gold',  title:'Call tequila supplier', note_text:'2027 prices + Espolòn for NYE'},
+  {id:2, x:34, y:14,  color:'teal',  title:'Christmas staffing', note_text:'Wed with Liam. Extra runners for 24th + 31st'},
+  {id:3, x:62, y:8,  color:'pink',  title:'Line cook', note_text:'Interviews Thursday 2pm'},
+  {id:4, x:20, y:52, color:'coral', title:'Happy hour', note_text:'New 2-for-1 sign for the terrace'}
+])); } } catch (e) {}
 </script>
 <script>
-/* Boy'N'Cow demo: the three venues in the top-right switch */
+/* Lola's demo: the two venues in the top-right switch */
 (function(){
-  var V = [{id:'a', name:"Boy'N'Cow", tag:'Seminyak', main:true, icon:'B'},
-           {id:'b', name:'The Grumpy Butcher', tag:'Petitenget', icon:'G'},
-           {id:'c', name:'LUCA', tag:'Sanur', icon:'L'}];
+  var V = [{id:'a', name:"Lola's Canggu", tag:'Canggu', main:true, icon:'L'},
+           {id:'b', name:"Lolita's Uluwatu", tag:'Uluwatu', icon:'L'}];
   var n = 0;
   (function wait(){
     if (typeof myProfile !== 'undefined' && myProfile && typeof VENUES !== 'undefined' && document.getElementById('venue-switcher-name')) {
@@ -37370,7 +37369,7 @@ try { if (!localStorage.getItem('mavis_sticky_my_notes')) localStorage.setItem('
 })();
 </script>
 <script>
-/* Boy'N'Cow demo: each venue has its own Team Feed (A = Boy'N'Cow only) */
+/* Lola's demo: each venue has its own Team Feed */
 (function(){
   var VEN = {};
   try { (window.MV_DEMO_DATA.tables.announcements || []).forEach(function(r){ VEN[r.id] = r.venue || 'a'; }); } catch (e) {}
