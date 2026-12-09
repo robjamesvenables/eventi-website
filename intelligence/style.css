@@ -513,3 +513,13 @@ body.vcol .hero .bar i,body.vcol .hero .pbar i,body.vcol .hero .bar>div{backgrou
 .side{overscroll-behavior:contain}
 .bkc .bkr{margin-top:14px}.bkc .bkl{display:flex;align-items:baseline;gap:8px}.bkc .bkl b{font-size:24px;font-weight:800}.bkc .bkl span{font-size:13px;color:var(--mu)}.bkc .bkr .hb{margin-top:2px}.bkc .bkn{margin-top:18px;font-size:13px;color:var(--mu);background:#FBEAE8;border-radius:10px;padding:10px 12px}.bkc .bkn b{color:#8E2F25}
 .bkc .bkt{height:10px;border-radius:6px;background:#EEF1F4;overflow:hidden;margin-top:6px}.bkc .bkt i{display:block;height:100%;border-radius:6px}
+
+.mt.m3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.igc{margin-top:16px}.igh{display:flex;align-items:center;gap:10px}.igh .ic{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;flex:none}.igh .ic svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:2}.igh h3{margin:0}
+.igg{display:grid;grid-template-columns:1fr 1.4fr 1fr 1.3fr;gap:28px;margin-top:18px;align-items:start}
+.igl{font-size:11px;letter-spacing:.12em;font-weight:700;color:var(--mu)}.igf{font-size:38px;font-weight:800;line-height:1.1;margin-top:6px}.igx{font-size:13px;color:var(--mu);margin-top:4px}
+.igw{display:grid;grid-template-columns:96px 1fr 44px;align-items:center;gap:10px;margin:9px 0;font-size:13px}.igw span:first-child{color:var(--mu)}.igw .trk{height:10px;border-radius:6px;background:#eef0f3;overflow:hidden}.igw .trk i{display:block;height:100%;background:#8E3E8C;border-radius:6px}.igw b{font-size:14px;text-align:right}
+.igs{padding:0 0 12px;margin-bottom:12px;border-bottom:1px solid var(--line)}.igs:last-child{border:0;margin:0;padding:0}.igs .t{font-size:12px;color:var(--mu)}.igs .v{font-size:22px;font-weight:800;margin-top:2px}.igs .s{font-size:12px;color:var(--mu)}
+.igb{display:flex;gap:12px;margin-top:10px;font-size:13px;line-height:1.55}.igb img{width:84px;height:104px;object-fit:cover;border-radius:10px;flex:none}
+@media (max-width:1180px){.igg{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.igg{grid-template-columns:1fr;gap:18px}.mt.m3{grid-template-columns:1fr 1fr}.mt.m3 .mtc:last-child{grid-column:span 2}}
