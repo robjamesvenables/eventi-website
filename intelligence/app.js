@@ -393,10 +393,12 @@ function pGuests(){
   var nm = s.newM;
   h += '<div class="grid g2"><div class="card"><h3>How new guests found you</h3><div class="sub">' + num(nm) + ' new members in the last ' + R.lbl + ', and what they spend per visit</div>' +
     SRC.map(function(x){ return hbar(x[0], x[1] / 34 * 100, x[2], x[1] + '% · ' + rp(v.spend * x[3] / 1.3) + ' avg'); }).join('') +
-    '<div class="ins">Google guests spend 34% more than Instagram guests. Worth more of the ad budget.</div></div>';
+    (function(){ var big = SRC.slice().sort(function(a, b){ return b[1] - a[1]; })[0], rich = SRC.filter(function(x){ return x[1] >= 10; }).sort(function(a, b){ return b[3] - a[3]; })[0], d = Math.round((rich[3] / big[3] - 1) * 100);
+      return rich !== big && d >= 15 ? '<div class="ins">' + rich[0] + ' guests spend ' + d + '% more per visit than ' + big[0] + ' guests. Worth more of the ad budget.</div>' : ''; })() + '</div>';
   var wl = [], wn = [], wr = []; for (var i = 7; i >= 0; i--){ var a = per(id, 7, i * 7); wl.push(dshort(-(i * 7) - 6)); wr.push(Math.round(a.cov * (.33 + (7 - i) * .012) / 7 * 7)); wn.push(Math.round(a.cov * .3)); }
   h += '<div class="card"><h3>New vs returning guests</h3><div class="sub">Guests per week · last 8 weeks</div>' + bars({w:560, labels:wl, series:[{vals:wr, color:'#0D9488'}, {vals:wn, color:'#C4973B'}], stacked:true, h:150, fmt:num}) +
-    '<div class="lg"><span><i style="background:#0D9488"></i>Returning</span><span><i style="background:#C4973B"></i>New</span></div><div class="ins">More guests are coming back each week.</div></div></div>';
+    '<div class="lg"><span><i style="background:#0D9488"></i>Returning</span><span><i style="background:#C4973B"></i>New</span></div>' + (function(){ var sh = function(a, b){ var r = 0, t = 0; for (var i = a; i < b; i++){ r += wr[i]; t += wr[i] + wn[i]; } return r / t; }, d = Math.round((sh(4, 8) - sh(0, 4)) * 100);
+      return d >= 3 ? '<div class="ins">More guests are coming back: ' + Math.round(sh(4, 8) * 100) + '% returning in the last 4 weeks, up from ' + Math.round(sh(0, 4) * 100) + '%.</div>' : d <= -3 ? '<div class="ins">Fewer guests are coming back: ' + Math.round(sh(4, 8) * 100) + '% returning in the last 4 weeks, down from ' + Math.round(sh(0, 4) * 100) + '%.</div>' : ''; })() + '</div></div>';
   // bookings
   h += '<div class="card bkc" style="margin-top:16px"><h3>Bookings</h3><div class="sub">From Chope · last ' + R.lbl + '</div><div class="bk3">' +
     '<div><b>58%</b><span>of tables booked</span></div><div><b>42%</b><span>walk-ins</span></div>' +
