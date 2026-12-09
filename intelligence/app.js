@@ -218,7 +218,7 @@ function shell(){
   $('vsel').innerHTML = tile(cur) + '<span class="vn"><b>' + (cur === 'all' ? 'All venues' : V[cur].name) + '</b><small>' + (cur === 'all' ? 'Group view' : VSUB[cur]).toUpperCase() + '</small></span><svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>';
   $('vdd').innerHTML = [['all','All venues','Group view']].concat(VIDS.map(function(id){ return [id, V[id].name, VSUB[id]]; })).map(function(x){
     return '<button class="vo' + (cur === x[0] ? ' on' : '') + '" data-v="' + x[0] + '">' + tile(x[0]) + '<span class="vn"><b>' + x[1] + '</b><small>' + x[2].toUpperCase() + '</small></span>' + (cur === x[0] ? '<svg class="tick" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>' : '') + '</button>'; }).join('');
-  $('nav').innerHTML = TABS.map(function(t){ var on = S.v === 'all' ? t[0] === 'overview' : S.tab === t[0];
+  $('nav').innerHTML = TABS.map(function(t){ var on = S.v !== 'all' && S.tab === t[0];
     return '<button class="nv' + (on ? ' on' : '') + '" data-t="' + t[0] + '"><svg viewBox="0 0 24 24"><path d="' + ICON[t[0]] + '"/></svg>' + t[1] + (t[0] === 'data' ? '' : '') + '</button>'; }).join('');
   $('nav2').innerHTML = BOT.map(function(t){ var on = S.v !== 'all' && S.tab === t[0];
     return '<button class="nv' + (on ? ' on' : '') + '" data-t="' + t[0] + '"><svg viewBox="0 0 24 24"><path d="' + BOICON[t[0]] + '"/></svg>' + t[1] + '</button>'; }).join('');
@@ -229,6 +229,7 @@ function shell(){
     : '<img class="blogo" src="' + LOGO[S.v][0] + '" alt="' + V[S.v].name + '" style="height:' + LOGO[S.v][1] + 'px"><div class="bsub">' + V[S.v].area.toUpperCase() + '</div>';
   if ($('nav4')) $('nav4').innerHTML = CLUB.map(function(t){ var on = S.v !== 'all' && S.tab === t[0]; return '<button class="nv' + (on ? ' on' : '') + '" data-t="' + t[0] + '"><svg viewBox="0 0 24 24"><path d="' + ADDICON[t[0]] + '"/></svg>' + t[1] + '</button>'; }).join('');
   if ($('nav5')) $('nav5').innerHTML = MODE ? '<div class="nv later nvoff" aria-disabled="true"><svg viewBox="0 0 24 24"><path d="' + ADDICON.settings + '"/></svg>Settings<span class="soon">To design</span></div>' : '';
+  if ($('gh')){ $('gh').className = 'gh' + (S.v === 'all' ? ' on' : ''); $('gh').querySelectorAll('i').forEach(function(x, k){ x.style.background = V[VIDS[k]].col; }); }
   $('vtop').textContent = S.v === 'all' ? 'All venues' : V[S.v].name;
 }
 function go(v, tab){ var h = '#' + v + '/' + (v === 'all' ? 'group' : tab || S.tab); if (location.hash !== h) location.hash = h; else route(); }
@@ -240,9 +241,10 @@ function route(){ var m = (location.hash || '').replace('#','').split('/');
   closeAll(true); shell(); render(); window.scrollTo(0, 0); }
 $('vdd').addEventListener('click', function(e){ var b = e.target.closest('[data-v]'); if (b){ closeAll(); overlayOpen = null; go(b.dataset.v, S.v === 'all' ? 'overview' : S.tab); } });
 function navGo(e){ var b = e.target.closest('[data-t]'); if (!b) return; var t = b.dataset.t; drawer(false);
-  if (S.v === 'all'){ if (t === 'overview'){ go('all'); return; } if (['team','bookings','club','app'].indexOf(t) < 0) setTimeout(function(){ toast('Showing Boy\'N\'Cow. Change venue at the top right'); }, 150); go('a', t); return; }
+  if (S.v === 'all'){ if (['team','bookings','club','app'].indexOf(t) < 0) setTimeout(function(){ toast('Showing Boy\'N\'Cow. Change venue at the top right'); }, 150); go('a', t); return; }
   go(S.v, t); }
 ['nav','nav2','nav3','nav4','nav5'].forEach(function(n){ if ($(n)) $(n).addEventListener('click', navGo); });
+if ($('gh')) $('gh').addEventListener('click', function(){ drawer(false); go('all'); });
 document.querySelectorAll('.wm').forEach(function(w){ w.addEventListener('click', function(e){ e.preventDefault(); drawer(false); go('all'); }); });
 $('burger').onclick = function(){ drawer(true); };
 function venueMenu(){ if (overlayOpen === 'vdd'){ history.back(); return; } closeAll(); $('vdd').classList.add('on'); $('vdd').classList.toggle('m', innerWidth <= 860); overlayOpen = 'vdd'; history.pushState({ov:1}, ''); }
