@@ -664,10 +664,10 @@ function pData(){
     ['qr','#8E3E8C','Table questionnaire','Rating, where from, age range, how they found you, comments, phone or email','live','Live','Last answer 4 minutes ago'],
     ['till','#B3412F','Till (Quinos POS)','What every table spent and ordered','night','Nightly upload','Last upload ' + DN[yd.getDay()] + ' 23:48 · direct link if the API works out'],
     ['cal','#C4973B','Bookings (Chope)','Party size, dates, no-shows','night','Nightly upload','Last upload ' + DN[yd.getDay()] + ' 23:50 · direct link if the API works out'],
-    ['web','#33506F','Website','Visits, menu views, clicks to book','live','Live','Updated 2 minutes ago'],
-    ['g','#2F7D4F','Google','Searches, calls, directions, reviews','daily','Daily','Updated today 06:00'],
-    ['ig','#8E3E8C','Instagram & Meta ads','Reach, followers, ad spend and results','daily','Daily','Updated today 06:00'],
-    ['rec','#0D9488','Food costs','From your kitchen costing sheet','live','Live','23 dishes costed']];
+    ['web','#33506F','Website','Visits, menu views, clicks to book','daily','Weekly','Added by Mavis every Monday'],
+    ['g','#2F7D4F','Google','Searches, calls, directions, reviews','daily','Weekly','Added by Mavis every Monday'],
+    ['ig','#8E3E8C','Instagram & Meta ads','Reach, followers, ad spend and results','daily','Weekly','Added by Mavis every Monday'],
+    ['rec','#0D9488','Food costs','From your kitchen costing sheet · uploaded when prices change','live','Uploaded','23 dishes costed']];
   h += '<div class="grid g21" style="margin-top:0"><div class="card"><h3>Connected sources</h3><div class="sub">Everything ' + (MODE ? 'Mavis' : 'Intelligence') + ' reads from</div>' +
     src.map(function(x){ return '<div class="src"><div class="ic" style="background:' + x[1] + '"><svg viewBox="0 0 24 24"><path d="' + I[x[0]] + '"/></svg></div><div><div class="t">' + x[2] + '</div><div class="d">' + x[3] + '</div></div><div class="stt"><span class="pill ' + x[4] + '">' + x[5].toUpperCase() + '</span><br>' + x[6] + '</div></div>'; }).join('') + '</div>';
   h += '<div><div class="card"><h3>Upload today\'s till file</h3><div class="sub">Export "Sales by bill" from Quinos, drop it here. About 30 seconds.</div><div class="drop" data-toast="Demo: in the real version the file is read and matched to guests"><b>Drop the file here</b>or tap to choose · .csv or .xlsx</div>' +
