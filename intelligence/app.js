@@ -174,16 +174,17 @@ function phImg(p, cls){ return p ? '<img class="ph' + (cls ? ' ' + cls : '') + '
 function bars(o){
   var W = innerWidth < 600 ? Math.min(o.w || 640, 400) : o.w || 640, Hh = o.h || 200, pad = {l:o.noAxis ? 4 : 42, r:6, t:10, b:24}, n = o.labels.length, ns = o.series.length;
   var max = 0; for (var i = 0; i < n; i++){ var s = 0; o.series.forEach(function(se){ s = o.stacked ? s + se.vals[i] : Math.max(s, se.vals[i]); }); max = Math.max(max, s); }
-  max = max * 1.08 || 1; var iw = W - pad.l - pad.r, ih = Hh - pad.t - pad.b, gw = iw / n, bw = o.stacked ? Math.min(gw * .42, 26) : gw * .74 / ns, out = '';
+  max = max * 1.08 || 1; var iw = W - pad.l - pad.r, ih = Hh - pad.t - pad.b, gw = iw / n, bw = o.stacked ? Math.min(gw * .42, 26) : Math.min(gw * .74 / ns, o.maxBw || 1e9), out = '';
   for (var g = 0; g <= 3; g++){ var y = pad.t + ih - ih * g / 3; out += '<line x1="' + pad.l + '" x2="' + (W - pad.r) + '" y1="' + y + '" y2="' + y + '" stroke="' + (o.dark ? 'rgba(255,255,255,.08)' : '#EEF1F4') + '"/>';
     if (!o.noAxis) out += '<text class="ax" x="' + (pad.l - 6) + '" y="' + (y + 3) + '" text-anchor="end">' + (o.fmt || rp)(max * g / 3) + '</text>'; }
   for (i = 0; i < n; i++){ var base = 0;
     var last = -1; o.series.forEach(function(se, si){ if (se.vals[i] > 0) last = si; });
-    o.series.forEach(function(se, si){ var v = se.vals[i], bh = ih * v / max, x = pad.l + gw * i + (o.stacked ? (gw - bw) / 2 : gw * .13 + bw * si), y = pad.t + ih - bh - (o.stacked ? base : 0);
+    o.series.forEach(function(se, si){ var v = se.vals[i], bh = ih * v / max, x = pad.l + gw * i + (o.stacked ? (gw - bw) / 2 : (gw - bw * ns) / 2 + bw * si), y = pad.t + ih - bh - (o.stacked ? base : 0);
       var col = typeof se.color === 'function' ? se.color(i) : se.color, gap = o.stacked && si < last ? 0 : 0, hh = Math.max(0, bh - (o.stacked && si > 0 ? 2 : 0));
       var title = '<title>' + o.labels[i] + ': ' + (o.fmt || rp)(v) + '</title>';
       if (o.stacked && si !== last) out += '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + hh.toFixed(1) + '" fill="' + col + '">' + title + '</rect>';
       else { var r = Math.min(4, bw / 2, hh); out += '<path d="M' + x.toFixed(1) + ' ' + (y + hh).toFixed(1) + 'V' + (y + r).toFixed(1) + 'Q' + x.toFixed(1) + ' ' + y.toFixed(1) + ' ' + (x + r).toFixed(1) + ' ' + y.toFixed(1) + 'H' + (x + bw - r).toFixed(1) + 'Q' + (x + bw).toFixed(1) + ' ' + y.toFixed(1) + ' ' + (x + bw).toFixed(1) + ' ' + (y + r).toFixed(1) + 'V' + (y + hh).toFixed(1) + 'Z" fill="' + col + '">' + title + '</path>'; }
+      if (o.top && !o.stacked && v > 0 && (!o.topOnly || o.topOnly.indexOf(i) >= 0)) out += '<text class="ax bv" x="' + (x + bw / 2).toFixed(1) + '" y="' + (y - 6).toFixed(1) + '" text-anchor="middle" style="font-weight:700;fill:#0F1E2E">' + (o.topFmt || o.fmt || rp)(v) + '</text>';
       if (o.stacked) base += bh; });
     if (!o.skip || i % o.skip === 0) out += '<text class="ax" x="' + (pad.l + gw * i + gw / 2) + '" y="' + (Hh - 6) + '" text-anchor="middle">' + o.labels[i] + '</text>'; }
   return '<svg viewBox="0 0 ' + W + ' ' + Hh + '" width="100%">' + out + '</svg>'; }
@@ -359,22 +360,48 @@ function pOverview(){
   var dim = new Date(TODAY.getFullYear(), TODAY.getMonth() + 1, 0).getDate(), t1 = monthLY(id, TODAY.getFullYear(), TODAY.getMonth()) * 1.1, target = TGT[id] || t1, exp = 0;
   H[id].slice(-md - 364, -364).forEach(function(x){ exp += x.tk * 1.1 * target / t1; });
   h += '<div class="hero">' + k('TAKINGS', rp(s.c.tk), chg(pct(s.c.tk, s.ly.tk), 'on last year')) + k('COVERS', num(s.c.cov), chg(pct(s.c.cov, s.ly.cov), '· ' + num(s.c.cov / R.n) + ' a day')) +
-    k('AVG SPEND PER GUEST', rp(s.c.avg), chg(pct(s.c.avg, s.ly.avg), 'on last year')) + k('CAME BACK', s.back + '%', chg(s.backCh, 'on the ' + R.lbl + ' before')) + k('GOOGLE RATING', v.rating + ' ★', Math.round(v.newRev * s.mult) + ' new reviews') +
+    k('AVG SPEND PER GUEST', rp(s.c.avg), chg(pct(s.c.avg, s.ly.avg), 'on last year')) + k('BOYS CLUB MEMBERS', num(v.members), '<span class="up">↑ ' + num(s.newM) + '</span> new') + k('GOOGLE RATING', v.rating + ' ★', Math.round(v.newRev * s.mult) + ' new reviews') +
     '<div class="tgt" style="grid-column:1/-1"><div class="row"><span>' + MN[TODAY.getMonth()] + ' target <b>' + rp(target) + '</b></span><span>So far <b>' + rp(mtd) + '</b> · ' + (mtd >= exp ? '<span class="up">on track</span>' : '<span class="dn">' + rp(exp - mtd) + ' behind</span>') + '</span></div><div class="bar"><i style="width:' + Math.min(100, mtd / target * 100).toFixed(1) + '%"></i><u style="left:' + (md / dim * 100).toFixed(1) + '%"></u></div></div></div>';
   h += '<div class="card todo" style="margin-top:16px"><div class="ch"><div><h3>3 things to do this week</h3><div class="sub">Worked out from your numbers</div></div><button class="btnwa" id="waBtn"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.13c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.36c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.54-3.7 8.22-8.23 8.22zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28z"/></svg>Weekly WhatsApp</button></div>' +
     actions(id).map(function(a, i){ return '<div class="td"><span class="n">' + (i + 1) + '</span><div>' + a.t + '</div><button class="gobtn" data-go="' + a.go + '">' + a.lbl.replace(/^See /, 'Open ') + '<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>'; }).join('') + '</div>';
-  var top = G[id].slice().sort(function(a, b){ return b.spent - a.spent; }).slice(0, 5);
-  var cn = {}; COUNTRY.forEach(function(c){ cn[c[0]] = 0; }); G[id].forEach(function(g){ cn[g.country]++; });
-  var parts = COUNTRY.map(function(c, i){ return [c[0], Math.round(cn[c[0]] / G[id].length * 100), CCOL[i]]; });
-  var food = menuRows(id, 'All').sort(function(a, b){ return b.profit - a.profit; });
-  h += '<div class="grid g2"><div class="card"><div class="ch"><div><h3>Top spenders</h3><div class="sub">All time · the guests worth looking after</div></div><button class="lnk" data-go="' + id + '/guests">All →</button></div>' +
-    top.map(function(g, i){ return '<div class="lb"><span class="r' + (i < 3 ? ' g' : '') + '">' + (i + 1) + '</span><div><b>' + g.n + '</b><small>' + g.v + ' visits · loves ' + lc(g.love) + '</small></div><b>' + rp(g.spent) + '</b></div>'; }).join('') + '</div>';
-  h += '<div class="card"><h3>Where your guests are from</h3><div class="sub">Boys Club members by country</div><div style="display:flex;gap:16px;align-items:center">' + donut(parts, num(v.members), 'members') +
-    '<div style="flex:1;font-size:13px">' + parts.map(function(p){ return '<div style="display:flex;gap:8px;align-items:center;margin:5px 0"><i style="width:10px;height:10px;border-radius:3px;background:' + p[2] + '"></i>' + p[0] + '<b style="margin-left:auto">' + p[1] + '%</b></div>'; }).join('') + '</div></div>' +
-    (function(){ var sp = {}; G[id].forEach(function(g){ var c = g.country; if (!sp[c]) sp[c] = [0, 0]; sp[c][0] += g.spent; sp[c][1] += g.v; }); var best = null; Object.keys(sp).forEach(function(c){ if (c !== 'Other' && sp[c][1] >= 20 && (!best || sp[c][0] / sp[c][1] > sp[best][0] / sp[best][1])) best = c; });
-      var ts = 0, tv = 0; G[id].forEach(function(g){ ts += g.spent; tv += g.v; }); var d = best ? Math.round(pct(sp[best][0] / sp[best][1], ts / tv)) : 0;
-      return d >= 10 ? '<div class="ins">Guests from ' + best + ' spend ' + d + '% more per visit than the average guest.</div>' : ''; })() + '</div>';
-  h += '<div class="note">Example data. Takings and covers come from the till; guests and countries from member sign-up; reviews from Google.</div>';
+  // takings charts: last 30 days (each day) and last 12 months (each month), always shown (no toggle)
+  function tchart(MODE, W2){ var h = '';
+  // 7 days = each day, 30 days = each week, 12 months = each month. All from the till.
+  var bx = -1, L0 = H[id].length, CT = '#0D9488', CN = '#E8CF9A', CQ = '#D9DEE5', CG = '#C4973B', ml = [], mv = [], mc = [], ttl, sub, lgd, tip;
+  if (MODE === 'w' || MODE === 'm'){
+    var per7 = 1, nb = MODE === 'w' ? 7 : 30;
+    for (var b = nb - 1; b >= 0; b--){
+      var e = L0 - b * per7, st = e - per7, t = 0; for (var j = st; j < e; j++) t += H[id][j].tk;
+      // normal = the same slot over the 8 weeks before it (Forecast rule): busy 10%+ above, quiet 10%+ below
+      var nm = 0, nn = 0; for (var w = 1; w <= 8; w++){ var t2 = 0; for (j = st - w * 7; j < e - w * 7; j++) if (j >= 0) t2 += H[id][j].tk; nm += t2; nn++; } nm /= nn;
+      var pc = pct(t, nm), d0 = H[id][st].d, d1 = H[id][e - 1].d;
+      ml.push(nb === 30 ? d0.getDate() + ' ' + MN[d0.getMonth()] : per7 === 1 ? DN[d0.getDay()].slice(0, 3) + ' ' + d0.getDate() : d0.getDate() + (d0.getMonth() !== d1.getMonth() ? ' ' + MN[d0.getMonth()] : '') + '–' + d1.getDate() + ' ' + MN[d1.getMonth()]);
+      mv.push(t); mc.push(pc >= 10 ? CT : pc <= -10 ? CQ : CN);
+    }
+    ttl = 'Takings by day'; sub = 'Last ' + nb + ' days to yesterday';
+    lgd = [[CT, 'Busy'], [CN, 'Normal'], [CQ, 'Quiet']];
+    bx = 0; mv.forEach(function(x, i){ if (x > mv[bx]) bx = i; });
+    tip = 'Best ' + (per7 === 1 ? 'day' : 'week') + ': <b>' + ml[bx] + '</b> (Rp ' + rp(mv[bx]) + '). Compared with a normal day like it over the last 8 weeks.';
+  } else {
+    for (var i = 11; i >= 0; i--){ var mm = new Date(TODAY.getFullYear(), TODAY.getMonth() - i, 1), tt = 0; ml.push(MN[mm.getMonth()]);
+      H[id].forEach(function(x){ if (x.d.getMonth() === mm.getMonth() && x.d.getFullYear() === mm.getFullYear()) tt += x.tk; }); mv.push(tt); }
+    // colour = busy / steady / quiet, exactly the Forecast "Your year" rule (top 4, middle 4, bottom 4 months by average day)
+    var yS = [0,0,0,0,0,0,0,0,0,0,0,0], yN = yS.slice(), y0 = new Date(TODAY.getFullYear(), TODAY.getMonth(), 1);
+    H[id].forEach(function(x){ if (x.d < y0){ yS[x.d.getMonth()] += x.tk; yN[x.d.getMonth()]++; } });
+    var yA = yS.map(function(t, k){ return yN[k] ? t / yN[k] : 0; }), yR = yA.map(function(a, k){ return k; }).sort(function(a, b){ return yA[b] - yA[a]; }), YL = [];
+    yR.forEach(function(k, r){ YL[k] = r < 4 ? CT : r < 8 ? CN : CQ; });
+    for (i = 0; i < 12; i++) mc.push(i === 11 ? CG : YL[new Date(TODAY.getFullYear(), TODAY.getMonth() - 11 + i, 1).getMonth()]);
+    var bi = 0; for (i = 0; i < 11; i++) if (mv[i] > mv[bi]) bi = i;
+    ttl = 'Takings by month'; sub = 'Last 12 months · this month is so far'; lgd = [[CT, 'Busy'], [CN, 'Steady'], [CQ, 'Quiet'], [CG, 'This month so far']];
+    tip = 'Best month: <b>' + ml[bi] + '</b> (Rp ' + rp(mv[bi]) + '). ' + ml[11] + ' so far: Rp ' + rp(mv[11]) + '.';
+  }
+  h += '<div class="card"><h3>' + ttl + '</h3><div class="sub">' + sub + (innerWidth < 600 && ml.length === 12 ? ' · Rp billions' : '') + '</div>' +
+    bars({w:W2, labels:ml, series:[{vals:mv, color:function(i){ return mc[i]; }}], h:260, top:true, maxBw:52, topOnly:ml.length === 30 ? [bx] : null, skip:ml.length === 30 ? 5 : 0, topFmt:innerWidth < 600 && ml.length === 12 ? function(x){ return (x / 1e9).toFixed(1); } : null}) +
+    '<div class="lg">' + lgd.map(function(x){ return '<span><i style="background:' + x[0] + '"></i>' + x[1] + '</span>'; }).join('') + '</div>' +
+    '<div class="ins">' + tip + '</div></div>'; return h; }
+  h += '<div style="margin:16px 0">' + tchart('m', 820) + '</div>';
+  h += '<div style="margin:16px 0">' + tchart('y', 820) + '</div>';
+  h += '<div class="note">Example data. Takings and covers come from the till; members from sign-up; reviews from Google.</div>';
   return h;
 }
 function whatsapp(){ var id = S.v === 'all' ? 'a' : S.v, v = V[id], w = per(id, 7), lw = per(id, 7, 364), a = actions(id), d = addD(TODAY, -((TODAY.getDay() + 6) % 7)), ch = pct(w.tk, lw.tk);
