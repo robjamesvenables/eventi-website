@@ -511,3 +511,5 @@ body.vcol .hero .bar i,body.vcol .hero .pbar i,body.vcol .hero .bar>div{backgrou
 @media (max-width:860px){.bk3{grid-template-columns:1fr 1fr}.bk3 div:last-child{grid-column:1/-1}}
 /* Scrolling the side panel never scrolls the page behind it */
 .side{overscroll-behavior:contain}
+.bkc .bkr{margin-top:14px}.bkc .bkl{display:flex;align-items:baseline;gap:8px}.bkc .bkl b{font-size:24px;font-weight:800}.bkc .bkl span{font-size:13px;color:var(--mu)}.bkc .bkr .hb{margin-top:2px}.bkc .bkn{margin-top:18px;font-size:13px;color:var(--mu);background:#FBEAE8;border-radius:10px;padding:10px 12px}.bkc .bkn b{color:#8E2F25}
+.bkc .bkt{height:10px;border-radius:6px;background:#EEF1F4;overflow:hidden;margin-top:6px}.bkc .bkt i{display:block;height:100%;border-radius:6px}

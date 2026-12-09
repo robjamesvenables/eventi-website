@@ -401,9 +401,12 @@ function pGuests(){
     MS.map(function(x){ return hbar(x[0], x[1] / mxs * 100, x[2], x[1] + '% · ' + rp(x[3]) + ' avg'); }).join('') +
     (function(){ var big = MS[0], rich = MS.filter(function(x){ return x[1] >= 10; }).sort(function(a, b){ return b[3] - a[3]; })[0], d = Math.round((rich[3] / big[3] - 1) * 100);
       return rich !== big && d >= 15 ? '<div class="ins">' + rich[0] + ' guests spend ' + d + '% more per visit than ' + big[0] + ' guests. Worth more of the ad budget.</div>' : ''; })() + '</div>';
-  h += '<div class="card bkc"><h3>Bookings</h3><div class="sub">From Chope · last ' + R.lbl + '</div><div class="bk3">' +
-    (function(){ var bk = {a:[58, 6.2], b:[35, 4.1], c:[52, 5]}[id]; return '<div><b>' + bk[0] + '%</b><span>of tables booked</span></div><div><b>' + (100 - bk[0]) + '%</b><span>walk-ins</span></div>' +
-    '<div><b>' + bk[1] + '%</b><span>no-shows · about ' + num(s.c.cov * bk[0] / 100 * bk[1] / 100) + ' empty seats, up to Rp ' + rp(Math.round(s.c.cov * bk[0] / 100 * bk[1] / 100) * s.c.avg) + ' if not refilled</span></div>'; })() + '</div></div></div>';
+  h += '<div class="card bkc"><h3>Bookings</h3><div class="sub">From Chope · last ' + R.lbl + '</div>' +
+    (function(){ var bk = {a:[58, 6.2], b:[35, 4.1], c:[52, 5]}[id], empty = Math.round(s.c.cov * bk[0] / 100 * bk[1] / 100);
+      return '<div class="bkr"><div class="bkl"><b>' + bk[0] + '%</b><span>of tables booked ahead</span></div>' + '<div class="trk bkt"><i style="width:' + bk[0] + '%;background:#0D9488"></i></div>' + '</div>' +
+        '<div class="bkr"><div class="bkl"><b>' + (100 - bk[0]) + '%</b><span>walked in</span></div>' + '<div class="trk bkt"><i style="width:' + (100 - bk[0]) + '%;background:#9AA6B5"></i></div>' + '</div>' +
+        '<div class="bkr"><div class="bkl"><b>' + bk[1] + '%</b><span>of bookings didn\'t show</span></div>' + '<div class="trk bkt"><i style="width:' + Math.max(2, bk[1]) + '%;background:#B3412F"></i></div>' + '</div>' +
+        '<div class="bkn">That\'s about <b>' + num(empty) + ' empty seats</b>, up to <b>Rp ' + rp(empty * s.c.avg) + '</b> if they weren\'t filled.</div>'; })() + '</div></div>';
   // list + profile
   h += '<div class="grid g21"><div class="card"><div class="ch"><div><h3 id="lt">All guests</h3><div class="sub">Tap a guest to see their profile</div></div><button class="lnk" id="clr" style="display:none">Show all</button></div>' +
     '<input class="srch" id="q" placeholder="Search by name, country or dish…" value="' + esc(S.q) + '"><div class="tw"><table><thead><tr><th>GUEST</th><th>VISITS</th><th>SPENT</th><th class="hide-m">LAST VISIT</th><th class="hide-m">LOVES</th><th></th></tr></thead><tbody id="tb"></tbody></table></div>' +
