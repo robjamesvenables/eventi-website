@@ -498,3 +498,7 @@ body.vcol .hero .bar i,body.vcol .hero .pbar i,body.vcol .hero .bar>div{backgrou
 .fqw2 .row{display:flex;gap:8px}.fqw2 .row div{flex:1;background:rgba(255,255,255,.08);border-radius:12px;padding:8px 10px;font-size:11px;color:rgba(255,255,255,.7);font-weight:700}
 .fqw2 .row b{display:block;font-size:16px;color:#fff;margin-top:2px}
 @media (max-width:860px){.fqw2{justify-self:stretch;width:auto}.fqw2 .t{font-size:40px}}
+
+.fcw .fwk{font-size:13px;color:var(--mu);font-weight:600;white-space:nowrap}.fcw .fwk b{color:var(--ink,#0F1E2E)}
+.fcw .fwl{margin:4px 0 6px}
+@media (max-width:860px){.fcw .ch{flex-direction:column;align-items:flex-start;gap:6px}.fcw .fwk{white-space:normal}}

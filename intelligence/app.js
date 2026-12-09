@@ -180,11 +180,11 @@ function bars(o){
       if (o.stacked) base += bh; });
     if (!o.skip || i % o.skip === 0) out += '<text class="ax" x="' + (pad.l + gw * i + gw / 2) + '" y="' + (Hh - 6) + '" text-anchor="middle">' + o.labels[i] + '</text>'; }
   return '<svg viewBox="0 0 ' + W + ' ' + Hh + '" width="100%">' + out + '</svg>'; }
-function line(o){ var W = innerWidth < 600 ? Math.min(o.w || 640, 400) : o.w || 640, Hh = o.h || 200, pad = {l:42, r:o.pr || 8, t:10, b:24}, n = o.labels.length, max = 0, min = Infinity;
+function line(o){ var W = innerWidth < 600 ? Math.min(o.w || 640, 400) : o.w || 640, Hh = o.h || 200, cols = o.cols && innerWidth >= 600, pad = cols ? {l:0, r:0, t:22, b:4} : {l:42, r:o.pr || 8, t:10, b:24}, n = o.labels.length, max = 0, min = Infinity;
   o.series.forEach(function(se){ se.vals.forEach(function(v){ if (v != null){ max = Math.max(max, v); min = Math.min(min, v); } }); });
   min = o.zero ? 0 : min * .85; max = max * 1.06; var iw = W - pad.l - pad.r, ih = Hh - pad.t - pad.b, out = '';
-  function X(i){ return pad.l + iw * i / (n - 1); } function Y(v){ return pad.t + ih - ih * (v - min) / (max - min || 1); }
-  for (var g = 0; g <= 3; g++){ var vv = min + (max - min) * g / 3, y = Y(vv); out += '<line x1="' + pad.l + '" x2="' + (W - pad.r) + '" y1="' + y + '" y2="' + y + '" stroke="#EEF1F4"/><text class="ax" x="' + (pad.l - 6) + '" y="' + (y + 3) + '" text-anchor="end">' + (o.fmt || rp)(vv) + '</text>'; }
+  function X(i){ return cols ? W * (i + .5) / n : pad.l + iw * i / (n - 1); } function Y(v){ return pad.t + ih - ih * (v - min) / (max - min || 1); }
+  for (var g = 0; g <= 3; g++){ var vv = min + (max - min) * g / 3, y = Y(vv); out += '<line x1="' + pad.l + '" x2="' + (W - pad.r) + '" y1="' + y + '" y2="' + y + '" stroke="#EEF1F4"/>' + (cols ? '' : '<text class="ax" x="' + (pad.l - 6) + '" y="' + (y + 3) + '" text-anchor="end">' + (o.fmt || rp)(vv) + '</text>'); }
   function smooth(P){ var k = P.length; if (k < 3) return P.map(function(p, i){ return (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join('');
     var dx = [], m = [], t = []; for (var i = 0; i < k - 1; i++){ dx[i] = P[i+1][0] - P[i][0]; m[i] = (P[i+1][1] - P[i][1]) / dx[i]; }
     t[0] = m[0]; t[k-1] = m[k-2]; for (i = 1; i < k - 1; i++) t[i] = m[i-1] * m[i] <= 0 ? 0 : (m[i-1] + m[i]) / 2;
@@ -196,7 +196,7 @@ function line(o){ var W = innerWidth < 600 ? Math.min(o.w || 640, 400) : o.w || 
     if (se.fill){ a = d + 'L' + X(n - 1) + ' ' + (pad.t + ih) + 'L' + X(0) + ' ' + (pad.t + ih) + 'Z'; out += '<path d="' + a + '" fill="' + se.color + '" opacity=".1"/>'; }
     if (!se.noLine) out += '<path d="' + d + '" fill="none" stroke="' + se.color + '" stroke-width="2.4"' + (se.dash ? ' stroke-dasharray="5 5"' : '') + ' stroke-linejoin="round"/>';
     if (se.dots) se.vals.forEach(function(v, i){ if (v != null && se.dots[i]) out += '<circle cx="' + X(i) + '" cy="' + Y(v) + '" r="' + (se.noLine ? 6.5 : 5.5) + '" fill="' + se.dots[i] + '" stroke="#fff" stroke-width="2"/>' + (se.tags && (se.tags === true || se.tags[i]) ? '<text x="' + X(i) + '" y="' + (Y(v) - 12) + '" text-anchor="' + (i === 0 ? 'start' : 'middle') + '" style="font:700 12px Inter,sans-serif;fill:#0F1E2E">' + v + '</text>' : ''); }); });
-  for (var i = 0; i < n; i++) if (!o.skip || i % o.skip === 0 || i === n - 1) out += '<text class="ax" x="' + X(i) + '" y="' + (Hh - 6) + '" text-anchor="' + (i === 0 ? 'start' : i === n - 1 ? 'end' : 'middle') + '">' + o.labels[i] + '</text>';
+  if (!cols) for (var i = 0; i < n; i++) if (!o.skip || i % o.skip === 0 || i === n - 1) out += '<text class="ax" x="' + X(i) + '" y="' + (Hh - 6) + '" text-anchor="' + (i === 0 ? 'start' : i === n - 1 ? 'end' : 'middle') + '">' + o.labels[i] + '</text>';
   return '<svg viewBox="0 0 ' + W + ' ' + Hh + '" width="100%">' + out + '</svg>'; }
 function donut(parts, center, sub){ var tot = 0, off = 0, out = ''; parts.forEach(function(p){ tot += p[1]; });
   parts.forEach(function(p, i){ var l = p[1] / tot * 100; out += '<circle cx="21" cy="21" r="15.9" fill="none" stroke="' + (p[2] || CCOL[i]) + '" stroke-width="6.5" stroke-dasharray="' + l.toFixed(2) + ' ' + (100 - l).toFixed(2) + '" stroke-dashoffset="' + (-off).toFixed(2) + '" transform="rotate(-90 21 21)"/>'; off += l; });
@@ -559,12 +559,14 @@ function pForecast(){
   var KC = {spike:'#C0524A', busy:'#0D9488', normal:'#C4973B'};
   // 7-day strip, this week Monday to Sunday
   var LV = {spike:['l-spike','Spike'], busy:['l-busy','Busy'], normal:['l-normal','Normal']};
-  h += '<div class="card fcw"><div class="ch"><div><h3>This week</h3><div class="sub">Expected from the same days in past years, coloured against a normal day over the last 8 weeks · weather for ' + v.area + '</div></div></div><div class="days">' + week.map(function(x){
+  h += '<div class="card fcw"><div class="ch"><div><h3>This week</h3><div class="sub">Expected from the same days in past years, coloured against a normal day over the last 8 weeks · weather for ' + v.area + '</div></div>' + (past.length ? '<div class="fwk">' + past.length + ' day' + (past.length > 1 ? 's' : '') + ' in: <b>' + sumA + ' guests</b> vs ' + sumU + ' usually</div>' : '') + '</div>' +
+    '<div class="fwl">' + line({w:1100, labels:lbl, series:[{vals:usual, color:'#0D9488', fill:true, dots:week.map(function(x){ return KC[x.kind]; })}, {vals:so, color:'#0F1E2E', tags:week.map(function(x){ return x.i < 0; }), dots:week.map(function(x){ return x.i < 0 ? '#0F1E2E' : null; })}], h:150, cols:1, fmt:function(x){ return Math.round(x); }}) + '</div>' +
+    '<div class="days">' + week.map(function(x){
     var sk = x.i > 0 ? schStarts(x.d) : [], tag = sk.length ? '<div class="fhol">' + SCHOOL[sk[0]].who + ' holidays</div>' : '';
     return '<div class="day k-' + x.kind + (x.i === 0 ? ' today' : '') + (x.i < 0 ? ' past' : '') + '">' + tag + '<div class="dn2">' + DN[x.d.getDay()].toUpperCase() + (x.i === 0 ? ' <span class="ftdy">TODAY</span>' : '') + '</div><div class="dd">' + x.d.getDate() + ' ' + MN[x.d.getMonth()] + '</div><div class="wx">' + wxIcon(x.w.k, 34) + '</div>' +
       '<div class="tp">' + x.w.t + '°</div><div class="rn">' + (x.w.wet ? x.w.mm + 'mm rain' : 'Dry') + '</div>' +
       (x.i < 0 ? '<div class="lvl l-done">' + x.act + ' guests</div>' : '<div class="gv">' + x.cov + ' <small>pax</small></div><div class="lvl ' + LV[x.kind][0] + '">' + LV[x.kind][1] + '</div>') + '</div>'; }).join('') +
-    '</div><div class="flg"><span><em style="background:#C0524A"></em>Spike</span><span><em style="background:#0D9488"></em>Busy</span><span><em style="background:#C4973B"></em>Normal</span></div></div>';
+    '</div><div class="flg"><span><em style="background:#0D9488;height:3px"></em>Usual (' + yrs.length + ' years)</span>' + (past.length ? '<span><em style="background:#0F1E2E;height:3px"></em>Actual so far</span>' : '') + '<span><em style="background:#C0524A"></em>Spike</span><span><em style="background:#0D9488"></em>Busy</span><span><em style="background:#C4973B"></em>Normal</span></div></div>';
   // story cards
   var cards = [];
   if (sch) cards.push(['#0F1E2E', '#5EEAD4', '#CBD5E1', 'Heads up · ' + dnm(sch.d, true), schLabel(sch.k) + ' begin', 'From ' + dnm(sch.d, true) + ' ' + fmtD(sch.d) + '.']);
