@@ -500,7 +500,7 @@ function pMarketing(){
     rv.map(function(r){ return '<div class="rv"><div class="rh"><b>' + r[1] + ' <span class="stars">' + '★'.repeat(r[0]) + '<span style="color:#D5DBE2">' + '★'.repeat(5 - r[0]) + '</span></span></b><span class="rep ' + (r[4] ? 't-reg' : 't-slip') + '">' + (r[4] ? 'Replied' : 'Reply') + '</span></div><p>' + r[3] + '</p><small style="color:var(--mu)">' + r[2] + ' · Google</small></div>'; }).join('') +
     '<div class="ins">What guests mention most: <b>' + TOP[0] + '</b> (' + TOP[1] + '), <b>' + TOP[2] + '</b> (' + TOP[3] + '), <b>' + TOP[4] + '</b> (' + TOP[5] + '). Only complaint that repeats: <b>' + TOP[6] + '</b> (' + TOP[7] + ').</div></div></div>';
   h += '<div class="upd">' + ic('<path d="M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5"/>', '#0D9488', 16) + 'Updated every week from your Google, Instagram and ads numbers.</div>';
-  h += '<div class="note">Example data. Google, Instagram and ads from the weekly screenshots or connected accounts; reviews from Google.</div>';
+  h += '<div class="note">Example data. Google, Instagram and ads added by Mavis every week; reviews from Google.</div>';
   return h;
 }
 
@@ -698,7 +698,7 @@ var BOICON = {app:'M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 
   rewards:'M12 15a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM8.2 13.9L7 23l5-3 5 3-1.2-9.1',
   members:'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM19 8v6M22 11h-6',
   send:'M22 2L11 13M22 2l-7 20-4-9-9-4z'};
-if (MODE){ TABS.splice(2, 0, ['quest','Questionnaire']); ICON.quest = 'M9 3h6v3H9zM7 5H5v16h14V5h-2M8 11h8M8 15h5'; BOT = [['app','The member app'],['design','Design your page'],['members','Members']]; BOICON.design = 'M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z'; }
+if (MODE){ ICON.quest = BOICON.quest = 'M9 3h6v3H9zM7 5H5v16h14V5h-2M8 11h8M8 15h5'; BOT = [['app','The member app'],['design','Design your page'],['members','Members'],['quest','Questionnaire']]; BOICON.design = 'M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z'; }
 var PERKS = ['15% off food and drinks', 'Members\' happy hour, 5-7pm Mon-Fri', 'Priority booking and the best tables', '2-for-1 cocktails on Tuesdays'], STAMPS = 10;
 var WHO = [['all','Everyone'],['bd','Birthdays'],['slip',"Haven't been in 60 days"],['big','Big spenders'],['tour','Tourists back in Bali'],['vip','VIP level only']];
 function whoName(k){ for (var i = 0; i < WHO.length; i++) if (WHO[i][0] === k) return WHO[i][1]; return 'Everyone'; }
