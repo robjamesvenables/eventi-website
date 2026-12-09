@@ -533,7 +533,7 @@ function pForecast(){
   var r3 = days.filter(function(x){ return x.i <= 3 && x.w.wet; });
   if (r3.length) story.push('Rain is likely ' + (r3.length >= 3 ? 'on <b>most of the next few days</b>' : 'on <b>' + r3.map(function(x){ return dnm(x.d, true); }).join(' and ') + '</b>') + ', so plan for covered seating.');
   else { var sat = days.find(function(x){ return x.i > 0 && x.d.getDay() === 6; }); if (sat && !sat.w.wet) story.push('Saturday looks dry - good sunset weather.'); }
-  h += '<div class="fqh"><div class="fqglow"></div><div><div class="fqd">' + dnm(TODAY, true).toUpperCase() + ' ' + TODAY.getDate() + ' ' + MN[TODAY.getMonth()].toUpperCase() + '</div><div class="fqv">' + verdict + '</div><div class="fqs">' + story.join(' ') + '</div>' +
+  h += '<div class="fqh"><div class="fqglow"></div><div><div class="fqd">' + dnm(TODAY, true).toUpperCase() + ' ' + TODAY.getDate() + ' ' + MN[TODAY.getMonth()].toUpperCase() + '</div><div class="fqv">' + verdict + '</div>' +
     '<div class="fqc"><span>' + sNow + ' season</span><span>' + sNext.s + ' from ' + fmtD(sNext.d) + '</span>' + (sch ? '<span>' + SCHOOL[sch.k].who + ' holidays from ' + DN[sch.d.getDay()] + '</span>' : '') + '</div></div>' +
     '<div class="fqw">' + wxIcon(t0.w.k, 64) + '<div><b>' + t0.w.t + '°</b><span>' + (t0.w.wet ? 'Showers later · ' + t0.w.mm + 'mm' : 'Dry') + '</span><span>Sunset 18:31</span></div></div></div>';
   // three numbers
@@ -546,9 +546,6 @@ function pForecast(){
   var lbl = week.map(function(x){ return DN[x.d.getDay()]; }), usual = week.map(function(x){ return x.cov; }), so = week.map(function(x){ return x.i < 0 ? x.act : x.i === 0 ? x.cov : null; });
   var past = week.filter(function(x){ return x.i < 0; }), sumA = past.reduce(function(a, x){ return a + x.act; }, 0), sumU = past.reduce(function(a, x){ return a + x.cov; }, 0);
   var KC = {spike:'#C0524A', busy:'#0D9488', normal:'#C4973B'};
-  h += '<div class="card" style="margin-top:16px"><div class="ch"><div><h3>This week vs past years</h3><div class="sub">' + (past.length ? past.length + ' day' + (past.length > 1 ? 's' : '') + ' in: ' + sumA + ' guests vs ' + sumU + ' usually' : 'What this week usually looks like') + ' · guests a night</div></div></div>' +
-    line({w:1100, labels:lbl, series:[{vals:usual, color:'#0D9488', fill:true, dots:week.map(function(x){ return KC[x.kind]; })}, {vals:so, color:'#0F1E2E', tags:week.map(function(x){ return x.i < 0; }), dots:week.map(function(x){ return x.i < 0 ? '#0F1E2E' : null; })}], h:240, fmt:function(x){ return Math.round(x); }}) +
-    '<div class="lg"><span><i style="background:#0D9488"></i>Usual (average of ' + yrs.length + ' years)</span>' + (past.length ? '<span><i style="background:#0F1E2E"></i>Actual guests so far</span>' : '') + '<span><i style="background:#C0524A;border-radius:50%"></i>Spike</span><span><i style="background:#0D9488;border-radius:50%"></i>Busy</span><span><i style="background:#C4973B;border-radius:50%"></i>Normal</span></div></div>';
   // 7-day strip, this week Monday to Sunday
   var LV = {spike:['l-spike','Spike'], busy:['l-busy','Busy'], normal:['l-normal','Normal']};
   h += '<div class="card fcw"><div class="ch"><div><h3>This week</h3><div class="sub">Expected from the same days in past years, coloured against a normal day over the last 8 weeks · weather for ' + v.area + '</div></div></div><div class="days">' + week.map(function(x){
@@ -574,7 +571,7 @@ function pForecast(){
     '<p class="fqp">' + sNow + ' season until ' + fmtD(addD(sNext.d, -1)) + ', then <b>' + sNext.s.toLowerCase() + ' season from ' + fmtD(sNext.d) + '</b>.</p></div></div>';
   // what to do
   var todo = [];
-  var bz = busy.slice().sort(function(a, b){ return b.cov - a.cov; }).slice(0, 2).sort(function(a, b){ return a.i - b.i; });
+  var bz = busy.slice().sort(function(a, b){ return (b.kind === 'spike') - (a.kind === 'spike') || b.cov - a.cov; }).slice(0, 2).sort(function(a, b){ return a.i - b.i; });
   if (bz.length) todo.push(['Extra staff on ' + bz.map(function(x){ return dnm(x.d, true); }).join(' and '), bz.map(function(x){ return dnm(x.d, true) + ' around ' + x.cov + ' guests'; }).join(', ') + ', busier than usual lately']);
   if (sch) todo.push(['Stock up before ' + dnm(sch.d, true), 'Families arriving: kids\' menu, juices and easy sharing plates']);
   if (rainy.length) todo.push(['Rain plan for ' + rainy.slice(0, 2).map(nm).join(' and '), 'Covered seating, and a push on delivery']);
