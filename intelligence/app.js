@@ -400,11 +400,7 @@ function pGuests(){
   var nm = s.newM;
   // how members found you, counted from the member list; spend per guest per visit
   var allV = G[id].reduce(function(a, g){ return a + g.v * g.party; }, 0), allS = G[id].reduce(function(a, g){ return a + g.spent; }, 0), sc = s.c.avg / (allS / allV);
-  var MS = SRC.map(function(x){ var gs = G[id].filter(function(g){ return g.src === x[0]; }), vis = gs.reduce(function(a, g){ return a + g.v * g.party; }, 0), sp = gs.reduce(function(a, g){ return a + g.spent; }, 0); return [x[0], Math.round(gs.length / G[id].length * 100), x[2], vis ? sp / vis * sc : 0, gs.length]; }).filter(function(x){ return x[4]; }).sort(function(a, b){ return b[1] - a[1]; }), mxs = MS[0][1];
-  h += '<div class="grid g2"><div class="card"><h3>How members found you</h3><div class="sub">All ' + num(G[id].length) + ' members, and what they spend per guest each visit</div>' +
-    MS.map(function(x){ return hbar(x[0], x[1] / mxs * 100, x[2], x[1] + '% · ' + rp(x[3]) + ' avg'); }).join('') +
-    (function(){ var big = MS[0], rich = MS.filter(function(x){ return x[1] >= 10; }).sort(function(a, b){ return b[3] - a[3]; })[0], d = Math.round((rich[3] / big[3] - 1) * 100);
-      return rich !== big && d >= 15 ? '<div class="ins">' + rich[0] + ' guests spend ' + d + '% more per visit than ' + big[0] + ' guests.' + (['Instagram', 'Google', 'Website'].indexOf(rich[0]) >= 0 ? ' Worth more of the ad budget.' : '') + '</div>' : ''; })() + '</div>';
+  h += '<div class="grid" style="grid-template-columns:minmax(0,1fr)">';
   h += '<div class="card bkc"><h3>Bookings</h3><div class="sub">From Chope · last ' + R.lbl + '</div>' +
     (function(){ var bk = {a:[58, 6.2], b:[35, 4.1], c:[52, 5]}[id], empty = Math.round(s.c.cov * bk[0] / 100 * bk[1] / 100);
       return '<div class="bkr"><div class="bkl"><b>' + bk[0] + '%</b><span>of tables booked ahead</span></div>' + '<div class="trk bkt"><i style="width:' + bk[0] + '%;background:#0D9488"></i></div>' + '</div>' +
