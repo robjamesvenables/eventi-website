@@ -65,6 +65,8 @@ var ACT = {k:['Keep','Sells a lot and makes good money','#2DB3A6'], p:['Push','M
 /* ---------------- daily history (2 years) ---------------- */
 var SEAS = [.86,.72,.63,.69,.75,.89,1.08,1.12,.85,.75,.67,1.06];
 var DOW = [1.05,.62,.70,.78,.87,1.2,1.38];
+// Australian school holidays start mid-December every year, so past years were busier from then
+function sch(d){ return d.getMonth() === 11 && d.getDate() >= 12 && d.getDate() < 20 ? 1.22 : 1; }
 function hol(d){ var m = d.getMonth(), x = d.getDate();
   if (m === 11) { if (x === 31) return 2.3; if (x === 24) return 1.5; if (x === 25) return 1.35; if (x >= 20) return 1.25; }
   if (m === 0 && x === 1) return .9; return 1; }
@@ -73,14 +75,30 @@ VIDS.forEach(function(id, vi){
   var v = V[id], r = rng(91 + vi * 17), out = [];
   for (var i = 730; i >= 1; i--) {
     var d = addD(TODAY, -i), ago = i / 365;
-    var cov = v.base * SEAS[d.getMonth()] * DOW[d.getDay()] * hol(d) / (1 + .12 * ago) * (1 + (r() - .5) * .22);
+    var cov = v.base * SEAS[d.getMonth()] * DOW[d.getDay()] * hol(d) * sch(d) / (1 + .12 * ago) * (1 + (r() - .5) * .22);
     var sp = v.spend * (d.getMonth() === 11 ? 1.05 : 1) / (1 + .04 * ago) * (1 + (r() - .5) * .1);
     out.push({d:d, cov:Math.round(cov), tk:Math.round(cov) * sp, food:v.food + (r() - .5) * .04});
   }
-  H[id] = out;
+  var r3 = rng(500 + vi * 13), old = [];
+  for (i = 1120; i >= 731; i--) { d = addD(TODAY, -i); ago = i / 365;
+    cov = v.base * SEAS[d.getMonth()] * DOW[d.getDay()] * hol(d) * sch(d) / (1 + .12 * ago) * (1 + (r3() - .5) * .22); sp = v.spend * (d.getMonth() === 11 ? 1.05 : 1) / (1 + .04 * ago) * (1 + (r3() - .5) * .1);
+    old.push({d:d, cov:Math.round(cov), tk:Math.round(cov) * sp, food:v.food + (r3() - .5) * .04}); }
+  H[id] = old.concat(out);
 });
 function monthLY(id, y, m){ var t = 0; H[id].forEach(function(x){ if (x.d.getFullYear() === y - 1 && x.d.getMonth() === m) t += x.tk; }); return t; }
-function forecastDay(id, d){ var v = V[id]; return Math.round(v.base * SEAS[d.getMonth()] * DOW[d.getDay()] * hol(d) * 1.01); }
+// Forecast, the same way as Mavis Team: the average of the same day over the last 3 years
+// (nearest same weekday; fixed-date holidays like Christmas and New Year's Eve use the same date). No growth added.
+var FCM = {};
+function fcMap(id){ if (!FCM[id]){ FCM[id] = {}; FCM[id].tk = {}; H[id].forEach(function(x){ FCM[id][x.d.toDateString()] = x.cov; FCM[id].tk[x.d.toDateString()] = x.tk; }); } return FCM[id]; }
+function fcPast(id, d){ var m = fcMap(id), cv = [], tk = [], ys = [];
+  for (var n = 1; n <= 3; n++){ var t = new Date(d.getFullYear() - n, d.getMonth(), d.getDate(), 12);
+    if (hol(d) === 1){ var df = (d.getDay() - t.getDay() + 7) % 7; if (df > 3) df -= 7; t = addD(t, df); }
+    var k2 = t.toDateString(); if (m[k2] != null){ cv.push(m[k2]); tk.push(m.tk[k2]); ys.unshift(t.getFullYear()); } }
+  var av = function(a){ return a.length ? a.reduce(function(x, y){ return x + y; }, 0) / a.length : null; };
+  return {cov:cv.length ? Math.round(av(cv)) : null, tk:av(tk), years:ys}; }
+function forecastDay(id, d){ var p = fcPast(id, d); return p.cov != null ? p.cov : Math.round(V[id].base * SEAS[d.getMonth()] * DOW[d.getDay()] * hol(d)); }
+// Example weather for the wet season (live in the real app)
+function fcWx(d){ var g = rng(d.getDate() * 977 + d.getMonth() * 131 + 7); g(); var r = g(), wet = r < .35; return {k:wet ? 'rain' : r < .7 ? 'part' : 'sun', t:29 + Math.round(r * 3), wet:wet, mm:wet ? 3 + Math.round(r * 25) : 0}; }
 
 /* ---------------- state ---------------- */
 var S = { v:'a', tab:'overview', range:'m', dish:'Food', guestList:null, q:'', sel:null };
@@ -173,7 +191,8 @@ function line(o){ var W = innerWidth < 600 ? Math.min(o.w || 640, 400) : o.w || 
     return d; }
   o.series.forEach(function(se){ var a = '', P = []; se.vals.forEach(function(v, i){ if (v != null) P.push([X(i), Y(v)]); }); var d = smooth(P);
     if (se.fill){ a = d + 'L' + X(n - 1) + ' ' + (pad.t + ih) + 'L' + X(0) + ' ' + (pad.t + ih) + 'Z'; out += '<path d="' + a + '" fill="' + se.color + '" opacity=".1"/>'; }
-    out += '<path d="' + d + '" fill="none" stroke="' + se.color + '" stroke-width="2.4"' + (se.dash ? ' stroke-dasharray="5 5"' : '') + ' stroke-linejoin="round"/>'; });
+    if (!se.noLine) out += '<path d="' + d + '" fill="none" stroke="' + se.color + '" stroke-width="2.4"' + (se.dash ? ' stroke-dasharray="5 5"' : '') + ' stroke-linejoin="round"/>';
+    if (se.dots) se.vals.forEach(function(v, i){ if (v != null && se.dots[i]) out += '<circle cx="' + X(i) + '" cy="' + Y(v) + '" r="' + (se.noLine ? 6.5 : 5.5) + '" fill="' + se.dots[i] + '" stroke="#fff" stroke-width="2"/>' + (se.tags && (se.tags === true || se.tags[i]) ? '<text x="' + X(i) + '" y="' + (Y(v) - 12) + '" text-anchor="' + (i === 0 ? 'start' : 'middle') + '" style="font:700 12px Inter,sans-serif;fill:#0F1E2E">' + v + '</text>' : ''); }); });
   for (var i = 0; i < n; i++) if (!o.skip || i % o.skip === 0 || i === n - 1) out += '<text class="ax" x="' + X(i) + '" y="' + (Hh - 6) + '" text-anchor="' + (i === 0 ? 'start' : i === n - 1 ? 'end' : 'middle') + '">' + o.labels[i] + '</text>';
   return '<svg viewBox="0 0 ' + W + ' ' + Hh + '" width="100%">' + out + '</svg>'; }
 function donut(parts, center, sub){ var tot = 0, off = 0, out = ''; parts.forEach(function(p){ tot += p[1]; });
@@ -185,7 +204,7 @@ function hbar(lbl, w, col, right){ return '<div class="hb"><b>' + lbl + '</b><di
 /* ---------------- shell ---------------- */
 var ICON = {group:'M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6', overview:'M3 12l9-8 9 8M5 10v10h14V10', guests:'M9 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21c0-4 3-6 7-6s7 2 7 6M17 11a3 3 0 1 0 0-6M22 21c0-3-2-5-5-5.5',
   menu:'M5 3v18M3 3v5a2 2 0 0 0 4 0V3M16 3c-2 0-3 3-3 6s1 4 3 4v8', marketing:'M3 11l16-6v14L3 13zM7 13v5', forecast:'M3 17l6-6 4 4 8-8M15 7h6v6', analytics:'M4 20V10M10 20V4M16 20v-7M22 20H2', data:'M12 3c4.4 0 8 1.3 8 3s-3.6 3-8 3-8-1.3-8-3 3.6-3 8-3zM4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6'};
-var TABS = [['overview','Overview'],['guests','Guests'],['menu','Menu'],['marketing','Marketing'],['forecast','Forecast'],['analytics','Sales'],['data','Data']];
+var TABS = [['overview','Overview'],['forecast','Forecast'],['guests','Guests'],['menu','Menu'],['marketing','Marketing'],['analytics','Sales'],['data','Data']];
 function shell(){
   var VSUB = {a:'Main venue · Seminyak', b:'Petitenget', c:'Sanur'};
   document.body.style.setProperty('--vc', S.v === 'all' ? '' : V[S.v].col); document.body.classList.toggle('vcol', S.v !== 'all');
@@ -249,6 +268,7 @@ function k(l, v, s, sm){ return '<div class="k"><div class="l">' + l + '</div><d
 function render(){ var m = $('main');
   m.innerHTML = S.v === 'all' ? pGroup() : ({overview:pOverview, guests:pGuests, menu:pMenu, marketing:pMarketing, forecast:pForecast, analytics:pAnalytics, data:pData, offers:pOffers, rewards:pRewards, members:pMembers, send:pSend, team:pAdd, bookings:pAdd, club:pClub, settings:pSet, quest:pQuest, app:pApp, design:pDesign})[S.tab]();
   m.oninput = null; fitAx();
+  var wk = m.querySelector('.fcw .days'), td = wk && wk.querySelector('.day.today'); if (wk && td && wk.scrollWidth > wk.clientWidth) wk.scrollLeft = Math.max(0, td.offsetLeft - wk.offsetLeft - (wk.clientWidth - td.offsetWidth) / 2);
   var sg = $('seg'); if (sg) sg.onclick = function(e){ var b = e.target.closest('[data-r]'); if (b){ S.range = b.dataset.r; render(); } };
   if (S.tab === 'guests' && S.v !== 'all') bindGuests();
   if (S.tab === 'menu' && S.v !== 'all') { var ms = $('mseg'); if (ms) ms.onclick = function(e){ var b = e.target.closest('[data-s]'); if (b){ S.dish = b.dataset.s; render(); } }; }
@@ -478,31 +498,76 @@ function pMarketing(){
 
 /* ---------------- FORECAST ---------------- */
 function pForecast(){
-  var id = S.v, v = V[id];
-  var h = head('FORECAST · NEXT 7 DAYS', 'What\'s coming at ' + v.name, '');
-  var days = [], tot = 0, totT = 0, wr = rng(5);
-  for (var i = 0; i < 7; i++){ var d = addD(TODAY, i), f = forecastDay(id, d), r = wr(); days.push({d:d, f:f, wx:r < .45 ? 'rain' : r < .75 ? 'part' : 'sun', t:f * v.spend}); tot += f; totT += f * v.spend; }
-  var ly = per(id, 7, 365 - 7);
-  h += '<div class="hero">' + k('EXPECTED GUESTS', num(tot), chg(pct(tot, ly.cov), 'on this week last year')) + k('EXPECTED TAKINGS', rp(totT), 'next 7 days') + k('BUSIEST DAY', DN[days.reduce(function(a, b){ return b.f > a.f ? b : a; }).d.getDay()], 'around ' + days.reduce(function(a, b){ return b.f > a.f ? b : a; }).f + ' guests', true) +
-    k('WEATHER', wxIcon('rain', 26) + ' Wet season', 'rain most afternoons', true) + k('IN BALI NOW', 'Christmas', 'Aussie school holidays start soon', true) + '</div>';
-  var avg = tot / 7;
-  h += '<div class="days" style="margin-top:16px">' + days.map(function(x, i){ var busy = x.f > avg * 1.15, quiet = x.f < avg * .8;
-    return '<div class="day' + (i === 0 ? ' today' : '') + '"><div class="dn2">' + (i === 0 ? 'TODAY' : DN[x.d.getDay()].toUpperCase()) + '</div><div class="dd">' + x.d.getDate() + ' ' + MN[x.d.getMonth()] + '</div><div class="wx">' + wxIcon(x.wx, 34) + '</div><div class="gv">' + x.f + ' <small>pax</small></div><div class="fl">' + Math.round(x.f / capOf(id) * 100) + '% full</div><div class="tk">Rp ' + rp(x.t) + '</div>' +
-      (busy ? '<span class="tag t-reg" style="background:#DDF3EF;color:#0B6E66">Busy</span>' : quiet ? '<span class="tag t-slip">Quiet</span>' : '<span class="tag" style="background:#EEF1F4;color:#5B6573">Normal</span>') + '</div>'; }).join('') + '</div>';
-  // this week vs last years line
-  var lbl = [], a = [], b = [], c = []; for (i = 0; i < 7; i++){ var dd = addD(TODAY, i); lbl.push(DN[dd.getDay()]); a.push(days[i].f); var x1 = H[id][H[id].length - 364 + i], x2 = H[id][H[id].length - 728 + i]; b.push(x1 ? x1.cov : null); c.push(x2 ? x2.cov : null); }
-  h += '<div class="grid g21"><div class="card"><h3>This week vs past years</h3><div class="sub">Guests a night</div>' + line({w:760, labels:lbl, series:[{vals:c, color:'#C9D3DE', dash:true}, {vals:b, color:'#9AA6B5', dash:true}, {vals:a, color:'#0D9488', fill:true}], h:230, fmt:function(x){ return Math.round(x); }}) +
-    '<div class="lg"><span><i style="background:#0D9488"></i>This week (forecast)</span><span><i style="background:#9AA6B5"></i>Last year</span><span><i style="background:#C9D3DE"></i>2 years ago</span></div></div>';
-  var evs = [[24, 'Christmas Eve', 'Set menu · 2 sittings'], [25, 'Christmas Day', 'Lunch and dinner'], [31, 'New Year\'s Eve', 'Countdown in the lounge']].map(function(e){ var d = new Date(TODAY.getFullYear(), 11, e[0], 12); return {d:d, n:e[1], s:e[2], f:forecastDay(id, d)}; }).filter(function(e){ return e.d >= TODAY; });
-  h += '<div class="card"><h3>Big nights coming up</h3><div class="sub">Plan staff and stock now</div>' + (evs.length ? evs.map(function(e){ return '<div class="ev"><div class="dt"><b>' + e.d.getDate() + '</b><span>' + MN[e.d.getMonth()].toUpperCase() + '</span></div><div><b>' + e.n + '</b><div style="font-size:12px;color:var(--mu)">' + e.s + '</div></div><div class="x"><b>~' + e.f + '</b>guests · Rp ' + rp(e.f * v.spend * 1.1) + '</div></div>'; }).join('') : '<div class="empty">No big nights in the next few weeks.</div>') + '</div></div>';
-  // heatmap
-  var hrs = [12,13,14,15,16,17,18,19,20,21,22,23], prof2 = [.25,.35,.2,.1,.08,.15,.45,.8,1,.85,.5,.25], ord = [1,2,3,4,5,6,0];
-  h += '<div class="grid g2"><div class="card"><h3>When it\'s busy</h3><div class="ch"><div class="sub">Guests by hour and day</div><div class="hml">Quiet<span></span>Busy</div></div><div class="hm"><span></span>' + ord.map(function(d){ return '<span class="hh">' + DN[d] + '</span>'; }).join('') +
-    hrs.map(function(hh, hi){ return '<span>' + (hh > 12 ? hh - 12 : hh) + (hh >= 12 ? 'pm' : 'am') + '</span>' + ord.map(function(d){ var val = prof2[hi] * DOW[d] / 1.38; return '<i style="background:rgba(13,148,136,' + Math.min(1, .1 + Math.pow(Math.max(0, val), .8) * .95).toFixed(2) + ')" title="' + DN[d] + ' ' + hh + ':00"></i>'; }).join(''); }).join('') + '</div></div>';
-  var mon = Array(12).fill(0), mc = Array(12).fill(0); H[id].forEach(function(x){ mon[x.d.getMonth()] += x.cov; mc[x.d.getMonth()]++; });
-  h += '<div class="card"><h3>Busy and quiet months</h3><div class="sub">Average guests a night, by month · for planning staff and offers</div>' + bars({w:560, labels:MN, series:[{vals:mon.map(function(x, i){ return x / (mc[i] || 1); }), color:function(i){ return [6,7,11].indexOf(i) >= 0 ? '#0D9488' : [2,10].indexOf(i) >= 0 ? '#E8B7AC' : '#C9D3DE'; }}], h:200, fmt:function(x){ return Math.round(x); }}) +
-    '<div class="ins">Your quietest months are March and November. Plan offers and events there, not in August when you\'re full anyway.</div></div></div>';
-  h += '<div class="note">Forecast from your past takings, the weather forecast and Bali and visitor holiday calendars. A guide, not a guarantee.</div>';
+  var id = S.v, v = V[id], m = fcMap(id);
+  var h = head('FORECAST · ' + v.name.toUpperCase(), 'What\'s coming at ' + v.name, '');
+  // what a normal day looks like: the same weekday over the last 8 weeks (what the team is used to)
+  var L = H[id].length;
+  function norm(d){ var xs = H[id].slice(L - 56).filter(function(x){ return x.d.getDay() === d.getDay() && hol(x.d) === 1; }).map(function(x){ return x.cov; });
+    return {mean:xs.reduce(function(a, b){ return a + b; }, 0) / xs.length}; }
+  function mk(i){ var d = addD(TODAY, i), p = fcPast(id, d), st = norm(d), z = p.cov != null ? (p.cov - st.mean) / st.sd : 0;
+    var pc = p.cov != null ? (p.cov - st.mean) / st.mean * 100 : 0, kind = pc >= 40 ? 'spike' : pc >= 10 ? 'busy' : 'normal', act = i < 0 ? m[d.toDateString()] : null, w = fcWx(d);
+    return {d:d, i:i, cov:p.cov, tk:p.tk, years:p.years, z:z, kind:kind, quiet:pc <= -10, act:act, w:w, vsNorm:Math.round(pc)}; }
+  var days = []; for (var i = 0; i < 7; i++) days.push(mk(i));
+  var wd = (TODAY.getDay() + 6) % 7, week = []; for (i = -wd; i < 7 - wd; i++) week.push(mk(i));
+  var t0 = days[0], yrs = t0.years, dnm = function(d, long){ return long ? ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][d.getDay()] : DN[d.getDay()]; };
+  var nm = function(x){ return x.i === 0 ? 'today' : dnm(x.d, true); };
+  var sch = days.find(function(x){ return x.d.getMonth() === 11 && x.d.getDate() === 12; });
+  var wk0 = week.filter(function(x){ return x.i >= 0; });
+  var rainy = wk0.filter(function(x){ return x.w.wet; }), spikes = wk0.filter(function(x){ return x.kind === 'spike'; }).sort(function(a, b){ return b.z - a.z; });
+  var busy = wk0.filter(function(x){ return x.kind !== 'normal'; }), quietDay = wk0.find(function(x){ return x.i > 0 && x.quiet; });
+  // hero
+  var verdict = t0.kind === 'spike' ? 'A <em>big day</em> ahead.' : t0.kind === 'busy' ? 'A <em>busy day</em> ahead.' : t0.quiet ? 'A <em>quieter day</em> today.' : 'A <em>steady day</em> ahead.';
+  if ([4, 5, 6].indexOf(TODAY.getDay()) >= 0 && days.filter(function(x){ return [5, 6].indexOf(x.d.getDay()) >= 0 && x.i <= 3; }).every(function(x){ return x.kind !== 'normal'; })) verdict = 'A <em>busy weekend</em> is on its way.';
+  var story = ['On this ' + dnm(TODAY, true) + ' in past years you averaged <b>' + t0.cov + ' guests</b> and <b>Rp ' + rp(t0.tk) + '</b>.'];
+  if (sch) story.push('Queensland school holidays start on <b>' + nm(sch).replace(/^./, function(c){ return c.toUpperCase(); }) + '</b>, so expect <b>more Australians</b>.');
+  var r3 = days.filter(function(x){ return x.i <= 3 && x.w.wet; });
+  if (r3.length) story.push('Rain is likely ' + (r3.length >= 3 ? 'on <b>most of the next few days</b>' : 'on <b>' + r3.map(nm).join(' and ') + '</b>') + ', so plan for covered seating.');
+  else { var sat = days.find(function(x){ return x.i > 0 && x.d.getDay() === 6; }); if (sat && !sat.w.wet) story.push('Saturday looks dry - good sunset weather.'); }
+  h += '<div class="fqh"><div class="fqglow"></div><div><div class="fqd">' + dnm(TODAY, true).toUpperCase() + ' ' + TODAY.getDate() + ' ' + MN[TODAY.getMonth()].toUpperCase() + '</div><div class="fqv">' + verdict + '</div><div class="fqs">' + story.join(' ') + '</div>' +
+    '<div class="fqc"><span>Wet season</span><span>Peak from 20 Dec</span>' + (sch ? '<span>AU holidays from ' + DN[sch.d.getDay()] + '</span>' : '') + '</div></div>' +
+    '<div class="fqw">' + wxIcon(t0.w.k, 64) + '<div><b>' + t0.w.t + '°</b><span>' + (t0.w.wet ? 'Showers later · ' + t0.w.mm + 'mm' : 'Dry') + '</span><span>Sunset 18:31</span></div></div></div>';
+  // three numbers
+  var t7 = days.reduce(function(a, x){ return a + x.tk; }, 0);
+  h += '<div class="fqn"><div class="card mini"><div class="ml">EXPECT TODAY</div><div class="mv">~' + t0.cov + ' guests</div><div class="ms ' + (t0.vsNorm >= 5 ? 'up' : t0.vsNorm <= -5 ? 'dn' : '') + '">' + (Math.abs(t0.vsNorm) < 5 ? 'About a normal ' + dnm(TODAY, true) + ' lately' : Math.abs(t0.vsNorm) + '% ' + (t0.vsNorm > 0 ? 'above' : 'below') + ' a normal ' + dnm(TODAY, true) + ' lately') + '</div></div>' +
+    '<div class="card mini"><div class="ml">EXPECT IN TAKINGS</div><div class="mv">~Rp ' + rp(t0.tk) + '</div><div class="ms">About Rp ' + rp(t0.tk / t0.cov) + ' per guest</div></div>' +
+    '<div class="card mini"><div class="ml">EXPECT NEXT 7 DAYS</div><div class="mv">Rp ' + rp(t7) + '</div><div class="ms">Takings, from the same days in past years</div></div></div>';
+  h += '<div class="fqb">"Expect" is the average of this ' + dnm(TODAY, true) + ' in <b>' + yrs.join(', ').replace(/, (\d+)$/, ' and $1') + '</b>, from the past sales on your <a href="#' + id + '/data">Data</a> page. Weather and holidays help you plan; they don\'t change the numbers.</div>';
+  // chart: this week vs past years
+  var lbl = week.map(function(x){ return DN[x.d.getDay()]; }), usual = week.map(function(x){ return x.cov; }), so = week.map(function(x){ return x.i < 0 ? x.act : x.i === 0 ? x.cov : null; });
+  var past = week.filter(function(x){ return x.i < 0; }), sumA = past.reduce(function(a, x){ return a + x.act; }, 0), sumU = past.reduce(function(a, x){ return a + x.cov; }, 0);
+  var KC = {spike:'#C0524A', busy:'#0D9488', normal:'#C4973B'};
+  h += '<div class="card" style="margin-top:16px"><div class="ch"><div><h3>This week vs past years</h3><div class="sub">' + (past.length ? past.length + ' day' + (past.length > 1 ? 's' : '') + ' in: ' + sumA + ' guests vs ' + sumU + ' usually' : 'What this week usually looks like') + ' · guests a night</div></div></div>' +
+    line({w:1100, labels:lbl, series:[{vals:usual, color:'#0D9488', fill:true, dots:week.map(function(x){ return KC[x.kind]; })}, {vals:so, color:'#0F1E2E', tags:week.map(function(x){ return x.i < 0; }), dots:week.map(function(x){ return x.i < 0 ? '#0F1E2E' : null; })}], h:240, fmt:function(x){ return Math.round(x); }}) +
+    '<div class="lg"><span><i style="background:#0D9488"></i>Usual (average of ' + yrs.length + ' years)</span>' + (past.length ? '<span><i style="background:#0F1E2E"></i>Actual guests so far</span>' : '') + '<span><i style="background:#C0524A;border-radius:50%"></i>Spike</span><span><i style="background:#0D9488;border-radius:50%"></i>Busy</span><span><i style="background:#C4973B;border-radius:50%"></i>Normal</span></div></div>';
+  // 7-day strip, this week Monday to Sunday
+  var LV = {spike:['l-spike','Spike'], busy:['l-busy','Busy'], normal:['l-normal','Normal']};
+  h += '<div class="card fcw"><div class="ch"><div><h3>This week</h3><div class="sub">Expected from the same days in past years, coloured against a normal day over the last 8 weeks · weather for ' + v.area + '</div></div></div><div class="days">' + week.map(function(x){
+    var tag = x.d.getMonth() === 11 && x.d.getDate() === 12 ? '<div class="fhol">AU holidays</div>' : '';
+    return '<div class="day k-' + x.kind + (x.i === 0 ? ' today' : '') + (x.i < 0 ? ' past' : '') + '">' + tag + '<div class="dn2">' + DN[x.d.getDay()].toUpperCase() + (x.i === 0 ? ' <span class="ftdy">TODAY</span>' : '') + '</div><div class="dd">' + x.d.getDate() + ' ' + MN[x.d.getMonth()] + '</div><div class="wx">' + wxIcon(x.w.k, 34) + '</div>' +
+      '<div class="tp">' + x.w.t + '°</div><div class="rn">' + (x.w.wet ? x.w.mm + 'mm rain' : 'Dry') + '</div>' +
+      (x.i < 0 ? '<div class="lvl l-done">' + x.act + ' guests</div>' : '<div class="gv">' + x.cov + ' <small>pax</small></div><div class="lvl ' + LV[x.kind][0] + '">' + LV[x.kind][1] + '</div>') + '</div>'; }).join('') +
+    '</div><div class="flg"><span><em style="background:#C0524A"></em>Spike</span><span><em style="background:#0D9488"></em>Busy</span><span><em style="background:#C4973B"></em>Normal</span></div></div>';
+  // story cards
+  var cards = [];
+  if (sch) cards.push(['#0F1E2E', '#5EEAD4', '#CBD5E1', 'Heads up · ' + dnm(sch.d, true), 'Queensland school holidays begin', 'Families travel in the first few days. Expect more Australians from ' + dnm(sch.d, true) + '.']);
+  if (spikes.length) cards.push(['#FBF3E2', '#8A6420', '#6B4E1A', 'Spike warning · ' + nm(spikes[0]).replace(/^./, function(c){ return c.toUpperCase(); }), '+' + spikes[0].vsNorm + '% above a normal ' + dnm(spikes[0].d, true), 'Around ' + spikes[0].cov + ' guests. Plan extra staff and stock.']);
+  if (rainy.length && cards.length < 3) cards.push(['#EEF2F6', '#1E3A5F', '#334155', 'Rain · ' + rainy.slice(0, 2).map(function(x){ return x.i === 0 ? 'Today' : dnm(x.d, true); }).join(' & '), rainy.length > 1 ? 'A wet few days' : 'Rain on the way', 'Up to ' + Math.max.apply(null, rainy.map(function(x){ return x.w.mm; })) + 'mm expected. Covered seating ready, and a push on delivery.']);
+  if (cards.length) h += '<div class="fqst">' + cards.map(function(c){ return '<div class="fqsc" style="background:' + c[0] + '"><div class="k" style="color:' + c[1] + '">' + c[3].toUpperCase() + '</div><h4 style="color:' + (c[0] === '#0F1E2E' ? '#fff' : '#0F1E2E') + '">' + c[4] + '</h4><p style="color:' + c[2] + '">' + c[5] + '</p></div>'; }).join('') + '</div>';
+  // who's travelling + season
+  var who = [['AU', 'Australia', 'Queensland school holidays from Sat', 92, '#1E3A5F'], ['SG', 'Singapore', 'School holidays on until January', 70, '#C0524A'], ['ID', 'Indonesia', 'Christmas and New Year break from 24 Dec', 64, '#B45252'], ['GB', 'UK', 'Christmas school holidays from 19 Dec', 48, '#334155'], ['KR', 'South Korea', 'Winter break from late Dec', 40, '#0D9488']];
+  var mcl = function(k){ var mm = k + 1; return mm === 7 || mm === 8 ? 'hi' : mm === 12 ? 'lohi' : mm === 1 ? 'hilo' : (mm >= 4 && mm <= 6) || mm === 9 || mm === 10 ? 'med' : ''; };
+  h += '<div class="grid g2" style="margin-top:16px"><div class="card"><h3>Who\'s likely to travel</h3><div class="sub">A guide from school and public holidays</div><div class="fqwho">' + who.map(function(w){ return '<div class="fqwr"><span class="cc" style="background:' + w[4] + '">' + w[0] + '</span><div><b>' + w[1] + '</b><small>' + w[2] + '</small></div><div class="bar"><i style="width:' + w[3] + '%"></i></div></div>'; }).join('') + '</div></div>' +
+    '<div class="card"><h3>Season</h3><div class="sub">Wet season</div><div class="fqm">' + ['J','F','M','A','M','J','J','A','S','O','N','D'].map(function(l, k){ return '<div class="' + mcl(k) + (k === TODAY.getMonth() ? ' now' : '') + '">' + l + '</div>'; }).join('') + '</div>' +
+    '<div class="flg" style="margin-top:10px"><span><em style="background:#0D9488"></em>High</span><span><em style="background:#E9D5A6"></em>Medium</span><span><em style="background:#E2E8F0"></em>Low</span><span>Peak 20 Dec - 5 Jan</span></div>' +
+    '<p class="fqp">Busy season is building: school holidays from mid-December, then the <b>peak from 20 December to 5 January</b>.</p></div></div>';
+  // what to do
+  var todo = [];
+  if (busy.length) todo.push(['Extra staff on ' + busy.slice(0, 2).map(nm).join(' and '), 'Busier than a normal ' + dnm(busy[0].d, true) + ' over the last 8 weeks']);
+  if (sch) todo.push(['Stock up before ' + dnm(sch.d, true), 'Families arriving: kids\' menu, juices and easy sharing plates']);
+  if (rainy.length) todo.push(['Rain plan for ' + rainy.slice(0, 2).map(nm).join(' and '), 'Covered seating, and a push on delivery']);
+  if (quietDay && todo.length < 4) todo.push(['Use ' + dnm(quietDay.d, true) + ' for training', 'Usually one of the quieter days of the week']);
+  h += '<div class="card" style="margin-top:16px"><h3>What to do this week</h3><div class="fqtd">' + todo.slice(0, 4).map(function(t){ return '<div><b>' + t[0] + '</b><span>' + t[1] + '</span></div>'; }).join('') + '</div></div>';
+  h += '<div class="note">Example data. In the real app the weather is live for ' + v.area + ', holidays come from public calendars, and "expect" comes from the past years you upload on the Data page.</div>';
   return h;
 }
 
@@ -558,8 +623,9 @@ function pAnalytics(){
 function pData(){
   var id = S.v, v = V[id], yd = addD(TODAY, -1);
   var h = head('DATA · ' + v.name.toUpperCase(), 'Where the numbers come from', '');
-  var I = {qr:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zM20 20h1', till:'M4 2h16v20H4zM8 6h8M8 10h8M8 14h5', cal:'M3 4h18v17H3zM3 9h18M8 2v4M16 2v4', web:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3a14 14 0 0 1 0 18', g:'M21 21l-4.3-4.3M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14z', ig:'M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4zM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8z', rec:'M5 3v18M3 3v5a2 2 0 0 0 4 0V3M16 3c-2 0-3 3-3 6s1 4 3 4v8'};
-  var src = [['qr','#0F1E2E','Member sign-up','Name, phone, birthday, country, every visit','live','Live','Last sign-up 12 minutes ago'],
+  var I = {up:'M12 16V4M7 9l5-5 5 5M4 20h16', qr:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zM20 20h1', till:'M4 2h16v20H4zM8 6h8M8 10h8M8 14h5', cal:'M3 4h18v17H3zM3 9h18M8 2v4M16 2v4', web:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3a14 14 0 0 1 0 18', g:'M21 21l-4.3-4.3M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14z', ig:'M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4zM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8z', rec:'M5 3v18M3 3v5a2 2 0 0 0 4 0V3M16 3c-2 0-3 3-3 6s1 4 3 4v8'};
+  var src = [['up','#1E3A5F','Past years (spreadsheet)','Daily takings and guests for the last 3 years · uploaded once','live','Loaded','3 years · Nov 2023 to yesterday'],
+    ['qr','#0F1E2E','Member sign-up','Name, phone, birthday, country, every visit','live','Live','Last sign-up 12 minutes ago'],
     ['qr','#8E3E8C','Table questionnaire','Rating, where from, age range, phone or email','live','Live','Last answer 4 minutes ago'],
     ['till','#B3412F','Till (Quinos POS)','What every table spent and ordered','night','Nightly upload','Last upload ' + DN[yd.getDay()] + ' 23:48 · direct link if the API works out'],
     ['cal','#C4973B','Bookings (Chope)','Party size, dates, no-shows','night','Nightly upload','Last upload ' + DN[yd.getDay()] + ' 23:50 · direct link if the API works out'],
