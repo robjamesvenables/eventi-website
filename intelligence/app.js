@@ -519,7 +519,8 @@ function pForecast(){
   var wd = (TODAY.getDay() + 6) % 7, week = []; for (i = -wd; i < 7 - wd; i++) week.push(mk(i));
   var t0 = days[0], yrs = t0.years, dnm = function(d, long){ return long ? ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][d.getDay()] : DN[d.getDay()]; };
   var nm = function(x){ return x.i === 0 ? 'today' : dnm(x.d, true); };
-  var sch = days.find(function(x){ return x.d.getMonth() === 11 && x.d.getDate() === 12; });
+  var sch = days.filter(function(x){ return x.i > 0; }).map(function(x){ var k = schStarts(x.d); return k.length ? {d:x.d, i:x.i, k:k[0]} : null; }).filter(Boolean)[0];
+  var sNow = season(TODAY), sNext = nextSeason(TODAY), fmtD = function(d){ return d.getDate() + ' ' + MN[d.getMonth()]; };
   var wk0 = week.filter(function(x){ return x.i >= 0; });
   var rainy = wk0.filter(function(x){ return x.w.wet; }), spikes = wk0.filter(function(x){ return x.kind === 'spike'; }).sort(function(a, b){ return b.z - a.z; });
   var busy = wk0.filter(function(x){ return x.kind !== 'normal'; }), quietDay = wk0.find(function(x){ return x.i > 0 && x.quiet; });
@@ -527,13 +528,13 @@ function pForecast(){
   var verdict = t0.kind === 'spike' ? 'A <em>big day</em> ahead.' : t0.kind === 'busy' ? 'A <em>busy day</em> ahead.' : t0.quiet ? 'A <em>quieter day</em> today.' : 'A <em>steady day</em> ahead.';
   if ([4, 5, 6].indexOf(TODAY.getDay()) >= 0 && days.filter(function(x){ return [5, 6].indexOf(x.d.getDay()) >= 0 && x.i <= 3; }).every(function(x){ return x.kind !== 'normal'; })) verdict = 'A <em>busy weekend</em> is on its way.';
   var story = ['On this ' + dnm(TODAY, true) + ' in past years you averaged <b>' + t0.cov + ' guests</b> and <b>Rp ' + rp(t0.tk) + '</b>.'];
-  if (spikes.length) story.push('<b>' + nm(spikes[0]).replace(/^./, function(c){ return c.toUpperCase(); }) + '</b> has spiked in past years, so expect around <b>' + spikes[0].cov + ' guests</b>.');
-  if (sch) story.push('Queensland school holidays start on <b>' + nm(sch).replace(/^./, function(c){ return c.toUpperCase(); }) + '</b>, so expect <b>more Australians</b>.');
+  if (spikes.length) story.push('<b>' + dnm(spikes[0].d, true) + '</b> has spiked in past years, so expect around <b>' + spikes[0].cov + ' guests</b>.');
+  if (sch) story.push(schLabel(sch.k) + ' start on <b>' + nm(sch) + '</b>, so expect <b>more ' + SCHOOL[sch.k].adj + '</b>.');
   var r3 = days.filter(function(x){ return x.i <= 3 && x.w.wet; });
-  if (r3.length) story.push('Rain is likely ' + (r3.length >= 3 ? 'on <b>most of the next few days</b>' : 'on <b>' + r3.map(nm).join(' and ') + '</b>') + ', so plan for covered seating.');
+  if (r3.length) story.push('Rain is likely ' + (r3.length >= 3 ? 'on <b>most of the next few days</b>' : 'on <b>' + r3.map(function(x){ return dnm(x.d, true); }).join(' and ') + '</b>') + ', so plan for covered seating.');
   else { var sat = days.find(function(x){ return x.i > 0 && x.d.getDay() === 6; }); if (sat && !sat.w.wet) story.push('Saturday looks dry - good sunset weather.'); }
   h += '<div class="fqh"><div class="fqglow"></div><div><div class="fqd">' + dnm(TODAY, true).toUpperCase() + ' ' + TODAY.getDate() + ' ' + MN[TODAY.getMonth()].toUpperCase() + '</div><div class="fqv">' + verdict + '</div><div class="fqs">' + story.join(' ') + '</div>' +
-    '<div class="fqc"><span>Wet season</span><span>Peak from 20 Dec</span>' + (sch ? '<span>AU holidays from ' + DN[sch.d.getDay()] + '</span>' : '') + '</div></div>' +
+    '<div class="fqc"><span>' + sNow + ' season</span><span>' + sNext.s + ' from ' + fmtD(sNext.d) + '</span>' + (sch ? '<span>' + SCHOOL[sch.k].who + ' holidays from ' + DN[sch.d.getDay()] + '</span>' : '') + '</div></div>' +
     '<div class="fqw">' + wxIcon(t0.w.k, 64) + '<div><b>' + t0.w.t + '°</b><span>' + (t0.w.wet ? 'Showers later · ' + t0.w.mm + 'mm' : 'Dry') + '</span><span>Sunset 18:31</span></div></div></div>';
   // three numbers
   var t7 = days.reduce(function(a, x){ return a + x.tk; }, 0);
@@ -551,37 +552,56 @@ function pForecast(){
   // 7-day strip, this week Monday to Sunday
   var LV = {spike:['l-spike','Spike'], busy:['l-busy','Busy'], normal:['l-normal','Normal']};
   h += '<div class="card fcw"><div class="ch"><div><h3>This week</h3><div class="sub">Expected from the same days in past years, coloured against a normal day over the last 8 weeks · weather for ' + v.area + '</div></div></div><div class="days">' + week.map(function(x){
-    var tag = x.d.getMonth() === 11 && x.d.getDate() === 12 ? '<div class="fhol">AU holidays</div>' : '';
+    var sk = x.i > 0 ? schStarts(x.d) : [], tag = sk.length ? '<div class="fhol">' + SCHOOL[sk[0]].who + ' holidays</div>' : '';
     return '<div class="day k-' + x.kind + (x.i === 0 ? ' today' : '') + (x.i < 0 ? ' past' : '') + '">' + tag + '<div class="dn2">' + DN[x.d.getDay()].toUpperCase() + (x.i === 0 ? ' <span class="ftdy">TODAY</span>' : '') + '</div><div class="dd">' + x.d.getDate() + ' ' + MN[x.d.getMonth()] + '</div><div class="wx">' + wxIcon(x.w.k, 34) + '</div>' +
       '<div class="tp">' + x.w.t + '°</div><div class="rn">' + (x.w.wet ? x.w.mm + 'mm rain' : 'Dry') + '</div>' +
       (x.i < 0 ? '<div class="lvl l-done">' + x.act + ' guests</div>' : '<div class="gv">' + x.cov + ' <small>pax</small></div><div class="lvl ' + LV[x.kind][0] + '">' + LV[x.kind][1] + '</div>') + '</div>'; }).join('') +
     '</div><div class="flg"><span><em style="background:#C0524A"></em>Spike</span><span><em style="background:#0D9488"></em>Busy</span><span><em style="background:#C4973B"></em>Normal</span></div></div>';
   // story cards
   var cards = [];
-  if (sch) cards.push(['#0F1E2E', '#5EEAD4', '#CBD5E1', 'Heads up · ' + dnm(sch.d, true), 'Queensland school holidays begin', 'Families travel in the first few days. Expect more Australians from ' + dnm(sch.d, true) + '.']);
+  if (sch) cards.push(['#0F1E2E', '#5EEAD4', '#CBD5E1', 'Heads up · ' + dnm(sch.d, true), schLabel(sch.k) + ' begin', 'Families travel in the first few days. Expect more ' + SCHOOL[sch.k].adj + ' from ' + dnm(sch.d, true) + '.']);
   if (spikes.length) cards.push(['#FBF3E2', '#8A6420', '#6B4E1A', 'Spike warning · ' + nm(spikes[0]).replace(/^./, function(c){ return c.toUpperCase(); }), '+' + spikes[0].vsNorm + '% above a normal ' + dnm(spikes[0].d, true), (spikes[0].sy >= 2 ? 'This ' + dnm(spikes[0].d, true) + ' spiked in <b>' + spikes[0].sy + ' of the last ' + spikes[0].ny + ' years</b>. ' : '') + 'Expect around ' + spikes[0].cov + ' guests, when a ' + dnm(spikes[0].d, true) + ' lately is usually about ' + Math.round(spikes[0].cov / (1 + spikes[0].vsNorm / 100)) + '. Plan extra staff and stock.']);
   var pSp = !spikes.length && week.find(function(x){ return x.i < 0 && x.kind === 'spike'; });
   if (pSp) cards.push(['#FBF3E2', '#8A6420', '#6B4E1A', 'Spike · ' + dnm(pSp.d, true), dnm(pSp.d, true) + ' spiked again', 'It brought ' + pSp.act + ' guests, when a ' + dnm(pSp.d, true) + ' is usually about ' + Math.round(pSp.cov / (1 + pSp.vsNorm / 100)) + '. The same week spiked in ' + pSp.sy + ' of the last ' + pSp.ny + ' years, so plan for it next year.']);
   if (rainy.length && cards.length < 3) cards.push(['#EEF2F6', '#1E3A5F', '#334155', 'Rain · ' + rainy.slice(0, 2).map(function(x){ return x.i === 0 ? 'Today' : dnm(x.d, true); }).join(' & '), rainy.length > 1 ? 'A wet few days' : 'Rain on the way', 'Up to ' + Math.max.apply(null, rainy.map(function(x){ return x.w.mm; })) + 'mm expected. Covered seating ready, and a push on delivery.']);
   if (cards.length) h += '<div class="fqst">' + cards.map(function(c){ return '<div class="fqsc" style="background:' + c[0] + '"><div class="k" style="color:' + c[1] + '">' + c[3].toUpperCase() + '</div><h4 style="color:' + (c[0] === '#0F1E2E' ? '#fff' : '#0F1E2E') + '">' + c[4] + '</h4><p style="color:' + c[2] + '">' + c[5] + '</p></div>'; }).join('') + '</div>';
   // who's travelling + season
-  var who = [['AU', 'Australia', 'Queensland school holidays from Sat', 92, '#1E3A5F'], ['SG', 'Singapore', 'School holidays on until January', 70, '#C0524A'], ['ID', 'Indonesia', 'Christmas and New Year break from 24 Dec', 64, '#B45252'], ['GB', 'UK', 'Christmas school holidays from 19 Dec', 48, '#334155'], ['KR', 'South Korea', 'Winter break from late Dec', 40, '#0D9488']];
+  var who = schSoon(TODAY, 28);
   var mcl = function(k){ var mm = k + 1; return mm === 7 || mm === 8 ? 'hi' : mm === 12 ? 'lohi' : mm === 1 ? 'hilo' : (mm >= 4 && mm <= 6) || mm === 9 || mm === 10 ? 'med' : ''; };
-  h += '<div class="grid g2" style="margin-top:16px"><div class="card"><h3>Who\'s likely to travel</h3><div class="sub">A guide from school and public holidays</div><div class="fqwho">' + who.map(function(w){ return '<div class="fqwr"><span class="cc" style="background:' + w[4] + '">' + w[0] + '</span><div><b>' + w[1] + '</b><small>' + w[2] + '</small></div><div class="bar"><i style="width:' + w[3] + '%"></i></div></div>'; }).join('') + '</div></div>' +
-    '<div class="card"><h3>Season</h3><div class="sub">Wet season</div><div class="fqm">' + ['J','F','M','A','M','J','J','A','S','O','N','D'].map(function(l, k){ return '<div class="' + mcl(k) + (k === TODAY.getMonth() ? ' now' : '') + '">' + l + '</div>'; }).join('') + '</div>' +
-    '<div class="flg" style="margin-top:10px"><span><em style="background:#0D9488"></em>High</span><span><em style="background:#E9D5A6"></em>Medium</span><span><em style="background:#E2E8F0"></em>Low</span><span>Peak 20 Dec - 5 Jan</span></div>' +
-    '<p class="fqp">Busy season is building: school holidays from mid-December, then the <b>peak from 20 December to 5 January</b>.</p></div></div>';
+  h += '<div class="grid g2" style="margin-top:16px"><div class="card"><h3>School holidays</h3><div class="sub">On now or starting in the next 4 weeks</div><div class="fqwho">' + (who.length ? who.map(function(w){ return '<div class="fqwr"><span class="cc" style="background:' + (w.on ? '#0D9488' : '#1E3A5F') + '">' + w.k + '</span><div><b>' + schLabel(w.k) + '</b><small>' + (w.on ? 'On now, until ' + fmtD(w.end) : 'From ' + dnm(w.start) + ' ' + fmtD(w.start)) + '</small></div></div>'; }).join('') : '<p class="fqp">None in the next 4 weeks.</p>') + '</div></div>' +
+    '<div class="card"><h3>Season</h3><div class="sub">' + sNow + ' season now</div><div class="fqm">' + ['J','F','M','A','M','J','J','A','S','O','N','D'].map(function(l, k){ return '<div class="' + mcl(k) + (k === TODAY.getMonth() ? ' now' : '') + '">' + l + '</div>'; }).join('') + '</div>' +
+    '<div class="flg" style="margin-top:10px"><span><em style="background:#0D9488"></em>High</span><span><em style="background:#E9D5A6"></em>Medium</span><span><em style="background:#E2E8F0"></em>Low</span></div>' +
+    '<p class="fqp">' + sNow + ' season until ' + fmtD(addD(sNext.d, -1)) + ', then <b>' + sNext.s.toLowerCase() + ' season from ' + fmtD(sNext.d) + '</b>.</p></div></div>';
   // what to do
   var todo = [];
   var bz = busy.slice().sort(function(a, b){ return b.cov - a.cov; }).slice(0, 2).sort(function(a, b){ return a.i - b.i; });
-  if (bz.length) todo.push(['Extra staff on ' + bz.map(nm).join(' and '), bz.map(function(x){ return dnm(x.d, true) + ' around ' + x.cov + ' guests'; }).join(', ') + ', busier than usual lately']);
+  if (bz.length) todo.push(['Extra staff on ' + bz.map(function(x){ return dnm(x.d, true); }).join(' and '), bz.map(function(x){ return dnm(x.d, true) + ' around ' + x.cov + ' guests'; }).join(', ') + ', busier than usual lately']);
   if (sch) todo.push(['Stock up before ' + dnm(sch.d, true), 'Families arriving: kids\' menu, juices and easy sharing plates']);
   if (rainy.length) todo.push(['Rain plan for ' + rainy.slice(0, 2).map(nm).join(' and '), 'Covered seating, and a push on delivery']);
   if (quietDay && todo.length < 4) todo.push(['Use ' + dnm(quietDay.d, true) + ' for training', 'Usually one of the quieter days of the week']);
   h += '<div class="card" style="margin-top:16px"><h3>What to do this week</h3><div class="fqtd">' + todo.slice(0, 4).map(function(t){ return '<div><b>' + t[0] + '</b><span>' + t[1] + '</span></div>'; }).join('') + '</div></div>';
-  h += '<div class="note">Example data. In the real app the weather is live for ' + v.area + ', holidays come from public calendars, and "expect" comes from the past years you upload on the Data page.</div>';
+  h += '<div class="note">Example data. In the real app the weather is live for ' + v.area + ', school holidays come from official calendars that Mavis keeps up to date, and "expect" comes from the past years you upload on the Data page.</div>';
   return h;
 }
+
+
+/* School holidays and seasons: the same lists the real Mavis forecast (Teams) uses.
+   WA and Singapore are official; UK and Indonesia are typical dates. Updated by Mavis each December. */
+var SCHOOL = {
+  WA:{who:'WA', adj:'Australians', official:1, w:[['2025-12-18','2026-02-01'],['2026-04-03','2026-04-19'],['2026-07-04','2026-07-19'],['2026-09-26','2026-10-11'],['2026-12-18','2027-01-31'],['2027-04-10','2027-04-25'],['2027-07-03','2027-07-18'],['2027-09-25','2027-10-10'],['2027-12-17','2028-01-31']]},
+  SG:{who:'Singapore', adj:'Singaporeans', official:1, w:[['2026-03-14','2026-03-22'],['2026-05-30','2026-06-28'],['2026-09-05','2026-09-13'],['2026-11-21','2026-12-31'],['2027-03-13','2027-03-21'],['2027-05-29','2027-06-27'],['2027-09-04','2027-09-12'],['2027-11-20','2027-12-31']]},
+  GB:{who:'UK', adj:'British families', official:0, w:[['2025-12-20','2026-01-04'],['2026-02-14','2026-02-22'],['2026-03-28','2026-04-12'],['2026-05-23','2026-05-31'],['2026-07-22','2026-09-02'],['2026-10-24','2026-11-01'],['2026-12-19','2027-01-03'],['2027-02-13','2027-02-21'],['2027-03-27','2027-04-11'],['2027-05-29','2027-06-06'],['2027-07-21','2027-09-01'],['2027-10-23','2027-10-31'],['2027-12-18','2028-01-03']]},
+  ID:{who:'Indonesia', adj:'Indonesian families', official:0, w:[['2025-12-20','2026-01-04'],['2026-06-27','2026-07-12'],['2026-12-19','2027-01-03'],['2027-06-26','2027-07-11'],['2027-12-18','2028-01-02']]}
+};
+function ymd(d){ return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+function pd(x){ var a = x.split('-'); return new Date(+a[0], a[1] - 1, +a[2], 12); }
+function schLabel(k){ return SCHOOL[k].who + ' school holidays' + (SCHOOL[k].official ? '' : ' (typical)'); }
+function schStarts(d){ var ds = ymd(d); return Object.keys(SCHOOL).filter(function(k){ return SCHOOL[k].w.some(function(w){ return w[0] === ds; }); }); }
+function schSoon(from, n){ var a = ymd(from), b = ymd(addD(from, n)), out = [];
+  Object.keys(SCHOOL).forEach(function(k){ SCHOOL[k].w.forEach(function(w){ if (w[0] <= a && w[1] >= a) out.push({k:k, on:1, end:pd(w[1])}); else if (w[0] > a && w[0] <= b) out.push({k:k, start:pd(w[0])}); }); });
+  return out.sort(function(x, y){ return (x.on ? 0 : x.start) - (y.on ? 0 : y.start); }); }
+function season(d){ var m = d.getMonth() + 1, dd = d.getDate(); if (m === 7 || m === 8 || (m === 12 && dd >= 20) || (m === 1 && dd <= 5)) return 'High'; if ((m >= 4 && m <= 6) || m === 9 || m === 10) return 'Medium'; return 'Low'; }
+function nextSeason(d){ var now = season(d); for (var k = 1; k < 400; k++){ var x = addD(d, k); if (season(x) !== now) return {d:x, s:season(x)}; } }
 
 /* ---------------- ANALYTICS ---------------- */
 function pAnalytics(){
