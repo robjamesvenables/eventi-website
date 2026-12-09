@@ -324,7 +324,7 @@ function pGroup(){
   h += '<div style="margin:16px 0"><div class="card"><h3>Takings by month</h3><div class="sub">Last 12 months · this month is so far</div>' + bars({w:820, labels:labels, series:ser, stacked:true, h:260}) +
     '<div class="lg">' + VIDS.map(function(id){ return '<span><i style="background:' + V[id].col + '"></i>' + V[id].name + '</span>'; }).join('') + '</div>' +
     (function(){ var n = RANGE[S.range].n, tot = 0, pv = VIDS.map(function(id){ var x = per(id, n).tk; tot += x; return [id, x]; });
-      return '<div class="sec" style="margin-top:18px">SHARE OF TAKINGS · LAST ' + RANGE[S.range].lbl.toUpperCase() + '</div>' + pv.map(function(x){ return hbar(V[x[0]].name.replace(/^The /, ''), x[1] / tot * 100, V[x[0]].col, Math.round(x[1] / tot * 100) + '% · Rp ' + rp(x[1])); }).join('') +
+      return ''+
         (function(){ var big = pv.slice().sort(function(a, b){ return b[1] - a[1]; })[0], gr = VIDS.slice().sort(function(a, b){ return pct(st[b].c.tk, st[b].ly.tk) - pct(st[a].c.tk, st[a].ly.tk); })[0];
         return '<div class="ins">' + V[big[0]].name + ' brings in ' + Math.round(big[1] / tot * 100) + '% of the takings. ' + V[gr].name + ' is growing fastest, up ' + Math.round(pct(st[gr].c.tk, st[gr].ly.tk)) + '% on last year.</div>'; })(); })() + '</div>';
   // rankings
@@ -337,12 +337,8 @@ function pGroup(){
   h += '<div class="grid g2"><div class="card todo"><h3>Top ' + Math.min(5, all.length) + ' things to do across the group</h3><div class="sub">Worked out from each venue\'s numbers</div>' +
     all.slice(0, 5).map(function(a, i){ return '<div class="td"><span class="n">' + (i + 1) + '</span><div><small style="color:var(--mu);font-weight:700">' + a.vn.toUpperCase() + '</small><br>' + a.t + '</div><button class="gobtn" data-go="' + a.go + '">' + a.lbl.replace(/^See /, 'Open ') + '<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>'; }).join('') + '</div>';
   // best across group
-  var dishes = []; VIDS.forEach(function(id){ menuRows(id, 'All').forEach(function(d){ d.vn = V[id].name; dishes.push(d); }); });
-  dishes.sort(function(a, b){ return b.profit - a.profit; });
-  var guests = []; VIDS.forEach(function(id){ G[id].forEach(function(g){ g.vn = V[id].name; guests.push(g); }); }); guests.sort(function(a, b){ return b.spent - a.spent; });
-  h += '<div class="card"><h3>Best in the group</h3><div class="sub">Last ' + R.name + ' to yesterday</div><div class="sec">MOST PROFITABLE DISHES</div>' +
-    dishes.slice(0, 4).map(function(d, i){ return '<div class="lb"><span class="r' + (i < 3 ? ' g' : '') + '">' + (i + 1) + '</span><div><b>' + d.n + '</b><small>' + d.vn + ' · ' + num(d.sold) + ' sold</small></div><b>' + rp(d.profit) + '</b></div>'; }).join('') +
-    '<div class="sec">TOP GUESTS · ALL TIME</div>' + guests.slice(0, 3).map(function(g, i){ return '<div class="lb"><span class="r g">' + (i + 1) + '</span><div><b>' + g.n + '</b><small>' + g.vn + ' · ' + g.v + ' visits</small></div><b>' + rp(g.spent) + '</b></div>'; }).join('') + '</div></div>';
+  h += '<div class="card"><h3>Top guest at each venue</h3><div class="sub">All time · the guests worth looking after</div>' +
+    VIDS.map(function(id){ var g = G[id].slice().sort(function(a, b){ return b.spent - a.spent; })[0]; return '<div class="lb"><span class="r g"><i class="vdot" style="background:' + V[id].col + ';margin:0"></i></span><div><b>' + g.n + '</b><small>' + V[id].name + ' · ' + g.v + ' visits</small></div><b>' + rp(g.spent) + '</b></div>'; }).join('') + '</div></div>';
   h += '<div class="note">Example data for a 3-venue group. Each venue\'s numbers come from its own till, bookings, Boys Club and Google.</div>';
   return h;
 }
