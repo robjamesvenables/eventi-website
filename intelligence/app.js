@@ -320,7 +320,7 @@ function pGroup(){
     (function(){ var n = RANGE[S.range].n, tot = 0, pv = VIDS.map(function(id){ var x = per(id, n).tk; tot += x; return [id, x]; });
       return '<div class="sec" style="margin-top:18px">SHARE OF TAKINGS · LAST ' + RANGE[S.range].lbl.toUpperCase() + '</div>' + pv.map(function(x){ return hbar(V[x[0]].name.replace(/^The /, ''), x[1] / tot * 100, V[x[0]].col, Math.round(x[1] / tot * 100) + '% · Rp ' + rp(x[1])); }).join('') +
         (function(){ var big = pv.slice().sort(function(a, b){ return b[1] - a[1]; })[0], gr = VIDS.slice().sort(function(a, b){ return pct(st[b].c.tk, st[b].ly.tk) - pct(st[a].c.tk, st[a].ly.tk); })[0];
-        return '<div class="ins">' + V[big[0]].name + ' brings in ' + Math.round(big[1] / tot * 100) + '% of the money. ' + V[gr].name + ' is growing fastest, up ' + Math.round(pct(st[gr].c.tk, st[gr].ly.tk)) + '% on last year.</div>'; })(); })() + '</div>';
+        return '<div class="ins">' + V[big[0]].name + ' brings in ' + Math.round(big[1] / tot * 100) + '% of the takings. ' + V[gr].name + ' is growing fastest, up ' + Math.round(pct(st[gr].c.tk, st[gr].ly.tk)) + '% on last year.</div>'; })(); })() + '</div>';
   // rankings
   function rk(t, f, fmt){ var a = VIDS.slice().sort(function(x, y){ return f(y) - f(x); });
     return '<div class="sec">' + t + '</div>' + a.map(function(id, i){ return '<div class="rank"><span class="rkn' + (i === 0 ? ' g' : '') + '">' + (i + 1) + '</span><span><i class="vdot" style="background:' + V[id].col + '"></i>' + V[id].name + '</span><b>' + fmt(f(id)) + '</b><span></span></div>'; }).join(''); }
