@@ -159,7 +159,12 @@ function lists(id){ var m = V[id].members;
 function menuRows(id, sec){ var mult = RANGE[S.range].n / 30;
   return MENU[id].filter(function(m){ return !sec || sec === 'All' || m[1] === sec; }).map(function(m){
     var sold = Math.max(1, Math.round(m[2] * mult)), price = m[3] * 1000, margin = 100 - m[4];
-    return {n:m[0], sec:m[1], sold:sold, price:price, margin:margin, profit:sold * price * margin / 100, act:m[5], ph:m[6]}; }); }
+    return {n:m[0], sec:m[1], sold:sold, price:price, margin:margin, profit:sold * price * margin / 100, act:menuAct(id, m), ph:m[6]}; }); }
+// The rule: compare each item with the middle of its own section (food with food, drinks with drinks).
+// Sells at or above the middle and margin at or above the middle = Keep; good margin, sells less = Push; sells a lot, low margin = Raise price; below on both = Take off.
+function menuAct(id, m){ var sec = MENU[id].filter(function(x){ return x[1] === m[1]; }), mid = function(a){ a = a.slice().sort(function(x, y){ return x - y; }); var k = a.length >> 1; return a.length % 2 ? a[k] : (a[k - 1] + a[k]) / 2; };
+  var ms = mid(sec.map(function(x){ return x[2]; })), mm = mid(sec.map(function(x){ return 100 - x[4]; })), hiS = m[2] >= ms, hiM = 100 - m[4] >= mm;
+  return hiS && hiM ? 'k' : hiM ? 'p' : hiS ? 'r' : 't'; }
 function phImg(p, cls){ return p ? '<img class="ph' + (cls ? ' ' + cls : '') + '" src="' + IMG + p + '.jpg" alt="" loading="lazy">' : (function(){ var c = V[S.v] ? V[S.v].col : '#0D9488'; return '<span class="ph tile' + (cls ? ' ' + cls : '') + '" style="background:' + c + '1F">' + ic('<path d="' + ICON.menu + '"/>', c, 22) + '</span>'; })(); }
 
 /* ---------------- charts (SVG) ---------------- */
@@ -439,12 +444,12 @@ function prof(open){ var id = S.v, g = G[id][S.sel], pv = g.spent / g.v, vis = [
 
 /* ---------------- MENU ---------------- */
 function pMenu(){
-  var id = S.v, v = V[id], R = RANGE[S.range], rows = menuRows(id, S.dish), all = menuRows(id, 'All');
+  var id = S.v, v = V[id], R = RANGE[S.range], rows = menuRows(id, S.dish), all = menuRows(id, 'All'), st = stats(id);
   var right = '<div style="display:flex;gap:8px;flex-wrap:wrap"><div class="seg" id="mseg">' + ['Food','Drinks','All'].map(function(x){ return '<button data-s="' + x + '"' + (S.dish === x ? ' class="on"' : '') + '>' + x + '</button>'; }).join('') + '</div>' + seg() + '</div>';
   var h = head('MENU · LAST ' + R.n + ' DAYS', 'What\'s working on the menu', right);
   var sold = 0, cost = 0, rev = 0; rows.forEach(function(r){ sold += r.sold; rev += r.sold * r.price; cost += r.sold * r.price * (100 - r.margin) / 100; });
   var bs = rows.slice().sort(function(a, b){ return b.sold - a.sold; })[0], bm = rows.slice().sort(function(a, b){ return b.margin - a.margin; })[0], to = rows.filter(function(r){ return r.act === 't'; });
-  h += '<div class="hero">' + k(S.dish === 'Drinks' ? 'DRINKS SOLD' : S.dish === 'Food' ? 'DISHES SOLD' : 'ITEMS SOLD', num(sold), '<span class="up">↑ 8%</span> on the ' + R.lbl + ' before') + k('AVG ' + (S.dish === 'Drinks' ? 'DRINK' : 'FOOD') + ' COST', (cost / rev * 100).toFixed(0) + '%', 'target ' + (S.dish === 'Drinks' ? '24' : '32') + '%') +
+  h += '<div class="hero">' + k(S.dish === 'Drinks' ? 'DRINKS SOLD' : S.dish === 'Food' ? 'DISHES SOLD' : 'ITEMS SOLD', num(sold), chg(pct(st.c.cov, st.p.cov), 'on the ' + R.lbl + ' before')) + k('AVG ' + (S.dish === 'Drinks' ? 'DRINK' : 'FOOD') + ' COST', (cost / rev * 100).toFixed(0) + '%', 'target ' + (S.dish === 'Drinks' ? '24' : '32') + '%') +
     k('BEST SELLER', bs.n, num(bs.sold) + ' sold', true) + k('BEST MARGIN', bm.n, bm.margin + '% margin', true) + k('TAKE OFF', to.length, '<span class="dn">' + (to.length === 1 ? 'item' : 'items') + ' to take off</span>') + '</div>';
   h += '<div class="dk" style="margin-top:16px"><h3>Every ' + (S.dish === 'Drinks' ? 'drink' : 'dish') + ', sorted by what to do</h3><div class="sub">Based on how many sell and how much each one makes</div><div class="c4">' +
     ['k','p','r','t'].map(function(a){ var it = rows.filter(function(r){ return r.act === a; }).sort(function(x, y){ return y.sold - x.sold; });
@@ -452,8 +457,8 @@ function pMenu(){
         (it.length ? it.map(function(r){ return '<div class="cr">' + phImg(r.ph) + '<div><b>' + r.n + '</b><small>' + num(r.sold) + ' sold · ' + r.margin + '% margin</small></div></div>'; }).join('') : '<div class="cr"><small>Nothing here</small></div>') + '</div>'; }).join('') + '</div></div>';
   var byP = rows.slice().sort(function(a, b){ return b.profit - a.profit; }), mx = byP[0].profit;
   // price rise calculator line
-  var raise = rows.filter(function(r){ return r.act === 'r'; }), gain = 0; raise.forEach(function(r){ gain += r.sold * 15000; });
-  h += '<div class="cta">Add Rp 15k to the ' + raise.length + ' "raise price" items and it\'s about <b>Rp ' + rp(gain) + ' more every ' + R.lbl + '</b>, with the same number sold. Take off the ' + to.length + ' slow ones to free up the kitchen and the menu.</div>';
+  var raise = rows.filter(function(r){ return r.act === 'r'; }), gain = 0; raise.forEach(function(r){ gain += r.sold * r.price * .1; });
+  h += '<div class="cta">' + (raise.length ? 'Put the ' + raise.length + ' "raise price" ' + (raise.length === 1 ? 'item' : 'items') + ' up 10% and it\'s about <b>Rp ' + rp(gain) + ' more every ' + R.lbl + '</b>, with the same number sold. ' : '') + (to.length ? 'Take off the ' + to.length + ' slow ' + (to.length === 1 ? 'one' : 'ones') + ' to free up the kitchen and the menu.' : '') + '</div>';
   h += '<div class="grid" style="grid-template-columns:minmax(0,1fr)">';
   h += '<div class="card"><h3>What people order together</h3><div class="sub">Most common pairs on the same bill</div>' +
     PAIRS[id].map(function(p){
