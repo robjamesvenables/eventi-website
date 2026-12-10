@@ -485,7 +485,7 @@ function pMenu(){
   var h = head('MENU · LAST ' + R.n + ' DAYS', 'What\'s working on the menu', right);
   var sold = 0, cost = 0, rev = 0; rows.forEach(function(r){ sold += r.sold; rev += r.sold * r.price; cost += r.sold * r.price * (100 - r.margin) / 100; });
   var bs = rows.slice().sort(function(a, b){ return b.sold - a.sold; })[0], bm = rows.slice().sort(function(a, b){ return b.margin - a.margin; })[0], to = rows.filter(function(r){ return r.act === 't'; });
-  h += '<div class="hero">' + k(S.dish === 'Drinks' ? 'DRINKS SOLD' : S.dish === 'Food' ? 'DISHES SOLD' : 'ITEMS SOLD', num(sold), chg(pct(st.c.cov, st.p.cov), 'on the ' + R.lbl + ' before')) + k('AVG ' + (S.dish === 'Drinks' ? 'DRINK ' : S.dish === 'Food' ? 'FOOD ' : '') + 'COST', (cost / rev * 100).toFixed(0) + '%', 'target ' + (S.dish === 'Drinks' ? '24' : '32') + '%') +
+  h += '<div class="hero">' + k(S.dish === 'Drinks' ? 'DRINKS SOLD' : S.dish === 'Food' ? 'DISHES SOLD' : 'ITEMS SOLD', num(sold), num(sold / R.n) + ' a day') + k('AVG ' + (S.dish === 'Drinks' ? 'DRINK ' : S.dish === 'Food' ? 'FOOD ' : '') + 'COST', (cost / rev * 100).toFixed(0) + '%', 'target ' + (S.dish === 'Drinks' ? '24' : '32') + '%') +
     k('BEST SELLER', bs.n, num(bs.sold) + ' sold', true) + k('BEST MARGIN', bm.n, bm.margin + '% margin', true) + '</div>';
   h += '<div class="dk" style="margin-top:16px"><h3>Every ' + (S.dish === 'Drinks' ? 'drink' : 'dish') + ', sorted by what to do</h3><div class="sub">Based on how many sell and how much each one makes</div><div class="c4">' +
     ['k','p','r','t'].map(function(a){ var it = rows.filter(function(r){ return r.act === a; }).sort(function(x, y){ return y.sold - x.sold; });
