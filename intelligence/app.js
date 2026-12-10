@@ -110,7 +110,7 @@ function per(id, n, off){ var h = H[id], e = h.length - (off || 0), s = Math.max
   for (var i = s; i < e; i++){ cov += h[i].cov; tk += h[i].tk; food += h[i].tk * h[i].food; } return {cov:cov, tk:tk, avg:tk / (cov || 1), food:food}; }
 // Came back: of the members who came in, how many had been before
 function cameBack(id, a, b){ var x = (G[id] || []).filter(function(g){ return g.last >= a && g.last < b; }); return x.length ? Math.round(x.filter(function(g){ return g.v > 1; }).length / x.length * 100) : 0; }
-function stats(id){ var n = RANGE[S.range].n, c = per(id, n), p = per(id, n, n), ly = per(id, n, 365 < 730 - n ? 365 : n);
+function stats(id){ var n = RANGE[S.range].n, c = per(id, n), p = per(id, n, n), ly = per(id, n, 364); // same days last year, lined up by weekday (like Sales)
   var mult = n / 30;
   return {c:c, p:p, ly:ly, back: cameBack(id, 0, n), backCh: cameBack(id, 0, n) - cameBack(id, n, 2 * n),
     newM: Math.round(V[id].members * .084 * mult), mult:mult}; }
@@ -693,11 +693,10 @@ function pAnalytics(){
   var order = [1,2,3,4,5,6,0], mx = 0; order.forEach(function(g){ dw[g] /= dc[g] || 1; dl[g] /= dc[g] || 1; mx = Math.max(mx, dw[g]); });
   h += '<div class="grid g2"><div class="card"><h3>Days of the week</h3><div class="sub">Average takings · last 90 days · change on last year</div>' +
     order.map(function(g){ var ch = pct(dw[g], dl[g]); return hbar(['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][g], dw[g] / mx * 100, dw[g] > mx * .75 ? '#0D9488' : '#9AA6B5', 'Rp ' + rp(dw[g]) + ' · <b style="color:' + (ch >= 0 ? '#0B7F74' : '#B3412F') + '">' + (ch >= 0 ? '+' : '') + ch.toFixed(0) + '%</b>'); }).join('') + '</div>';
-  var fd = s.c.food, dr = s.c.tk - s.c.food, parts = [['Dinner', 0, '#0D9488'], ['Lunch', 0, '#C4973B'], ['Private events', 0, '#33506F'], ['Bar only', 0, '#8E3E8C']], pv = {a:[71,14,9,6], b:[58,30,4,8], c:[52,34,6,8]}[id]; parts.forEach(function(p, i){ p[1] = pv[i]; }); var top = parts.slice().sort(function(a, b){ return b[1] - a[1]; })[0];
-  h += '<div class="card"><h3>Where the money comes from</h3><div class="sub">Share of takings · last ' + R.lbl + '</div><div style="display:flex;gap:16px;align-items:center">' +
-    donut(parts, rp(s.c.tk), 'takings') + '<div style="flex:1;font-size:13px">' + parts.map(function(p){ return '<div style="display:flex;gap:8px;align-items:center;margin:6px 0"><i style="width:10px;height:10px;border-radius:3px;background:' + p[2] + '"></i>' + p[0] + '<b style="margin-left:auto">' + p[1] + '%</b></div>'; }).join('') + '</div></div>' +
-    '<div class="sec" style="margin-top:14px">FOOD VS DRINKS</div>' + hbar('Food', fd / (fd + dr) * 100, '#0D9488', Math.round(fd / (fd + dr) * 100) + '% · Rp ' + rp(fd)) + hbar('Drinks', dr / (fd + dr) * 100, '#C4973B', Math.round(dr / (fd + dr) * 100) + '% · Rp ' + rp(dr)) +
-    '<div class="ins">' + top[0] + ' brings in the most: ' + top[1] + '% of takings.</div></div></div>';
+  var fd = s.c.food, dr = s.c.tk - s.c.food, fp = Math.round(fd / (fd + dr) * 100), parts = [['Food', fp, '#0D9488'], ['Drinks', 100 - fp, '#C4973B']];
+  h += '<div class="card"><h3>Food vs drinks</h3><div class="sub">Share of takings · last ' + R.lbl + '</div><div style="display:flex;gap:16px;align-items:center">' +
+    donut(parts, rp(s.c.tk), 'takings') + '<div style="flex:1;font-size:13px">' + [['Food', fp, '#0D9488', fd], ['Drinks', 100 - fp, '#C4973B', dr]].map(function(p){ return '<div style="display:flex;gap:8px;align-items:center;margin:8px 0"><i style="width:10px;height:10px;border-radius:3px;background:' + p[2] + '"></i>' + p[0] + '<b style="margin-left:auto">' + p[1] + '% · Rp ' + rp(p[3]) + '</b></div>'; }).join('') + '</div></div>' +
+    '<div class="ins">' + (fp >= 50 ? 'Food' : 'Drinks') + ' brings in ' + Math.max(fp, 100 - fp) + '% of takings.</div></div></div>';
   h += '<div class="note">Example data. From the till (nightly upload). Last year is lined up by weekday, so a Saturday is compared with a Saturday.</div>';
   return h;
 }
