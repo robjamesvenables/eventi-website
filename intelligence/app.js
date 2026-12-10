@@ -139,7 +139,7 @@ VIDS.forEach(function(id, vi){
   }
   out.forEach(function(g){ g.vip = g.v >= 10; }); // demo: the VIP level is set by the team in membership
   out[0].n = id === 'a' ? 'Sarah K.' : out[0].n; out.forEach(function(g, i){ if (i && g.n === out[0].n) g.n = g.n.split(' ')[0] + ' W.'; }); out[0].bd = 5; out[0].last = 3; out[0].v = 6; out[0].spent = 9.4e6 * (v.spend / 1380000); out[0].country = 'Australia'; out[0].city = 'Sydney'; out[0].src = 'Instagram';
-  out[1].n = id === 'a' ? 'James M.' : out[1].n; out[1].v = 14; out[1].spent = 31.2e6 * (v.spend / 1380000); out[1].last = 1; out[1].bd = null;
+  out[1].n = id === 'a' ? 'James M.' : out[1].n; out[1].v = {a:14, b:12, c:11}[id] || 14; out[1].spent = 31.2e6 * (v.spend / 1380000); out[1].last = {a:1, b:2, c:4}[id] || 1; out[1].bd = null;
   G[id] = out;
 });
 function gTag(g, sh){
@@ -336,7 +336,8 @@ function pGroup(){
     (function(){ var n = RANGE[S.range].n, tot = 0, pv = VIDS.map(function(id){ var x = per(id, n).tk; tot += x; return [id, x]; });
       return ''+
         (function(){ var big = pv.slice().sort(function(a, b){ return b[1] - a[1]; })[0], gr = VIDS.slice().sort(function(a, b){ return pct(st[b].c.tk, st[b].ly.tk) - pct(st[a].c.tk, st[a].ly.tk); })[0];
-        return '<div class="ins">' + V[big[0]].name + ' brings in ' + Math.round(big[1] / tot * 100) + '% of the takings. ' + V[gr].name + ' is growing fastest, up ' + Math.round(pct(st[gr].c.tk, st[gr].ly.tk)) + '% on last year.</div>'; })(); })() + '</div>';
+        var gs = VIDS.map(function(id){ return Math.round(pct(st[id].c.tk, st[id].ly.tk)); }).sort(function(x, y){ return y - x; });
+        return '<div class="ins">' + V[big[0]].name + ' brings in ' + Math.round(big[1] / tot * 100) + '% of the takings. ' + (gs[0] - gs[1] >= 2 ? V[gr].name + ' is growing fastest, up ' + gs[0] + '% on last year.' : 'All ' + VIDS.length + ' venues are up ' + (gs[gs.length - 1] === gs[0] ? 'about ' + gs[0] + '%' : gs[gs.length - 1] + '-' + gs[0] + '%') + ' on last year.') + '</div>'; })(); })() + '</div>';
   // rankings
   function rk(t, f, fmt){ var a = VIDS.slice().sort(function(x, y){ return f(y) - f(x); });
     return '<div class="sec">' + t + '</div>' + a.map(function(id, i){ return '<div class="rank"><span class="rkn' + (i === 0 ? ' g' : '') + '">' + (i + 1) + '</span><span><i class="vdot" style="background:' + V[id].col + '"></i>' + V[id].name + '</span><b>' + fmt(f(id)) + '</b><span></span></div>'; }).join(''); }
@@ -348,7 +349,7 @@ function pGroup(){
     all.slice(0, 5).map(function(a, i){ return '<div class="td"><span class="n">' + (i + 1) + '</span><div><small style="color:var(--mu);font-weight:700">' + a.vn.toUpperCase() + '</small><br>' + a.t + '</div><button class="gobtn" data-go="' + a.go + '">' + a.lbl.replace(/^See /, 'Open ') + '<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>'; }).join('') + '</div>';
   // best across group
   h += '<div class="card"><h3>Most loyal member at each venue</h3><div class="sub">Most visits, still coming in · from the keyring scans</div>' +
-    VIDS.map(function(id){ var g = G[id].filter(function(x){ return x.last <= 30; }).sort(function(a, b){ return b.v - a.v || a.last - b.last; })[0]; return '<div class="lb"><span class="r g"><i class="vdot" style="background:' + V[id].col + ';margin:0"></i></span><div><b>' + g.n + '</b><small>' + V[id].name + ' · last in ' + (g.last === 0 ? 'today' : g.last === 1 ? 'yesterday' : g.last + ' days ago') + '</small></div><b>' + g.v + ' visits</b></div>'; }).join('') + '</div></div>';
+    VIDS.map(function(id){ var g = G[id].filter(function(x){ return x.last <= 30; }).sort(function(a, b){ return b.v - a.v || a.last - b.last; })[0]; return '<div class="lb"><span class="r g"><i class="vdot" style="background:' + V[id].col + ';margin:0"></i></span><div><b>' + g.n + '</b><small>' + V[id].name + ' · last visit ' + (g.last === 0 ? 'today' : g.last === 1 ? 'yesterday' : g.last + ' days ago') + '</small></div><b>' + g.v + ' visits</b></div>'; }).join('') + '</div></div>';
   h += '<div class="note">Example data for a 3-venue group. Each venue\'s numbers come from its own till, bookings, Boys Club and Google.</div>';
   return h;
 }
@@ -487,7 +488,7 @@ function pMenu(){
   var bs = rows.slice().sort(function(a, b){ return b.sold - a.sold; })[0], bm = rows.slice().sort(function(a, b){ return b.margin - a.margin; })[0], to = rows.filter(function(r){ return r.act === 't'; });
   h += '<div class="hero">' + k(S.dish === 'Drinks' ? 'DRINKS SOLD' : S.dish === 'Food' ? 'DISHES SOLD' : 'ITEMS SOLD', num(sold), num(sold / R.n) + ' a day') + k('AVG ' + (S.dish === 'Drinks' ? 'DRINK ' : S.dish === 'Food' ? 'FOOD ' : '') + 'COST', (cost / rev * 100).toFixed(0) + '%', 'target ' + (S.dish === 'Drinks' ? '24' : '32') + '%') +
     k('BEST SELLER', bs.n, num(bs.sold) + ' sold', true) + k('BEST MARGIN', bm.n, bm.margin + '% margin', true) + '</div>';
-  h += '<div class="dk" style="margin-top:16px"><h3>Every ' + (S.dish === 'Drinks' ? 'drink' : 'dish') + ', sorted by what to do</h3><div class="sub">Based on how many sell and how much each one makes</div><div class="c4">' +
+  h += '<div class="dk" style="margin-top:16px"><h3>Every ' + (S.dish === 'Drinks' ? 'drink' : S.dish === 'All' ? 'item' : 'dish') + ', sorted by what to do</h3><div class="sub">Based on how many sell and how much each one makes</div><div class="c4">' +
     ['k','p','r','t'].map(function(a){ var it = rows.filter(function(r){ return r.act === a; }).sort(function(x, y){ return y.sold - x.sold; });
       return '<div class="cc4"><div class="ct"><i style="background:' + ACT[a][2] + '"></i>' + ACT[a][0] + '<span>' + it.length + '</span></div><div class="cd">' + ACT[a][1] + '</div>' +
         (it.length ? it.map(function(r){ return '<div class="cr">' + phImg(r.ph) + '<div><b>' + r.n + '</b><small>' + num(r.sold) + ' sold · ' + r.margin + '% margin</small></div></div>'; }).join('') : '<div class="cr"><small>Nothing here</small></div>') + '</div>'; }).join('') + '</div></div>';
