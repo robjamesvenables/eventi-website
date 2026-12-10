@@ -151,6 +151,7 @@ function dayName(o){ return o === 0 ? 'Today' : o === 1 ? 'Tomorrow' : DN[addD(T
 function ago(d){ return d === 0 ? 'Today' : d === 1 ? 'Yesterday' : d < 7 ? d + ' days ago' : d < 14 ? '1 week ago' : d < 60 ? Math.round(d / 7) + ' weeks ago' : d + ' days ago'; }
 function ini(n){ return n.replace(/[^A-Za-z -]/g,'').split(/[ -]/).filter(Boolean).map(function(x){ return x[0]; }).join('').slice(0,2).toUpperCase(); }
 function dshort(o){ var d = addD(TODAY, o); return d.getDate() + ' ' + MN[d.getMonth()]; }
+function gPhone(g){ var cc = {Australia:'+61 4', Indonesia:'+62 81', UK:'+44 7', Singapore:'+65 9', Japan:'+81 90', 'South Korea':'+82 10'}[g.country] || '+1 4', d = String(10000000 + (g.i * 7919) % 89999999); return cc + d.slice(1, 3) + ' ' + d.slice(3, 6) + ' ' + d.slice(5, 8); }
 function bigT(id){ return Math.max(5e6, Math.round(25e6 * (V[id].spend / 1380000) / 5e6) * 5e6); }
 function lists(id){ var n = function(f){ return G[id].filter(f).length; }, F = [function(g){ return g.bd !== null; }, function(g){ return g.v >= 2 && g.last >= 60; }, function(g){ return g.v === 1 && g.last > 14; }, function(g){ return g.spent >= bigT(id); }];
   return [['bd', ic(IC.cake, '#7D3478', 18) + ' ' + n(F[0]), 'Birthdays this week', F[0]],
@@ -436,7 +437,7 @@ function pGuests(){
         '<div class="bkn">That\'s about <b>' + num(empty) + ' empty seats</b>, up to <b>Rp ' + rp(empty * s.c.avg) + '</b> if they weren\'t filled.</div>'; })() + '</div></div>';
   // list + profile
   h += '<div class="grid g21"><div class="card"><div class="ch"><div><h3 id="lt">All guests</h3><div class="sub">Tap a guest to see their profile</div></div><button class="lnk" id="clr" style="display:none">Show all</button></div>' +
-    '<input class="srch" id="q" placeholder="Search by name, country or dish…" value="' + esc(S.q) + '"><div class="tw"><table><thead><tr><th>GUEST</th><th>VISITS</th><th>SPENT</th><th class="hide-m">LAST VISIT</th><th class="hide-m">LOVES</th><th></th></tr></thead><tbody id="tb"></tbody></table></div>' +
+    '<input class="srch" id="q" placeholder="Find a guest by name or phone" value="' + esc(S.q) + '"><div class="tw"><table><thead><tr><th>GUEST</th><th>VISITS</th><th>SPENT</th><th class="hide-m">LAST VISIT</th><th class="hide-m">LOVES</th><th></th></tr></thead><tbody id="tb"></tbody></table></div>' +
     '<div class="note">Every member. Spend and dishes come from the till, phone and email from Chope (nightly upload), visits and birthdays from member sign-up.</div></div><div class="card prof" id="prof"></div></div>';
   return h;
 }
@@ -444,7 +445,7 @@ function bindGuests(){ var id = S.v, L = lists(id);
   function rows(){ var q = S.q.trim().toLowerCase(), f = L.filter(function(l){ return l[0] === S.guestList; })[0];
     document.querySelectorAll('#lists .chip').forEach(function(c){ c.classList.toggle('on', c.dataset.l === S.guestList); });
     $('lt').textContent = f ? f[2] : 'All guests'; $('clr').style.display = f ? '' : 'none';
-    var rs = G[id].filter(function(g){ return (!f || f[3](g)) && (!q || (g.n + ' ' + g.love + ' ' + g.drink + ' ' + g.country + ' ' + g.city).toLowerCase().indexOf(q) >= 0); });
+    var rs = G[id].filter(function(g){ return (!f || f[3](g)) && (!q || g.n.toLowerCase().indexOf(q) >= 0 || (q.replace(/\D/g, '').length >= 3 && gPhone(g).replace(/\D/g, '').indexOf(q.replace(/\D/g, '')) >= 0)); });
     rs.sort(function(a, b){ return f && f[0] === 'bd' ? a.bd - b.bd : f && f[0] === 'big' ? b.spent - a.spent : a.last - b.last; });
     $('tb').innerHTML = rs.length ? rs.map(function(g){ return '<tr class="g' + (g.i === S.sel ? ' sel' : '') + '" data-i="' + g.i + '"><td><div class="nm"><span class="av" style="background:' + AVC[g.i % 7] + '">' + ini(g.n) + '</span><div><b>' + g.n + '</b><small>' + g.country + '</small></div></div></td><td>' + g.v + '</td><td>' + rp(g.spent) + '</td><td class="hide-m">' + ago(g.last) + '</td><td class="hide-m">' + g.love + '</td><td>' + gTag(g, 1) + '</td></tr>'; }).join('') : '<tr><td colspan="6" class="empty">No guests match.</td></tr>'; }
   $('lists').onclick = function(e){ var c = e.target.closest('.chip'); if (!c) return; S.guestList = S.guestList === c.dataset.l ? null : c.dataset.l; rows(); };
@@ -460,8 +461,8 @@ function prof(open){ var id = S.v, g = G[id][S.sel], pv = g.spent / g.v, vis = [
     '<div class="st"><div><b>' + g.v + '</b><span>' + (g.v === 1 ? 'visit' : 'visits') + '</span></div><div><b>' + rp(g.spent) + '</b><span>spent</span></div><div><b>' + g.party + '</b><span>avg party</span></div></div>' +
     '<div class="sec">LOVES</div><div class="fav"><span>' + g.love + '</span><span>' + g.drink + '</span></div>' +
     '<div class="sec">GOOD TO KNOW</div><div class="fav">' + good.map(function(x){ return '<span>' + x + '</span>'; }).join('') + '</div>' +
-    '<div class="sec">CONTACT · FROM CHOPE</div><div class="pct">' + (function(){ var cc = {Australia:'+61 4', Indonesia:'+62 81', UK:'+44 7', Singapore:'+65 9', Japan:'+81 90', 'South Korea':'+82 10'}[g.country] || '+1 4', d = String(10000000 + (g.i * 7919) % 89999999), nm = g.n.split(' '), ok = g.i % 3 !== 0;
-      return '<div><span>Phone</span><b>' + cc + d.slice(1, 3) + ' ' + d.slice(3, 6) + ' ' + d.slice(5, 8) + '</b></div><div><span>Email</span><b>' + nm[0].toLowerCase() + '.' + nm[1].charAt(0).toLowerCase() + (g.i % 90 + 10) + '@gmail.com</b></div><div><span>Happy to get offers</span><b class="' + (ok ? 'y' : 'n') + '">' + (ok ? 'Yes' : 'No') + '</b></div>'; })() + '</div>' +
+    '<div class="sec">CONTACT · FROM CHOPE</div><div class="pct">' + (function(){ var nm = g.n.split(' '), ok = g.i % 3 !== 0;
+      return '<div><span>Phone</span><b>' + gPhone(g) + '</b></div><div><span>Email</span><b>' + nm[0].toLowerCase() + '.' + nm[1].charAt(0).toLowerCase() + (g.i % 90 + 10) + '@gmail.com</b></div><div><span>Happy to get offers</span><b class="' + (ok ? 'y' : 'n') + '">' + (ok ? 'Yes' : 'No') + '</b></div>'; })() + '</div>' +
     '<div class="sec">LAST VISITS · CAME FROM ' + g.src.toUpperCase() + '</div><div class="tl">' + vis.join('') + '</div>' +
     '<button class="btn2" data-toast="Demo: notes are not saved">Add a note</button>';
   $('prof').querySelectorAll('[data-toast]').forEach(function(b){ b.onclick = function(){ toast(b.dataset.toast); }; });
