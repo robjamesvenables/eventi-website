@@ -347,8 +347,8 @@ function pGroup(){
   h += '<div class="grid g2"><div class="card todo"><h3>Top ' + Math.min(5, all.length) + ' things to do across the group</h3><div class="sub">Worked out from each venue\'s numbers</div>' +
     all.slice(0, 5).map(function(a, i){ return '<div class="td"><span class="n">' + (i + 1) + '</span><div><small style="color:var(--mu);font-weight:700">' + a.vn.toUpperCase() + '</small><br>' + a.t + '</div><button class="gobtn" data-go="' + a.go + '">' + a.lbl.replace(/^See /, 'Open ') + '<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>'; }).join('') + '</div>';
   // best across group
-  h += '<div class="card"><h3>Top guest at each venue</h3><div class="sub">All time · the guests worth looking after</div>' +
-    VIDS.map(function(id){ var g = G[id].slice().sort(function(a, b){ return b.spent - a.spent; })[0]; return '<div class="lb"><span class="r g"><i class="vdot" style="background:' + V[id].col + ';margin:0"></i></span><div><b>' + g.n + '</b><small>' + V[id].name + ' · ' + g.v + ' visits</small></div><b>' + rp(g.spent) + '</b></div>'; }).join('') + '</div></div>';
+  h += '<div class="card"><h3>Most loyal member at each venue</h3><div class="sub">Most visits, still coming in · from the keyring scans</div>' +
+    VIDS.map(function(id){ var g = G[id].filter(function(x){ return x.last <= 30; }).sort(function(a, b){ return b.v - a.v || a.last - b.last; })[0]; return '<div class="lb"><span class="r g"><i class="vdot" style="background:' + V[id].col + ';margin:0"></i></span><div><b>' + g.n + '</b><small>' + V[id].name + ' · last in ' + (g.last === 0 ? 'today' : g.last === 1 ? 'yesterday' : g.last + ' days ago') + '</small></div><b>' + g.v + ' visits</b></div>'; }).join('') + '</div></div>';
   h += '<div class="note">Example data for a 3-venue group. Each venue\'s numbers come from its own till, bookings, Boys Club and Google.</div>';
   return h;
 }
