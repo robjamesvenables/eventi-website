@@ -137,13 +137,14 @@ VIDS.forEach(function(id, vi){
       since:MN[(TODAY.getMonth() + 12 - Math.min(11, Math.floor(visits * 1.3 + r() * 3))) % 12],
       note:[ 'Likes the lounge','Always books the same table','Celebrates here every year','Brings clients','Comes every Bali trip','Prefers the bar','No nuts','Halal','Vegetarian partner','Big groups' ][Math.floor(r() * 10)]});
   }
+  out.forEach(function(g){ g.vip = g.v >= 10; }); // demo: the VIP level is set by the team in membership
   out[0].n = id === 'a' ? 'Sarah K.' : out[0].n; out.forEach(function(g, i){ if (i && g.n === out[0].n) g.n = g.n.split(' ')[0] + ' W.'; }); out[0].bd = 5; out[0].last = 3; out[0].v = 6; out[0].spent = 9.4e6 * (v.spend / 1380000); out[0].country = 'Australia'; out[0].city = 'Sydney'; out[0].src = 'Instagram';
   out[1].n = id === 'a' ? 'James M.' : out[1].n; out[1].v = 14; out[1].spent = 31.2e6 * (v.spend / 1380000); out[1].last = 1; out[1].bd = null;
   G[id] = out;
 });
 function gTag(g, sh){
   if (g.bd !== null) return '<span class="tg t-bd">' + (sh ? 'Birthday' : 'Birthday ' + dayName(g.bd)) + '</span>';
-  if (g.spent >= 15e6) return '<span class="tg t-vip">VIP</span>';
+  if (g.vip) return '<span class="tg t-vip">VIP</span>';
   if (g.v >= 2 && g.last >= 60) return '<span class="tg t-slip">Slipping</span>';
   if (g.v === 1) return '<span class="tg t-new">' + (g.last > 14 ? 'Came once' : 'New') + '</span>';
   return '<span class="tg t-reg">Regular</span>'; }
@@ -424,7 +425,7 @@ function pGuests(){
   var h = head('GUESTS · BOYS CLUB', v.name + ' guests');
   h += '<div class="hero">' + k('MEMBERS', num(v.members), '<span class="up">↑ ' + num(s.newM) + '</span> new in the last ' + R.lbl) + k('CAME BACK', s.back + '%', chg(s.backCh, 'on the ' + R.lbl + ' before')) +
     (function(){ var reg = G[id].filter(function(g){ return g.v >= 3; }).length, av = G[id].reduce(function(a, g){ return a + g.v; }, 0) / G[id].length; return k('REGULARS (3+ VISITS)', num(reg), Math.round(reg / G[id].length * 100) + '% of members') + k('VISITS PER MEMBER', av.toFixed(1), 'since they joined'); })() + '</div>';
-  h += '<div class="chips" id="lists">' + L.map(function(l, i){ return '<button class="chip' + (S.guestList === l[0] ? ' on' : '') + '" data-l="' + l[0] + '"><b>' + l[1] + '</b><span>' + l[2] + '</span></button>'; }).join('') + '</div>';
+  h += '<div class="chips c3" id="lists">' + L.filter(function(l){ return l[0] !== 'big'; }).map(function(l, i){ return '<button class="chip' + (S.guestList === l[0] ? ' on' : '') + '" data-l="' + l[0] + '"><b>' + l[1] + '</b><span>' + l[2] + '</span></button>'; }).join('') + '</div>';
   var nm = s.newM;
   // how members found you, counted from the member list; spend per guest per visit
   var allV = G[id].reduce(function(a, g){ return a + g.v * g.party; }, 0), allS = G[id].reduce(function(a, g){ return a + g.spent; }, 0), sc = s.c.avg / (allS / allV);
@@ -437,8 +438,8 @@ function pGuests(){
         '<div class="bkn">That\'s about <b>' + num(empty) + ' empty seats</b>, up to <b>Rp ' + rp(empty * s.c.avg) + '</b> if they weren\'t filled.</div>'; })() + '</div></div>';
   // list + profile
   h += '<div class="grid g21"><div class="card"><div class="ch"><div><h3 id="lt">All guests</h3><div class="sub">Tap a guest to see their profile</div></div><button class="lnk" id="clr" style="display:none">Show all</button></div>' +
-    '<input class="srch" id="q" placeholder="Find a guest by name or phone" value="' + esc(S.q) + '"><div class="tw"><table><thead><tr><th>GUEST</th><th>VISITS</th><th>SPENT</th><th class="hide-m">LAST VISIT</th><th class="hide-m">LOVES</th><th></th></tr></thead><tbody id="tb"></tbody></table></div>' +
-    '<div class="note">Every member. Spend and dishes come from the till, phone and email from Chope (nightly upload), visits and birthdays from member sign-up.</div></div><div class="card prof" id="prof"></div></div>';
+    '<input class="srch" id="q" placeholder="Find a guest by name or phone" value="' + esc(S.q) + '"><div class="tw"><table><thead><tr><th>GUEST</th><th>VISITS</th><th>LAST VISIT</th><th></th></tr></thead><tbody id="tb"></tbody></table></div>' +
+    '<div class="note">Every member. Name, phone, email and birthday from member sign-up; visits from keyring scans.</div></div><div class="card prof" id="prof"></div></div>';
   return h;
 }
 function bindGuests(){ var id = S.v, L = lists(id);
@@ -447,23 +448,22 @@ function bindGuests(){ var id = S.v, L = lists(id);
     $('lt').textContent = f ? f[2] : 'All guests'; $('clr').style.display = f ? '' : 'none';
     var rs = G[id].filter(function(g){ return (!f || f[3](g)) && (!q || g.n.toLowerCase().indexOf(q) >= 0 || (q.replace(/\D/g, '').length >= 3 && gPhone(g).replace(/\D/g, '').indexOf(q.replace(/\D/g, '')) >= 0)); });
     rs.sort(function(a, b){ return f && f[0] === 'bd' ? a.bd - b.bd : f && f[0] === 'big' ? b.spent - a.spent : a.last - b.last; });
-    $('tb').innerHTML = rs.length ? rs.map(function(g){ return '<tr class="g' + (g.i === S.sel ? ' sel' : '') + '" data-i="' + g.i + '"><td><div class="nm"><span class="av" style="background:' + AVC[g.i % 7] + '">' + ini(g.n) + '</span><div><b>' + g.n + '</b><small>' + g.country + '</small></div></div></td><td>' + g.v + '</td><td>' + rp(g.spent) + '</td><td class="hide-m">' + ago(g.last) + '</td><td class="hide-m">' + g.love + '</td><td>' + gTag(g, 1) + '</td></tr>'; }).join('') : '<tr><td colspan="6" class="empty">No guests match.</td></tr>'; }
+    $('tb').innerHTML = rs.length ? rs.map(function(g){ return '<tr class="g' + (g.i === S.sel ? ' sel' : '') + '" data-i="' + g.i + '"><td><div class="nm"><span class="av" style="background:' + AVC[g.i % 7] + '">' + ini(g.n) + '</span><div><b>' + g.n + '</b><small>Member since ' + g.since + '</small></div></div></td><td>' + g.v + '</td><td>' + ago(g.last) + '</td><td>' + gTag(g, 1) + '</td></tr>'; }).join('') : '<tr><td colspan="4" class="empty">No guests match.</td></tr>'; }
   $('lists').onclick = function(e){ var c = e.target.closest('.chip'); if (!c) return; S.guestList = S.guestList === c.dataset.l ? null : c.dataset.l; rows(); };
   $('clr').onclick = function(){ S.guestList = null; rows(); };
   $('q').oninput = function(){ S.q = this.value; rows(); };
   $('tb').onclick = function(e){ var r = e.target.closest('tr.g'); if (!r) return; S.sel = +r.dataset.i; rows(); prof(true); };
-  rows(); if (S.sel !== null) prof(false); else $('prof').innerHTML = '<div class="pempty"><b>Look anyone up</b><p>Tap a guest to see what they order, how often they come, their birthday and notes for the team.</p><p>Handy before a regular or a big table comes in.</p></div>';
+  rows(); if (S.sel !== null) prof(false); else $('prof').innerHTML = '<div class="pempty"><b>Look anyone up</b><p>Tap a guest to see how often they come, their birthday, contact and notes for the team.</p><p>Handy before a regular or a big table comes in.</p></div>';
 }
 function prof(open){ var id = S.v, g = G[id][S.sel], pv = g.spent / g.v, vis = [], d = g.last;
-  for (var j = 0; j < Math.min(4, g.v); j++){ vis.push('<div><b>' + dshort(-d) + '</b> <span>· party of ' + Math.max(2, g.party - (j % 2)) + ' · Rp ' + rp(pv * (j === 1 ? 1.2 : j === 2 ? .85 : 1)) + '</span></div>'); d += g.last >= 60 ? 41 : 16 + j * 9; }
-    var good = (g.bd !== null ? ['Birthday ' + dayName(g.bd) + ' ' + dshort(g.bd)] : []).concat([g.note, 'From ' + g.city]);
-  $('prof').innerHTML = '<div class="top"><span class="av" style="background:' + AVC[g.i % 7] + '">' + ini(g.n) + '</span><div><h2>' + g.n + '</h2><div class="m">Member since ' + g.since + ' · ' + g.country + '</div></div><button class="pclose" data-close aria-label="Close">×</button></div>' +
-    '<div class="st"><div><b>' + g.v + '</b><span>' + (g.v === 1 ? 'visit' : 'visits') + '</span></div><div><b>' + rp(g.spent) + '</b><span>spent</span></div><div><b>' + g.party + '</b><span>avg party</span></div></div>' +
-    '<div class="sec">LOVES</div><div class="fav"><span>' + g.love + '</span><span>' + g.drink + '</span></div>' +
+  for (var j = 0; j < Math.min(4, g.v); j++){ vis.push('<div><b>' + dshort(-d) + '</b> <span>· keyring scanned</span></div>'); d += g.last >= 60 ? 41 : 16 + j * 9; }
+    var good = (g.bd !== null ? ['Birthday ' + dayName(g.bd) + ' ' + dshort(g.bd)] : []).concat([g.note]);
+  $('prof').innerHTML = '<div class="top"><span class="av" style="background:' + AVC[g.i % 7] + '">' + ini(g.n) + '</span><div><h2>' + g.n + '</h2><div class="m">Member since ' + g.since + '</div></div><button class="pclose" data-close aria-label="Close">×</button></div>' +
+    '<div class="st"><div><b>' + g.v + '</b><span>' + (g.v === 1 ? 'visit' : 'visits') + '</span></div><div><b>' + ago(g.last) + '</b><span>last visit</span></div><div><b>' + (g.vip ? 'VIP' : 'Member') + '</b><span>level</span></div></div>' +
     '<div class="sec">GOOD TO KNOW</div><div class="fav">' + good.map(function(x){ return '<span>' + x + '</span>'; }).join('') + '</div>' +
-    '<div class="sec">CONTACT · FROM CHOPE</div><div class="pct">' + (function(){ var nm = g.n.split(' '), ok = g.i % 3 !== 0;
+    '<div class="sec">CONTACT · FROM SIGN-UP</div><div class="pct">' + (function(){ var nm = g.n.split(' '), ok = g.i % 3 !== 0;
       return '<div><span>Phone</span><b>' + gPhone(g) + '</b></div><div><span>Email</span><b>' + nm[0].toLowerCase() + '.' + nm[1].charAt(0).toLowerCase() + (g.i % 90 + 10) + '@gmail.com</b></div><div><span>Happy to get offers</span><b class="' + (ok ? 'y' : 'n') + '">' + (ok ? 'Yes' : 'No') + '</b></div>'; })() + '</div>' +
-    '<div class="sec">LAST VISITS · CAME FROM ' + g.src.toUpperCase() + '</div><div class="tl">' + vis.join('') + '</div>' +
+    '<div class="sec">LAST VISITS</div><div class="tl">' + vis.join('') + '</div>' +
     '<button class="btn2" data-toast="Demo: notes are not saved">Add a note</button>';
   $('prof').querySelectorAll('[data-toast]').forEach(function(b){ b.onclick = function(){ toast(b.dataset.toast); }; });
   if (open && innerWidth <= 860){ $('prof').classList.add('open'); $('dim').classList.add('on'); overlayOpen = 'prof'; history.pushState({ov:1}, ''); }

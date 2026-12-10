@@ -524,3 +524,5 @@ body.vcol .hero .bar i,body.vcol .hero .pbar i,body.vcol .hero .bar>div{backgrou
 .igb{display:flex;gap:12px;margin-top:10px;font-size:13px;line-height:1.55}.igb img{width:84px;height:104px;object-fit:cover;border-radius:10px;flex:none}
 @media (max-width:1180px){.igg{grid-template-columns:1fr 1fr}}
 @media (max-width:600px){.igg{grid-template-columns:1fr;gap:18px}.mt.m3{grid-template-columns:1fr 1fr}.mt.m3 .mtc:last-child{grid-column:span 2}}
+
+@media (max-width:860px){.chips.c3 .chip:last-child{grid-column:span 2}}
