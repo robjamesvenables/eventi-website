@@ -344,7 +344,7 @@ function pGroup(){
   // best across group
   h += '<div class="card"><h3>Most loyal member at each venue</h3><div class="sub">Most visits, still coming in · from the keyring scans</div>' +
     VIDS.map(function(id){ var g = G[id].filter(function(x){ return x.last <= 30; }).sort(function(a, b){ return b.v - a.v || a.last - b.last; })[0]; return '<div class="lb"><span class="r g"><i class="vdot" style="background:' + V[id].col + ';margin:0"></i></span><div><b>' + g.n + '</b><small>' + V[id].name + ' · last visit ' + (g.last === 0 ? 'today' : g.last === 1 ? 'yesterday' : g.last + ' days ago') + '</small></div><b>' + g.v + ' visits</b></div>'; }).join('') + '</div></div>';
-  h += '<div class="note">Example data for a 2-venue group. Each venue\'s numbers come from its own till, bookings, membership and Google.</div>';
+  h += '';
   return h;
 }
 
@@ -398,7 +398,7 @@ function pOverview(){
     '<div class="ins">' + tip + '</div></div>'; return h; }
   h += '<div style="margin:16px 0">' + tchart('m', 820) + '</div>';
   h += '<div style="margin:16px 0">' + tchart('y', 820) + '</div>';
-  h += '<div class="note">Example data. Takings and covers come from the till; members from sign-up; reviews from Google.</div>';
+  h += '';
   return h;
 }
 // Weekly report download: turns the report card into one image or a one-page PDF
@@ -443,7 +443,7 @@ function pGuests(){
   // list + profile
   h += '<div class="grid g21"><div class="card"><div class="ch"><div><h3 id="lt">All guests</h3><div class="sub">Tap a guest to see their profile</div></div><button class="lnk" id="clr" style="display:none">Show all</button></div>' +
     '<input class="srch" id="q" placeholder="Find a guest by name or phone" value="' + esc(S.q) + '"><div class="tw"><table><thead><tr><th>GUEST</th><th>VISITS</th><th>LAST VISIT</th><th></th></tr></thead><tbody id="tb"></tbody></table></div>' +
-    '<div class="note">Every member. Name, phone, email and birthday from member sign-up; visits from keyring scans.</div></div><div class="card prof" id="prof"></div></div>';
+    '</div><div class="card prof" id="prof"></div></div>';
   return h;
 }
 function bindGuests(){ var id = S.v, L = lists(id);
@@ -495,7 +495,7 @@ function pMenu(){
     PAIRS[id].map(function(p){
       return '<div class="lb"><span class="r">' + ic(IC.link, '#0D9488') + '</span><div><b>' + p[0] + ' + ' + p[1] + '</b><small>on ' + p[2] + '% of bills with the ' + p[0] + '</small></div><span class="tg t-reg">Pair it</span></div>'; }).join('') +
     (function(){ var t = PAIRS[id].slice().sort(function(a, b){ return b[2] - a[2]; })[0]; return t && t[2] >= 30 ? '<div class="ins">Suggest the <b>' + t[1] + '</b> with every <b>' + t[0] + '</b>: ' + t[2] + '% of those bills have both already.</div>' : ''; })() + '</div></div>';
-  h += '<div class="note">Example data. Sales from the till (nightly upload); margins from your food costs.</div>';
+  h += '';
   return h;
 }
 
@@ -542,7 +542,7 @@ function pMarketing(){
   h += '<div class="card"><div class="ch"><div><h3>Latest reviews</h3><div class="sub">What guests are saying</div></div>' + (v.unrep ? '<span class="tg t-slip">' + v.unrep + ' need' + (v.unrep === 1 ? 's' : '') + ' a reply</span>' : '') + '</div>' +
     rv.map(function(r){ return '<div class="rv"><div class="rh"><b>' + r[1] + ' <span class="stars">' + '★'.repeat(r[0]) + '<span style="color:#D5DBE2">' + '★'.repeat(5 - r[0]) + '</span></span></b><span class="rep ' + (r[4] ? 't-reg' : 't-slip') + '">' + (r[4] ? 'Replied' : 'Reply') + '</span></div><p>' + r[3] + '</p><small style="color:var(--mu)">' + r[2] + ' · Google</small></div>'; }).join('') +
     '<div class="ins">What guests mention most: <b>' + TOP[0] + '</b> (' + TOP[1] + '), <b>' + TOP[2] + '</b> (' + TOP[3] + '), <b>' + TOP[4] + '</b> (' + TOP[5] + '). Only complaint that repeats: <b>' + TOP[6] + '</b> (' + TOP[7] + ').</div></div></div>';
-  h += '<div class="note">Example data. Google, Instagram and ads added by Mavis every week; reviews from Google.</div>';
+  h += '';
   return h;
 }
 
@@ -589,7 +589,6 @@ function pForecast(){
   h += '<div class="fqn"><div class="card mini"><div class="ml">EXPECT ' + (eve ? 'TOMORROW' : 'TODAY') + '</div><div class="mv">~' + hd.cov + ' guests</div><div class="ms ' + (hd.vsNorm >= 5 ? 'up' : hd.vsNorm <= -5 ? 'dn' : '') + '">' + (Math.abs(hd.vsNorm) < 5 ? 'About a normal ' + dnm(hd.d, true) + ' lately' : Math.abs(hd.vsNorm) + '% ' + (hd.vsNorm > 0 ? 'above' : 'below') + ' a normal ' + dnm(hd.d, true) + ' lately') + '</div></div>' +
     '<div class="card mini"><div class="ml">EXPECT IN TAKINGS</div><div class="mv">~Rp ' + rp(hd.tk) + '</div><div class="ms">About Rp ' + rp(hd.tk / hd.cov) + ' per guest in past years</div></div>' +
     '<div class="card mini"><div class="ml">EXPECT NEXT 7 DAYS</div><div class="mv">Rp ' + rp(t7) + '</div><div class="ms">Takings, from the same days in past years</div></div></div>';
-  h += '<div class="fqb">"Expect" is the average of this ' + dnm(hd.d, true) + ' in <b>' + yrs.join(', ').replace(/, (\d+)$/, ' and $1') + '</b>, from the past sales on your <a href="#' + id + '/data">Data</a> page. Weather and holidays help you plan; they don\'t change the numbers.</div>';
   // chart: this week vs past years
   var lbl = week.map(function(x){ return DN[x.d.getDay()]; }), usual = week.map(function(x){ return x.cov; }), so = week.map(function(x){ return x.i < 0 ? x.act : x.i === 0 ? x.cov : null; });
   var past = week.filter(function(x){ return x.i < 0; }), sumA = past.reduce(function(a, x){ return a + x.act; }, 0), sumU = past.reduce(function(a, x){ return a + x.cov; }, 0);
@@ -626,7 +625,7 @@ function pForecast(){
   if (bz.length) todo.push(['Extra staff on ' + jn(bz.map(function(x){ return dnm(x.d, true); })).replace(' & ', ' and '), bz.map(function(x){ return dnm(x.d, true) + ' around ' + x.cov + ' guests'; }).join(', ') + ', busier than usual lately']);
   if (quietDay && todo.length < 4) todo.push(['Use ' + dnm(quietDay.d, true) + ' for training', 'Usually one of the quieter days of the week']);
   h += '<div class="card" style="margin-top:16px"><h3>What to do this week</h3><div class="fqtd">' + todo.slice(0, 4).map(function(t){ return '<div><b>' + t[0] + '</b><span>' + t[1] + '</span></div>'; }).join('') + '</div></div>';
-  h += '<div class="note">Example data. In the real app the weather is live for ' + v.area + ', school holidays come from official calendars that Mavis keeps up to date, and "expect" comes from the past years you upload on the Data page.</div>';
+  h += '';
   return h;
 }
 
@@ -692,7 +691,7 @@ function pAnalytics(){
   h += '<div class="card"><h3>Food vs drinks</h3><div class="sub">Share of takings · last ' + R.lbl + '</div><div style="display:flex;gap:16px;align-items:center">' +
     donut(parts, rp(s.c.tk), 'takings') + '<div style="flex:1;font-size:13px">' + [['Food', fp, '#0D9488', fd], ['Drinks', 100 - fp, '#C4973B', dr]].map(function(p){ return '<div style="display:flex;gap:8px;align-items:center;margin:8px 0"><i style="width:10px;height:10px;border-radius:3px;background:' + p[2] + '"></i>' + p[0] + '<b style="margin-left:auto">' + p[1] + '% · Rp ' + rp(p[3]) + '</b></div>'; }).join('') + '</div></div>' +
     '<div class="ins">' + (fp >= 50 ? 'Food' : 'Drinks') + ' brings in ' + Math.max(fp, 100 - fp) + '% of takings.</div></div></div>';
-  h += '<div class="note">Example data. From the till (nightly upload). Last year is lined up by weekday, so a Saturday is compared with a Saturday.</div>';
+  h += '';
   return h;
 }
 
@@ -719,7 +718,7 @@ function pData(){
     '<div class="lb"><span class="r">' + ic(IC.check, '#0D9488') + '</span><div><b>Consent on sign-up</b><small>Every member ticks a box to join and get offers</small></div><b>100%</b></div>' +
     '<div class="lb"><span class="r">' + ic(IC.check, '#0D9488') + '</span><div><b>Opted out of offers</b><small>They stay members, they just don\'t get offers</small></div><b>' + num(v.members * .062) + '</b></div>' +
     '<div class="lb"><span class="r">' + ic(IC.check, '#0D9488') + '</span><div><b>Delete on request</b><small>A member can ask to be removed at any time</small></div><b>On</b></div></div></div></div>';
-  h += '<div class="note">Example screen. Which sources are live depends on what each venue uses.</div>';
+  h += '';
   return h;
 }
 
@@ -799,7 +798,7 @@ function offerCards(id, hi, g){
 
 function pApp(){ var v = V[S.v];
   var it = [['Their own app on their phone','Perks, deals and their member card in one place. No app store download.'],['Works with your card','Keep your Boys Club card and add a QR to it, or switch to a Mavis keyring.'],['Deals and events','Your team updates what\'s on this week, and members see it straight away.'],['Every visit counted','Scans feed straight into Insights, so you see who comes back and what they spend.']];
-  var h = head('LOYALTY · ' + v.name.toUpperCase(), 'Member app', '') + '<div class="bosub">What a Boys Club member would see on their phone. Tap around, it\'s live.</div>';
+  var h = head('LOYALTY · ' + v.name.toUpperCase(), 'Member app', '') ;
   h += '<div class="bo"><div class="boL">' + it.map(function(x){ return '<div class="card"><h3>' + x[0] + '</h3><div class="sub" style="margin-bottom:0">' + x[1] + '</div></div>'; }).join('') +
     '<a class="bbtn big" style="display:block;text-align:center;text-decoration:none" href="https://app.getmavis.co/k/B2NCOW" target="_blank" rel="noopener">Open it full screen</a></div>' +
     '<div class="pvw"><div class="pvl">The member app</div><div class="pvf app"><iframe src="https://app.getmavis.co/k/B2NCOW" title="Boys Club member app" loading="lazy"></iframe></div></div></div>';
@@ -818,7 +817,7 @@ function qData(id){ var q = QV[id], c = per(id, 30), n = Math.round(c.cov * .05)
   var cnt = function(f){ return A.filter(f).length; }, ages = QAGE.map(function(x, k){ return Math.round(cnt(function(a){ return a.age === k; }) / n * 100); });
   return {n:n, cov:c.cov, avg:A.reduce(function(a, b){ return a + b.st; }, 0) / n, con:cnt(function(a){ return a.con; }), off:cnt(function(a){ return a.off; }), ages:ages, said:A.filter(function(a){ return a.said; }).slice(0, 3)}; }
 function pQuest(){ var id = S.v, v = V[id], q = qData(id), n = q.n;
-  var h = head('QUESTIONNAIRE · LAST 30 DAYS', 'What guests tell you', '') + '<div class="bosub">A wooden stand by the till. Walk-ins scan it, answer four quick questions and can leave a comment. The answers land here.</div>';
+  var h = head('QUESTIONNAIRE · LAST 30 DAYS', 'What guests tell you', '') ;
   h += '<div class="hero">' + k('ANSWERS', num(n), '1 in ' + Math.round(q.cov / n) + ' guests') + k('AVERAGE RATING', q.avg.toFixed(1) + ' ★', 'out of 5') + k('LEFT PHONE OR EMAIL', Math.round(q.con / n * 100) + '%', num(q.con) + ' new contacts') + k('HAPPY TO GET OFFERS', Math.round(q.off / n * 100) + '%', num(q.off) + ' guests') + '</div>';
   var stp = [['Scan the stand', 'It sits by the till, for guests paying on the way out.'], ['Four questions, 30 seconds', 'Rating, where they\'re from, age range, how they found you. Plus a comment if they want.'], ['Leave a phone or email', 'Optional. They tick a box if they\'re happy to hear from you.']];
   h += '<div class="bo"><div class="boL"><div class="card qcube"><div class="qpics"><figure><img src="/lolas-insights/lolas-stand.jpg" alt="Lola\'s stand by the till"><figcaption>By the till</figcaption></figure></div><div><h3>How it works</h3>' + stp.map(function(x, i){ return '<div class="lb"><span class="r">' + (i + 1) + '</span><div><b>' + x[0] + '</b><small>' + x[1] + '</small></div></div>'; }).join('') + '</div></div>' +
@@ -827,7 +826,7 @@ function pQuest(){ var id = S.v, v = V[id], q = qData(id), n = q.n;
     '<div class="card"><h3>What they said</h3><div class="sub">Latest answers</div>' + q.said.map(function(a){ return [a.st, QFROM[a.from] + ' · ' + QAGE[a.age], a.said]; }).map(function(r){ return '<div class="rv"><div class="rh"><b><span class="stars">' + '★'.repeat(r[0]) + '<span style="color:#D5DBE2">' + '★'.repeat(5 - r[0]) + '</span></span></b><small style="color:var(--mu)">' + r[1] + '</small></div><p>' + r[2] + '</p></div>'; }).join('') +
     (function(){ var best = 0, k0 = 0; for (var k = 0; k < 4; k++) if (q.ages[k] + q.ages[k + 1] > best){ best = q.ages[k] + q.ages[k + 1]; k0 = k; } return best >= 60 ? '<div class="ins">' + 'Guests aged ' + ['under 35', '25-44', '35-54', '45 and over'][k0] + ' are ' + best + '% of guests who answered. Aim your ads there.</div>' : ''; })() + '</div></div>' +
     phone(id, qPrev(id), 'What guests see after scanning', true).replace('class="pvf"', 'class="pvf dark"') + '</div>';
-  h += '<div class="note">Example data. Mavis already has a guest QR survey; the cube or stand is just where the QR code sits.</div>';
+  h += '';
   return h; }
 function qPrev(id){ var v = V[id], ch = function(a, on){ return '<div class="qch">' + a.map(function(x){ return '<span' + (x === on ? ' class="on"' : '') + '>' + x + '</span>'; }).join('') + '</div>'; };
   return '<div class="dk-h"><img src="/try/lolas-teams/img/lolas-icon.png" alt="" style="border-radius:50%"><div><b>' + v.name.toUpperCase() + '</b><span>30 SECONDS</span></div></div><div class="dk-hi">How was your night?</div>' +
@@ -868,7 +867,7 @@ function pClub(){ var v = V[S.v];
   return h; }
 
 function boHead(title, sub){ var v = V[S.v]; return head((MODE ? 'LOYALTY · ' : 'BACK OFFICE · ') + v.name.toUpperCase(), title, '') + '<div class="bosub">' + sub + '</div>'; }
-var EXN = '<div class="exnote"><b>This is how it works with Mavis Membership.</b> We\'d set it up to fit your Boys Club once we\'ve worked out how it runs today.</div>';
+var EXN = '';
 function pOffers(){ var id = S.v, b = bo(id);
   var h = boHead('Offers', 'Your team adds and changes offers here. Members see them on their Boys Club page straight away.');
   h += '<div class="bo"><div class="card boL"><div class="ch"><div><h3>Your offers</h3><div class="sub">Tap an offer to change it</div></div><button class="bbtn" id="addO">+ New offer</button></div><div id="olist">' + oList(id) + '</div></div>' +
