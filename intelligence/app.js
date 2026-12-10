@@ -803,7 +803,7 @@ function offerCards(id, hi, g){
 /* screens */
 
 function pApp(){ var v = V[S.v];
-  var it = [['Their own app on their phone','Perks, deals and their member card in one place. No app store download.'],['Works with your card','Keep your Boys Club card and add a QR to it, or switch to a Mavis keyring.'],['Deals and events','Your team updates what\'s on this week, and members see it straight away.'],['Every visit counted','Scans feed straight into Insights, so you see who comes back and what they spend.']];
+  var it = [['Their own app on their phone','Perks, deals and their member card in one place. No app store download.'],['Works with your card','Keep your Boys Club card and add a QR to it, or switch to a Mavis keyring.'],['Deals and events','Your team updates what\'s on this week, and members see it straight away.'],['Every visit counted','Scans feed straight into Insights, so you see who comes back and how often.']];
   var h = head('LOYALTY · ' + v.name.toUpperCase(), 'Member app', '') + '<div class="bosub">What a Boys Club member would see on their phone. Tap around, it\'s live.</div>';
   h += '<div class="bo"><div class="boL">' + it.map(function(x){ return '<div class="card"><h3>' + x[0] + '</h3><div class="sub" style="margin-bottom:0">' + x[1] + '</div></div>'; }).join('') +
     '<a class="bbtn big" style="display:block;text-align:center;text-decoration:none" href="https://app.getmavis.co/k/B2NCOW" target="_blank" rel="noopener">Open it full screen</a></div>' +
@@ -923,11 +923,11 @@ function wPrev(id){ var b = bo(id), v = V[id], on = b.week.map(function(o, i){ o
 function pMembers(){ var id = S.v, b = bo(id);
   var h = boHead('Members', MODE ? 'Find a member, fix their details or add a missed visit. New members can be added by the team too.' : 'Find a member, fix their details or give them points. New members can be added by the team too.');
   h += '<div class="bo"><div class="boL">' + (MODE ? EXN : '') + '<div class="card"><div class="ch"><div><h3>' + num(V[id].members + b.extra.length) + ' members</h3><div class="sub">Search to find anyone</div></div><button class="bbtn" id="addM">+ Add member</button></div>' +
-    '<input class="srch" id="mq" placeholder="Search by name or country…"><div class="mlist" id="mlist"></div><div id="mform"></div></div></div>' +
+    '<input class="srch" id="mq" placeholder="Search by name or phone…"><div class="mlist" id="mlist"></div><div id="mform"></div></div></div>' +
     phone(id, mPrev(id), 'What ' + esc(first(gm(id, b.sel).n)) + ' sees') + '</div>';
   return h; }
 function mRows(id, q){ q = (q || '').toLowerCase(); var b = bo(id);
-  return allM(id).filter(function(g){ return !q || (g.n + ' ' + g.country).toLowerCase().indexOf(q) >= 0; }).slice(0, 40).map(function(g){ var t = tierOf(id, g);
+  return allM(id).filter(function(g){ var dq = q.replace(/\D/g, ''); return !q || g.n.toLowerCase().indexOf(q) >= 0 || (dq.length >= 3 && gPhone(g).replace(/\D/g, '').indexOf(dq) >= 0); }).slice(0, 40).map(function(g){ var t = tierOf(id, g);
     return '<button class="mrow' + (g.i === b.sel ? ' on' : '') + '" data-m="' + g.i + '"><span class="av" style="background:' + AVC[g.i % 7] + '">' + ini(g.n) + '</span><b>' + esc(g.n) + '</b><span class="mm">' + (MODE ? (g.v + (g.bonus || 0)) + ((g.v + (g.bonus || 0)) === 1 ? ' visit' : ' visits') : num(ptsOf(id, g)) + ' pts') + '</span>' + (MODE ? '' : '<span class="tg ' + (t === bo(id).tiers[2] ? 't-vip' : t === bo(id).tiers[1] ? 't-reg' : 't-new') + '">' + esc(t.n) + '</span>') + '</button>'; }).join(''); }
 function mForm(id){ var b = bo(id), g = gm(id, b.sel);
   return '<div class="ofm mf"><div class="sec">EDIT ' + esc(first(g.n)).toUpperCase() + '</div><label>Name<input data-mf="n" value="' + esc(g.n) + '"></label>' +

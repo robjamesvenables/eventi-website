@@ -542,3 +542,7 @@ body.vcol .hero .bar i,body.vcol .hero .pbar i,body.vcol .hero .bar>div{backgrou
 .wrch{padding:14px 18px;border-top:1px solid var(--line)}.wrch h3{margin:0;font-size:15px}.wrch svg{max-width:100%}
 @media (max-width:600px){.wrhero{grid-template-columns:1fr 1fr}.wrhero .k .l{white-space:normal}.wrhero .k:nth-child(5){grid-column:span 2}}
 .wrhero .k:nth-child(4),.wrhero .k:nth-child(5){border-top:1px solid rgba(255,255,255,.08)}
+/* tablet landscape: long ad names wrap instead of pushing the ads table off the card */
+@media (max-width:1200px){.card table td:first-child,.card table td:first-child b{white-space:normal}.card table th,.card table td{padding-right:6px}}
+/* big laptops and monitors: keep the page a comfortable width instead of stretching edge to edge */
+@media (min-width:1600px){main>*{max-width:1400px;margin-left:auto;margin-right:auto}}
