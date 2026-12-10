@@ -4796,7 +4796,7 @@ html:has(#menuDetailOverlay[style*="flex"]),html:has(#menuDetailOverlay[style*="
 .fd-howto{display:block;margin:14px auto 0;background:none;border:0;color:#64748B;font:600 14px Inter,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .mk-txt{display:inline-flex;flex-direction:column;line-height:1.05}.mk-sub{font-size:12.5px;font-weight:600;opacity:.72;letter-spacing:.2px;margin-top:3px}
 </style>
-<script src="/try/lolas-teams/data.js?v=1"></script><script src="/try/demo-engine.js?v=3"></script>
+<script src="/try/lolas-teams/data.js?v=2"></script><script src="/try/demo-engine.js?v=3"></script>
 <!-- Lola's Teams demo: everything that now lives in Mavis Insights is taken out (numbers, forecast, membership, surveys, CRM, marketing intelligence) -->
 <style>#n-analytics,#n-predictor,#n-reporting,#n-membership,#n-membership-soon,#n-survey,#n-customers,#n-mktintel,.mv-mem-only{display:none!important}</style>
 <script>
@@ -37390,6 +37390,34 @@ try { if (localStorage.getItem('mavis_sticky_seed') !== 'lolas') { localStorage.
       var sv = selectVenue;
       selectVenue = function(){ var r = sv.apply(this, arguments); try { announceRender(); } catch (e) {} return r; };
       try { announceRender(); } catch (e) {}
+      return;
+    }
+    if (n++ < 200) setTimeout(wait, 100);
+  })();
+})();
+</script>
+<script>
+/* Lola's demo: template posts never show, events cover both venues, each venue's rota shows its own staff */
+(function(){
+  var TPL = ['Welcome to the team! New starters','House rule reminder','@John Smith','@James Smith','Tonight — 27 pax','Kitchen & Bar SOPs deadline','Daybed by the pool','Pool towels running low','Sunset DJ set moved','Reminder — Horizon Tech','Bar stock order placed'];
+  var PV = {}; try { (window.MV_DEMO_DATA.tables.profiles || []).forEach(function(p){ PV[p.id] = p.venues || ['a','b']; }); } catch (e) {}
+  var n = 0;
+  (function wait(){
+    if (typeof announceRender === 'function' && typeof rsPeople === 'function' && typeof evVenueName === 'function' && typeof selectVenue === 'function') {
+      var ar = announceRender;
+      var isTpl = function(a){ return a.dbId == null && TPL.some(function(t){ return String(a.text || '').indexOf(t) === 0; }); };
+      announceRender = function(){
+        var r = ar.apply(this, arguments), hit = false;
+        for (var i = announcements.length - 1; i >= 0; i--) if (isTpl(announcements[i])) { announcements.splice(i, 1); hit = true; }
+        return hit ? ar.apply(this, arguments) : r;   /* template posts can be parked on the other venue, so clear them once they come back and draw again */
+      };
+      evVenueName = function(){ return "Lola's Canggu & Lolita's Uluwatu"; };
+      var rp = rsPeople;
+      rsPeople = function(){ var cv = (typeof currentVenue !== 'undefined' && currentVenue) || 'a';
+        return rp.apply(this, arguments).filter(function(p){ var v = PV[p.id]; return !v || v.indexOf(cv) >= 0; }); };
+      var sv = selectVenue;
+      selectVenue = function(){ var r = sv.apply(this, arguments); try { var pg = document.getElementById('p-roster'); if (pg && pg.classList.contains('active')) rsOpenPage(); } catch (e) {} return r; };
+      try { announceRender(); evRenderDash(); } catch (e) {}
       return;
     }
     if (n++ < 200) setTimeout(wait, 100);
