@@ -540,5 +540,5 @@ body.vcol .hero .bar i,body.vcol .hero .pbar i,body.vcol .hero .bar>div{backgrou
 .wrhero{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;background:#0F1E2E;color:#fff;padding:0 10px 16px;border-top:1px solid rgba(255,255,255,.08)}.wrhero .k .v{font-size:24px}.wrhero .k .l{white-space:nowrap}
 .wrhero .k{padding:12px 10px}.wrhero .tgt{grid-column:1/-1;margin:4px 10px 0}
 .wrch{padding:14px 18px;border-top:1px solid var(--line)}.wrch h3{margin:0;font-size:15px}.wrch svg{max-width:100%}
-@media (max-width:600px){.wrhero{grid-template-columns:1fr 1fr}.wrhero .k:nth-child(5){grid-column:span 2}}
+@media (max-width:600px){.wrhero{grid-template-columns:1fr 1fr}.wrhero .k .l{white-space:normal}.wrhero .k:nth-child(5){grid-column:span 2}}
 .wrhero .k:nth-child(4),.wrhero .k:nth-child(5){border-top:1px solid rgba(255,255,255,.08)}
