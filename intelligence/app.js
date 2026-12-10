@@ -289,7 +289,7 @@ function render(){ var m = $('main');
   if (S.tab === 'menu' && S.v !== 'all') { var ms = $('mseg'); if (ms) ms.onclick = function(e){ var b = e.target.closest('[data-s]'); if (b){ S.dish = b.dataset.s; render(); } }; }
   m.querySelectorAll('[data-go]').forEach(function(b){ b.onclick = function(){ var p = b.dataset.go.split('/'); go(p[0], p[1]); }; });
   m.querySelectorAll('[data-toast]').forEach(function(b){ b.onclick = function(){ toast(b.dataset.toast); }; });
-  var wa = $('waBtn'); if (wa) wa.onclick = function(){ openSheet(whatsapp(), 'wide'); };
+  var wa = $('waBtn'); if (wa) wa.onclick = function(){ openSheet(whatsapp(), 'wide'); $('wImg').onclick = function(){ saveRep('png', this); }; $('wPdf').onclick = function(){ saveRep('pdf', this); }; };
   if (S.v !== 'all' && BOT.some(function(t){ return t[0] === S.tab; })) boBind();
 }
 
@@ -305,7 +305,7 @@ function actions(id){
   if (off.length) out.push({ty:'menu', v:4, t:'<b>Take the ' + lc(off[0].n) + ' off the menu.</b> Only ' + off[0].sold + ' sold, and it makes the least of any dish.', go:id + '/menu', lbl:'See Menu'});
   if (slip > 0) out.push({ty:'slip', v:2, m:slip, t:'<b>' + num(slip) + ' guests haven\'t been in for 60 days.</b> Worth a "we miss you" offer.', go:id + '/guests', lbl:'See Guests'});
   // extra staff: exactly the Forecast's rule and wording
-  var sd = staffDays(id), DNL = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'], dn = function(x){ return x.d.toDateString() === TODAY.toDateString() ? 'today' : DNL[x.d.getDay()]; };
+  var sd = staffDays(id), DNL = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'], dn = function(x){ return DNL[x.d.getDay()]; }; // day names, never 'today', so the to-do reads right in a downloaded report
   if (sd.length){ var names = sd.map(dn), lst = names.length > 1 ? names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1] : names[0];
     out.push({ty:'busy', v:1, m:sd.length, t:'<b>Extra staff on ' + lst + '.</b> ' + sd.map(function(x){ return dn(x).replace(/^./, function(c){ return c.toUpperCase(); }) + ' around ' + x.cov + ' guests' + (x.spike ? ' (a spike)' : ''); }).join(', ') + '.', go:id + '/forecast', lbl:'See Forecast'}); }
   if (bdays) out.push({ty:'bd', v:3, m:bdays, t:'<b>' + bdays + ' Boys Club ' + (bdays === 1 ? 'member has' : 'members have') + ' a birthday this week.</b> Send them a birthday offer.', go:id + '/guests', lbl:'See Guests'});
@@ -364,7 +364,7 @@ function pOverview(){
   h += '<div class="hero">' + k('TAKINGS', rp(s.c.tk), chg(pct(s.c.tk, s.ly.tk), 'on last year')) + k('COVERS', num(s.c.cov), chg(pct(s.c.cov, s.ly.cov), '· ' + num(s.c.cov / R.n) + ' a day')) +
     k('AVG SPEND PER GUEST', rp(s.c.avg), chg(pct(s.c.avg, s.ly.avg), 'on last year')) + k('BOYS CLUB MEMBERS', num(v.members), '<span class="up">↑ ' + num(s.newM) + '</span> new') + k('GOOGLE RATING', v.rating + ' ★', Math.round(v.newRev * s.mult) + ' new reviews') +
     '<div class="tgt" style="grid-column:1/-1"><div class="row"><span>' + MN[TODAY.getMonth()] + ' target <b>' + rp(target) + '</b></span><span>So far <b>' + rp(mtd) + '</b> · ' + (mtd >= exp ? '<span class="up">on track</span>' : '<span class="dn">' + rp(exp - mtd) + ' behind</span>') + '</span></div><div class="bar"><i style="width:' + Math.min(100, mtd / target * 100).toFixed(1) + '%"></i><u style="left:' + (md / dim * 100).toFixed(1) + '%"></u></div></div></div>';
-  h += '<div class="card todo" style="margin-top:16px"><div class="ch"><div><h3>3 things to do this week</h3><div class="sub">Worked out from your numbers</div></div><button class="btnwa" id="waBtn"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.13c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.36c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.54-3.7 8.22-8.23 8.22zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28z"/></svg>Weekly WhatsApp</button></div>' +
+  h += '<div class="card todo" style="margin-top:16px"><div class="ch"><div><h3>3 things to do this week</h3><div class="sub">Worked out from your numbers</div></div><button class="btnwa" id="waBtn"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.13c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.36c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.54-3.7 8.22-8.23 8.22zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28z"/></svg>Weekly WhatsApp report</button></div>' +
     actions(id).map(function(a, i){ return '<div class="td"><span class="n">' + (i + 1) + '</span><div>' + a.t + '</div><button class="gobtn" data-go="' + a.go + '">' + a.lbl.replace(/^See /, 'Open ') + '<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>'; }).join('') + '</div>';
   // takings charts: last 30 days (each day) and last 12 months (each month), always shown (no toggle)
   function tchart(MODE, W2){ var h = '';
@@ -406,18 +406,27 @@ function pOverview(){
   h += '<div class="note">Example data. Takings and covers come from the till; members from sign-up; reviews from Google.</div>';
   return h;
 }
-function whatsapp(){ var id = S.v === 'all' ? 'a' : S.v, v = V[id], w = per(id, 7), lw = per(id, 7, 364), a = actions(id), d = addD(TODAY, -((TODAY.getDay() + 6) % 7)), ch = pct(w.tk, lw.tk);
-  var tick = '<svg class="tk2" viewBox="0 0 18 12"><path d="M1 6.5l3 3L11 2M7 9.5l1 0.8L16 2"/></svg>';
-  function bub(html, t, first){ return '<div class="wb' + (first ? ' first' : '') + '">' + html + '<span class="wt">' + t + '</span></div>'; }
-  var lines = [['Takings', 'Rp ' + rp(w.tk), (ch >= 0 ? '+' : '') + ch.toFixed(0) + '% on last year'], ['Guests', num(w.cov), 'avg spend ' + rp(w.avg)], ['Google', v.rating + ' stars', Math.round(v.newRev * 7 / 30) + ' new reviews'], ['Boys Club', '+' + Math.round(v.members * .084 * 7 / 30), 'new members']];
-  return '<div class="wapp"><div class="wtop"><button class="wback" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><span class="wlogo"><i></i><i></i><i></i></span><div><b>Mavis</b><span>Business account</span></div><button class="wx2" data-close aria-label="Close">×</button></div>' +
-   '<div class="wchat"><div class="wday">' + DN[d.getDay()].toUpperCase() + ' ' + d.getDate() + ' ' + MN[d.getMonth()].toUpperCase() + '</div>' +
-   bub('Morning Ashley 👋<br>Here\'s <b>' + v.name + '</b> last week:<div class="wstats">' + lines.map(function(l){ return '<div><span>' + l[0] + '</span><b>' + l[1] + '</b><small>' + l[2] + '</small></div>'; }).join('') + '</div>', '08:00', true) +
-   bub('<b>3 things for this week</b><ol>' + a.map(function(x){ return '<li>' + x.t.replace(/<\/?b>/g, '') + '</li>'; }).join('') + '</ol>', '08:00') +
-   bub('Full report: <span class="wl">getmavis.vercel.app/' + (MODE ? 'boyncow-group' : 'intelligence') + '</span>', '08:00') + '</div>' +
-   '<div class="wset"><div class="wsh">HOW IT\'S SENT</div><p>Ready <b>once a week</b>, on the day and time you choose (Monday 8am to start). You check the numbers, then press Send.</p><div class="wauto"><div><b>Send automatically</b><span>Turn on once you\'re happy it\'s always right</span></div><button class="tgl" id="wauto" aria-label="Send automatically"><i></i></button></div>' +
-   '<div class="wsh">WHO GETS IT</div><div class="wppl"><span class="wp"><i>A</i>Ashley</span><button class="wp add" data-toast="Demo: add a manager or the marketing team here">+ Add someone</button></div>' +
-   '<div class="wbtns"><button class="wgo" data-toast="Demo: sent to Ashley on WhatsApp">Checked, send it</button><button class="wgo2" data-toast="Demo: a test copy is sent to your WhatsApp only">Send me a test</button></div></div></div>'; }
+// Weekly report download: turns the report card into one image or a one-page PDF
+function loadJs(src){ return new Promise(function(ok, no){ if (document.querySelector('script[src="' + src + '"]')) return ok(); var e = document.createElement('script'); e.src = src; e.onload = ok; e.onerror = no; document.head.appendChild(e); }); }
+function saveRep(kind, btn){ var el = $('wrep'); if (!el || btn.disabled) return; var lbl = btn.textContent; btn.disabled = true; btn.textContent = 'Getting it ready...';
+  var name = (el.querySelector('h2').textContent.replace(' at a glance', '').replace(/[^A-Za-z0-9]+/g, '') || 'Venue') + '-report-' + TODAY.getDate() + '-' + MN[TODAY.getMonth()];
+  var done = function(){ btn.disabled = false; btn.textContent = lbl; };
+  var libs = [loadJs('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js')]; if (kind === 'pdf') libs.push(loadJs('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'));
+  Promise.all(libs).then(function(){ return window.html2canvas(el, { scale: 2, backgroundColor: '#ffffff', useCORS: true, onclone: function(d){ var sh = d.getElementById('sheet'); if (sh) { sh.style.maxHeight = 'none'; sh.style.overflow = 'visible'; } } }); })
+  .then(function(cv){ if (kind === 'png') { var a = document.createElement('a'); a.download = name + '.png'; a.href = cv.toDataURL('image/png'); document.body.appendChild(a); a.click(); a.remove(); toast('Saved: ' + name + '.png. Send it on WhatsApp'); }
+    else { var w = 210, h = w * cv.height / cv.width, pdf = new window.jspdf.jsPDF({ unit: 'mm', format: [w, h] }); pdf.addImage(cv.toDataURL('image/jpeg', 0.92), 'JPEG', 0, 0, w, h); pdf.save(name + '.pdf'); toast('Saved: ' + name + '.pdf'); } done(); })
+  .catch(function(){ done(); toast('Could not save it. Check your internet and try again'); }); }
+function whatsapp(){ var id = S.v === 'all' ? 'a' : S.v, v = V[id], R = RANGE[S.range], d1 = addD(TODAY, -R.n), d2 = addD(TODAY, -1), m = document.querySelector('main');
+  // the report IS the Overview: same top numbers, target, 3 things to do and charts, laid out to read (and send) as one page
+  var hero = m.querySelector('.hero'), cards = [].slice.call(m.querySelectorAll('.card')).filter(function(c){ return /Takings by/.test(c.querySelector('h3') ? c.querySelector('h3').textContent : ''); });
+  var todo = actions(id).map(function(a){ return '<li>' + a.t + '</li>'; }).join('');
+  return '<div class="wrp"><div class="wrh"><b>Report</b><button class="wx2" data-close aria-label="Close">×</button></div>' +
+    '<div class="wrc" id="wrep"><div class="wrt"><div><small>' + v.name.toUpperCase() + ' · REPORT</small><h2>' + v.name + ' at a glance</h2><span>Last ' + R.lbl + ' · ' + d1.getDate() + ' ' + MN[d1.getMonth()] + ' – ' + d2.getDate() + ' ' + MN[d2.getMonth()] + ' ' + d2.getFullYear() + '</span></div></div>' +
+    '<div class="wrhero">' + (hero ? hero.innerHTML : '') + '</div>' +
+    '<div class="wrd"><small>3 THINGS TO DO THIS WEEK</small><ol>' + todo + '</ol></div>' +
+    cards.map(function(c){ var cl = c.cloneNode(true); return '<div class="wrch">' + cl.innerHTML + '</div>'; }).join('') +
+    '<div class="wrf"><span class="wlogo"><i></i><i></i><i></i></span>Mavis Insights · ' + TODAY.getDate() + ' ' + MN[TODAY.getMonth()] + ' ' + TODAY.getFullYear() + '</div></div>' +
+    '<div class="wrb"><button class="wgo" id="wImg">Download image</button><button class="wgo2" id="wPdf">Download PDF</button></div></div>'; }
 
 /* ---------------- GUESTS ---------------- */
 function pGuests(){
