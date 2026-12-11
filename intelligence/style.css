@@ -546,3 +546,9 @@ body.vcol .hero .bar i,body.vcol .hero .pbar i,body.vcol .hero .bar>div{backgrou
 @media (max-width:1200px){.card table td:first-child,.card table td:first-child b{white-space:normal}.card table th,.card table td{padding-right:6px}}
 /* big laptops and monitors: keep the page a comfortable width instead of stretching edge to edge */
 @media (min-width:1600px){main>*{max-width:1400px;margin-left:auto;margin-right:auto}}
+
+/* venues list in the side bar (all Insights demos) */
+.side .vnv{display:flex;align-items:center;gap:10px}
+.side .vnv .vsq{width:10px;height:10px;border-radius:3px;flex:none;box-shadow:0 0 0 2px rgba(255,255,255,.15)}
+.side .vnv .vdots{display:flex;flex:none}.side .vnv .vdots i{width:8px;height:8px;border-radius:2px;margin-right:2px}
+.side .vnv.on{color:#2DD4BF}

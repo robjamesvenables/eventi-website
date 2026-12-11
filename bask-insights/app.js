@@ -313,7 +313,7 @@ function shell(){
     return '<span class="vt lg" style="background:' + V[id].col + '"><img src="' + VLG[id] + '" alt=""></span>'; }
   var cur = S.v;
   $('vsel').innerHTML = tile(cur) + '<span class="vn"><b>' + (cur === 'all' ? 'All venues' : V[cur].name) + '</b><small>' + (cur === 'all' ? 'Group view' : VSUB[cur]).toUpperCase() + '</small></span><svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>';
-  $('vdd').innerHTML = [['all','All venues','Group view']].concat(VIDS.map(function(id){ return [id, V[id].name, VSUB[id]]; })).map(function(x){
+  $('vdd').innerHTML = [['all','All venues','Group view']].concat(['a','b','c'].map(function(id){ return [id, V[id].name, VSUB[id]]; })).map(function(x){
     return '<button class="vo' + (cur === x[0] ? ' on' : '') + '" data-v="' + x[0] + '">' + tile(x[0]) + '<span class="vn"><b>' + x[1] + '</b><small>' + x[2].toUpperCase() + '</small></span>' + (cur === x[0] ? '<svg class="tick" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>' : '') + '</button>'; }).join('');
   if ($('vnav')) $('vnav').innerHTML = [['all','All venues']].concat(['a','b','c'].map(function(id){ return [id, V[id].name]; })).map(function(x){
     return '<button class="nv vnv' + (cur === x[0] ? ' on' : '') + '" data-v="' + x[0] + '">' + (x[0] === 'all' ? '<span class="vdots"><i style="background:' + V.a.col + '"></i><i style="background:' + V.b.col + '"></i><i style="background:' + V.c.col + '"></i></span>' : '<span class="vsq" style="background:' + V[x[0]].col + '"></span>') + x[1] + '</button>'; }).join('');
@@ -329,7 +329,7 @@ function shell(){
   if ($('nav4')) $('nav4').innerHTML = CLUB.map(function(t){ var on = S.v !== 'all' && S.tab === t[0]; return '<button class="nv later' + (on ? ' on' : '') + '" data-t="' + t[0] + '"><svg viewBox="0 0 24 24"><path d="' + ADDICON[t[0]] + '"/></svg>' + t[1] + '<span class="soon">To agree</span></button>'; }).join('');
   if ($('nav5')) $('nav5').innerHTML = MODE ? '<div class="nv later nvoff" aria-disabled="true"><svg viewBox="0 0 24 24"><path d="' + ADDICON.settings + '"/></svg>Settings<span class="soon">To design</span></div>' : '';
   if ($('gh')){ $('gh').className = 'gh' + (S.v === 'all' ? ' on' : ''); $('gh').querySelectorAll('i').forEach(function(x, k){ x.style.background = V[VIDS[k]].col; }); }
-  $('vtop').textContent = S.v === 'all' ? 'All venues' : V[S.v].name; $('vtop').onclick = function(){ drawer(true); };
+  $('vtop').textContent = S.v === 'all' ? 'All venues' : V[S.v].name;
 }
 function go(v, tab){ var h = '#' + v + '/' + (v === 'all' ? 'group' : tab || S.tab); if (location.hash !== h) location.hash = h; else route(); }
 function route(){ var m = (location.hash || '').replace('#','').split('/');
@@ -338,7 +338,7 @@ function route(){ var m = (location.hash || '').replace('#','').split('/');
   if (S.v !== pv0) S.sel = null;
   S.tab = TABS.concat(BOT, ADD, CLUB, SETS).some(function(t){ return t[0] === m[1]; }) ? m[1] : 'overview';
   closeAll(true); shell(); render(); window.scrollTo(0, 0); }
-$('vdd').addEventListener('click', function(e){ var b = e.target.closest('[data-v]'); if (b){ closeAll(); overlayOpen = null; go(b.dataset.v, S.v === 'all' ? 'overview' : S.tab); } });
+$('vdd').addEventListener('click', function(e){ var b = e.target.closest('[data-v]'); if (b){ closeAll(); overlayOpen = null; var v = b.dataset.v, t = S.v === 'all' ? 'overview' : S.tab; if (v === 'c' && !VTABS.some(function(x){ return x[0] === t; })) t = 'overview'; go(v, t); } });
 function navGo(e){ var b = e.target.closest('[data-t]'); if (!b) return; var t = b.dataset.t; drawer(false);
   if (S.v === 'all'){ if (['team','bookings','club','app'].indexOf(t) < 0) setTimeout(function(){ toast('Showing ' + V.a.name + '. Pick another venue under Venues'); }, 150); go('a', t); return; }
   if (S.v === 'c' && !VTABS.some(function(x){ return x[0] === t; }) && ['team','bookings'].indexOf(t) < 0){ setTimeout(function(){ toast(BOT.some(function(x){ return x[0] === t; }) ? 'One membership for all of BASK. Showing the Beach Club' : 'Showing ' + V.a.name); }, 150); go('a', t); return; }
@@ -348,7 +348,7 @@ if ($('gh')) $('gh').addEventListener('click', function(){ drawer(false); go('al
 document.querySelectorAll('.wm').forEach(function(w){ w.addEventListener('click', function(e){ e.preventDefault(); drawer(false); go('all'); }); });
 $('burger').onclick = function(){ drawer(true); };
 function venueMenu(){ if (overlayOpen === 'vdd'){ history.back(); return; } closeAll(); $('vdd').classList.add('on'); $('vdd').classList.toggle('m', innerWidth <= 860); overlayOpen = 'vdd'; history.pushState({ov:1}, ''); }
-$('vsel').onclick = venueMenu; if ($('vnav')) $('vnav').addEventListener('click', function(e){ var b = e.target.closest('[data-v]'); if (!b) return; drawer(false); var v = b.dataset.v, t = S.tab; if (v === 'c' && !VTABS.some(function(x){ return x[0] === t; })) t = 'overview'; go(v, v === 'all' ? 'group' : (S.v === 'all' ? 'overview' : t)); });
+$('vsel').onclick = $('vtop').onclick = venueMenu; if ($('vnav')) $('vnav').addEventListener('click', function(e){ var b = e.target.closest('[data-v]'); if (!b) return; drawer(false); var v = b.dataset.v, t = S.tab; if (v === 'c' && !VTABS.some(function(x){ return x[0] === t; })) t = 'overview'; go(v, v === 'all' ? 'group' : (S.v === 'all' ? 'overview' : t)); });
 document.addEventListener('click', function(e){ if (overlayOpen === 'vdd' && !e.target.closest('#vdd,#vsel,#vtop')) history.back(); });
 function fitAx(){ document.querySelectorAll('main svg[viewBox]').forEach(function(sv){ var vb = sv.viewBox.baseVal, w = sv.getBoundingClientRect().width; if (!vb || !vb.width || !w) return; var k = vb.width / w; sv.style.overflow = 'visible'; sv.querySelectorAll('.ax').forEach(function(t){ t.style.fontSize = ((t.getAttribute('text-anchor') === 'end' ? 10.5 : 11.5) * k).toFixed(1) + 'px'; t.style.display = ''; });
     var rows = {}; sv.querySelectorAll('text.ax').forEach(function(t){ if (!t.textContent.trim()) return; var y = t.getAttribute('y'); (rows[y] = rows[y] || []).push(t); });
