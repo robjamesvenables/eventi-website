@@ -241,7 +241,7 @@ function vOverview(){ var R = RANGE[S.range], n = R.n, c = vPer(n), ly = vPer(n,
   var b90 = 0; for (var i = 1; i <= 90; i++) b90 += otb(VTI + i); b90 /= 90;
   var h = head('OVERVIEW · BASK VILLAS · LAST ' + R.name.toUpperCase(), 'Your villas at a glance');
   h += '<div class="hero">' + k('FULL TONIGHT', Math.round(tn / NV * 100) + '%', tn + ' of ' + NV + ' villas') + k('AVERAGE PRICE A NIGHT', 'Rp ' + rp(c.adr), chg(pct(c.adr, ly.adr), 'on last year')) +
-    k('ROOM MONEY', 'Rp ' + rp(c.rev), chg(pct(c.rev, ly.rev), 'on last year')) + k('BOOKED NEXT 90 DAYS', Math.round(b90 * 100) + '%', 'already on the books') + '</div>';
+    k('VILLA REVENUE', 'Rp ' + rp(c.rev), chg(pct(c.rev, ly.rev), 'on last year')) + k('BOOKED NEXT 90 DAYS', Math.round(b90 * 100) + '%', 'already on the books') + '</div>';
   h += '<div class="grid g2">' + vWeeks(12) + vChan(n) + '</div>';
   h += '<div class="grid g2">' + vTypes(n) + vGuestSpend(n) + '</div>';
   var m = vMem(n);
@@ -260,7 +260,7 @@ function vChan(n){ var c = vPer(n), com = 0; CHAN.forEach(function(x){ com += c.
   return '<div class="card"><h3>Where bookings come from</h3><div class="sub">Last ' + RANGE[S.range].lbl + ', share of nights</div>' + CHAN.map(function(x){ return hbar(x[0], x[1] / 44 * 100, x[3], x[1] + '%'); }).join('') +
     '<div class="ins">About Rp ' + rp(com) + ' in commission went to booking sites. Every booking moved to your own website keeps that money.</div><span class="srcp">From: MarketConnect bookings</span></div>'; }
 function vTypes(n){ var e = VTI, s = e - n + 1;
-  return '<div class="card"><h3>By villa type</h3><div class="sub">Last ' + RANGE[S.range].lbl + '</div><table><tr><th>VILLA</th><th>FULL</th><th>AVG NIGHT</th><th>ROOM MONEY</th></tr>' + VT.map(function(t, ti){
+  return '<div class="card"><h3>By villa type</h3><div class="sub">Last ' + RANGE[S.range].lbl + '</div><table><tr><th>VILLA</th><th>FULL</th><th>AVG NIGHT</th><th>VILLA REVENUE</th></tr>' + VT.map(function(t, ti){
     var so = vSum(s, e, function(x){ return x.sold[ti]; }), rv = vSum(s, e, function(x){ return x.rev[ti]; });
     return '<tr><td><b>' + t[0] + '</b></td><td>' + Math.round(so / (t[1] * n) * 100) + '%</td><td>Rp ' + rp(rv / so) + '</td><td><b>Rp ' + rp(rv) + '</b></td></tr>'; }).join('') + '</table><span class="srcp">From: MarketConnect bookings</span></div>'; }
 function vGuestSpend(n){ var g = vSpend(n);
@@ -285,18 +285,18 @@ function vGuests(){ var h = head('GUESTS · BASK VILLAS', 'Who\'s staying', '');
     '<div class="card"><h3>Arriving in the next 7 days</h3><div class="sub">Send a welcome before they land</div><table class="vgt"><tr><th>GUEST</th><th>VILLA</th><th>STAY</th><th>BOOKED ON</th></tr>' + soon.slice(0, 8).map(row).join('') + '</table>' +
     '<div class="ins">' + soon.filter(function(g){ return !g.mem; }).length + ' arriving guests aren\'t members yet. A pre-arrival WhatsApp with the member page gets them signed up before day one.</div></div></div>';
   return h; }
-function vSales(){ var h = head('SALES · BASK VILLAS', 'Room money', ''), lab = [], v = [], lyv = [];
+function vSales(){ var h = head('SALES · BASK VILLAS', 'Villa revenue', ''), lab = [], v = [], lyv = [];
   for (var i = 11; i >= 0; i--){ var mm = new Date(TODAY.getFullYear(), TODAY.getMonth() - i, 1), t = 0, l = 0; lab.push(MN[mm.getMonth()]);
     VH.forEach(function(x, j){ if (j > VTI) return; if (x.d.getMonth() === mm.getMonth() && x.d.getFullYear() === mm.getFullYear()) t += x.rev.reduce(function(p, q){ return p + q; }, 0); if (x.d.getMonth() === mm.getMonth() && x.d.getFullYear() === mm.getFullYear() - 1) l += x.rev.reduce(function(p, q){ return p + q; }, 0); });
     v.push(t); lyv.push(l); }
-  h += '<div class="card"><h3>Room money by month</h3><div class="sub">Last 12 months · this month is so far · grey = last year</div>' + bars({w:820, labels:lab, series:[{vals:lyv, color:'#D9DEE5'}, {vals:v, color:'#0D9488'}], h:260}) + '<span class="srcp">From: MarketConnect bookings</span></div>';
+  h += '<div class="card"><h3>Villa revenue by month</h3><div class="sub">Last 12 months · this month is so far · grey = last year</div>' + bars({w:820, labels:lab, series:[{vals:lyv, color:'#D9DEE5'}, {vals:v, color:'#0D9488'}], h:260}) + '<span class="srcp">From: MarketConnect bookings</span></div>';
   h += '<div class="grid g2">' + vTypes(RANGE[S.range].n) + vChan(RANGE[S.range].n) + '</div>';
   return h; }
 function vData(){ var yd = addD(TODAY, -1), I = {cal:'M3 4h18v17H3zM3 9h18M8 2v4M16 2v4', till:'M4 2h16v20H4zM8 6h8M8 10h8M8 14h5', qr:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zM20 20h1', up:'M12 16V4M7 9l5-5 5 5M4 20h16'};
   var src = [['cal','#C4973B','Villa bookings (MarketConnect)','Every booking: villa, dates, price, where it came from','night','Nightly upload','Last upload ' + DN[yd.getDay()] + ' 23:55 · direct link if the API works out'],
     ['till','#B3412F','Till: charged to villa','Food and drink bills put on a villa at the Beach Club, Rosalee and Pomona','night','Nightly upload','Last upload ' + DN[yd.getDay()] + ' 23:48'],
     ['qr','#0F1E2E','Member sign-up','Keyring scans and sign-ups, matched to the villa booking','live','Live','Last sign-up today'],
-    ['up','#1E3A5F','Past years (spreadsheet)','Nights and room money for the last 3 years · uploaded once','live','Loaded','3 years · Dec 2023 to yesterday']];
+    ['up','#1E3A5F','Past years (spreadsheet)','Nights and villa revenue for the last 3 years · uploaded once','live','Loaded','3 years · Dec 2023 to yesterday']];
   var h = head('DATA · BASK VILLAS', 'Where the numbers come from', '');
   h += '<div class="card"><h3>Connected sources</h3><div class="sub">Everything the villa pages read from</div>' + src.map(function(x){ return '<div class="src"><div class="ic" style="background:' + x[1] + '"><svg viewBox="0 0 24 24"><path d="' + I[x[0]] + '"/></svg></div><div><div class="t">' + x[2] + '</div><div class="d">' + x[3] + '</div></div><div class="stt"><span class="pill ' + x[4] + '">' + x[5].toUpperCase() + '</span><br>' + x[6] + '</div></div>'; }).join('') + '</div>';
   return h; }
@@ -411,14 +411,15 @@ function pGroup(){
   VIDS.forEach(function(id){ st[id] = stats(id); tot.tk += st[id].c.tk; tot.cov += st[id].c.cov; tot.ptk += st[id].ly.tk; tot.pcov += st[id].ly.cov; tot.mem += V[id].members; });
   var R = RANGE[S.range];
   var h = head('ALL VENUES · LAST ' + R.name.toUpperCase() + ' TO YESTERDAY', 'BASK at a glance');
-  h += '<div class="hero">' + k('FOOD & DRINK TAKINGS', rp(tot.tk), chg(pct(tot.tk, tot.ptk), 'on last year')) + k('COVERS', num(tot.cov), chg(pct(tot.cov, tot.pcov), 'on last year')) +
+  var vc0 = vPer(R.n), vly0 = vPer(R.n, 364), vtn0 = vTonight();
+  h += '<div class="hero h4">' + k('FOOD & DRINK TAKINGS', rp(tot.tk), chg(pct(tot.tk, tot.ptk), 'on last year')) + k('VILLA REVENUE', rp(vc0.rev), chg(pct(vc0.rev, vly0.rev), 'on last year')) + k('COVERS', num(tot.cov), chg(pct(tot.cov, tot.pcov), 'on last year')) + k('VILLAS FULL TONIGHT', Math.round(vtn0 / NV * 100) + '%', vtn0 + ' of ' + NV + ' villas') +
     k('AVG SPEND PER GUEST', rp(tot.tk / tot.cov), 'Beach Club and Pomona') + k('MEMBERS', num(tot.mem), '<span class="up">↑ ' + num(VIDS.reduce(function(a, id){ return a + st[id].newM; }, 0)) + '</span> new') + k('GOOGLE RATING', (VIDS.reduce(function(a, id){ return a + V[id].rating * V[id].reviews; }, 0) / VIDS.reduce(function(a, id){ return a + V[id].reviews; }, 0)).toFixed(1) + ' ★', num(VIDS.reduce(function(a, id){ return a + Math.round(V[id].newRev * st[id].mult); }, 0)) + ' new reviews') + '</div>';
   h += '<div class="grid g3">' + VIDS.map(function(id){ var s = st[id], v = V[id];
     return '<div class="vc" style="background:' + v.grad + '"><div class="vn">' + v.name + '</div><div class="va">' + v.area + '</div><div class="vs">' +
       '<div><b>' + rp(s.c.tk) + '</b><span>takings · ' + (pct(s.c.tk, s.ly.tk) >= 0 ? '↑' : '↓') + Math.abs(pct(s.c.tk, s.ly.tk)).toFixed(0) + '%</span></div><div><b>' + num(s.c.cov) + '</b><span>covers</span></div>' +
       '<div><b>' + rp(s.c.avg) + '</b><span>avg spend</span></div><div><b>' + v.rating + ' ★</b><span>Google</span></div></div><button class="go" data-go="' + id + '/overview" style="color:' + v.col + '">Open ' + v.name + ' →</button></div>'; }).join('') +
     (function(){ var c = vPer(RANGE[S.range].n), ly = vPer(RANGE[S.range].n, 364), v = V.c; return '<div class="vc" style="background:' + v.grad + '"><div class="vn">' + v.name + '</div><div class="va">' + NV + ' villas</div><div class="vs">' +
-      '<div><b>' + rp(c.rev) + '</b><span>room money · ' + (pct(c.rev, ly.rev) >= 0 ? '↑' : '↓') + Math.abs(pct(c.rev, ly.rev)).toFixed(0) + '%</span></div><div><b>' + Math.round(c.occ * 100) + '%</b><span>full</span></div>' +
+      '<div><b>' + rp(c.rev) + '</b><span>villa revenue · ' + (pct(c.rev, ly.rev) >= 0 ? '↑' : '↓') + Math.abs(pct(c.rev, ly.rev)).toFixed(0) + '%</span></div><div><b>' + Math.round(c.occ * 100) + '%</b><span>full</span></div>' +
       '<div><b>' + rp(c.adr) + '</b><span>avg night</span></div><div><b>' + Math.round(vTonight() / NV * 100) + '%</b><span>full tonight</span></div></div><button class="go" data-go="c/overview" style="color:' + v.col + '">Open ' + v.name + ' →</button></div>'; })() + '</div>';
   // takings by month stacked
   var labels = [], ser = VIDS.map(function(id){ return {vals:[], color:V[id].col}; });
