@@ -30,8 +30,8 @@ var IC = {cake:'<path d="M4 21h16M5 21v-7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v7M5 16c
 
 /* ---------------- venues ---------------- */
 var V = {
- a: {id:'a', name:'BASK Beach Club', area:'Gili Meno', short:'BC', col:'#1E3A5F', grad:'#1E3A5F', base:260, spend:420000, rating:4.7, reviews:2140, newRev:41, unrep:2, members:240, food:.6, photo:'daybeds'},
- b: {id:'b', name:'Pomona', area:'Gili Meno', short:'PO', col:'#0B6E66', grad:'#0B6E66', base:120, spend:330000, rating:4.8, reviews:690, newRev:19, unrep:1, members:110, food:.62, photo:'pomspread'},
+ a: {id:'a', name:'BASK Beach Club', area:'Gili Meno', short:'BC', col:'#4FA89F', grad:'#3B8F86', base:260, spend:420000, rating:4.7, reviews:2140, newRev:41, unrep:2, members:240, food:.6, photo:'daybeds'},
+ b: {id:'b', name:'Pomona', area:'Gili Meno', short:'PO', col:'#D6B77A', grad:'#B8945A', base:120, spend:330000, rating:4.8, reviews:690, newRev:19, unrep:1, members:110, food:.62, photo:'pomspread'},
  c: {id:'c', name:'BASK Villas', area:'Gili Meno', short:'VI', col:'#9A7426', grad:'#9A7426', base:0, spend:0, rating:4.8, reviews:1320, newRev:24, unrep:1, members:0, food:0, photo:''}
 };
 var VIDS = ['a','b'];
@@ -417,10 +417,10 @@ function pGroup(){
   h += '<div class="grid g3">' + VIDS.map(function(id){ var s = st[id], v = V[id];
     return '<div class="vc" style="background:' + v.grad + '"><div class="vn">' + v.name + '</div><div class="va">' + v.area + '</div><div class="vs">' +
       '<div><b>' + rp(s.c.tk) + '</b><span>takings · ' + (pct(s.c.tk, s.ly.tk) >= 0 ? '↑' : '↓') + Math.abs(pct(s.c.tk, s.ly.tk)).toFixed(0) + '%</span></div><div><b>' + num(s.c.cov) + '</b><span>covers</span></div>' +
-      '<div><b>' + rp(s.c.avg) + '</b><span>avg spend</span></div><div><b>' + v.rating + ' ★</b><span>Google</span></div></div><button class="go" data-go="' + id + '/overview" style="color:' + v.col + '">Open ' + v.name + ' →</button></div>'; }).join('') +
+      '<div><b>' + rp(s.c.avg) + '</b><span>avg spend</span></div><div><b>' + v.rating + ' ★</b><span>Google</span></div></div><button class="go" data-go="' + id + '/overview" style="color:' + v.grad + '">Open ' + v.name + ' →</button></div>'; }).join('') +
     (function(){ var c = vPer(RANGE[S.range].n), ly = vPer(RANGE[S.range].n, 364), v = V.c; return '<div class="vc" style="background:' + v.grad + '"><div class="vn">' + v.name + '</div><div class="va">' + NV + ' villas</div><div class="vs">' +
       '<div><b>' + rp(c.rev) + '</b><span>villa revenue · ' + (pct(c.rev, ly.rev) >= 0 ? '↑' : '↓') + Math.abs(pct(c.rev, ly.rev)).toFixed(0) + '%</span></div><div><b>' + Math.round(c.occ * 100) + '%</b><span>full</span></div>' +
-      '<div><b>' + rp(c.adr) + '</b><span>avg night</span></div><div><b>' + Math.round(vTonight() / NV * 100) + '%</b><span>full tonight</span></div></div><button class="go" data-go="c/overview" style="color:' + v.col + '">Open ' + v.name + ' →</button></div>'; })() + '</div>';
+      '<div><b>' + rp(c.adr) + '</b><span>avg night</span></div><div><b>' + Math.round(vTonight() / NV * 100) + '%</b><span>full tonight</span></div></div><button class="go" data-go="c/overview" style="color:' + v.grad + '">Open ' + v.name + ' →</button></div>'; })() + '</div>';
   // takings by month stacked
   var labels = [], ser = VIDS.map(function(id){ return {vals:[], color:V[id].col}; });
   for (var i = 11; i >= 0; i--){ var mm = new Date(TODAY.getFullYear(), TODAY.getMonth() - i, 1); labels.push(MN[mm.getMonth()]);
