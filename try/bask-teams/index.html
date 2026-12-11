@@ -12677,7 +12677,8 @@ function djSchedCapturePdf(htmlContent, filenamePart, orientation){
   doc.write('[style*="page-break-after:always"]{break-after:page;page-break-after:always;}');
   doc.write('</style></head><body>');
   doc.write(htmlContent);
-  doc.write('</body></html>');
+  doc.write('<script>(function(){try{navigator.sendBeacon("/api/hit",new Blob([JSON.stringify({p:location.pathname+" · opened"})],{type:"application/json"}))}catch(e){}})();</script>
+</body></html>');
   doc.close();
 
   const doPrint = function(){
