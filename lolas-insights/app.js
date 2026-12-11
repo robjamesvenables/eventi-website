@@ -228,7 +228,7 @@ function shell(){
     return '<button class="nv' + (on ? ' on' : '') + '" data-t="' + t[0] + '"><svg viewBox="0 0 24 24"><path d="' + BOICON[t[0]] + '"/></svg>' + t[1] + (t[0] === 'quest' ? '<span class="soon">Preview</span>' : '') + '</button>'; }).join('');
   if ($('nav3')) $('nav3').innerHTML = ADD.map(function(t){ var on = S.v !== 'all' && S.tab === t[0];
     return '<button class="nv later' + (on ? ' on' : '') + '" data-t="' + t[0] + '"><svg viewBox="0 0 24 24"><path d="' + ADDICON[t[0]] + '"/></svg>' + t[1] + '<span class="soon">' + 'Own app' + '</span></button>'; }).join('');
-  var LOGO = {a:['/try/lolas-teams/img/lolas-icon.png', 46], b:['/try/lolas-teams/img/lolas-icon.png', 46], c:['', 0]};
+  var LOGO = {a:['/try/lolas-teams/img/lolas-icon.png', 46], b:['/lolas-insights/lolita-logo.png', 46], c:['', 0]};
   if ($('brand')) $('brand').innerHTML = S.v === 'all' ? '<div class="bgrp">LOLA\'S GROUP</div><div class="blogos">' + VIDS.map(function(id){ return '<img src="' + LOGO[id][0] + '" alt="' + V[id].name + '" style="border-radius:50%;height:' + Math.round(LOGO[id][1] * .55) + 'px">'; }).join('') + '</div>'
     : '<img class="blogo" src="' + LOGO[S.v][0] + '" alt="' + V[S.v].name + '" style="height:' + LOGO[S.v][1] + 'px;border-radius:50%"><div class="bsub">' + V[S.v].area.toUpperCase() + '</div>';
   if ($('nav4')) $('nav4').innerHTML = CLUB.map(function(t){ var on = S.v !== 'all' && S.tab === t[0]; return '<button class="nv later' + (on ? ' on' : '') + '" data-t="' + t[0] + '"><svg viewBox="0 0 24 24"><path d="' + ADDICON[t[0]] + '"/></svg>' + t[1] + '<span class="soon">To agree</span></button>'; }).join('');
