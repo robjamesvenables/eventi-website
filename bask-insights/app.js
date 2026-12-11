@@ -525,7 +525,7 @@ function whatsapp(){ var id = S.v === 'all' ? 'a' : S.v, v = V[id], R = RANGE[S.
 /* ---------------- GUESTS ---------------- */
 function pGuests(){
   var id = S.v, v = V[id], s = stats(id), L = lists(id), R = RANGE[S.range];
-  var h = head('GUESTS · BOYS CLUB', v.name + ' guests');
+  var h = head('GUESTS · MEMBERS', v.name + ' guests');
   h += '<div class="hero">' + k('MEMBERS', num(v.members), '<span class="up">↑ ' + num(s.newM) + '</span> new in the last ' + R.lbl) + k('CAME BACK', s.back + '%', chg(s.backCh, 'on the ' + R.lbl + ' before')) +
     (function(){ var reg = G[id].filter(function(g){ return g.v >= 3; }).length, av = G[id].reduce(function(a, g){ return a + g.v; }, 0) / G[id].length; return k('REGULARS (3+ VISITS)', num(reg), Math.round(reg / G[id].length * 100) + '% of members') + k('VISITS PER MEMBER', av.toFixed(1), 'since they joined'); })() + '</div>';
   h += '<div class="chips c3" id="lists">' + L.filter(function(l){ return l[0] !== 'big'; }).map(function(l, i){ return '<button class="chip' + (S.guestList === l[0] ? ' on' : '') + '" data-l="' + l[0] + '"><b>' + l[1] + '</b><span>' + l[2] + '</span></button>'; }).join('') + '</div>';
@@ -832,7 +832,7 @@ function pAdd(){ var v = V[S.v], t = S.tab === 'team';
     : [['Book a table online','Guests pick the date, time and party size. No app to download.'],['Your own floor plan','Staff drag bookings onto tables and mark arrivals.'],['Members first','Members get first pick of daybeds and Rosalee seats on busy nights.'],['No booking fees','Your own system, not a fee per guest.']];
   var h = '<div class="hd"><div><div class="ey">TO DISCUSS</div><h1>' + (t ? 'Team' : 'Bookings') + '</h1></div></div><div class="bosub">' + (t ? 'Part of Mavis. Switch it on for ' + v.name + ' whenever you want it.' : 'Part of Mavis. Could sit alongside how you take bookings now, or replace it later.') + '</div>';
   h += '<div class="grid g2" style="margin-top:0">' + it.map(function(x){ return '<div class="card"><h3>' + x[0] + '</h3><div class="sub" style="margin-bottom:0">' + x[1] + '</div></div>'; }).join('') + '</div>';
-  if (0) h += '<div class="cta" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><span>See it set up for Boy\'N\'Cow</span><a class="bbtn" style="background:#fff;color:var(--navy)" href="/try/boyncow/" target="_blank" rel="noopener">Open the Team demo</a></div>';
+  if (0) h += '<div class="cta" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><span>See it set up for BASK</span><a class="bbtn" style="background:#fff;color:var(--navy)" href="/try/boyncow/" target="_blank" rel="noopener">Open the Team demo</a></div>';
   return h; }
 var BOT = [['offers','Offers'],['rewards','Rewards'],['members','Members'],['send','Send a message']];
 var BOICON = {app:'M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM11 18h2',offers:'M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7z',
@@ -957,7 +957,7 @@ document.addEventListener('click', function(e){ var b = e.target.closest('[data-
 document.addEventListener('click', function(e){ var b = e.target.closest('[data-sr]'); if (!b || b.disabled) return; var r = SET.ro[+b.dataset.sr][1], i = +b.dataset.sci; r[i] = r[i] ? 0 : 1; b.classList.toggle('on'); });
 function pClub(){ var v = V[S.v];
   var q = [['How do people join today?','A sign-up form, at the table, online, or not at all yet?'],['What do members get?','A card, a discount, points, or something else?'],['Do you have their details?','Phone numbers or emails, and are they happy to get offers?'],['How do offers go out now?','WhatsApp, email blasts, Instagram, or nothing yet?'],['Who looks after it?','Marketing, the managers, or nobody in particular?']];
-  var h = '<div class="hd"><div><div class="ey">BOYS CLUB · TO AGREE TOGETHER</div><h1>Let\'s work out your Boys Club</h1></div></div><div class="bosub">Every business is different, so before building anything we\'d sit down and agree how yours should work.</div>';
+  var h = '<div class="hd"><div><div class="ey">MEMBERS · TO AGREE TOGETHER</div><h1>Let\'s work out your members club</h1></div></div><div class="bosub">Every business is different, so before building anything we\'d sit down and agree how yours should work.</div>';
   h += '<div class="card"><h3>What we need to know</h3><div class="sub">A few questions for our first sit-down</div>' + q.map(function(x, i){ return '<div class="lb"><span class="r">' + (i + 1) + '</span><div><b>' + x[0] + '</b><small>' + x[1] + '</small></div></div>'; }).join('') + '</div>';
   h += '<div class="card" style="margin-top:16px"><h3>Then we can choose</h3><div class="sub">Keep it simple, or go all in</div>' +
     '<div class="lb"><span class="r">' + ic(IC.check, '#0D9488') + '</span><div><b>Keep your current club</b><small>We connect it to Insights so you can see who comes back.</small></div></div>' +

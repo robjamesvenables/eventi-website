@@ -113,7 +113,7 @@ function stats(id){ var n = RANGE[S.range].n, c = per(id, n), p = per(id, n, n),
 var FIRST = ['Sarah','James','Kenji','Anna','Rizky','Mia','Tom','Daniel','Putri','Marco','Lena','Hiroshi','Chloe','Wayan','Olivia','Raj','Emma','Ben','Sinta','Lucas','Jiwoo','Minjun','Grace','Oliver','Aisha','Ethan','Sophie','Jack','Hannah','Liam','Yuki','Dewi','Noah','Ava','Seo-yeon','Ryan','Zoe','Arjun','Isla','Max','Nadia','Leo','Freya','Kai','Ruby','Hugo','Mei','Sam','Lily','Dimas'];
 var LAST = 'KMTLPDWRANBSCHFGJY';
 var COUNTRY = [['Australia',34,['Sydney','Melbourne','Perth','Brisbane']],['Indonesia',18,['Jakarta','Seminyak','Canggu','Denpasar']],['South Korea',12,['Seoul','Busan']],['Singapore',9,['Singapore']],['UK',7,['London','Manchester']],['Japan',6,['Tokyo','Osaka']],['Other',14,['Amsterdam','Berlin','Paris','Mumbai','New York','Shanghai']]];
-var SRC = [['Instagram',34,'#8E3E8C',1.21],['Google',28,'#2F7D4F',1.62],['Walk-in',18,'#5B6573',1.30],['Friend',12,'#C4973B',1.55],['Website',5,'#33506F',1.47],['Chope',3,'#B3412F',1.44]];
+var SRC = [['Instagram',34,'#8E3E8C',1.21],['Google',28,'#2F7D4F',1.62],['Walk-in',18,'#5B6573',1.30],['Friend',12,'#C4973B',1.55],['Website',5,'#33506F',1.47],['Booking',3,'#B3412F',1.44]];
 var CCOL = ['#0D9488','#C4973B','#33506F','#8E3E8C','#2F7D4F','#B3412F','#9AA6B5'];
 var AVC = ['#8E3E8C','#33506F','#2F7D4F','#B3412F','#C4973B','#0D9488','#5B6573'];
 function pick(r, arr){ var t = 0, x; arr.forEach(function(a){ t += a[1]; }); x = r() * t; for (var i = 0; i < arr.length; i++){ x -= arr[i][1]; if (x <= 0) return arr[i]; } return arr[0]; }
@@ -755,13 +755,13 @@ function bo(id){
   BO[id] = {
     offers:[
       {t:'Birthday dinner', d:'Dessert and a glass of bubbles on us for the birthday guest', who:'bd', until:'Always on', on:true},
-      {t:'Tomahawk Tuesday', d:'15% off the ' + big + ' every Tuesday', who:'all', until:'31 Mar', on:true},
+      {t:'Taco Tuesday', d:'15% off the ' + big + ' every Tuesday', who:'all', until:'31 Mar', on:true},
       {t:'We miss you', d:'A free ' + drink + ' on your next visit', who:'slip', until:'31 Jan', on:true},
       {t:'Back in Bali', d:small + ' on us when you\'re back', who:'tour', until:'Always on', on:false}],
     per:10000, pts:1,
     tiers:[{n:'Member', r:'When you join', x:0, p:'Birthday dessert and members\' offers'}, {n:'Regular', r:'After', x:5, u:'visits', p:'Priority bookings on busy nights'}, {n:'VIP', r:'After Rp', x:15, u:'M spent', p:'A welcome drink every visit and first look at new dishes'}],
     rw:[{n:'Glass of house wine', p:300}, {n:small, p:600}, {n:'Rp 1M off your bill', p:1500}],
-    week:[{k:'Event', t:'New Year\'s Eve', d:'Countdown in the lounge with a DJ', w:'Thu 31 Dec, from 7pm', on:true, img:'p-age-fire.jpg'}, {k:'Event', t:'Christmas Eve set menu', d:'Four courses with a glass of bubbles', w:'Thu 24 Dec', on:true, img:'p-bnc-10-s.jpg'}, {k:'Deal', t:'Members\' happy hour', d:'2-for-1 cocktails at the bar', w:'Mon-Fri, 5-7pm', on:true, img:'p-bnc-3-s.jpg'}, {k:'Deal', t:'Tomahawk Tuesday', d:'15% off the ' + big + ' for two', w:'Every Tuesday', on:true, img:'p-bnc-4-s.jpg'}], wopen:-1,
+    week:[{k:'Event', t:'New Year\'s Eve', d:'Countdown in the lounge with a DJ', w:'Thu 31 Dec, from 7pm', on:true, img:'p-age-fire.jpg'}, {k:'Event', t:'Christmas Eve set menu', d:'Four courses with a glass of bubbles', w:'Thu 24 Dec', on:true, img:'p-bnc-10-s.jpg'}, {k:'Deal', t:'Members\' happy hour', d:'2-for-1 cocktails at the bar', w:'Mon-Fri, 5-7pm', on:true, img:'p-bnc-3-s.jpg'}, {k:'Deal', t:'Taco Tuesday', d:'15% off the ' + big + ' for two', w:'Every Tuesday', on:true, img:'p-bnc-4-s.jpg'}], wopen:-1,
     edit:{}, extra:[], sel:0, open:-1, send:{aud:'slip', off:2, msg:'Hi {name}, it\'s been a while! Come and see us at ' + V[id].name + ' this month.'}
   };
   return BO[id];
@@ -777,7 +777,7 @@ function first(n){ return String(n).split(' ')[0]; }
 /* phone preview */
 function phone(id, inner, label, bare){
   var v = V[id];
-  return '<div class="pvw"><div class="pvl">' + (label || 'What your guests see') + '</div><div class="pvf">' + (bare ? '' : '<div class="pvh" style="background:' + v.col + '"><b>' + v.name + '</b><span>BOYS CLUB</span></div>') + '<div class="pvb" id="pvb">' + inner + '</div></div></div>';
+  return '<div class="pvw"><div class="pvl">' + (label || 'What your guests see') + '</div><div class="pvf">' + (bare ? '' : '<div class="pvh" style="background:' + v.col + '"><b>' + v.name + '</b><span>MEMBERS CLUB</span></div>') + '<div class="pvb" id="pvb">' + inner + '</div></div></div>';
 }
 function gCard(id, g){
   if (MODE){ var st = (g.v + (g.bonus || 0)) % STAMPS, sv = (g.since || 'Mar') + ' ' + (g.v > 8 ? 2024 : 2025);
@@ -799,11 +799,11 @@ function offerCards(id, hi, g){
 /* screens */
 
 function pApp(){ var v = V[S.v];
-  var it = [['Their own app on their phone','Perks, deals and their member card in one place. No app store download.'],['Works with your card','Keep your Boys Club card and add a QR to it, or switch to a Mavis keyring.'],['Deals and events','Your team updates what\'s on this week, and members see it straight away.'],['Every visit counted','Scans feed straight into Insights, so you see who comes back and what they spend.']];
+  var it = [['Their own app on their phone','Perks, deals and their member card in one place. No app store download.'],['Works with your card','Keep your members card and add a QR to it, or switch to a Mavis keyring.'],['Deals and events','Your team updates what\'s on this week, and members see it straight away.'],['Every visit counted','Scans feed straight into Insights, so you see who comes back and what they spend.']];
   var h = head('LOYALTY · ' + v.name.toUpperCase(), 'Member app', '') ;
   h += '<div class="bo"><div class="boL">' + it.map(function(x){ return '<div class="card"><h3>' + x[0] + '</h3><div class="sub" style="margin-bottom:0">' + x[1] + '</div></div>'; }).join('') +
     '<a class="bbtn big" style="display:block;text-align:center;text-decoration:none" href="https://app.getmavis.co/k/B2NCOW" target="_blank" rel="noopener">Open it full screen</a></div>' +
-    '<div class="pvw"><div class="pvl">The member app</div><div class="pvf app"><iframe src="https://app.getmavis.co/k/B2NCOW" title="Boys Club member app" loading="lazy"></iframe></div></div></div>';
+    '<div class="pvw"><div class="pvl">The member app</div><div class="pvf app"><iframe src="https://app.getmavis.co/k/B2NCOW" title="Member app" loading="lazy"></iframe></div></div></div>';
   return h; }
 /* Questionnaire: example answers for each venue. Every number on the page is worked out from these. */
 var QV = {
@@ -861,7 +861,7 @@ document.addEventListener('click', function(e){ var b = e.target.closest('[data-
 document.addEventListener('click', function(e){ var b = e.target.closest('[data-sr]'); if (!b || b.disabled) return; var r = SET.ro[+b.dataset.sr][1], i = +b.dataset.sci; r[i] = r[i] ? 0 : 1; b.classList.toggle('on'); });
 function pClub(){ var v = V[S.v];
   var q = [['How do people join today?','A sign-up form, at the table, online, or not at all yet?'],['What do members get?','A card, a discount, points, or something else?'],['Do you have their details?','Phone numbers or emails, and are they happy to get offers?'],['How do offers go out now?','WhatsApp, email blasts, Instagram, or nothing yet?'],['Who looks after it?','Marketing, the managers, or nobody in particular?']];
-  var h = '<div class="hd"><div><div class="ey">BOYS CLUB · TO AGREE TOGETHER</div><h1>Let\'s work out your Boys Club</h1></div></div><div class="bosub">Every business is different, so before building anything we\'d sit down and agree how yours should work.</div>';
+  var h = '<div class="hd"><div><div class="ey">MEMBERS · TO AGREE TOGETHER</div><h1>Let\'s work out your members club</h1></div></div><div class="bosub">Every business is different, so before building anything we\'d sit down and agree how yours should work.</div>';
   h += '<div class="card"><h3>What we need to know</h3><div class="sub">A few questions for our first sit-down</div>' + q.map(function(x, i){ return '<div class="lb"><span class="r">' + (i + 1) + '</span><div><b>' + x[0] + '</b><small>' + x[1] + '</small></div></div>'; }).join('') + '</div>';
   h += '<div class="card" style="margin-top:16px"><h3>Then we can choose</h3><div class="sub">Keep it simple, or go all in</div>' +
     '<div class="lb"><span class="r">' + ic(IC.check, '#0D9488') + '</span><div><b>Keep your current club</b><small>We connect it to Insights so you can see who comes back.</small></div></div>' +
@@ -871,7 +871,7 @@ function pClub(){ var v = V[S.v];
 function boHead(title, sub){ var v = V[S.v]; return head((MODE ? 'LOYALTY · ' : 'BACK OFFICE · ') + v.name.toUpperCase(), title, '') + '<div class="bosub">' + sub + '</div>'; }
 var EXN = '';
 function pOffers(){ var id = S.v, b = bo(id);
-  var h = boHead('Offers', 'Your team adds and changes offers here. Members see them on their Boys Club page straight away.');
+  var h = boHead('Offers', 'Your team adds and changes offers here. Members see them on their member page straight away.');
   h += '<div class="bo"><div class="card boL"><div class="ch"><div><h3>Your offers</h3><div class="sub">Tap an offer to change it</div></div><button class="bbtn" id="addO">+ New offer</button></div><div id="olist">' + oList(id) + '</div></div>' +
     phone(id, oPrev(id), 'What everyone sees') + '</div>';
   return h; }

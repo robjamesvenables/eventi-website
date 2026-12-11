@@ -552,3 +552,5 @@ body.vcol .hero .bar i,body.vcol .hero .pbar i,body.vcol .hero .bar>div{backgrou
 .side .vnv .vsq{width:10px;height:10px;border-radius:3px;flex:none;box-shadow:0 0 0 2px rgba(255,255,255,.15)}
 .side .vnv .vdots{display:flex;flex:none}.side .vnv .vdots i{width:8px;height:8px;border-radius:2px;margin-right:2px}
 .side .vnv.on{color:#2DD4BF}
+@media (min-width:1600px){main>*{margin-left:auto!important;margin-right:auto!important}}
+@media (min-width:1600px){main>.bosub{margin-left:max(0px,calc((100% - 1400px) / 2))!important;margin-right:auto!important}}
