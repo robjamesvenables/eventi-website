@@ -227,7 +227,7 @@ function vSum(a, b, f){ var t = 0; for (var i = Math.max(0, a); i <= b; i++) t +
 function vPer(n, off){ var e = VTI - (off || 0), s = e - n + 1, sold = vSum(s, e, function(x){ return x.sold.reduce(function(p, q){ return p + q; }, 0); }), rev = vSum(s, e, function(x){ return x.rev.reduce(function(p, q){ return p + q; }, 0); });
   return {sold:sold, rev:rev, occ:sold / (NV * n), adr:rev / (sold || 1)}; }
 // on the books: what's booked so far for a future night, by how far ahead it is (people book about 38 days out)
-function otb(i, ly){ var x = VH[i], lead = i - VTI, f = Math.max(.25, 1 - .62 * Math.min(1, lead / 110)), j = ly ? 1.03 : 1, w = rng(i * 31 + (ly ? 7 : 0))();
+function otb(i, ly){ var x = VH[i], lead = i - VTI; if (lead <= 1 && !ly) return x.sold.reduce(function(p, q){ return p + q; }, 0) / NV; var f = Math.max(.25, 1 - .62 * Math.min(1, lead / 110)), j = ly ? 1.03 : 1, w = rng(i * 31 + (ly ? 7 : 0))();
   return Math.min(1, x.sold.reduce(function(p, q){ return p + q; }, 0) / NV * f * j * (.96 + w * .08)); }
 function vTonight(){ return VH[VTI + 1].sold.reduce(function(p, q){ return p + q; }, 0); }
 // villa guests at the Beach Club and Pomona: bills charged to a villa on the till
@@ -281,8 +281,8 @@ function vGuests(){ var h = head('GUESTS · BASK VILLAS', 'Who\'s staying', '');
   var now = VG.filter(function(g){ return g.inD <= 0 && g.inD + g.nights > 0; }), soon = VG.filter(function(g){ return g.inD > 0 && g.inD <= 7; });
   function row(g){ return '<tr><td><b>' + g.n + '</b>' + (g.mem ? ' <span class="tg t-vip">Member</span>' : '') + '<br><small style="color:var(--mu)">' + g.from + '</small></td><td>' + g.villa + '</td><td>' + (g.inD > 0 ? 'Arrives ' + dshort(g.inD) : 'Leaves ' + dshort(g.inD + g.nights)) + '</td><td>' + g.ch + '</td></tr>'; }
   h += '<div class="hero">' + k('STAYING TONIGHT', vTonight() + ' villas', 'about ' + Math.round(vTonight() * 2.1) + ' guests') + k('MEMBERS STAYING', vMem(30).stay, 'with a BASK keyring') + k('ARRIVING THIS WEEK', num(Math.round(NV * 1.6)), 'villa bookings') + k('STAYED BEFORE', '17%', 'of guests this month') + '</div>';
-  h += '<div class="grid g2"><div class="card"><h3>In house now</h3><div class="sub">Example guests · from MarketConnect</div><table><tr><th>GUEST</th><th>VILLA</th><th>STAY</th><th>BOOKED ON</th></tr>' + now.slice(0, 8).map(row).join('') + '</table></div>' +
-    '<div class="card"><h3>Arriving in the next 7 days</h3><div class="sub">Send a welcome before they land</div><table><tr><th>GUEST</th><th>VILLA</th><th>STAY</th><th>BOOKED ON</th></tr>' + soon.slice(0, 8).map(row).join('') + '</table>' +
+  h += '<div class="grid g2"><div class="card"><h3>In house now</h3><div class="sub">Example guests · from MarketConnect</div><table class="vgt"><tr><th>GUEST</th><th>VILLA</th><th>STAY</th><th>BOOKED ON</th></tr>' + now.slice(0, 8).map(row).join('') + '</table></div>' +
+    '<div class="card"><h3>Arriving in the next 7 days</h3><div class="sub">Send a welcome before they land</div><table class="vgt"><tr><th>GUEST</th><th>VILLA</th><th>STAY</th><th>BOOKED ON</th></tr>' + soon.slice(0, 8).map(row).join('') + '</table>' +
     '<div class="ins">' + soon.filter(function(g){ return !g.mem; }).length + ' arriving guests aren\'t members yet. A pre-arrival WhatsApp with the member page gets them signed up before day one.</div></div></div>';
   return h; }
 function vSales(){ var h = head('SALES · BASK VILLAS', 'Room money', ''), lab = [], v = [], lyv = [];
