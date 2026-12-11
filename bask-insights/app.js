@@ -164,7 +164,7 @@ function menuRows(id, sec){ var mult = RANGE[S.range].n / 30;
 function menuAct(id, m){ var sec = MENU[id].filter(function(x){ return x[1] === m[1]; }), mid = function(a){ a = a.slice().sort(function(x, y){ return x - y; }); var k = a.length >> 1; return a.length % 2 ? a[k] : (a[k - 1] + a[k]) / 2; };
   var ms = mid(sec.map(function(x){ return x[2]; })), mm = mid(sec.map(function(x){ return 100 - x[4]; })), hiS = m[2] >= ms, hiM = 100 - m[4] >= mm;
   return hiS && hiM ? 'k' : hiM ? 'p' : hiS ? 'r' : 't'; }
-function phImg(p, cls){ return p ? '<img class="ph' + (cls ? ' ' + cls : '') + '" src="' + IMG + p + '.jpg" alt="" loading="lazy">' : (function(){ var c = V[S.v] ? V[S.v].col : '#0D9488'; return '<span class="ph tile' + (cls ? ' ' + cls : '') + '" style="background:' + c + '1F">' + ic('<path d="' + ICON.menu + '"/>', c, 22) + '</span>'; })(); }
+function phImg(p, cls){ return p ? '<img class="ph' + (cls ? ' ' + cls : '') + '" src="' + IMG + p + '.jpg" alt="" loading="lazy">' : (function(){ return '<span class="ph tile' + (cls ? ' ' + cls : '') + '" style="background:rgba(45,212,191,.16)">' + ic('<path d="' + ICON.menu + '"/>', '#2DD4BF', 22) + '</span>'; })(); }
 
 /* ---------------- charts (SVG) ---------------- */
 function bars(o){
