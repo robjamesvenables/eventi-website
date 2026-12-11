@@ -245,7 +245,7 @@ function route(){ var m = (location.hash || '').replace('#','').split('/');
   closeAll(true); shell(); render(); window.scrollTo(0, 0); }
 $('vdd').addEventListener('click', function(e){ var b = e.target.closest('[data-v]'); if (b){ closeAll(); overlayOpen = null; go(b.dataset.v, S.v === 'all' ? 'overview' : S.tab); } });
 function navGo(e){ var b = e.target.closest('[data-t]'); if (!b) return; var t = b.dataset.t; drawer(false);
-  if (S.v === 'all'){ if (['team','bookings','club','app'].indexOf(t) < 0) setTimeout(function(){ toast('Showing Boy\'N\'Cow. Change venue at the top right'); }, 150); go('a', t); return; }
+  if (S.v === 'all'){ if (['team','bookings','club','app'].indexOf(t) < 0) setTimeout(function(){ toast('Showing ' + V.a.name + '. Change venue at the top right'); }, 150); go('a', t); return; }
   go(S.v, t); }
 ['nav','nav2','nav3','nav4','nav5'].forEach(function(n){ if ($(n)) $(n).addEventListener('click', navGo); });
 if ($('gh')) $('gh').addEventListener('click', function(){ drawer(false); go('all'); });
