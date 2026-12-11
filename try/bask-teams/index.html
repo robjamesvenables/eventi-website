@@ -4824,7 +4824,7 @@ html:has(#menuDetailOverlay[style*="flex"]),html:has(#menuDetailOverlay[style*="
 #moment-lightbox #moment-lb-reactions button span{color:#fff !important}
 #moment-lightbox .moment-lightbox-close,#moment-lightbox .moment-lightbox-body{display:none !important}
 </style>
-<script src="/try/bask-teams/data.js?v=3"></script><script src="/try/demo-engine.js?v=3"></script>
+<script src="/try/bask-teams/data.js?v=4"></script><script src="/try/demo-engine.js?v=3"></script>
 <!-- BASK Teams demo: everything that now lives in Mavis Insights is taken out (numbers, forecast, membership, surveys, CRM, marketing intelligence) -->
 <style>#n-analytics,#n-predictor,#n-reporting,#n-membership,#n-membership-soon,#n-survey,#n-customers,#n-mktintel,.mv-mem-only{display:none!important}</style>
 <script>
@@ -37429,8 +37429,8 @@ document.head.appendChild(reqStyle);
 /* My Notes start with a few demo stickies (kept in this browser, like the real app) */
 /* Clear a bad holiday list saved by an older copy of this demo (it left Forecast empty) */
 try { Object.keys(localStorage).forEach(function(k){ if (k.indexOf('mvPred_hol') === 0) { var v = JSON.parse(localStorage.getItem(k) || 'null'); var d = v && v.d; if (!d || Object.keys(d).some(function(c){ return !Array.isArray(d[c]); })) localStorage.removeItem(k); } }); } catch (e) {}
-try { if (localStorage.getItem('mavis_sticky_seed') !== 'bask') { localStorage.setItem('mavis_sticky_seed', 'bask'); localStorage.setItem('mavis_sticky_my_notes', JSON.stringify([
-  {id:1, x:8,  y:10,  color:'gold',  title:'Call tequila supplier', note_text:'2027 prices + Espolòn for NYE'},
+try { if (localStorage.getItem('mavis_sticky_seed') !== 'bask2') { localStorage.setItem('mavis_sticky_seed', 'bask2'); localStorage.setItem('mavis_sticky_my_notes', JSON.stringify([
+  {id:1, x:8,  y:10,  color:'gold',  title:'Call wine supplier', note_text:'2027 prices + champagne for NYE'},
   {id:2, x:34, y:14,  color:'teal',  title:'Christmas staffing', note_text:'Wed with Liam. Extra runners for 24th + 31st'},
   {id:3, x:62, y:8,  color:'pink',  title:'Line cook', note_text:'Interviews Thursday 2pm'},
   {id:4, x:20, y:52, color:'coral', title:'Happy hour', note_text:'New 2-for-1 sign for the terrace'}

@@ -37,23 +37,23 @@ var V = {
 var VIDS = ['a','b'];
 
 /* menu: [name, section, sold per month, price (k), cost %, action k/p/r/t, photo] */
-var MENU = {
- a: [['Birria tacos','Food',612,95,33,'k','p-lolas-tacos-s'],['Baja fish tacos','Food',448,90,34,'k','p-lolita-fish-s'],['Carnitas burrito','Food',386,110,32,'k','p-lolas-burrito-s'],
-     ['Prawn tostadas','Food',160,120,31,'p','p-lolas-prawns-s'],['Short rib quesadilla','Food',96,145,30,'p','p-lolas-quesadilla-s'],['Tuna ceviche','Food',74,115,29,'p','p-lolas-plate-s'],
-     ['Loaded nachos','Food',720,85,44,'r','p-lolas-spread-s'],['Chicken quesadilla','Food',540,90,42,'r','p-lolas-quesadilla-m'],['Guacamole & chips','Food',610,65,46,'r','p-lolas-tacos2-s'],['Smoky pork ribs','Food',290,165,41,'r','p-lolas-ribs-s'],
-     ['Mole chicken','Food',24,135,47,'t','p-lolas-chicken-s'],['Veggie enchiladas','Food',31,95,45,'t','p-lolas-taco-s'],['Churro sundae','Food',38,70,48,'t','p-lolas-plate-s'],
-     ['Spicy watermelon margarita','Drinks',820,110,20,'k','p-lolas-margaritas-s'],['Classic margarita','Drinks',940,95,22,'k','margarita'],['Mezcal mule','Drinks',310,120,24,'k','p-lolita-mule-s'],
-     ['Tequila flight','Drinks',46,280,26,'p','tequila'],['Tamarindo margarita','Drinks',120,115,19,'p','p-lolita-tamarindo-s'],
-     ['Bintang','Drinks',1100,45,40,'r',''],['Horchata','Drinks',260,55,36,'r',''],['Frozen paloma','Drinks',18,105,38,'t','cocktail']],
- b: [['Baja fish tacos','Food',410,95,33,'k','p-lolita-fish-s'],['Birria tacos','Food',360,95,33,'k','p-lolas-tacos-s'],['Prawn tostadas','Food',220,125,31,'k','p-lolas-prawns-s'],
-     ['Tuna ceviche','Food',90,120,29,'p','p-lolas-plate-s'],['Short rib quesadilla','Food',60,150,30,'p','p-lolas-quesadilla-s'],
-     ['Loaded nachos','Food',480,85,44,'r','p-lolas-spread-s'],['Guacamole & chips','Food',430,65,46,'r','p-lolas-tacos2-s'],['Chicken quesadilla','Food',300,90,42,'r','p-lolas-quesadilla-m'],
-     ['Mole chicken','Food',16,135,47,'t','p-lolas-chicken-s'],['Veggie enchiladas','Food',22,95,45,'t','p-lolas-taco-s'],
-     ['Tamarindo margarita','Drinks',640,115,19,'k','p-lolita-tamarindo-s'],['Spicy watermelon margarita','Drinks',520,110,20,'k','p-lolita-margs-s'],['Mezcal mule','Drinks',300,120,24,'k','p-lolita-mule-s'],
-     ['Tequila flight','Drinks',38,280,26,'p','tequila'],['Bintang','Drinks',760,45,40,'r',''],['Frozen paloma','Drinks',14,105,38,'t','cocktail']],
+var MENU = {   // Lola's real menu (same dishes and prices as the Teams demo)
+ a: [['Loaded Guacamole','Food',690,70,28,'k','p-lolas-spread-s'],['Burrito','Food',520,95,30,'k','p-lolas-burrito-s'],['Quesadilla','Food',470,95,29,'k','p-lolas-quesadilla-s'],['Nachos · BBQ Pork Carnitas','Food',480,90,32,'k','p-lolas-ribs-s'],
+     ['Shrimp Ceviche Tostadas','Food',150,90,36,'p','p-lolas-prawns-s'],['Smoked Beef Chilaquiles','Food',120,100,34,'p','p-lolas-plate-s'],['Chorizo Cheese Dip','Food',90,110,31,'p',''],
+     ['Smoky Mexi Wings','Food',640,70,33,'r','p-lolas-chicken-s'],['Nachos · Cheese','Food',580,70,26,'r',''],['Taquitos','Food',540,75,28,'r','p-lolas-tacos-s'],['Mexi Fries · Loaded','Food',430,95,27,'r',''],
+     ['Crunch Wrap Supreme','Food',28,100,33,'t',''],['Taco Salad Bowl','Food',34,90,27,'t',''],['Empanadas','Food',41,75,27,'t','p-lolas-taco-s'],
+     ['Spicy Watermelon Margarita','Drinks',820,160,18,'k','p-lolas-margaritas-s'],['Spicy Verde Margarita','Drinks',610,160,19,'k','p-lolita-margs-s'],['Piña Guapa','Drinks',380,160,17,'k','cocktail'],
+     ['Tamarindo Mexicano','Drinks',90,280,24,'p','p-lolita-tamarindo-s'],['Mango Mezcalita','Drinks',70,300,25,'p','tequila'],
+     ['Pineapple Mezcal Margarita','Drinks',520,160,20,'r','margarita'],['Coconut Paloma','Drinks',450,160,18,'r',''],['White Chocolate Passion Martini','Drinks',24,160,19,'t','']],
+ b: [['Shrimp Ceviche Tostadas','Food',430,90,36,'k','p-lolas-prawns-s'],['Loaded Guacamole','Food',480,70,28,'k','p-lolas-spread-s'],['Quesadilla','Food',300,95,29,'k','p-lolas-quesadilla-s'],
+     ['Smoked Beef Chilaquiles','Food',90,100,34,'p','p-lolas-plate-s'],['Chorizo Cheese Dip','Food',60,110,31,'p',''],
+     ['Taquitos','Food',420,75,28,'r','p-lolas-tacos-s'],['Smoky Mexi Wings','Food',380,70,33,'r','p-lolas-chicken-s'],['Burrito','Food',260,95,30,'r','p-lolas-burrito-s'],
+     ['Crunch Wrap Supreme','Food',16,100,33,'t',''],['Empanadas','Food',22,75,27,'t','p-lolas-taco-s'],
+     ['Tamarindo Mexicano','Drinks',540,280,24,'k','p-lolita-tamarindo-s'],['Spicy Verde Margarita','Drinks',520,160,19,'k','p-lolita-margs-s'],['Spicy Watermelon Margarita','Drinks',480,160,18,'k','p-lolas-margaritas-s'],
+     ['Rosarita Sour','Drinks',60,280,24,'p',''],['Coconut Paloma','Drinks',300,160,18,'r',''],['Aperol Margarita','Drinks',14,160,18,'t','']],
  c: []
 };
-var PAIRS = {a:[['Birria tacos','Spicy watermelon margarita',58],['Loaded nachos','Bintang',46],['Carnitas burrito','Mezcal mule',31]], b:[['Baja fish tacos','Tamarindo margarita',54],['Guacamole & chips','Bintang',41],['Prawn tostadas','Mezcal mule',29]], c:[]};
+var PAIRS = {a:[['Loaded Guacamole','Spicy Watermelon Margarita',58],['Nachos · BBQ Pork Carnitas','Pineapple Mezcal Margarita',46],['Burrito','Piña Guapa',31]], b:[['Shrimp Ceviche Tostadas','Tamarindo Mexicano',54],['Loaded Guacamole','Spicy Verde Margarita',41],['Taquitos','Coconut Paloma',29]], c:[]};
 var ACT = {k:['Keep','Sells a lot and makes good money','#2DB3A6'], p:['Push','Makes good money, but doesn\'t sell much','#E0B252'], r:['Raise price','Sells loads, but makes little per plate','#8FA6C2'], t:['Take off','Doesn\'t sell, doesn\'t make money','#E5765F']};
 
 /* ---------------- daily history (2 years) ---------------- */
@@ -515,14 +515,14 @@ function pMarketing(){
   var I = {pin:'M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z', g:'M21 21l-4.3-4.3M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14z', i:'M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4zM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8z', w:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3a14 14 0 0 1 0 18', p:'M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z'};
   h += '<div class="mt m3" style="margin-top:16px">' + [['p','#2F7D4F','Calls from Google', num(186 * m), '↑ 11%'], ['pin','#33506F','Asked Google for directions', num(2240 * m), '↑ 18%'], ['w','#C4973B','Clicks to book', num(1060 * m), '↑ 9%']].map(function(x){
     return '<div class="mtc"><div class="ic" style="background:' + x[1] + '"><svg viewBox="0 0 24 24"><path d="' + I[x[0]] + '"/></svg></div><div class="t">' + x[2] + '</div><div class="v">' + x[3] + '</div><div class="s"><span class="up">' + x[4] + '</span> on the ' + R.lbl + ' before' + '</div></div>'; }).join('') + '</div>';
-  var kw = id === 'a' ? [['mexican restaurant canggu', 2, 4], ['best tacos bali', 3, 6], ['margaritas canggu', 1, 3], ['birria tacos bali', 4, 4], ['tequila bar canggu', 5, 9]] : [['mexican uluwatu', 1, 2], ['sunset dinner uluwatu', 6, 11], ['tacos uluwatu', 2, 3], ['margarita bar uluwatu', 3, 7], ['ceviche bali', 8, 6]];
+  var kw = id === 'a' ? [['mexican restaurant canggu', 2, 4], ['best tacos bali', 3, 6], ['margaritas canggu', 1, 3], ['nachos bali', 4, 4], ['tequila bar canggu', 5, 9]] : [['mexican uluwatu', 1, 2], ['sunset dinner uluwatu', 6, 11], ['tacos uluwatu', 2, 3], ['margarita bar uluwatu', 3, 7], ['ceviche bali', 8, 6]];
   h += '<div class="grid g2"><div class="card"><h3>Google ranking</h3><div class="sub">Where you show up when people search · the lower the better</div><table><tr><th>SEARCH</th><th>NOW</th><th>3 MONTHS AGO</th></tr>' +
     kw.map(function(x){ return '<tr><td><b>' + x[0] + '</b></td><td><b>#' + x[1] + '</b></td><td>#' + x[2] + ' ' + (x[2] > x[1] ? '<span class="up">↑ ' + (x[2] - x[1]) + '</span>' : '') + '</td></tr>'; }).join('') + '</table>' + (function(){ var up = kw.filter(function(x){ return x[2] > x[1]; }).length, dn = kw.filter(function(x){ return x[2] < x[1]; }).length; return up > dn ? '<div class="ins">Up on ' + up + ' of ' + kw.length + ' searches in the last 3 months.</div>' : dn > up ? '<div class="ins">Down on ' + dn + ' of ' + kw.length + ' searches in the last 3 months.</div>' : ''; })() + '</div>';
   h += '<div class="card"><h3>Ads: what you got for the money</h3><div class="sub">Spend vs clicks · last ' + R.lbl + '</div><table><tr><th>AD</th><th>SPENT</th><th>CLICKS</th><th>PER CLICK</th></tr>' +
     ADS.map(function(a){ return '<tr><td><b>' + a[0] + '</b></td><td>Rp ' + rp(a[1]) + '</td><td>' + num(a[2]) + '</td><td><b>Rp ' + rp(a[3]) + '</b></td></tr>'; }).join('') + '</table>' +
     (function(){ var by = ADS.slice().sort(function(x, y){ return x[3] - y[3]; }), lo = by[0], hi = by[by.length - 1]; return hi[3] > lo[3] * 1.5 ? '<div class="ins"><b>' + lo[0] + '</b> gets the cheapest clicks (Rp ' + rp(lo[3]) + '). <b>' + hi[0] + '</b> costs the most (Rp ' + rp(hi[3]) + ' a click): worth checking it brings bookings.</div>' : ''; })() + '</div></div>';
   // Instagram: added by Mavis every Monday from the Instagram screenshot (weekly, so it doesn't follow the 7/30/12 switch)
-  var ig = {a:{f:48600, w:[212, 238, 265], en:[9800, 8900], pv:[6400, 5900], best:['Reel: Birria taco cheese pull', 41200, 2140, 310, 96, 'p-lolas-tacos-s']},
+  var ig = {a:{f:48600, w:[212, 238, 265], en:[9800, 8900], pv:[6400, 5900], best:['Reel: Spicy watermelon margarita pour', 41200, 2140, 310, 96, 'p-lolas-margaritas-s']},
             b:{f:21400, w:[118, 131, 150], en:[5200, 4700], pv:[3100, 2860], best:['Reel: Sunset on the terrace', 26800, 1480, 205, 64, 'p-lolita-sunset-s']},
             c:{f:1, w:[1, 1, 1], en:[1, 1], pv:[1, 1], best:['-', 1, 1, 1, 1, '']}}[id];
   var wmax = Math.max.apply(null, ig.w), wsum = ig.w[0] + ig.w[1] + ig.w[2];
@@ -533,11 +533,11 @@ function pMarketing(){
     '<div>' + igSt('Accounts engaged', ig.en[0], ig.en[1]) + igSt('Profile visits', ig.pv[0], ig.pv[1]) + '</div>' +
     '<div><div class="igl">BEST POST THIS WEEK</div><div class="igb"><img src="' + IMG + ig.best[5] + '.jpg" alt="" loading="lazy"><div><b>' + ig.best[0] + '</b><br>' + num(ig.best[1]) + ' views<br>' + num(ig.best[2]) + ' likes · ' + ig.best[3] + ' shares<br><span class="up">+' + ig.best[4] + ' new followers</span></div></div></div></div>' +
     (ig.w[2] > ig.w[1] && ig.w[1] > ig.w[0] ? '<div class="ins">New followers are up 3 weeks in a row.</div>' : ig.w[2] < ig.w[1] && ig.w[1] < ig.w[0] ? '<div class="ins">New followers are down 3 weeks in a row.</div>' : '') + '</div>';
-  var rv = {a:[[5,'Chloe M.','1 day ago','Birria tacos are the best in Bali. Wayan made our margaritas perfect.'], [5,'Ben T.','2 days ago','Huge portions, great vibe, the spicy watermelon marg is dangerous.'], [4,'Hannah L.','3 days ago','Loved the food, a bit of a wait for a table on Friday.'], [2,'Marcus D.','5 days ago','Waited 35 minutes for our tacos. Good when they came.'], [5,'Sofia R.','6 days ago','Birthday dinner, they brought churros with a candle. So sweet.']],
-            b:[[5,'Lucy K.','1 day ago','Sunset from the terrace with a tamarindo margarita. Perfect.'], [5,'James P.','2 days ago','Fish tacos were incredible. Staff so friendly.'], [4,'Mia S.','4 days ago','Beautiful spot, service a little slow at sunset.'], [5,'Tom H.','5 days ago','Best ceviche on the Bukit.'], [3,'Ella W.','6 days ago','Busy night, we had to wait for drinks.']],
+  var rv = {a:[[5,'Chloe M.','1 day ago','Best nachos in Bali. Wayan made our margaritas perfect.'], [5,'Ben T.','2 days ago','Huge portions, great vibe, the spicy watermelon marg is dangerous.'], [4,'Hannah L.','3 days ago','Loved the food, a bit of a wait for a table on Friday.'], [2,'Marcus D.','5 days ago','Waited 35 minutes for our tacos. Good when they came.'], [5,'Sofia R.','6 days ago','Birthday dinner, they brought churros with a candle. So sweet.']],
+            b:[[5,'Lucy K.','1 day ago','Sunset from the terrace with a tamarindo margarita. Perfect.'], [5,'James P.','2 days ago','Ceviche tostadas were incredible. Staff so friendly.'], [4,'Mia S.','4 days ago','Beautiful spot, service a little slow at sunset.'], [5,'Tom H.','5 days ago','Best ceviche on the Bukit.'], [3,'Ella W.','6 days ago','Busy night, we had to wait for drinks.']],
             c:[[5,'-','-','-']]}[id]
     .map(function(r, i, all){ var low = all.map(function(x, k){ return k; }).sort(function(x, y){ return all[x][0] - all[y][0]; }).slice(0, v.unrep); return r.concat([low.indexOf(i) < 0]); });
-  var TOP = {a:['tacos', 88, 'margaritas', 61, 'service', 47, 'waiting for a table', 11], b:['sunset', 72, 'margaritas', 44, 'fish tacos', 31, 'slow service at sunset', 8], c:['-', 0, '-', 0, '-', 0, '-', 0]}[id];
+  var TOP = {a:['tacos', 88, 'margaritas', 61, 'service', 47, 'waiting for a table', 11], b:['sunset', 72, 'margaritas', 44, 'ceviche tostadas', 31, 'slow service at sunset', 8], c:['-', 0, '-', 0, '-', 0, '-', 0]}[id];
   var rat = [], rl = []; for (var i = 5; i >= 0; i--){ rl.push(MN[(TODAY.getMonth() + 12 - i) % 12]); rat.push(+(v.rating - .25 + (5 - i) * .05).toFixed(2)); }
   h += '<div class="grid g12"><div class="card"><h3>Google rating</h3><div class="sub">Last 6 months</div>' + line({w:440, labels:rl, series:[{vals:rat, color:'#E0A920', fill:true}], h:200, fmt:function(x){ return x.toFixed(1); }}) +
     hbar('5 ★', 78, '#E0A920', '78%') + hbar('4 ★', 14, '#E0A920', '14%') + hbar('3 ★', 4, '#E0A920', '4%') + hbar('1–2 ★', 4, '#B3412F', '4%') + '</div>';
@@ -808,9 +808,9 @@ function pApp(){ var v = V[S.v];
 /* Questionnaire: example answers for each venue. Every number on the page is worked out from these. */
 var QV = {
   a:{age:[16,41,24,12,7], stars:[.62,.28,.07,.03], contact:.58, offers:.74, from:[40,20,16,16,8],
-     said:['Best birria tacos in Bali, coming back Friday.','4|Great food, music a bit loud for us.','Friend told us about it. Margaritas were spot on.','Spicy watermelon margarita, wow.','4|Waited a while for a table but worth it.','Loved the vibe and the staff.','4|Busy night, food took a bit.','Will bring the whole team next week.']},
+     said:['Best nachos in Bali, coming back Friday.','4|Great food, music a bit loud for us.','Friend told us about it. Margaritas were spot on.','Spicy watermelon margarita, wow.','4|Waited a while for a table but worth it.','Loved the vibe and the staff.','4|Busy night, food took a bit.','Will bring the whole team next week.']},
   b:{age:[12,36,28,16,8], stars:[.68,.24,.06,.02], contact:.62, offers:.77, from:[46,16,12,18,8],
-     said:['Sunset and fish tacos, perfect evening.','Tamarindo margarita is amazing.','4|A little slow at sunset, still great.','Best ceviche we had in Bali.','Lovely staff, beautiful terrace.','4|Busy but fun.','Coming back before we fly home.','The view is unreal.']},
+     said:['Sunset and a Spicy Verde, perfect evening.','Tamarindo Mexicano is amazing.','4|A little slow at sunset, still great.','Best ceviche we had in Bali.','Lovely staff, beautiful terrace.','4|Busy but fun.','Coming back before we fly home.','The view is unreal.']},
   c:{age:[20,20,20,20,20], stars:[.5,.3,.1,.1], contact:.5, offers:.5, from:[20,20,20,20,20], said:['-']}
 };
 var QAGE = ['Under 25', '25-34', '35-44', '45-54', '55+'], QFROM = ['Australia', 'Indonesia', 'Europe', 'Asia', 'Other'];
