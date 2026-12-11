@@ -4824,7 +4824,7 @@ html:has(#menuDetailOverlay[style*="flex"]),html:has(#menuDetailOverlay[style*="
 #moment-lightbox #moment-lb-reactions button span{color:#fff !important}
 #moment-lightbox .moment-lightbox-close,#moment-lightbox .moment-lightbox-body{display:none !important}
 </style>
-<script src="/try/bask-teams/data.js?v=4"></script><script src="/try/demo-engine.js?v=3"></script>
+<script src="/try/bask-teams/data.js?v=7"></script><script src="/try/demo-engine.js?v=3"></script>
 <!-- BASK Teams demo: everything that now lives in Mavis Insights is taken out (numbers, forecast, membership, surveys, CRM, marketing intelligence) -->
 <style>#n-analytics,#n-predictor,#n-reporting,#n-membership,#n-membership-soon,#n-survey,#n-customers,#n-mktintel,.mv-mem-only{display:none!important}</style>
 <script>
@@ -6412,7 +6412,7 @@ html:has(#menuDetailOverlay[style*="flex"]),html:has(#menuDetailOverlay[style*="
                 <div class="beo-brand-dot"></div>
                 <div>
                   <div class="beo-brand-name" id="beo-brand-name">Venue</div>
-                  <div class="beo-brand-loc">Bali, Indonesia</div>
+                  <div class="beo-brand-loc">Gili Meno, Lombok</div>
                 </div>
               </div>
               <div class="beo-hd-meta">
@@ -7659,7 +7659,7 @@ function initHome(){
 
 // ── INDUSTRY NEWS & WEATHER (Home Dashboard widget) ──
 const NEWSWEATHER_LOCATIONS = [
-  {name:'Bali', lat:-8.65, lon:115.22},
+  {name:'Gili Meno', lat:-8.35, lon:116.06},
   {name:'Singapore', lat:1.35, lon:103.82},
   {name:'Bangkok', lat:13.75, lon:100.50}
 ];
@@ -29795,7 +29795,7 @@ function predictorLocation(){
   let v = null;
   try{ v = appSettings && appSettings.forecast_location; if(typeof v === 'string') v = JSON.parse(v); }catch(e){ v = null; }
   if(v && isFinite(v.lat) && isFinite(v.lon)) return { name: String(v.name || 'your area'), lat: Number(v.lat), lon: Number(v.lon), key: Number(v.lat).toFixed(2) + ',' + Number(v.lon).toFixed(2) };
-  return { name:'Seminyak', lat:-8.69, lon:115.16, key:'smk' };
+  return { name:'Gili Meno', lat:-8.35, lon:116.06, key:'gm' };
 }
 async function predictorFetchWeather(){
   // Bali/Denpasar coordinates
