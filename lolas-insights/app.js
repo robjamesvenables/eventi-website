@@ -107,7 +107,7 @@ function cameBack(id, a, b){ var x = (G[id] || []).filter(function(g){ return g.
 function stats(id){ var n = RANGE[S.range].n, c = per(id, n), p = per(id, n, n), ly = per(id, n, 364); // same days last year, lined up by weekday (like Sales)
   var mult = n / 30;
   return {c:c, p:p, ly:ly, back: cameBack(id, 0, n), backCh: cameBack(id, 0, n) - cameBack(id, n, 2 * n),
-    newM: Math.round(V[id].members * .084 * mult), mult:mult}; }
+    newM: Math.round(V[id].members * (1 - Math.pow(1 - .084, mult))), mult:mult}; } // new members can never be more than all members
 
 /* ---------------- guests ---------------- */
 var FIRST = ['Sarah','James','Kenji','Anna','Rizky','Mia','Tom','Daniel','Putri','Marco','Lena','Hiroshi','Chloe','Wayan','Olivia','Raj','Emma','Ben','Sinta','Lucas','Jiwoo','Minjun','Grace','Oliver','Aisha','Ethan','Sophie','Jack','Hannah','Liam','Yuki','Dewi','Noah','Ava','Seo-yeon','Ryan','Zoe','Arjun','Isla','Max','Nadia','Leo','Freya','Kai','Ruby','Hugo','Mei','Sam','Lily','Dimas'];
@@ -333,7 +333,7 @@ function pGroup(){
       return ''+
         (function(){ var big = pv.slice().sort(function(a, b){ return b[1] - a[1]; })[0], gr = VIDS.slice().sort(function(a, b){ return pct(st[b].c.tk, st[b].ly.tk) - pct(st[a].c.tk, st[a].ly.tk); })[0];
         var gs = VIDS.map(function(id){ return Math.round(pct(st[id].c.tk, st[id].ly.tk)); }).sort(function(x, y){ return y - x; });
-        return '<div class="ins">' + V[big[0]].name + ' brings in ' + Math.round(big[1] / tot * 100) + '% of the takings. ' + (gs[0] - gs[1] >= 2 ? V[gr].name + ' is growing fastest, up ' + gs[0] + '% on last year.' : 'All ' + VIDS.length + ' venues are up ' + (gs[gs.length - 1] === gs[0] ? 'about ' + gs[0] + '%' : gs[gs.length - 1] + '-' + gs[0] + '%') + ' on last year.') + '</div>'; })(); })() + '</div>';
+        return '<div class="ins">' + V[big[0]].name + ' brings in ' + Math.round(big[1] / tot * 100) + '% of the takings. ' + (gs[0] - gs[1] >= 2 ? V[gr].name + ' is growing fastest, up ' + gs[0] + '% on last year.' : (VIDS.length === 2 ? 'Both are up ' : 'All ' + VIDS.length + ' venues are up ') + (gs[gs.length - 1] === gs[0] ? 'about ' + gs[0] + '%' : gs[gs.length - 1] + '-' + gs[0] + '%') + ' on last year.') + '</div>'; })(); })() + '</div>';
   // rankings
   function rk(t, f, fmt){ var a = VIDS.slice().sort(function(x, y){ return f(y) - f(x); });
     return '<div class="sec">' + t + '</div>' + a.map(function(id, i){ return '<div class="rank"><span class="rkn' + (i === 0 ? ' g' : '') + '">' + (i + 1) + '</span><span><i class="vdot" style="background:' + V[id].col + '"></i>' + V[id].name + '</span><b>' + fmt(f(id)) + '</b><span></span></div>'; }).join(''); }

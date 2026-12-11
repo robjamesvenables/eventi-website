@@ -107,7 +107,7 @@ function cameBack(id, a, b){ var x = (G[id] || []).filter(function(g){ return g.
 function stats(id){ var n = RANGE[S.range].n, c = per(id, n), p = per(id, n, n), ly = per(id, n, 364); // same days last year, lined up by weekday (like Sales)
   var mult = n / 30;
   return {c:c, p:p, ly:ly, back: cameBack(id, 0, n), backCh: cameBack(id, 0, n) - cameBack(id, n, 2 * n),
-    newM: Math.round(V[id].members * .084 * mult), mult:mult}; }
+    newM: Math.round(V[id].members * (1 - Math.pow(1 - .084, mult))), mult:mult}; } // new members can never be more than all members
 
 /* ---------------- guests ---------------- */
 var FIRST = ['Sarah','James','Kenji','Anna','Rizky','Mia','Tom','Daniel','Putri','Marco','Lena','Hiroshi','Chloe','Wayan','Olivia','Raj','Emma','Ben','Sinta','Lucas','Jiwoo','Minjun','Grace','Oliver','Aisha','Ethan','Sophie','Jack','Hannah','Liam','Yuki','Dewi','Noah','Ava','Seo-yeon','Ryan','Zoe','Arjun','Isla','Max','Nadia','Leo','Freya','Kai','Ruby','Hugo','Mei','Sam','Lily','Dimas'];
