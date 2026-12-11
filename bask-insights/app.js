@@ -30,8 +30,8 @@ var IC = {cake:'<path d="M4 21h16M5 21v-7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v7M5 16c
 
 /* ---------------- venues ---------------- */
 var V = {
- a: {id:'a', name:'BASK Beach Club', area:'Gili Meno', short:'BC', col:'#4FA89F', grad:'#3B8F86', base:260, spend:420000, rating:4.7, reviews:2140, newRev:41, unrep:2, members:240, food:.6, photo:'daybeds'},
- b: {id:'b', name:'Pomona', area:'Gili Meno', short:'PO', col:'#D6B77A', grad:'#B8945A', base:120, spend:330000, rating:4.8, reviews:690, newRev:19, unrep:1, members:110, food:.62, photo:'pomspread'},
+ a: {id:'a', name:'BASK Beach Club', area:'Gili Meno', short:'BC', col:'#3B8F86', grad:'#3B8F86', base:260, spend:420000, rating:4.7, reviews:2140, newRev:41, unrep:2, members:240, food:.6, photo:'daybeds'},
+ b: {id:'b', name:'Pomona', area:'Gili Meno', short:'PO', col:'#B5654A', grad:'#B5654A', base:120, spend:330000, rating:4.8, reviews:690, newRev:19, unrep:1, members:110, food:.62, photo:'pomspread'},
  c: {id:'c', name:'BASK Villas', area:'Gili Meno', short:'VI', col:'#9A7426', grad:'#9A7426', base:0, spend:0, rating:4.8, reviews:1320, newRev:24, unrep:1, members:0, food:0, photo:''}
 };
 var VIDS = ['a','b'];
