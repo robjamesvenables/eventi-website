@@ -101,7 +101,30 @@ function fcPast(id, d){ var m = fcMap(id), cv = [], tk = [], ys = [];
   return {cov:cv.length ? Math.round(av(cv)) : null, tk:av(tk), years:ys, vals:cv}; }
 function forecastDay(id, d){ var p = fcPast(id, d); return p.cov != null ? p.cov : Math.round(V[id].base * SEAS[d.getMonth()] * DOW[d.getDay()] * hol(d)); }
 // Example weather for the wet season (live in the real app)
-function fcWx(d){ var g = rng(d.getDate() * 977 + d.getMonth() * 131 + 7); g(); var r = g(), wet = r < .35; return {k:wet ? 'rain' : r < .7 ? 'part' : 'sun', t:29 + Math.round(r * 3), wet:wet, mm:wet ? 3 + Math.round(r * 25) : 0}; }
+var GEO = {'Gili Meno':[-8.350, 116.057], 'Canggu':[-8.650, 115.138], 'Uluwatu':[-8.815, 115.088], 'Seminyak':[-8.690, 115.165], 'Petitenget':[-8.678, 115.153], 'Sanur':[-8.693, 115.262]};
+var LIVE = {};
+function wmo(c){ return c <= 1 ? 'sun' : c === 2 ? 'part' : c <= 48 ? 'cloud' : 'rain'; }
+function wmoTxt(c, night){ return c <= 1 ? (night ? 'Clear' : 'Sunny') : c === 2 ? 'Partly cloudy' : c === 3 ? 'Cloudy' : c <= 48 ? 'Misty' : c >= 95 ? 'Thunderstorms' : c >= 80 ? 'Showers' : 'Rain'; }
+function isoD(d){ return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+function wxLoad(area){ if (!GEO[area] || LIVE[area]) return; LIVE[area] = {loading:true};
+  var key = 'mvwx:' + area; try { var c = JSON.parse(localStorage.getItem(key) || 'null'); if (c && Date.now() - c.at < 30 * 60000){ LIVE[area] = c.d; return; } } catch(e){}
+  var g = GEO[area];
+  fetch('https://api.open-meteo.com/v1/forecast?latitude=' + g[0] + '&longitude=' + g[1] + '&current=temperature_2m,weather_code,is_day,wind_speed_10m&daily=weather_code,temperature_2m_max,precipitation_sum,precipitation_probability_max,sunrise,sunset&past_days=7&forecast_days=8&timezone=Asia%2FMakassar')
+    .then(function(r){ return r.json(); }).then(function(j){ if (!j || !j.daily) throw 0; var D = {}, dl = j.daily;
+      dl.time.forEach(function(t, k){ D[t] = {c:dl.weather_code[k], t:Math.round(dl.temperature_2m_max[k]), mm:Math.round(dl.precipitation_sum[k] || 0), pp:dl.precipitation_probability_max[k], sr:(dl.sunrise[k] || '').slice(11, 16), ss:(dl.sunset[k] || '').slice(11, 16)}; });
+      var d = {days:D, cur:j.current ? {t:Math.round(j.current.temperature_2m), c:j.current.weather_code, day:j.current.is_day === 1, wind:Math.round(j.current.wind_speed_10m)} : null};
+      LIVE[area] = d; try { localStorage.setItem(key, JSON.stringify({at:Date.now(), d:d})); } catch(e){}
+      if (S.tab === 'forecast') render(); })
+    .catch(function(){ LIVE[area] = {failed:true}; if (S.tab === 'forecast') render(); }); }
+function fcWx(d, area){ var L = LIVE[area], x = L && L.days && L.days[isoD(d)];
+  if (!x) return {none:true, k:'cloud', t:'', wet:false, mm:0};
+  return {k:wmo(x.c), c:x.c, t:x.t, wet:x.mm >= 1, mm:x.mm, pp:x.pp, sr:x.sr, ss:x.ss}; }
+(function(){ var s = document.createElement('style'); s.textContent = '.fqh.sky-day{background:linear-gradient(160deg,#1F78B4 0%,#3F95CF 55%,#79BDE6 100%)}.fqh.sky-cloud{background:linear-gradient(160deg,#465C73 0%,#6F869C 100%)}.fqh.sky-rain{background:linear-gradient(160deg,#2C3A4A 0%,#506276 100%)}.fqh.sky-night{background:linear-gradient(160deg,#0B1530 0%,#1B2B55 60%,#2E3B73 100%)}'
+  + '.fqh.sky-day .fqglow{display:block;position:absolute;right:24%;top:-80px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(255,232,140,.95) 0,rgba(252,211,77,.5) 38%,rgba(252,211,77,0) 70%);pointer-events:none}'
+  + '.fqh.sky-night .fqglow{display:block;position:absolute;inset:0;pointer-events:none;opacity:.8;background-image:radial-gradient(1.6px 1.6px at 12% 22%,#fff,transparent),radial-gradient(1.2px 1.2px at 34% 12%,#fff,transparent),radial-gradient(1.6px 1.6px at 58% 26%,#fff,transparent),radial-gradient(1.2px 1.2px at 47% 78%,#fff,transparent),radial-gradient(1.6px 1.6px at 66% 64%,#fff,transparent),radial-gradient(1.2px 1.2px at 22% 84%,#fff,transparent),radial-gradient(1.2px 1.2px at 88% 12%,#fff,transparent)}'
+  + '.fqh>div:not(.fqglow){position:relative;z-index:1}.fqh .fqw2{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.22)}.fqh .fqw2 .row div{background:rgba(255,255,255,.16)}.wxlive{font-size:11px;font-weight:700;color:#B9F6DD;letter-spacing:.3px}'
+  + '.day .wx svg{width:46px!important;height:46px!important}.day .rn{min-height:14px}@media(max-width:860px){.fqh.sky-day .fqglow{right:-70px;top:-100px}}';
+  document.head.appendChild(s); })();
 
 /* ---------------- state ---------------- */
 var S = { v:'a', tab:'overview', range:'m', dish:'Food', guestList:null, q:'', sel:null };
@@ -557,13 +580,14 @@ function pMarketing(){
 /* ---------------- FORECAST ---------------- */
 function pForecast(){
   var id = S.v, v = V[id], m = fcMap(id);
+  wxLoad(v.area);
   var h = head('FORECAST · ' + v.name.toUpperCase(), 'What\'s coming at ' + v.name, '');
   // what a normal day looks like: the same weekday over the last 8 weeks (what the team is used to)
   var L = H[id].length;
   function norm(d){ var xs = H[id].slice(L - 56).filter(function(x){ return x.d.getDay() === d.getDay() && hol(x.d) === 1; }).map(function(x){ return x.cov; });
     return {mean:xs.reduce(function(a, b){ return a + b; }, 0) / xs.length}; }
   function mk(i){ var d = addD(TODAY, i), p = fcPast(id, d), st = norm(d), z = p.cov != null ? (p.cov - st.mean) / st.sd : 0;
-    var pc = p.cov != null ? (p.cov - st.mean) / st.mean * 100 : 0, kind = pc >= 40 ? 'spike' : pc >= 10 ? 'busy' : 'normal', act = i < 0 ? m[d.toDateString()] : null, w = fcWx(d);
+    var pc = p.cov != null ? (p.cov - st.mean) / st.mean * 100 : 0, kind = pc >= 40 ? 'spike' : pc >= 10 ? 'busy' : 'normal', act = i < 0 ? m[d.toDateString()] : null, w = fcWx(d, v.area);
     return {d:d, i:i, cov:p.cov, tk:p.tk, years:p.years, sy:p.vals.filter(function(c){ return c >= st.mean * 1.4; }).length, ny:p.vals.length, z:z, kind:kind, quiet:pc <= -10, act:act, w:w, vsNorm:Math.round(pc)}; }
   var days = []; for (var i = 0; i < 7; i++) days.push(mk(i));
   var wd = (TODAY.getDay() + 6) % 7, week = []; for (i = -wd; i < 7 - wd; i++) week.push(mk(i));
@@ -583,15 +607,19 @@ function pForecast(){
   // hero: after sunset it looks at tomorrow
   var eve = (function(){ var n = new Date(); return n.getHours() * 60 + n.getMinutes() >= 18 * 60 + 31; })(), hd = eve ? days[1] : days[0];
   var verdict = hd.kind === 'spike' ? 'A <em>big day</em> ahead.' : hd.kind === 'busy' ? 'A <em>busy day</em> ahead.' : hd.quiet ? 'A <em>quieter day</em> ' + (eve ? 'tomorrow' : 'today') + '.' : 'A <em>steady day</em> ahead.';
-  if ([4, 5, 6].indexOf(TODAY.getDay()) >= 0 && days.filter(function(x){ return [5, 6].indexOf(x.d.getDay()) >= 0 && x.i <= 3; }).every(function(x){ return x.kind !== 'normal'; })) verdict = 'A <em>busy weekend</em> is on its way.';
-  h += '<div class="fqh"><div class="fqglow"></div><div><div class="fqd">' + (eve ? 'TOMORROW · ' : '') + dnm(hd.d, true).toUpperCase() + ' ' + hd.d.getDate() + ' ' + MN[hd.d.getMonth()].toUpperCase() + '</div><div class="fqv">' + verdict + '</div>' +
+  var dw = TODAY.getDay();
+  if ([4, 5].indexOf(dw) >= 0 && days.filter(function(x){ return [5, 6].indexOf(x.d.getDay()) >= 0 && x.i <= 3; }).every(function(x){ return x.kind !== 'normal'; })) verdict = 'A <em>busy weekend</em> is on its way.';
+  else if ((dw === 6 || (dw === 0 && !eve)) && hd.kind !== 'normal') verdict = '<em>Busy weekend</em>: ' + (eve ? 'tomorrow' : 'tonight') + ' ~' + hd.cov + ' guests.';
+  h += '<div class="fqh ' + (function(){ var c = (LIVE[v.area] || {}).cur; return !c ? '' : !c.day ? 'sky-night' : c.c >= 51 ? 'sky-rain' : c.c >= 3 ? 'sky-cloud' : 'sky-day'; })() + '"><div class="fqglow"></div><div><div class="fqd">' + (eve ? 'TOMORROW · ' : '') + dnm(hd.d, true).toUpperCase() + ' ' + hd.d.getDate() + ' ' + MN[hd.d.getMonth()].toUpperCase() + '</div><div class="fqv">' + verdict + '</div>' +
     '<div class="fqc"><span>' + MN[cm] + ': ' + LVL[cm].toLowerCase() + ' month</span><span>' + MN[nxt] + ': ' + LVL[nxt].toLowerCase() + '</span>' + (sch ? '<span>' + SCHOOL[sch.k].who + ' holidays from ' + DN[sch.d.getDay()] + '</span>' : '') + '</div></div>' +
-    '' + (function(){ var now = new Date(), hm = now.getHours() * 60 + now.getMinutes(), night = hm >= 18 * 60 + 31 || hm < 6 * 60 + 2, w = t0.w;
+    '' + (function(){ var LW = LIVE[v.area] || {}, cur = LW.cur, td = t0.w, tm = days[1].w;
+      if (!cur) return '<div class="fqw2"><div class="big"><div><div class="d">' + (LW.failed ? 'Weather not available right now' : 'Getting the weather for ' + v.area + '…') + '</div></div></div></div>';
+      var night = !cur.day, wet = cur.c >= 51;
       var SUN = '<svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.5" fill="#FCD34D" stroke="#FCD34D"/><g stroke="#FCD34D"><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg>';
       var MOON = '<svg width="64" height="64" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="#E2E8F0"/><g fill="#FCD34D"><circle cx="17.5" cy="4.5" r=".9"/><circle cx="21" cy="8.5" r=".6"/><circle cx="14.5" cy="8" r=".5"/></g></svg>';
-      var icon = w.wet ? wxIcon(w.k, 64) : night ? MOON : SUN, temp = night ? w.t - 5 : w.t;
-      var txt = (w.wet ? (night ? 'Showers tonight' : 'Showers later') : (night ? 'Clear tonight' : 'Dry')) + ' in ' + v.area;
-      return '<div class="fqw2"><div class="big">' + icon + '<div><div class="t">' + temp + '°</div><div class="d">' + txt + '</div></div></div><div class="row"><div>Rain<b>' + (w.wet ? w.mm + 'mm' : 'None') + '</b></div><div>' + (night ? 'Sunrise<b>06:02' : 'Sunset<b>18:31') + '</b></div></div></div>'; })() + '</div>';
+      var icon = wet ? wxIcon('rain', 64) : cur.c <= 1 ? (night ? MOON : SUN) : wxIcon(night && cur.c === 2 ? 'cloud' : wmo(cur.c), 64);
+      var txt = wmoTxt(cur.c, night) + (night ? ' tonight' : ' now') + ' in ' + v.area, rn = night ? tm : td;
+      return '<div class="fqw2"><div class="big">' + icon + '<div><div class="t">' + cur.t + '°</div><div class="d">' + txt + '</div></div></div><div class="row"><div>' + (night ? 'Rain tmrw' : 'Rain today') + '<b>' + (rn.pp != null ? rn.pp + '%' : '–') + '</b></div><div>Wind<b>' + cur.wind + ' km/h</b></div><div>' + (night ? 'Sunrise<b>' + (tm.sr || '–') : 'Sunset<b>' + (td.ss || '–')) + '</b></div></div><div class="wxlive">● Live weather</div></div>'; })() + '</div>';
   // three numbers
   var t7 = days.reduce(function(a, x){ return a + x.tk; }, 0);
   h += '<div class="fqn"><div class="card mini"><div class="ml">EXPECT ' + (eve ? 'TOMORROW' : 'TODAY') + '</div><div class="mv">~' + hd.cov + ' guests</div><div class="ms ' + (hd.vsNorm >= 5 ? 'up' : hd.vsNorm <= -5 ? 'dn' : '') + '">' + (Math.abs(hd.vsNorm) < 5 ? 'About a normal ' + dnm(hd.d, true) + ' lately' : Math.abs(hd.vsNorm) + '% ' + (hd.vsNorm > 0 ? 'above' : 'below') + ' a normal ' + dnm(hd.d, true) + ' lately') + '</div></div>' +
@@ -607,8 +635,8 @@ function pForecast(){
     '<div class="fwl">' + line({w:1100, labels:lbl, series:[{vals:usual, color:'#0D9488', fill:true, dots:week.map(function(x){ return KC[x.kind]; })}, {vals:so, color:'#0F1E2E', tags:week.map(function(x){ return x.i < 0; }), dots:week.map(function(x){ return x.i < 0 ? '#0F1E2E' : null; })}], h:150, cols:1, fmt:function(x){ return Math.round(x); }}) + '</div>' +
     '<div class="days">' + week.map(function(x){
     var sk = x.i > 0 ? schStarts(x.d) : [], tag = sk.length ? '<div class="fhol">' + SCHOOL[sk[0]].who + ' holidays</div>' : '';
-    return '<div class="day k-' + x.kind + (x.i === 0 ? ' today' : '') + (x.i < 0 ? ' past' : '') + '">' + tag + '<div class="dn2">' + DN[x.d.getDay()].toUpperCase() + (x.i === 0 ? ' <span class="ftdy">TODAY</span>' : '') + '</div><div class="dd">' + x.d.getDate() + ' ' + MN[x.d.getMonth()] + '</div><div class="wx">' + wxIcon(x.w.k, 34) + '</div>' +
-      '<div class="tp">' + x.w.t + '°</div><div class="rn">' + (x.w.wet ? x.w.mm + 'mm rain' : 'Dry') + '</div>' +
+    return '<div class="day k-' + x.kind + (x.i === 0 ? ' today' : '') + (x.i < 0 ? ' past' : '') + '">' + tag + '<div class="dn2">' + DN[x.d.getDay()].toUpperCase() + (x.i === 0 ? ' <span class="ftdy">TODAY</span>' : '') + '</div><div class="dd">' + x.d.getDate() + ' ' + MN[x.d.getMonth()] + '</div><div class="wx">' + (x.w.none ? '' : wxIcon(x.w.k, 46)) + '</div>' +
+      '<div class="tp">' + (x.w.none ? '' : x.w.t + '°') + '</div><div class="rn">' + (x.w.none ? '' : x.w.wet ? x.w.mm + 'mm rain' : wmoTxt(x.w.c, false)) + '</div>' +
       (x.i < 0 ? '<div class="lvl l-done">' + x.act + ' guests</div>' : '<div class="gv">' + x.cov + ' <small>pax</small></div><div class="lvl ' + LV[x.kind][0] + '">' + LV[x.kind][1] + '</div>') + '</div>'; }).join('') +
     '</div><div class="flg"><span><em style="background:#0D9488;height:3px"></em>Usual (' + yrs.length + ' years)</span>' + (past.length ? '<span><em style="background:#0F1E2E;height:3px"></em>Actual so far</span>' : '') + '<span><em style="background:#C0524A"></em>Spike</span><span><em style="background:#0D9488"></em>Busy</span><span><em style="background:#C4973B"></em>Normal</span></div></div>';
   // story cards
