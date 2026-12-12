@@ -113,6 +113,15 @@ function wxLoad(area){ if (!GEO[area] || LIVE[area]) return; LIVE[area] = {loadi
 function fcWx(d, area){ var L = LIVE[area], x = L && L.days && L.days[isoD(d)];
   if (!x) return {none:true, k:'cloud', t:'', wet:false, mm:0};
   return {k:wmo(x.c), c:x.c, t:x.t, wet:x.mm >= 1, mm:x.mm, pp:x.pp, sr:x.sr, ss:x.ss}; }
+function skyCls(area){ var c = (LIVE[area] || {}).cur; return !c ? '' : !c.day ? 'sky-night' : c.c >= 51 ? 'sky-rain' : c.c >= 3 ? 'sky-cloud' : 'sky-day'; }
+function wxBox(area){ var LW = LIVE[area] || {}, cur = LW.cur, td = fcWx(TODAY, area), tm = fcWx(addD(TODAY, 1), area);
+  if (!cur) return '<div class="fqw2"><div class="big"><div><div class="d">' + (LW.failed ? 'Weather not available right now' : 'Getting the weather for ' + area + '…') + '</div></div></div></div>';
+  var night = !cur.day, wet = cur.c >= 51;
+  var SUN = '<svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.5" fill="#FCD34D" stroke="#FCD34D"/><g stroke="#FCD34D"><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg>';
+  var MOON = '<svg width="64" height="64" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="#E2E8F0"/><g fill="#FCD34D"><circle cx="17.5" cy="4.5" r=".9"/><circle cx="21" cy="8.5" r=".6"/><circle cx="14.5" cy="8" r=".5"/></g></svg>';
+  var icon = wet ? wxIcon('rain', 64) : cur.c <= 1 ? (night ? MOON : SUN) : wxIcon(night && cur.c === 2 ? 'cloud' : wmo(cur.c), 64);
+  var txt = wmoTxt(cur.c, night) + (night ? ' tonight' : ' now') + ' in ' + area, rn = night ? tm : td;
+  return '<div class="fqw2"><div class="big">' + icon + '<div><div class="t">' + cur.t + '°</div><div class="d">' + txt + '</div></div></div><div class="row"><div>' + (night ? 'Rain tmrw' : 'Rain today') + '<b>' + (rn.pp != null ? rn.pp + '%' : '–') + '</b></div><div>Wind<b>' + cur.wind + ' km/h</b></div><div>' + (night ? 'Sunrise<b>' + (tm.sr || '–') : 'Sunset<b>' + (td.ss || '–')) + '</b></div></div><div class="wxlive">● Live weather</div></div>'; }
 (function(){ var s = document.createElement('style'); s.textContent = '.fqh.sky-day{background:linear-gradient(160deg,#1F78B4 0%,#3F95CF 55%,#79BDE6 100%)}.fqh.sky-cloud{background:linear-gradient(160deg,#465C73 0%,#6F869C 100%)}.fqh.sky-rain{background:linear-gradient(160deg,#2C3A4A 0%,#506276 100%)}.fqh.sky-night{background:linear-gradient(160deg,#0B1530 0%,#1B2B55 60%,#2E3B73 100%)}'
   + '.fqh.sky-day .fqglow{display:block;position:absolute;right:24%;top:-80px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(255,232,140,.95) 0,rgba(252,211,77,.5) 38%,rgba(252,211,77,0) 70%);pointer-events:none}'
   + '.fqh.sky-night .fqglow{display:block;position:absolute;inset:0;pointer-events:none;opacity:.8;background-image:radial-gradient(1.6px 1.6px at 12% 22%,#fff,transparent),radial-gradient(1.2px 1.2px at 34% 12%,#fff,transparent),radial-gradient(1.6px 1.6px at 58% 26%,#fff,transparent),radial-gradient(1.2px 1.2px at 47% 78%,#fff,transparent),radial-gradient(1.6px 1.6px at 66% 64%,#fff,transparent),radial-gradient(1.2px 1.2px at 22% 84%,#fff,transparent),radial-gradient(1.2px 1.2px at 88% 12%,#fff,transparent)}'
@@ -290,7 +299,20 @@ function vGuestSpend(n){ var g = vSpend(n);
   return '<div class="card vhi"><h3>Villa guests at the Beach Club and Pomona</h3><div class="sub">Last ' + RANGE[S.range].lbl + ', bills charged to a villa</div><div class="vmini">' +
     '<div><small>SPEND A NIGHT</small><b>Rp ' + rp(g.perN) + '</b><span>food and drink per villa</span></div><div><small>BEACH CLUB GUESTS</small><b>' + Math.round(g.bcS * 100) + '%</b><span>are villa guests</span></div><div><small>POMONA GUESTS</small><b>' + Math.round(g.poS * 100) + '%</b><span>are villa guests</span></div></div>' +
     '<div class="ins">Beachfront 2 and 3 Bed Suites spend the most a night. Guests staying 4+ nights eat at Pomona twice as often, so a Pomona dinner in longer stays keeps them in the resort.</div><span class="srcp">From: the till (charged to villa) + MarketConnect</span></div>'; }
-function vForecast(){ var h = head('FORECAST · BASK VILLAS', 'How full the villas will be', '');
+function vForecast(){ var h = head('FORECAST · BASK VILLAS', 'How full the villas will be', ''), v = V.c;
+  wxLoad(v.area);
+  var eve = (function(){ var n = new Date(); return n.getHours() * 60 + n.getMinutes() >= 18 * 60 + 31; })(), hi = eve ? 2 : 1, hdD = VH[VTI + hi].d, ho = otb(VTI + hi), hb = Math.round(ho * NV);
+  var lvl = ho >= .9 ? 'Nearly full' : ho >= .75 ? 'Busy' : ho >= .5 ? 'Steady' : 'Quiet';
+  var n7 = 0, left = 0; for (var i = 1; i <= 14; i++){ var oo = otb(VTI + i); if (i <= 7) n7 += oo; left += NV - Math.round(oo * NV); } n7 = n7 / 7;
+  var cm = TODAY.getMonth(), nxt = (cm + 1) % 12, sch = null, DL = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  var mS = [0,0,0,0,0,0,0,0,0,0,0,0], mN = mS.slice(); for (var q = 0; q < VTI; q++){ mS[VH[q].d.getMonth()] += otb(q); mN[VH[q].d.getMonth()]++; }
+  var mA = mS.map(function(t, k){ return mN[k] ? t / mN[k] : 0; }), LVL = []; mA.map(function(a, k){ return k; }).sort(function(a, b){ return mA[b] - mA[a]; }).forEach(function(k, r){ LVL[k] = r < 4 ? 'Busy' : r < 8 ? 'Steady' : 'Quiet'; });
+  for (var j = 1; j <= 7 && !sch; j++){ var dj = addD(TODAY, j), kk = schStarts(dj); if (kk.length) sch = {d:dj, k:kk[0]}; }
+  h += '<div class="fqh ' + skyCls(v.area) + '"><div class="fqglow"></div><div><div class="fqd">' + (eve ? 'TOMORROW · ' : 'TONIGHT · ') + DL[hdD.getDay()].toUpperCase() + ' ' + hdD.getDate() + ' ' + MN[hdD.getMonth()].toUpperCase() + '</div><div class="fqv"><em>' + lvl + '</em>: ' + hb + ' of ' + NV + ' villas booked.</div>' +
+    '<div class="fqc"><span>' + MN[cm] + ': ' + LVL[cm].toLowerCase() + ' month</span><span>' + MN[nxt] + ': ' + LVL[nxt].toLowerCase() + '</span>' + (sch ? '<span>' + SCHOOL[sch.k].who + ' holidays from ' + DN[sch.d.getDay()] + '</span>' : '') + '</div></div>' + wxBox(v.area) + '</div>';
+  h += '<div class="fqn"><div class="card mini"><div class="ml">BOOKED ' + (eve ? 'TOMORROW' : 'TONIGHT') + '</div><div class="mv">' + hb + ' of ' + NV + '</div><div class="ms' + (ho >= .75 ? ' up' : '') + '">' + Math.round(ho * 100) + '% full</div></div>' +
+    '<div class="card mini"><div class="ml">NEXT 7 NIGHTS</div><div class="mv">' + Math.round(n7 * 100) + '% full</div><div class="ms">From bookings already made</div></div>' +
+    '<div class="card mini"><div class="ml">LEFT TO SELL</div><div class="mv">' + left + ' villa nights</div><div class="ms">In the next 14 nights</div></div></div>';
   h += '<div class="grid g2">' + vWeeks(12);
   var rows = ''; for (var i = 1; i <= 14; i++){ var d = VH[VTI + i].d, o = otb(VTI + i), b = Math.round(o * NV);
     rows += '<tr><td><b>' + DN[d.getDay()] + ' ' + d.getDate() + ' ' + MN[d.getMonth()] + '</b></td><td>' + b + ' of ' + NV + '</td><td><b>' + Math.round(o * 100) + '%</b></td><td>' + (o >= .9 ? '<span class="tg t-vip">Nearly full</span>' : o < .6 ? '<span class="tg t-slip">Room to sell</span>' : '') + '</td></tr>'; }
