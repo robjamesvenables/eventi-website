@@ -33,7 +33,7 @@ module.exports = async (req, res) => {
   if (!page) { res.status(204).end(); return; }
   const h = req.headers;
   const ua = String(h['user-agent'] || '');
-  if (/bot|crawl|spider|preview|facebookexternalhit|WhatsApp|Slack|Telegram/i.test(ua)) { res.status(204).end(); return; }
+  if (/bot|crawl|spider|preview|facebookexternalhit|WhatsApp|Slack|Telegram|HeadlessChrome|Playwright/i.test(ua)) { res.status(204).end(); return; }
   let city = String(h['x-vercel-ip-city'] || '');
   try { city = decodeURIComponent(city); } catch (e) {}
   const row = {
