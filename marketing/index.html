@@ -157,6 +157,9 @@ h1{font-size:28px;line-height:1.2;letter-spacing:-.02em;margin-top:4px}
 .emb .go{left:0;padding:12px 22px calc(12px + env(safe-area-inset-bottom))}
 .emb .cards{grid-template-columns:repeat(auto-fill,minmax(440px,1fr))}
 @media (max-width:860px){.emb main{padding:16px 14px 130px}.emb .cards{grid-template-columns:1fr}}
+
+.save{margin-top:10px;font-size:13px;line-height:1.9;color:var(--mu);background:#F7F8FA;border:1px solid var(--line);border-radius:10px;padding:8px 12px}.save b{color:var(--ink)}
+.save kbd{font:700 12px InterV,system-ui,sans-serif;background:#fff;border:1px solid #CBD5E1;border-bottom-width:2px;border-radius:6px;padding:1px 7px;color:var(--ink)}.save span{font-weight:700;color:var(--teal)}
 </style>
 </head>
 <body>
@@ -188,6 +191,8 @@ h1{font-size:28px;line-height:1.2;letter-spacing:-.02em;margin-top:4px}
 </div></div>
 <script>
 const EX='/marketing/ex/';
+// How to save the whole page (Robbie 13 Dec): one PNG of the full page, from Chrome on a laptop
+const SAVE=`<div class="save"><b>Save the whole page:</b> <kbd>F12</kbd> → <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd> → type <kbd>full</kbd> → <span>Capture full size screenshot</span> → drop the PNG here</div>`;
 const SRC=[
  {id:'meta',u:'https://adsmanager.facebook.com/adsmanager/manage/ads',ut:'Open Ads Manager',multi:1,n:'Meta Ads Manager',req:1,ex:'meta-ads',w:'Ads Manager → <b>Ads</b> tab → date set to <b>Last 7 days</b>. Make sure Results, Cost per result and Amount spent are showing.',r:'3 ads · Spend · Results · Cost per result · Reach'},
  {id:'ig',need:2,slots:['Overview','Most active times'],ex2:'ig-times',u:'https://business.facebook.com/latest/insights',ut:'Open Meta Business Suite',n:'Instagram insights',req:1,ex:'instagram',w:'Meta Business Suite → <b>Insights</b> → Instagram → <b>Last 7 days</b> (or in the Instagram app: Professional dashboard). Screenshot <b>1</b>: the overview. Screenshot <b>2</b>: <b>Most active times</b>, under Total followers.',r:'Reach · Followers · Link taps · Top post · Active times'},
@@ -223,7 +228,7 @@ function isSkip(id){return !!((skipped[cur]||{})[id]);}
 function card(s,i){const files=(up[cur]||{})[s.id]||[];const sk=isSkip(s.id);const ok=sk||files.length>=need(s);const demo=ven().demo;const n=need(s);
  const canAdd=!sk&&(files.length<n||s.multi);const label=files.length<n&&s.slots?'Add '+s.slots[files.length].toLowerCase():(files.length?'Add another':'Add screenshot');
  return `<div class="card${ok?' ok':''}${sk?' sk':''}" id="c_${s.id}" ondragover="event.preventDefault();this.querySelector('.add')&&this.querySelector('.add').classList.add('drag')" ondragleave="this.querySelector('.add')&&this.querySelector('.add').classList.remove('drag')" ondrop="drop(event,'${s.id}')">
- <div class="ch"><span class="num">${ok?'✓':i+1}</span><div class="ct"><h3>${s.n}<span class="tag cnt">${n} SCREENSHOT${n>1?'S':''}</span></h3><p class="where">${s.w}</p>${sk?'':goLink(s)}</div>
+ <div class="ch"><span class="num">${ok?'✓':i+1}</span><div class="ct"><h3>${s.n}<span class="tag cnt">${n} SCREENSHOT${n>1?'S':''}</span></h3><p class="where">${s.w}</p>${sk?'':goLink(s)+SAVE}</div>
  <button class="exb" onclick="lightbox('${s.ex}','${s.n.replace(/'/g,"\\'")}')"><img src="${EX+s.ex}.jpg" alt="Example ${s.n} screenshot" loading="lazy"><span>Example</span></button></div>
  ${sk?'':`<div class="zone">${files.map((f,j)=>`<div class="th"><img src="${f}" alt="">${s.slots&&s.slots[j]?`<em>${s.slots[j]}</em>`:''}<button onclick="rm('${s.id}',${j})" aria-label="Remove">×</button></div>`).join('')}${canAdd?`<button class="add" onclick="pickFile('${s.id}')"><span><b>+</b>${label}</span></button>`:''}</div>`}
  ${sk?`<p class="st wait"><i>–</i><span>Not used at this venue. Left out of the report on purpose.</span></p>`:ok?(demo?`<p class="st good"><i>✓</i><span>Got it: ${s.r}</span></p>`:`<p class="st good"><i>✓</i><span>${n>1?'Both added':'Added'}. Checked when you press Analyse.</span></p>`):`<p class="st wait"><i>○</i><span>${files.length} of ${n} added</span></p>`}
