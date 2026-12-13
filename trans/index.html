@@ -131,4 +131,5 @@ document.getElementById('stage').addEventListener('click',function(e){if(e.targe
 document.getElementById('pv').onclick=function(){go(i-1);};document.getElementById('nx').onclick=function(){go(i+1);};
 var fsT=function(){if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();};document.getElementById('fs').onclick=fsT;
 })();
-</script></body></html>
+</script><script>try{navigator.sendBeacon("/api/hit",new Blob([JSON.stringify({p:location.pathname})],{type:"application/json"}))}catch(e){}</script>
+</body></html>

@@ -602,4 +602,5 @@ h2{letter-spacing:-1px;line-height:1.1}
   if ('IntersectionObserver' in window) { var vo = new IntersectionObserver(function(es){ es.forEach(function(e){ var v = e.target; if (e.isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function(){}); } else v.pause(); }); }, { threshold: .25 }); vs.forEach(function(v){ v.removeAttribute('autoplay'); vo.observe(v); }); }
 })();
 </script>
+<script>try{navigator.sendBeacon("/api/hit",new Blob([JSON.stringify({p:location.pathname})],{type:"application/json"}))}catch(e){}</script>
 </body></html>

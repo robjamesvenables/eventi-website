@@ -31,5 +31,6 @@
 <div class="vdd" id="vdd"></div>
 <div class="toast" id="toast"></div>
 <script src="/intelligence/app.js?v=157"></script>
+<script>try{navigator.sendBeacon("/api/hit",new Blob([JSON.stringify({p:location.pathname})],{type:"application/json"}))}catch(e){}</script>
 </body>
 </html>
