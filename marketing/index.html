@@ -148,6 +148,15 @@ h1{font-size:28px;line-height:1.2;letter-spacing:-.02em;margin-top:4px}
  .zone,.st,.typed{margin-left:0}
  .add,.th{width:140px;height:98px}
 }
+
+/* Shown inside Mavis HQ (app.getmavis.co/hq) - HQ draws the venue picker and tabs, this page shows just the work area */
+.emb .side,.emb .topb,.emb #dbg{display:none!important}
+.emb .app{grid-template-columns:1fr;min-height:0}
+.emb body,html.emb{background:#F6F7F9}
+.emb main{max-width:none;padding:20px 22px 120px}
+.emb .go{left:0;padding:12px 22px calc(12px + env(safe-area-inset-bottom))}
+.emb .cards{grid-template-columns:repeat(auto-fill,minmax(440px,1fr))}
+@media (max-width:860px){.emb main{padding:16px 14px 130px}.emb .cards{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -273,7 +282,13 @@ function finish(){const v=ven();const box=document.getElementById('ldBox');
  document.getElementById('dnB').innerHTML=`<button class="btn" onclick="closeTop()">Back to screenshots</button><a class="btn ghost" href="/sample/marketing-report/" style="text-decoration:none">See a sample report</a>`;
  box.classList.add('fin');}
 addEventListener('keydown',e=>{if(e.key==='Escape'&&stack.length)closeTop();});
-drawVenues();show('new');
+(function(){const q=new URLSearchParams(location.search);
+ if(q.get('embed')){document.documentElement.classList.add('emb');
+  // Mavis HQ tells this page which venue and which section to show
+  addEventListener('message',e=>{const d=e.data||{};if(d.mi==='venue'&&V.some(v=>v.id===d.id))pick(d.id);else if(d.mi==='view'&&['new','past','set','how'].includes(d.v))show(d.v);});
+  if(q.get('v')&&V.some(x=>x.id===q.get('v')))cur=q.get('v');if(!up[cur])up[cur]={};
+  if(['new','past','set','how'].includes(q.get('view')))view=q.get('view');}
+ drawVenues();show(view);})();
 </script>
 </body>
 </html>
