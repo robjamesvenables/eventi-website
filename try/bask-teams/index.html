@@ -12677,8 +12677,7 @@ function djSchedCapturePdf(htmlContent, filenamePart, orientation){
   doc.write('[style*="page-break-after:always"]{break-after:page;page-break-after:always;}');
   doc.write('</style></head><body>');
   doc.write(htmlContent);
-  doc.write('<script>(function(){try{navigator.sendBeacon("/api/hit",new Blob([JSON.stringify({p:location.pathname+" · opened"})],{type:"application/json"}))}catch(e){}})();</script>
-</body></html>');
+  doc.write('</body></html>');
   doc.close();
 
   const doPrint = function(){
@@ -37515,6 +37514,7 @@ try { if (localStorage.getItem('mavis_sticky_seed') !== 'bask2') { localStorage.
   })();
 })();
 </script>
+<script>(function(){try{navigator.sendBeacon("/api/hit",new Blob([JSON.stringify({p:location.pathname+" · opened"})],{type:"application/json"}))}catch(e){}})();</script>
 </body>
 </html>
 <!-- deploy trigger check 2026-08-04T06:28:40Z -->
