@@ -31,7 +31,7 @@ var IC = {cake:'<path d="M4 21h16M5 21v-7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v7M5 16c
 /* ---------------- venues ---------------- */
 var V = {
  a: {id:'a', name:'Senja Seminyak', area:'Seminyak', short:'SS', col:'#1E3A5F', grad:'#1E3A5F', base:240, spend:420000, rating:4.6, reviews:2860, newRev:44, unrep:2, members:230, food:.58, photo:''},
- b: {id:'b', name:'Senja Uluwatu', area:'Uluwatu', short:'SU', col:'#0B6E66', grad:'#0B6E66', base:150, spend:390000, rating:4.7, reviews:1320, newRev:26, unrep:1, members:110, food:.64, photo:''},
+ b: {id:'b', name:'Senja Uluwatu', area:'Uluwatu', short:'SU', col:'#A87F2E', grad:'#A87F2E', base:150, spend:390000, rating:4.7, reviews:1320, newRev:26, unrep:1, members:110, food:.64, photo:''},
  c: {id:'c', name:'Spare', area:'', short:'', col:'#9A7426', grad:'#9A7426', base:84, spend:1080000, rating:4.8, reviews:710, newRev:17, unrep:3, members:45, food:.6, photo:''}
 };
 var VIDS = ['a','b'];
