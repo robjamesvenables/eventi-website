@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Senja Beach Club · Seminyak & Uluwatu</title>
+<meta name="description" content="Senja Beach Club: a beach club in Seminyak, a clifftop pool in Uluwatu and Saffron & Salt restaurant. Book a daybed or a table.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#141210">
+<link rel="icon" href="img/icon.png">
+<link rel="preload" href="/boyncow/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:block;src:url(/boyncow/fonts/inter-latin-wght-normal.woff2) format('woff2')}
+:root{--ink:#141210;--acc:#CDA86B;--acc2:#B08A4C;--pg:#F5F1EA;--mut:#6B645B;--line:#E6DFD3}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;background:var(--pg);color:var(--ink);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+/* top bar */
+.bar{position:fixed;top:0;left:0;right:0;z-index:20;transition:background .3s}
+.bar.solid{background:rgba(20,18,16,.92);backdrop-filter:blur(10px)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;font-weight:800;letter-spacing:.14em;font-size:13px}
+.brand img{width:38px;height:38px;border-radius:9px}
+.nav{display:none;gap:26px;color:#fff;font-size:14px;font-weight:600}
+.book{background:var(--acc);color:var(--ink);font-weight:800;font-size:14px;padding:10px 18px;border-radius:999px}
+/* hero */
+.hero{position:relative;height:92vh;min-height:560px;color:#fff;overflow:hidden;background:var(--ink)}
+.hero .ph{position:absolute;inset:0;display:grid;grid-template-columns:1fr}
+.hero .ph img{width:100%;height:100%;object-fit:cover}
+.hero .ph img:nth-child(n+2){display:none}
+.hero:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,18,16,.35) 0%,rgba(20,18,16,.15) 35%,rgba(20,18,16,.85) 100%)}
+.hero .in{position:absolute;left:0;right:0;bottom:44px;z-index:2}
+.kick{font-size:12px;font-weight:800;letter-spacing:.2em;color:var(--acc)}
+.hero h1{font-size:min(56px,13vw);font-weight:900;letter-spacing:-.03em;line-height:1;margin:12px 0}
+.hero p{font-size:17px;line-height:1.5;color:#EDE6DA;max-width:520px}
+.cta{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:15px;padding:14px 22px;border-radius:999px}
+.btn.g{background:var(--acc);color:var(--ink)}
+.btn.o{border:1.5px solid rgba(255,255,255,.7);color:#fff}
+.btn svg{width:18px;height:18px}
+/* sections */
+section{padding:64px 0}
+.h2{font-size:min(36px,9vw);font-weight:900;letter-spacing:-.025em;line-height:1.05}
+.sub{color:var(--mut);font-size:16px;line-height:1.55;margin-top:10px;max-width:560px}
+.places{display:grid;gap:16px;margin-top:28px}
+.pl{position:relative;border-radius:20px;overflow:hidden;height:340px;color:#fff;background:#222}
+.pl img{width:100%;height:100%;object-fit:cover}
+.pl:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(20,18,16,.85))}
+.pl .t{position:absolute;left:20px;right:20px;bottom:18px;z-index:2}
+.pl .t small{font-size:11px;font-weight:800;letter-spacing:.16em;color:var(--acc)}
+.pl .t b{display:block;font-size:24px;font-weight:900;margin:4px 0 2px}
+.pl .t span{font-size:14px;color:#E7E0D4}
+.dark{background:var(--ink);color:#fff}
+.dark .sub{color:#B9B0A3}
+.ev{display:grid;gap:14px;margin-top:28px}
+.e{display:flex;gap:14px;background:#1F1C19;border-radius:18px;overflow:hidden;align-items:center}
+.e img{width:110px;height:110px;object-fit:cover;flex:0 0 110px}
+.e div{padding:10px 14px 10px 0}
+.e small{font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--acc)}
+.e b{display:block;font-size:18px;margin:4px 0}
+.e span{font-size:13px;color:#B9B0A3}
+.deals{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:28px}
+.d{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.d img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.d div{padding:12px 14px 14px}
+.d b{font-size:15px;line-height:1.3;display:block}
+.d span{font-size:12px;color:var(--mut);margin-top:4px;display:block}
+.menus{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:28px}
+.m{border-radius:18px;overflow:hidden;position:relative;aspect-ratio:3/4;background:#222}
+.m img{width:100%;height:100%;object-fit:cover;object-position:top}
+.m b{position:absolute;left:12px;bottom:12px;background:var(--acc);color:var(--ink);font-size:14px;padding:8px 14px;border-radius:999px}
+.club{display:grid;gap:22px;margin-top:6px}
+.perks{display:grid;gap:10px;margin-top:20px}
+.pk{display:flex;gap:12px;align-items:center;background:#1F1C19;border-radius:14px;padding:14px 16px;font-weight:600;font-size:15px}
+.pk i{width:30px;height:30px;border-radius:50%;background:var(--acc);color:var(--ink);display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:900;flex:0 0 30px}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:28px}
+.gal img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px}
+.find{display:grid;gap:14px;margin-top:28px}
+.f{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px}
+.f b{font-size:18px}.f p{color:var(--mut);font-size:14px;margin:6px 0 12px;line-height:1.5}
+.f .row{display:flex;gap:8px;flex-wrap:wrap}
+.f a{font-size:13px;font-weight:700;padding:9px 14px;border-radius:999px;border:1.5px solid var(--ink)}
+.f a.w{background:#25D366;border-color:#25D366;color:#fff}
+footer{background:var(--ink);color:#8E867A;font-size:13px;padding:32px 0 100px;text-align:center}
+footer b{color:#fff}
+.sticky{position:fixed;left:14px;right:14px;bottom:14px;z-index:20;display:flex;gap:10px}
+.sticky a{flex:1;text-align:center;font-weight:800;font-size:15px;padding:15px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.sticky .g{background:var(--acc);color:var(--ink)}.sticky .w{background:#141210;color:#fff}
+@media(min-width:900px){
+ .wrap{padding:0 32px}.nav{display:flex}
+ .hero .ph{grid-template-columns:1.2fr 1fr 1fr}.hero .ph img:nth-child(n+2){display:block}
+ .hero .in{bottom:70px}.hero h1{font-size:84px}
+ section{padding:96px 0}
+ .places{grid-template-columns:repeat(3,1fr)}.pl{height:420px}
+ .ev{grid-template-columns:1fr 1fr}
+ .deals{grid-template-columns:repeat(4,1fr)}
+ .menus{grid-template-columns:repeat(4,1fr)}
+ .club{grid-template-columns:1fr 1fr;align-items:center}
+ .gal{grid-template-columns:repeat(6,1fr)}
+ .find{grid-template-columns:repeat(3,1fr)}
+ .sticky{display:none}footer{padding-bottom:32px}
+}
+</style>
+</head>
+<body>
+<div class="bar" id="bar"><div class="wrap">
+ <a class="brand" href="#top"><img src="img/icon.png" alt="">SENJA</a>
+ <nav class="nav"><a href="#places">Places</a><a href="#whats-on">What's on</a><a href="#menus">Menus</a><a href="#club">Members</a><a href="#find">Find us</a></nav>
+ <a class="book" href="#find">Book</a>
+</div></div>
+
+<header class="hero" id="top">
+ <div class="ph"><img src="img/pool.jpg" alt="The pool at Senja Seminyak"><img src="img/uluwatu.jpg" alt="Senja Uluwatu clifftop pool"><img src="img/cocktails.jpg" alt="Cocktails on the sand"></div>
+ <div class="in"><div class="wrap">
+  <div class="kick">SEMINYAK · ULUWATU</div>
+  <h1>Senja Beach Club</h1>
+  <p>Sunbeds on the sand in Seminyak, an infinity pool on the Uluwatu cliffs, and dinner by lantern light at Saffron &amp; Salt.</p>
+  <div class="cta"><a class="btn g" href="#find">Book a daybed</a><a class="btn o" href="#menus">See the menus</a></div>
+ </div></div>
+</header>
+
+<section id="places"><div class="wrap">
+ <div class="kick" style="color:var(--acc2)">OUR PLACES</div>
+ <h2 class="h2">Pick your Senja</h2>
+ <p class="sub">Three places, one members club. Spend the day by the pool, catch the sunset on the cliff, then stay for dinner.</p>
+ <div class="places">
+  <a class="pl" href="#find"><img src="img/beach.jpg" alt=""><div class="t"><small>BEACH CLUB · SEMINYAK</small><b>Senja Seminyak</b><span>Daily 9am – midnight</span></div></a>
+  <a class="pl" href="#find"><img src="img/uluwatu.jpg" alt=""><div class="t"><small>CLIFFTOP · ULUWATU</small><b>Senja Uluwatu</b><span>Daily 11am – 11pm</span></div></a>
+  <a class="pl" href="#find"><img src="img/lanterns.jpg" alt=""><div class="t"><small>RESTAURANT · SEMINYAK</small><b>Saffron &amp; Salt</b><span>Daily 12pm – 11pm</span></div></a>
+ </div>
+</div></section>
+
+<section class="dark" id="whats-on"><div class="wrap">
+ <div class="kick">WHAT'S ON</div>
+ <h2 class="h2">Coming up at Senja</h2>
+ <p class="sub">DJs every afternoon, sunsets on the cliff and the biggest nights on the beach.</p>
+ <div class="ev">
+  <a class="e" href="#find"><img src="img/djsunset.jpg" alt=""><div><small>SATURDAY · SENJA ULUWATU</small><b>Sunset on the cliff</b><span>Guest DJ from 4pm</span></div></a>
+  <a class="e" href="#find"><img src="img/crowd.jpg" alt=""><div><small>FULL MOON · SENJA SEMINYAK</small><b>Full moon party</b><span>8pm till late</span></div></a>
+  <a class="e" href="#find"><img src="img/lamb.jpg" alt=""><div><small>25 DECEMBER · SAFFRON &amp; SALT</small><b>Christmas dinner</b><span>A long table, by lantern light</span></div></a>
+  <a class="e" href="#find"><img src="img/cocktails.jpg" alt=""><div><small>31 DECEMBER · SENJA SEMINYAK</small><b>New Year's Eve</b><span>The biggest night on the beach</span></div></a>
+ </div>
+</div></section>
+
+<section><div class="wrap">
+ <div class="kick" style="color:var(--acc2)">DEALS</div>
+ <h2 class="h2">This week</h2>
+ <div class="deals">
+  <div class="d"><img src="img/cheers.jpg" alt=""><div><b>Golden hour · 2 for 1 cocktails</b><span>Daily · 4–6pm · Seminyak</span></div></div>
+  <div class="d"><img src="img/oysters.jpg" alt=""><div><b>Oyster hour · Rp 25k each</b><span>Fridays · 5–7pm · Uluwatu</span></div></div>
+  <div class="d"><img src="img/steak.jpg" alt=""><div><b>Steak night · a free glass of red</b><span>Tuesdays · Saffron &amp; Salt</span></div></div>
+  <div class="d"><img src="img/mango.jpg" alt=""><div><b>2-for-1 cocktails for members</b><span>Tuesdays · all venues</span></div></div>
+ </div>
+</div></section>
+
+<section id="menus" style="padding-top:0"><div class="wrap">
+ <div class="kick" style="color:var(--acc2)">MENUS</div>
+ <h2 class="h2">Food &amp; drinks</h2>
+ <p class="sub">Fresh seafood, grills and sharing plates. Cocktails made with Balinese fruit.</p>
+ <div class="menus">
+  <a class="m" href="img/menu-food.jpg" target="_blank"><img src="img/menu-food.jpg" alt="Food menu"><b>Food menu</b></a>
+  <a class="m" href="img/menu-drinks.jpg" target="_blank"><img src="img/menu-drinks.jpg" alt="Drinks menu"><b>Drinks menu</b></a>
+  <div class="m"><img src="img/tacos.jpg" alt="" style="object-position:center"></div>
+  <div class="m"><img src="img/pina.jpg" alt="" style="object-position:center"></div>
+ </div>
+</div></section>
+
+<section class="dark" id="club"><div class="wrap club">
+ <div>
+  <div class="kick">MEMBERS CLUB</div>
+  <h2 class="h2">Join the Senja club</h2>
+  <p class="sub">Ask for your keyring at reception. Scan it at any of our places and the perks are yours, every visit.</p>
+  <div class="perks">
+   <div class="pk"><i>%</i>15% off food and drinks</div>
+   <div class="pk"><i>2</i>2-for-1 cocktails on Tuesdays</div>
+   <div class="pk"><i>☺</i>Kids eat free on Sundays</div>
+   <div class="pk"><i>★</i>No minimum spend on sunbeds</div>
+  </div>
+ </div>
+ <img src="img/pool.jpg" alt="" style="border-radius:22px;width:100%;aspect-ratio:4/5;object-fit:cover">
+</div></section>
+
+<section style="padding-bottom:0"><div class="wrap">
+ <div class="kick" style="color:var(--acc2)">GALLERY</div>
+ <h2 class="h2">Days at Senja</h2>
+ <div class="gal">
+  <img src="img/pool.jpg" alt=""><img src="img/dj.jpg" alt=""><img src="img/beach.jpg" alt=""><img src="img/fish.jpg" alt=""><img src="img/crowd.jpg" alt=""><img src="img/green.jpg" alt="">
+  <img src="img/octopus2.jpg" alt=""><img src="img/clams.jpg" alt=""><img src="img/djsunset.jpg" alt=""><img src="img/bread.jpg" alt=""><img src="img/bowl.jpg" alt=""><img src="img/lounger.jpg" alt="">
+ </div>
+</div></section>
+
+<section id="find"><div class="wrap">
+ <div class="kick" style="color:var(--acc2)">FIND US &amp; BOOK</div>
+ <h2 class="h2">Book a daybed or a table</h2>
+ <p class="sub">Message us on WhatsApp and we'll hold your spot.</p>
+ <div class="find">
+  <div class="f"><b>Senja Seminyak</b><p>Beach club · Seminyak beach<br>Daily 9am – midnight</p><div class="row"><a class="w" href="https://wa.me/6282145328784?text=Hi%20Senja%20Seminyak" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.google.com/maps/search/?api=1&query=Seminyak+Beach,+Bali" target="_blank" rel="noopener">Map</a></div></div>
+  <div class="f"><b>Senja Uluwatu</b><p>Clifftop pool · Uluwatu<br>Daily 11am – 11pm</p><div class="row"><a class="w" href="https://wa.me/6282145328784?text=Hi%20Senja%20Uluwatu" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.google.com/maps/search/?api=1&query=Uluwatu,+Bali" target="_blank" rel="noopener">Map</a></div></div>
+  <div class="f"><b>Saffron &amp; Salt</b><p>Restaurant · Seminyak<br>Daily 12pm – 11pm</p><div class="row"><a class="w" href="https://wa.me/6282145328784?text=Hi%20Saffron%20%26%20Salt" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.google.com/maps/search/?api=1&query=Seminyak,+Bali" target="_blank" rel="noopener">Map</a></div></div>
+ </div>
+</div></section>
+
+<footer><div class="wrap">Senja Beach Club is a made-up venue for this demo.<br>Website by <b>Mavis Design</b></div></footer>
+<div class="sticky"><a class="g" href="#find">Book</a><a class="w" href="#menus">Menus</a></div>
+<script>
+(function(){var b=document.getElementById('bar');function s(){b.classList.toggle('solid',scrollY>40)}addEventListener('scroll',s,{passive:true});s();})();
+</script>
+</body>
+</html>
