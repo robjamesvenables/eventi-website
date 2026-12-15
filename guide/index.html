@@ -355,6 +355,44 @@ const S = [
    dev: `<div class="big"><div class="tr"><div class="ic t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><b>Front desk</b><span>13 short steps. Every Staff login.</span></div><div class="tr"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><b>Back office</b><span>6 steps. Super Admin, once.</span></div></div>` }
 ];
 
+// Hotel app front desk (Trans, Robbie 15 Dec): no keyrings, no visit card. Guests join from the hotel's app; staff scan their QR.
+const HA = [
+ { p:'fd', who:'fd', k:'Front desk · 1', t:'Your front desk screen',
+   body:`<ol><li><span><b>Join / Upgrade</b>: the big green button. A guest wants to become a member.</span></li><li><span><b>Check perks</b>: a member wants their perks. Scan their QR.</span></li><li><span><b>Search</b>: a member without their phone. Find them by phone, code or surname.</span></li></ol>`,
+   tip:`That's all. Two buttons do almost everything.`, dev: ph('mem2/h-home.jpg') },
+ { p:'fd', who:'fd', k:'Front desk · 2', t:'The guest opens their app',
+   body:`<ol><li><span>Ask the guest to open <b>The Trans</b> app on their phone.</span></li><li><span>Scroll to the bottom and tap <b>Join Trans Members</b>.</span></li></ol>`,
+   tip:`No app yet? They scan the QR in their room or on the menu. Nothing to download.`, dev: ph('mem2/h-guest1.jpg') },
+ { p:'fd', who:'fd', k:'Front desk · 3', t:'Their QR shows up',
+   body:`<p>A <b>QR</b> appears on their phone, with "Waiting for the team".</p><p>Now tap <b>Join / Upgrade</b> on your screen and scan it.</p>`,
+   tip:`Camera won't scan? Type the 6 letters under the QR.`, dev: ph('mem2/h-guest2.jpg') },
+ { p:'fd', who:'fd', k:'Front desk · 4', t:'Their name',
+   body:`<p>Type their <b>first name</b>. Surname only if they're happy to. Tap <b>Next</b>.</p>`,
+   tip:`Names start with a capital letter by themselves.`, dev: ph('mem2/h-name.jpg') },
+ { p:'fd', who:'fd', k:'Front desk · 5', t:'Their WhatsApp',
+   body:`<p>Type their <b>WhatsApp number</b>. Tap <b>Next</b>.</p>`,
+   tip:`Turn the screen to the guest so they can check it.`, dev: ph('mem2/h-phone.jpg') },
+ { p:'fd', who:'fd', k:'Front desk · 6', t:'Ask about offers',
+   body:`<p>Read it out: <b>"Would you like our member offers?"</b></p><p>Tap <b>Yes please</b> or <b>No thanks</b>.</p>`,
+   tip:`They can change this any time in their app.`, dev: ph('mem2/h-offers.jpg') },
+ { p:'fd', who:'fd', k:'Front desk · 7', t:'Birthday, then Sign up',
+   body:`<p>Pick the <b>day</b> and <b>month</b>, then tap <b>Sign up</b>.</p><p>Don't want to say? Tap <b>Skip - no birthday</b>.</p>`,
+   tip:`No year. Just so we can wish them a happy birthday.`, dev: ph('mem2/h-bday.jpg') },
+ { p:'fd', who:'fd', k:'Front desk · 8', t:"They're a member",
+   body:`<p>Green tick: done. Tap <b>Done</b>.</p><p>Their phone says <b>"Welcome to Trans Members!"</b> and the same app is now their member card.</p>`,
+   tip:`Tell them their perks: "Show your QR whenever you'd like them."`, dev: ph('mem2/h-done.jpg') },
+ { p:'fd', who:'fd', k:'Front desk · 9', t:'Perks: they show their QR',
+   body:`<p>At the till or the restaurant, the member opens the app and taps <b>Show my QR</b>.</p>`,
+   tip:`You can just look at their card. Scanning shows you their perks.`, dev: ph('mem2/h-myqr.jpg') },
+ { p:'fd', who:'fd', k:'Front desk · 10', t:'Check perks',
+   body:`<ol><li><span>Tap <b>Check perks</b> and scan their QR.</span></li><li><span>Their name and perks show. Give the perk.</span></li><li><span>Tap <b>Done</b>.</span></li></ol>`,
+   tip:`Say their name. "Thanks Dewi!" Members love it.`, dev: ph('mem2/h-perks.jpg') },
+ { p:'fd', who:'fd', k:'Front desk · 11', t:'Practise once, together',
+   body:`<ol><li><span>The trainer opens The Trans app on their own phone and taps <b>Join Trans Members</b>.</span></li><li><span>Each new staff member signs them up once with <b>Join / Upgrade</b>.</span></li><li><span>Then scan them with <b>Check perks</b>.</span></li></ol>`,
+   tip:`Tell your Super Admin which members are pretend, so they can remove them.`, dev: ph('mem2/h-home.jpg') }
+];
+// Hotel app (?app=1): its own front desk steps in place of the keyring ones
+if(/[?&]app=1\b/.test(location.search)){ const at = S.findIndex(x => x.p === 'fd'); const rest = S.filter(x => x.p !== 'fd'); S.length = 0; rest.forEach(x => S.push(x)); S.splice(at < 0 ? S.length : at, 0, ...HA); }
 // Staff link from the app (?only=fd): just log in + the front desk steps
 if(/[?&]only=fd\b/.test(location.search)){
   const keep = S.filter(x => x.p === 'fd' || x.t === 'Log in and save the app').map(x => Object.assign({}, x, { p: 'fd' }));
