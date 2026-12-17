@@ -789,7 +789,7 @@ function bo(id){
     per:10000, pts:1,
     tiers:[{n:'Member', r:'When you join', x:0, p:'Birthday dessert and members\' offers'}, {n:'Regular', r:'After', x:5, u:'visits', p:'Priority bookings on busy nights'}, {n:'VIP', r:'After Rp', x:15, u:'M spent', p:'A welcome drink every visit and first look at new dishes'}],
     rw:[{n:'Glass of house wine', p:300}, {n:small, p:600}, {n:'Rp 1M off your bill', p:1500}],
-    week:[{k:'Event', t:'New Year\'s Eve', d:'Countdown in the lounge with a DJ', w:'Thu 31 Dec, from 7pm', on:true, img:'p-age-fire.jpg'}, {k:'Event', t:'Christmas Eve set menu', d:'Four courses with a glass of bubbles', w:'Thu 24 Dec', on:true, img:'p-bnc-10-s.jpg'}, {k:'Deal', t:'Members\' happy hour', d:'2-for-1 cocktails at the bar', w:'Mon-Fri, 5-7pm', on:true, img:'p-bnc-3-s.jpg'}, {k:'Deal', t:'Taco Tuesday', d:'15% off the ' + big + ' for two', w:'Every Tuesday', on:true, img:'p-bnc-4-s.jpg'}], wopen:-1,
+    week:[{k:'Event', t:'New Year\'s Eve', d:'Countdown in the lounge with a DJ', w:'Thu 31 Dec, from 7pm', on:true, img:'p-lolas-party-s.jpg'}, {k:'Event', t:'Christmas Eve set menu', d:'Four courses with a glass of bubbles', w:'Thu 24 Dec', on:true, img:'p-lolas-spread-s.jpg'}, {k:'Deal', t:'Members\' happy hour', d:'2-for-1 cocktails at the bar', w:'Mon-Fri, 5-7pm', on:true, img:'p-lolas-margaritas-s.jpg'}, {k:'Deal', t:'Taco Tuesday', d:'15% off the ' + big + ' for two', w:'Every Tuesday', on:true, img:'p-lolas-tacos-s.jpg'}], wopen:-1,
     edit:{}, extra:[], sel:0, open:-1, send:{aud:'slip', off:2, msg:'Hi {name}, it\'s been a while! Come and see us at ' + V[id].name + ' this month.'}
   };
   return BO[id];
@@ -938,7 +938,7 @@ function wList(id){ var b = bo(id);
       '<div class="frow"><button class="bbtn" data-wdone>Done</button><button class="lnk del" data-wdel="' + i + '">Delete</button></div></div>';
     return row; }).join(''); }
 function wPrev(id){ var b = bo(id), v = V[id], on = b.week.map(function(o, i){ o._i = i; return o; }).filter(function(o){ return o.on; });
-  var card = function(o){ return '<div class="dk-c' + (o._i === b.wopen ? ' hi' : '') + '">' + (o.img ? '<div class="dk-img" style="background-image:url(/boyncow/img/' + o.img + ')"></div>' : '') + '<div class="dk-t"><small>' + (o.k === 'Event' ? 'EVENT' : 'DEAL') + ' · ' + esc(o.w) + '</small><b>' + esc(o.t || 'New') + '</b><p>' + esc(o.d) + '</p></div></div>'; };
+  var card = function(o){ return '<div class="dk-c' + (o._i === b.wopen ? ' hi' : '') + '">' + (o.img ? '<div class="dk-img" style="background-image:url(/lolas-fun/img/' + o.img + ')"></div>' : '') + '<div class="dk-t"><small>' + (o.k === 'Event' ? 'EVENT' : 'DEAL') + ' · ' + esc(o.w) + '</small><b>' + esc(o.t || 'New') + '</b><p>' + esc(o.d) + '</p></div></div>'; };
   var ev = on.filter(function(o){ return o.k === 'Event'; }), dl = on.filter(function(o){ return o.k === 'Deal'; });
   return '<div class="dk-h"><img src="/try/lolas-teams/img/lolas-icon.png" alt="" style="border-radius:50%"><div><b>' + v.name.toUpperCase() + '</b><span>MEMBERS CLUB</span></div></div><div class="dk-hi">' + (function(){ var hh = new Date().getHours(); return hh < 12 ? 'Good morning' : hh < 18 ? 'Good afternoon' : 'Good evening'; })() + ', Sarah</div>' +
     (on.length ? (ev.length ? '<div class="dk-s">EVENTS</div>' + ev.map(card).join('') : '') + (dl.length ? '<div class="dk-s">DEALS THIS WEEK</div>' + dl.map(card).join('') : '') : '<div class="pvempty">Nothing on this week yet</div>'); }
