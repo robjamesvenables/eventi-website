@@ -36,6 +36,8 @@
 <div class="toast" id="toast"></div>
 <script>window.MV={group:1}</script>
 <script src="/lolas-insights/app.js?v=12"></script>
-<script>try{navigator.sendBeacon("/api/hit",new Blob([JSON.stringify({p:location.pathname})],{type:"application/json"}))}catch(e){}</script>
+<script>(function(){var sent={};function s(x){if(sent[x])return;sent[x]=1;try{navigator.sendBeacon("/api/hit",new Blob([JSON.stringify({p:location.pathname+(x?" · "+x:"")})],{type:"application/json"}))}catch(e){}}
+s("opened");function pg(){var h=(location.hash||"").replace("#","");if(!h)return;var m=h.split("/"),v={all:"All venues",a:"Lola's Canggu",b:"Lolita's Uluwatu"}[m[0]]||m[0];s(v+(m[1]&&m[0]!=="all"?" · "+m[1]:""))}
+setTimeout(pg,800);addEventListener("hashchange",function(){setTimeout(pg,300)})})();</script>
 </body>
 </html>
