@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Restaurant","name":"Mozaic Restaurant Gastronomique","alternateName":"Mozaic Ubud","description":"Bali's original fine dining restaurant, founded in Ubud in 2001 by Chef Chris Salans and led today by Chef Blake Thornley. Seasonal and botanical tasting menus built on Indonesian ingredients.","foundingDate":"2001","servesCuisine":["Fine dining","Modern Indonesian","French technique","Tasting menu"],"priceRange":"IDR 1,250,000 – 2,000,000++","acceptsReservations":"True","telephone":"+62 361 975768","email":"info@mozaic-bali.com","address":{"@type":"PostalAddress","streetAddress":"Jalan Raya Sanggingan","addressLocality":"Ubud","addressRegion":"Bali","postalCode":"80571","addressCountry":"ID"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","name":"Dining Room","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"18:00","closes":"22:00"},{"@type":"OpeningHoursSpecification","name":"Tipple Room","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"17:00","closes":"00:30"}],"founder":{"@type":"Person","name":"Chris Salans"},"employee":{"@type":"Person","name":"Blake Thornley","jobTitle":"Executive Chef & Co-Owner"},"award":["La Liste World's Best Restaurants 2027","Les Grandes Tables du Monde member","Tripadvisor Travelers' Choice 2026"],"sameAs":["https://www.instagram.com/mozaicrestaurantubud","https://www.facebook.com/Mozaic.Restaurant/","https://www.tiktok.com/@mozaicrestaurantubud","https://www.youtube.com/@MozaicRestaurant","https://www.linkedin.com/company/mozaicbali/"],"image":"img/dining.jpg"}
+{"@context":"https://schema.org","@type":"Restaurant","name":"Mozaic Restaurant Gastronomique","alternateName":"Mozaic Ubud","description":"Bali's original fine dining restaurant, founded in Ubud in 2001 by Chef Chris Salans and led today by Chef Blake Thornley. Seasonal and botanical tasting menus built on Indonesian ingredients.","foundingDate":"2001","servesCuisine":["Fine dining","Modern Indonesian","French technique","Tasting menu"],"priceRange":"IDR 1,250,000 – 2,000,000++","acceptsReservations":"True","telephone":"+62 361 975768","email":"info@mozaic-bali.com","address":{"@type":"PostalAddress","streetAddress":"Jalan Raya Sanggingan","addressLocality":"Ubud","addressRegion":"Bali","postalCode":"80571","addressCountry":"ID"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","name":"Dining Room","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"18:00","closes":"22:00"},{"@type":"OpeningHoursSpecification","name":"Tipple Room","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"17:00","closes":"00:30"}],"founder":{"@type":"Person","name":"Chris Salans"},"employee":{"@type":"Person","name":"Blake Thornley","jobTitle":"Executive Chef & Co-Owner"},"award":["Asia's 50 Best Restaurants 2013","Les Grandes Tables du Monde member","World Gourmet Summit Restaurant of the Year 2018","La Liste World's Best Restaurants 2027","Tripadvisor Travelers' Choice 2026"],"sameAs":["https://www.instagram.com/mozaicrestaurantubud","https://www.facebook.com/Mozaic.Restaurant/","https://www.tiktok.com/@mozaicrestaurantubud","https://www.youtube.com/@MozaicRestaurant","https://www.linkedin.com/company/mozaicbali/"],"image":"img/dining.jpg"}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
@@ -63,6 +63,8 @@ section{padding:76px 0}
 .hero h1{font-size:clamp(40px,8vw,84px);line-height:1;font-weight:800;letter-spacing:-.03em;max-width:820px}
 .hero p{font-size:18px;margin:16px 0 26px;max-width:520px;opacity:.95}
 .hero .row{display:flex;gap:12px;flex-wrap:wrap}
+.hero .aw{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-bottom:18px;font-size:12.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}.hero .aw i{width:4px;height:4px;border-radius:50%;background:var(--gold);opacity:.7}
+@media(max-width:600px){.hero .aw{flex-direction:column;align-items:flex-start;gap:6px}.hero .aw i{display:none}}
 .hero .tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;background:rgba(255,255,255,.16);backdrop-filter:blur(6px);padding:8px 14px;border-radius:999px;margin-bottom:18px}
 /* proof strip */
 .proof{background:var(--bg);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -180,6 +182,7 @@ footer .pt img{height:46px;opacity:.85}
   <div class="sl" style="background-image:url(img/chefs.jpg)"></div>
   <div class="sl" style="background-image:url(img/wagyu.jpg)"></div>
   <div class="in w">
+    <div class="aw"><span>Asia's 50 Best Restaurants</span><i></i><span>Les Grandes Tables du Monde</span><i></i><span>La Liste 2027</span></div>
     <span class="tag">Ubud · Since 2001</span>
     <h1>For evenings worth remembering.</h1>
     <p>Bali's original fine dining restaurant. Seasonal tasting menus, Indonesian ingredients, a garden in Ubud.</p>
@@ -188,10 +191,10 @@ footer .pt img{height:46px;opacity:.85}
 </header>
 
 <div class="proof"><div class="w">
-  <div><b>25 years</b><span>Fine dining in Ubud</span></div>
+  <div><b>Asia's 50 Best</b><span>Restaurants 2013</span></div>
+  <div><b>Grandes Tables</b><span>du Monde · first in Indonesia</span></div>
+  <div><b>Restaurant of the Year</b><span>World Gourmet Summit 2018</span></div>
   <div><b>La Liste 2027</b><span>World's Best Restaurants</span></div>
-  <div><b>Grandes Tables</b><span>du Monde member</span></div>
-  <div><b>Travelers' Choice</b><span>Tripadvisor 2026</span></div>
 </div></div>
 
 <section id="evening"><div class="w rv">
