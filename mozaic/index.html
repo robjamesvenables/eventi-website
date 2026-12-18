@@ -176,6 +176,15 @@ footer .pt img{height:46px;opacity:.85}
 .mt .bdg .lr{width:20px;height:50px}.mt .bdg b{font-size:16px}.mt .bdg span{font-size:12px}
 @keyframes flow{to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){.mt{animation:none}}
+
+/* cards: text below photos, never on top */
+.ec{display:flex;flex-direction:column;align-items:stretch;background:var(--card);color:var(--ink);min-height:0!important;border-radius:22px}
+.ec img{position:static;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.ec.big img{aspect-ratio:16/7}
+.ec:after{display:none}
+.ec .t{padding:18px 20px 22px}
+.ec h3{font-size:20px}.ec p{opacity:1;color:var(--mute)}
+@media(max-width:800px){.ec.big img{aspect-ratio:4/3}}
 </style>
 </head>
 <body>
@@ -205,9 +214,9 @@ footer .pt img{height:46px;opacity:.85}
   <div class="eyebrow">The evening</div>
   <h2>One night, three rooms.</h2>
   <div class="jr">
-    <div class="c"><img src="img/tipple.jpg" alt="The Tipple Room at Mozaic Ubud" loading="lazy"><div class="t"><div class="n">01</div><h3>The Tipple Room</h3><p>Canapés, opening bites and crafted cocktails to start.</p></div></div>
-    <div class="c"><img src="img/dining.jpg" alt="The Dining Room at Mozaic" loading="lazy"><div class="t"><div class="n">02</div><h3>The Dining Room</h3><p>A tasting menu that changes with the seasons, with wine pairing.</p></div></div>
-    <div class="c"><img src="img/hero.jpg" alt="The garden at Mozaic at night" loading="lazy"><div class="t"><div class="n">03</div><h3>The Garden</h3><p>Finish under the trees, in one of Ubud's most beautiful gardens.</p></div></div>
+    <div class="c"><img src="img/lib/rooms-02.jpg" alt="The Tipple Room at Mozaic Ubud" loading="lazy"><div class="t"><div class="n">01</div><h3>The Tipple Room</h3><p>Canapés, opening bites and crafted cocktails to start.</p></div></div>
+    <div class="c"><img src="img/lib/rooms-10.jpg" alt="The Dining Room at Mozaic" loading="lazy"><div class="t"><div class="n">02</div><h3>The Dining Room</h3><p>A tasting menu that changes with the seasons, with wine pairing.</p></div></div>
+    <div class="c"><img src="img/lib/rooms-01.jpg" alt="The garden at Mozaic at night" loading="lazy"><div class="t"><div class="n">03</div><h3>The Garden</h3><p>Finish under the trees, in one of Ubud's most beautiful gardens.</p></div></div>
   </div>
 </div></section>
 
@@ -215,10 +224,10 @@ footer .pt img{height:46px;opacity:.85}
   <div class="eyebrow">Ways to dine</div>
   <h2>Pick your night.</h2>
   <div class="ex">
-    <a class="ec big" href="#book"><img src="img/trout.jpg" alt="Confit coral trout, seasonal tasting menu" loading="lazy"><div class="t"><h3>Dinner in the Dining Room</h3><p>The seasonal or botanical tasting menu by Chef Blake Thornley. Daily from 6pm.</p><span class="pr">Book dinner ›</span></div></a>
-    <a class="ec" href="#book"><img src="img/wagyu.jpg" alt="Wagyu tenderloin, Mozaic lunch" loading="lazy"><div class="t"><h3>Lunch at the Tipple Room Kitchen</h3><p>Six courses, cooked in front of you. Thursday to Saturday, 1pm, eight seats.</p><span class="pr">From IDR 1,250,000++</span></div></a>
-    <a class="ec" href="https://wa.me/6282147235550?text=Hi%20Mozaic%2C%20I%27d%20like%20to%20ask%20about%20the%20Chef%27s%20Table." target="_blank" rel="noopener"><img src="img/chefs.jpg" alt="Chef's Table at Mozaic" loading="lazy"><div class="t"><h3>Chef's Table</h3><p>Private dining in the Workshop, where the chefs cook live.</p><span class="pr">Ask us ›</span></div></a>
-    <a class="ec" href="https://wa.me/6282147235550?text=Hi%20Mozaic%2C%20I%27d%20like%20to%20ask%20about%20the%20Romantic%20Gazebo." target="_blank" rel="noopener"><img src="img/gazebo.jpg" alt="The Romantic Gazebo at Mozaic" loading="lazy"><div class="t"><h3>Romantic Gazebo</h3><p>A private tasting menu for two in the garden, with champagne.</p><span class="pr">Ask us ›</span></div></a>
+    <a class="ec big" href="#book"><img src="img/lib/food-12.jpg" alt="Confit coral trout, seasonal tasting menu" loading="lazy"><div class="t"><h3>Dinner in the Dining Room</h3><p>The seasonal or botanical tasting menu by Chef Blake Thornley. Daily from 6pm.</p><span class="pr">Book dinner ›</span></div></a>
+    <a class="ec" href="#book"><img src="img/lib/chefs-03.jpg" alt="Lunch cooked live at the Tipple Room Kitchen" loading="lazy"><div class="t"><h3>Lunch at the Tipple Room Kitchen</h3><p>Six courses, cooked in front of you. Thursday to Saturday, 1pm, eight seats.</p><span class="pr">From IDR 1,250,000++</span></div></a>
+    <a class="ec" href="https://wa.me/6282147235550?text=Hi%20Mozaic%2C%20I%27d%20like%20to%20ask%20about%20the%20Chef%27s%20Table." target="_blank" rel="noopener"><img src="img/lib/chefs-09.jpg" alt="Chef's Table at Mozaic" loading="lazy"><div class="t"><h3>Chef's Table</h3><p>Private dining in the Workshop, where the chefs cook live.</p><span class="pr">Ask us ›</span></div></a>
+    <a class="ec" href="https://wa.me/6282147235550?text=Hi%20Mozaic%2C%20I%27d%20like%20to%20ask%20about%20the%20Romantic%20Gazebo." target="_blank" rel="noopener"><img src="img/lib/guests-06.jpg" alt="The Romantic Gazebo at Mozaic" loading="lazy"><div class="t"><h3>Romantic Gazebo</h3><p>A private tasting menu for two in the garden, with champagne.</p><span class="pr">Ask us ›</span></div></a>
   </div>
 </div></section>
 
@@ -234,7 +243,7 @@ footer .pt img{height:46px;opacity:.85}
       <div><b>New Year's Eve · 8 courses</b><span>IDR 2,000,000++</span></div>
     </div>
   </div>
-  <div class="ph"><img src="img/tipple.jpg" alt="Cocktails in the Tipple Room" loading="lazy"><img src="img/trout.jpg" alt="Confit coral trout" loading="lazy"></div>
+  <div class="ph"><img src="img/lib/food-06.jpg" alt="A dish from the seasonal menu" loading="lazy"><img src="img/lib/food-13.jpg" alt="A dish from the seasonal menu" loading="lazy"></div>
 </div></section>
 
 <section id="whatson"><div class="w rv">
@@ -250,7 +259,7 @@ footer .pt img{height:46px;opacity:.85}
 </div></section>
 
 <section style="padding-top:0"><div class="w rv ch">
-  <img src="img/team.jpg" alt="The Mozaic team in Ubud" loading="lazy">
+  <img src="img/lib/chefs-05.jpg" alt="Chef Blake Thornley and Chef Chris Salans" loading="lazy">
   <div>
     <div class="eyebrow">The people</div>
     <h2>25 years, one kitchen.</h2>
