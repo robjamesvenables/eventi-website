@@ -413,3 +413,10 @@ footer .fcols b{color:var(--green)}
 /* v18 team: black & white, turns colour */
 .crew5 img{filter:grayscale(1) contrast(1.08)!important;transition:filter 1.4s ease}
 .crew5 figure:hover img,.crew5 figure.lit img{filter:grayscale(0) contrast(1)!important}
+/* v19 gallery: Instagram grid with a soft travelling blip */
+.igrid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:36px}
+.igrid img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px;cursor:zoom-in;filter:brightness(.8);transition:transform .9s ease,filter .9s ease,box-shadow .9s ease;position:relative}
+.igrid img.lit{transform:scale(1.05);filter:brightness(1.08);box-shadow:0 10px 30px rgba(0,0,0,.55);z-index:2}
+@media(max-width:900px){.igrid{grid-template-columns:repeat(3,1fr);gap:4px;margin-top:26px!important}.igrid img{border-radius:3px}.igrid img.lit{transform:scale(1.06)}}
+@media(prefers-reduced-motion:reduce){.igrid img{transition:none}}
+@media(min-width:901px){.igrid+*,.wrap:has(.igrid)+.wrap.after{margin-top:40px!important}}

@@ -10,7 +10,7 @@
 <meta property="og:image" content="https://getmavis.vercel.app/shelter/img/hero.jpg">
 <meta name="theme-color" content="#12100D">
 <link rel="preload" href="/boyncow/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/shelter/site.css?v=18">
+<link rel="stylesheet" href="/shelter/site.css?v=19">
 </head>
 <body>
 
@@ -61,7 +61,7 @@
 
 <section class="sec">
   <div class="wrap rowhead"><div><div class="kick">Gallery</div><h2>Food, fire and the garden</h2></div><a class="btn b-dark" href="https://instagram.com/shelter.pererenan" target="_blank" rel="noopener">@shelter.pererenan</a></div>
-  <div class="marq" id="marq"><div class="mtrack"><img src="/shelter/img/g/flame.jpg" alt=""><img src="/shelter/img/scallops.jpg" alt=""><img src="/shelter/img/g/cocktails.jpg" alt=""><img src="/shelter/img/fire.jpg" alt=""><img src="/shelter/img/kofta.jpg" alt=""><img src="/shelter/img/g/party.jpg" alt=""><img src="/shelter/img/g/flatbread.jpg" alt=""><img src="/shelter/img/g/coals.jpg" alt=""><img src="/shelter/img/firepit.jpg" alt=""><img src="/shelter/img/g/drink.jpg" alt=""><img src="/shelter/img/salmon.jpg" alt=""><img src="/shelter/img/octopus.jpg" alt=""><img src="/shelter/img/g/bread.jpg" alt=""><img src="/shelter/img/g/flame.jpg" alt=""><img src="/shelter/img/scallops.jpg" alt=""><img src="/shelter/img/g/cocktails.jpg" alt=""><img src="/shelter/img/fire.jpg" alt=""><img src="/shelter/img/kofta.jpg" alt=""><img src="/shelter/img/g/party.jpg" alt=""><img src="/shelter/img/g/flatbread.jpg" alt=""><img src="/shelter/img/g/coals.jpg" alt=""><img src="/shelter/img/firepit.jpg" alt=""><img src="/shelter/img/g/drink.jpg" alt=""><img src="/shelter/img/salmon.jpg" alt=""><img src="/shelter/img/octopus.jpg" alt=""><img src="/shelter/img/g/bread.jpg" alt=""></div><div class="mtrack rev"><img src="/shelter/img/pork.jpg" alt=""><img src="/shelter/img/g/pretzel.jpg" alt=""><img src="/shelter/img/dessert.jpg" alt=""><img src="/shelter/img/g/chef.jpg" alt=""><img src="/shelter/img/garden.jpg" alt=""><img src="/shelter/img/chicken.jpg" alt=""><img src="/shelter/img/g/table.jpg" alt=""><img src="/shelter/img/dining.jpg" alt=""><img src="/shelter/img/bar.jpg" alt=""><img src="/shelter/img/drinks.jpg" alt=""><img src="/shelter/img/g/barra.jpg" alt=""><img src="/shelter/img/longtable.jpg" alt=""><img src="/shelter/img/g/pig.jpg" alt=""><img src="/shelter/img/pork.jpg" alt=""><img src="/shelter/img/g/pretzel.jpg" alt=""><img src="/shelter/img/dessert.jpg" alt=""><img src="/shelter/img/g/chef.jpg" alt=""><img src="/shelter/img/garden.jpg" alt=""><img src="/shelter/img/chicken.jpg" alt=""><img src="/shelter/img/g/table.jpg" alt=""><img src="/shelter/img/dining.jpg" alt=""><img src="/shelter/img/bar.jpg" alt=""><img src="/shelter/img/drinks.jpg" alt=""><img src="/shelter/img/g/barra.jpg" alt=""><img src="/shelter/img/longtable.jpg" alt=""><img src="/shelter/img/g/pig.jpg" alt=""></div></div>
+  <div class="wrap"><div class="igrid" id="marq"><img src="/shelter/img/octopus.jpg" alt="" loading="lazy"><img src="/shelter/img/garden.jpg" alt="" loading="lazy"><img src="/shelter/img/g/cocktails.jpg" alt="" loading="lazy"><img src="/shelter/img/scallops.jpg" alt="" loading="lazy"><img src="/shelter/img/firepit.jpg" alt="" loading="lazy"><img src="/shelter/img/dessert.jpg" alt="" loading="lazy"><img src="/shelter/img/g/flame.jpg" alt="" loading="lazy"><img src="/shelter/img/dining.jpg" alt="" loading="lazy"><img src="/shelter/img/drinks.jpg" alt="" loading="lazy"><img src="/shelter/img/kofta.jpg" alt="" loading="lazy"><img src="/shelter/img/bar.jpg" alt="" loading="lazy"><img src="/shelter/img/salmon.jpg" alt="" loading="lazy"></div></div>
 <div class="lb" id="lb"><button class="x" aria-label="Close">✕</button><img id="lbi" alt=""></div>
   <div class="wrap after" style="text-align:center"><a class="btn b-dark" href="/shelter/gallery/">See the full gallery</a></div>
 </section>
@@ -150,9 +150,11 @@
 </section>
 
 <script>
-// gallery: one photo at a time lights up as the strip drifts
-document.querySelectorAll('.mtrack').forEach(function(t, k){ var imgs = t.querySelectorAll('img'), n = imgs.length / 2, i = k * 5;
-  setInterval(function(){ imgs.forEach(function(im){ im.classList.remove('lit'); }); imgs[i % n].classList.add('lit'); imgs[i % n + n].classList.add('lit'); i++; }, 1100); });
+// gallery: a soft blip moves photo to photo, left to right, row by row
+(function(){ var g = document.getElementById('marq'), imgs = g.querySelectorAll('img'), i = 0, t = null;
+  function step(){ imgs.forEach(function(im){ im.classList.remove('lit'); }); imgs[i % imgs.length].classList.add('lit'); i++; }
+  new IntersectionObserver(function(es){ if (es[0].isIntersecting){ if (!t){ step(); t = setInterval(step, 1200); } } else { clearInterval(t); t = null; } }, {threshold: .25}).observe(g);
+})();
 </script>
 <script src="/shelter/menus.js?v=1"></script>
 <script src="/shelter/site.js?v=5"></script>
