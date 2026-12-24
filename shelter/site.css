@@ -335,3 +335,14 @@ footer .fcols b{color:var(--green)}
 .crew5 b{font-weight:700}
 @media(max-width:900px){.sec .kick,.mbox .kick{font-size:clamp(28px,8.4vw,40px);letter-spacing:.05em}.mtiles b{font-size:20px}}
 .crew5 figure{margin:0}
+/* v8: nav in a bordered pill, two-way gallery */
+.top nav{border:1px solid rgba(242,237,227,.16);border-radius:999px;padding:5px;background:rgba(18,16,13,.4);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);gap:2px}
+.top nav a{padding:9px 16px;border-radius:999px;opacity:.85;transition:background .2s,opacity .2s}
+.top nav a:hover{background:rgba(242,237,227,.08);opacity:1}
+.top nav a.on{background:var(--green-d);color:var(--cream)}
+.marq{display:grid;gap:10px}
+.mtrack.rev{animation-name:drift-rev;animation-duration:80s}
+@keyframes drift-rev{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.mtrack img{cursor:zoom-in}
+.marq:hover .mtrack{animation-play-state:paused}
+@media(max-width:900px){.mtrack img{height:170px;width:170px}}
