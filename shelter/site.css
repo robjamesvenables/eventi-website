@@ -346,3 +346,16 @@ footer .fcols b{color:var(--green)}
 .mtrack img{cursor:zoom-in}
 .marq:hover .mtrack{animation-play-state:paused}
 @media(max-width:900px){.mtrack img{height:170px;width:170px}}
+/* v9: phone fixes */
+.phone{border-width:4px;border-color:#1E1B17;border-radius:46px;box-shadow:0 30px 70px rgba(0,0,0,.5),0 0 0 1px #3A352E}
+@media(max-width:900px){
+ .crew5{margin:28px 0 0;padding:0;scroll-padding-left:0}
+ .crew5 figure{flex:0 0 72%}
+ .mtiles{grid-template-columns:1fr;gap:14px}
+ .mtiles button:last-child{grid-column:auto}
+ .mtiles img,.mtiles button:last-child img{aspect-ratio:16/9}
+ .mtiles i{padding:16px 18px 18px}
+ .mtiles b{font-size:26px}
+ .mtiles span{font-size:15px}
+ #menu{padding-top:56px}
+}
