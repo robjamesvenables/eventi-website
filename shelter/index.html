@@ -52,6 +52,10 @@ section.sec{padding:96px 0}
 .award{position:absolute;top:84px;left:50%;transform:translateX(-50%);z-index:3;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--cream);opacity:.85;white-space:nowrap;display:flex;align-items:center;gap:10px}
 .award i{width:22px;height:1px;background:currentColor;opacity:.6}
 
+.candle{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.candle img{width:100%;max-width:440px;aspect-ratio:3/4;object-fit:cover;border-radius:22px;justify-self:end;box-shadow:0 30px 80px rgba(217,163,91,.18)}
+.candle p.lede{margin-bottom:0}
+@media(max-width:900px){.candle{grid-template-columns:1fr;gap:28px}.candle img{justify-self:stretch;max-width:none}}
 /* dishes */
 .dishes{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:40px}
 .dish{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:4/5;background:#222}
@@ -183,6 +187,17 @@ footer img{height:15px;width:auto;opacity:.9}
       <a class="btn b-cream" href="https://www.sevenrooms.com/explore/shelterpererenan/reservations/create/search" target="_blank" rel="noopener">Book a table</a>
       <a class="btn b-line" href="#menu">See the menu</a>
     </div>
+  </div>
+</section>
+
+<section class="sec" id="candle">
+  <div class="wrap candle">
+    <div>
+      <div class="kick">Welcome to Shelter</div>
+      <h2>The candle that<br>never goes out.</h2>
+      <p class="lede">The first thing you see when you walk in. Burning, and growing, for years.</p>
+    </div>
+    <img src="/shelter/img/candle.jpg" alt="The candle at the entrance of Shelter" loading="lazy">
   </div>
 </section>
 
