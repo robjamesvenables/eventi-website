@@ -278,3 +278,60 @@ footer .fcols{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:30px;padd
 footer .fcols b{display:block;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--glow);margin-bottom:10px}
 footer .fcols p,footer .fcols a{display:block;color:rgba(242,237,227,.65);font-size:14px;line-height:1.8}
 @media(max-width:900px){footer .fcols{grid-template-columns:1fr 1fr}.crew{grid-template-columns:1fr!important}}
+
+/* ---- v5: Shelter green, big headings, brighter video ---- */
+:root{--green:#6E9483;--green-d:#4A6358}
+.sec .kick,.mbox .kick{font-size:clamp(40px,5.6vw,72px);font-weight:600;letter-spacing:-.035em;text-transform:none;color:var(--green);line-height:1}
+.sec h2,.mbox h2{font-size:clamp(17px,1.8vw,21px);font-weight:400;letter-spacing:0;color:var(--mut);line-height:1.4;margin:12px 0 0}
+.sec .lede{margin-top:10px}
+.ph .kick{color:var(--green)}
+.top .lg img{content:url(/shelter/img/sh-wordmark-green.png)}
+.b-cream{background:var(--green-d);color:var(--cream)}
+.top .btn.bk,.pbar a.bk{background:var(--green-d)!important;color:var(--cream)!important}
+.hdim{background:rgba(18,16,13,.52)}
+@media(max-width:900px){.hdim{background:rgba(18,16,13,.55)!important}}
+.hero .poster,.hero video{filter:brightness(1.15) saturate(1.05)}
+.mi span,.mrow span{color:var(--green)}
+.mgroup h3{color:var(--green)}
+.evc .when{color:var(--green)}
+.fc .pill{background:rgba(110,148,131,.16);color:var(--green)}
+.fc a.lnk{color:var(--green)}
+footer .fcols b{color:var(--green)}
+.perks i{background:var(--green-d)}
+
+/* menu tiles: photo on top, a dark band with the big name */
+.mtiles button{aspect-ratio:auto;display:flex;flex-direction:column;background:#0C0A08;border:1px solid var(--line)}
+.mtiles button:after{display:none}
+.mtiles img{position:static;width:100%;aspect-ratio:4/3;height:auto;opacity:.92}
+.mtiles i{position:static;padding:16px 16px 18px;background:#0C0A08;gap:4px}
+.mtiles b{font-size:clamp(24px,2.2vw,30px);letter-spacing:-.02em;color:var(--green)}
+.mtiles span{font-size:13.5px;opacity:.7}
+@media(max-width:900px){.mtiles button:last-child{grid-column:span 2;aspect-ratio:auto}.mtiles button:last-child img{aspect-ratio:2/1}.mtiles b{font-size:24px}}
+
+/* members: the real app on a phone */
+.phonewrap{display:flex;justify-content:center}
+.phone{width:min(320px,80%);border-radius:40px;border:8px solid #2A2621;box-shadow:0 40px 90px rgba(0,0,0,.55),0 0 0 1px #3A352E;filter:none!important}
+
+/* team: everyone, same size */
+.team .tm{display:none}
+.crew5{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:34px}
+.crew5 img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:18px;filter:none!important}
+.crew5 figcaption{margin-top:12px}
+.crew5 b{display:block;font-size:19px;font-weight:600;color:var(--green);line-height:1.25}
+.crew5 span{display:block;font-size:14px;color:var(--mut);margin-top:3px}
+@media(max-width:900px){.crew5{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:28px -20px 0;padding:0 20px;gap:12px;scrollbar-width:none}.crew5::-webkit-scrollbar{display:none}.crew5 figure{flex:0 0 62%;scroll-snap-align:start}}
+
+/* gallery: drifting strip, one photo lights up at a time */
+.marq{overflow:hidden;margin-top:36px}
+.mtrack{display:flex;gap:10px;width:max-content;animation:drift 70s linear infinite}
+.mtrack img{height:300px;width:300px;object-fit:cover;border-radius:14px;filter:brightness(.55) saturate(.9)!important;transition:filter .6s,transform .6s}
+.mtrack img.lit{filter:brightness(1.05) saturate(1.1)!important;transform:scale(1.04)}
+@keyframes drift{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+@media(max-width:900px){.mtrack img{height:200px;width:200px}.mtrack{animation-duration:50s}}
+@media(prefers-reduced-motion:reduce){.mtrack{animation:none}}
+/* section titles in the same bold, spaced style as the big SHELTER */
+.sec .kick,.mbox .kick{font-weight:800;text-transform:uppercase;letter-spacing:.07em;font-size:clamp(32px,4.4vw,58px);line-height:1.02}
+.mtiles b{text-transform:uppercase;font-weight:800;letter-spacing:.06em;font-size:clamp(20px,1.9vw,26px)}
+.crew5 b{font-weight:700}
+@media(max-width:900px){.sec .kick,.mbox .kick{font-size:clamp(28px,8.4vw,40px);letter-spacing:.05em}.mtiles b{font-size:20px}}
+.crew5 figure{margin:0}
