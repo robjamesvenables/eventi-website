@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta property="og:title" content="Mavis Insights · Lilates"><meta property="og:description" content="Insights for Lilates Kerobokan, Pererenan and Renon. Example data."><meta property="og:type" content="website"><meta property="og:url" content="https://getmavis.vercel.app/lilates-insights/"><meta property="og:image" content="https://getmavis.vercel.app/brand/og-mavis-square.jpg?v=1"><meta name="twitter:card" content="summary">
+<meta property="og:title" content="Mavis Insights · Lilates"><meta property="og:description" content="Insights for all 7 Lilates studios in Bali and Central Java. Example data."><meta property="og:type" content="website"><meta property="og:url" content="https://getmavis.vercel.app/lilates-insights/"><meta property="og:image" content="https://getmavis.vercel.app/brand/og-mavis-square.jpg?v=1"><meta name="twitter:card" content="summary">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#0F1E2E">
 <title>Mavis Insights · Lilates</title>
@@ -35,9 +35,9 @@
 <div class="vdd" id="vdd"></div>
 <div class="toast" id="toast"></div>
 <script>window.MV={group:1}</script>
-<script src="/lilates-insights/app.js?v=1"></script>
+<script src="/lilates-insights/app.js?v=2"></script>
 <script>(function(){var sent={};function s(x){if(sent[x])return;sent[x]=1;try{navigator.sendBeacon("/api/hit",new Blob([JSON.stringify({p:location.pathname+(x?" · "+x:"")})],{type:"application/json"}))}catch(e){}}
-s("opened");function pg(){var h=(location.hash||"").replace("#","");if(!h)return;var m=h.split("/"),v={all:"All studios",a:"Lilates Kerobokan",b:"Lilates Pererenan",c:"Lilates Renon"}[m[0]]||m[0];s(v+(m[1]&&m[0]!=="all"?" · "+m[1]:""))}
+s("opened");function pg(){var h=(location.hash||"").replace("#","");if(!h)return;var m=h.split("/"),v={all:"All studios",a:"Lilates Kerobokan",b:"Lilates Pererenan",c:"Lilates Renon",d:"Lilates Studio Sumbing",e:"Lilates Semarang Thamrin",f:"Lilates Semarang Puri",g:"Lilates Purwokerto"}[m[0]]||m[0];s(v+(m[1]&&m[0]!=="all"?" · "+m[1]:""))}
 setTimeout(pg,800);addEventListener("hashchange",function(){setTimeout(pg,300)})})();</script>
 </body>
 </html>

@@ -32,9 +32,15 @@ var IC = {cake:'<path d="M4 21h16M5 21v-7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v7M5 16c
 var V = {
  a: {id:'a', name:'Lilates Kerobokan', area:'Kerobokan', short:'LK', col:'#A07E45', grad:'#A07E45', base:72, spend:330000, rating:4.9, reviews:640, newRev:14, unrep:1, members:180, food:.6, photo:''},
  b: {id:'b', name:'Lilates Pererenan', area:'Pererenan', short:'LP', col:'#6F8270', grad:'#6F8270', base:58, spend:340000, rating:4.9, reviews:410, newRev:11, unrep:0, members:140, food:.58, photo:''},
- c: {id:'c', name:'Lilates Renon', area:'Renon', short:'LR', col:'#8A5A44', grad:'#8A5A44', base:48, spend:290000, rating:4.8, reviews:380, newRev:9, unrep:2, members:120, food:.66, photo:''}
+ c: {id:'c', name:'Lilates Renon', area:'Renon', short:'LR', col:'#8A5A44', grad:'#8A5A44', base:48, spend:290000, rating:4.8, reviews:380, newRev:9, unrep:2, members:120, food:.66, photo:''},
+ // Central Java studios: example numbers (no price lists yet)
+ d: {id:'d', name:'Lilates Studio Sumbing', area:'Semarang', short:'SB', col:'#4F6B7A', grad:'#4F6B7A', base:44, spend:215000, rating:4.8, reviews:290, newRev:8, unrep:1, members:110, food:.7, photo:'', city:'semarang'},
+ e: {id:'e', name:'Lilates Semarang Thamrin', area:'Semarang', short:'ST', col:'#7A6A8E', grad:'#7A6A8E', base:52, spend:220000, rating:4.9, reviews:340, newRev:10, unrep:0, members:130, food:.72, photo:'', city:'semarang'},
+ f: {id:'f', name:'Lilates Semarang Puri', area:'Semarang', short:'SP', col:'#5E7F5A', grad:'#5E7F5A', base:38, spend:210000, rating:4.8, reviews:210, newRev:6, unrep:1, members:90, food:.7, photo:'', city:'semarang'},
+ g: {id:'g', name:'Lilates Purwokerto', area:'Purwokerto', short:'PW', col:'#3F7F86', grad:'#3F7F86', base:34, spend:195000, rating:4.9, reviews:180, newRev:5, unrep:0, members:80, food:.74, photo:'', city:'purwokerto'}
 };
-var VIDS = ['a','b','c'];
+var VIDS = ['a','b','c','d','e','f','g'];
+var JAVA = {d:1, e:1, f:1, g:1};
 
 /* classes and packs: [name, section, sold per month, price (k), instructor pay %, -, photo] · real Lilates price lists per studio */
 var GP = 'p-lil-group', PP = 'p-lil-personal', DP = 'p-lil-stretch';
@@ -49,10 +55,15 @@ var MENU = {
      ['Personal session','Private',40,650,40,'k',PP],['Personal 3-pack','Private',12,1800,42,'k',PP],['Personal 5-pack','Private',10,2900,44,'k',PP],['Personal 10-pack','Private',6,5600,46,'k',PP],
      ['Couple session','Private',18,750,34,'k',DP],['Couple 3-pack','Private',6,2200,36,'k',DP],['Couple 5-pack','Private',4,3600,38,'k',DP],['Couple 10-pack','Private',2,6900,40,'k',DP]]
 };
+(function(){ var k = {d:.9, e:1.05, f:.8, g:.75};
+  Object.keys(k).forEach(function(id){ var x = k[id]; MENU[id] = [['Group class','Group',Math.round(300 * x),200,20,'k',GP],['Group 5-pack','Group',Math.round(80 * x),900,24,'k',GP],['Group 10-pack','Group',Math.round(55 * x),1700,26,'k',GP],
+    ['Personal session','Private',Math.round(40 * x),450,42,'k',PP],['Personal 5-pack','Private',Math.round(12 * x),2000,45,'k',PP],['Personal 10-pack','Private',Math.round(8 * x),3800,47,'k',PP],
+    ['Duo session','Private',Math.round(16 * x),550,36,'k',DP],['Duo 5-pack','Private',Math.round(5 * x),2500,39,'k',DP],['Duo 10-pack','Private',Math.round(3 * x),4800,41,'k',DP]]; }); })();
 // what clients buy next: [bought, then bought within 30 days, %] · from Rezerv purchase history
 var PAIRS = {a:[['Group class','Group 5-pack',41],['Personal session','Personal 5-pack',33],['Group 10-pack','another Group 10-pack',58]],
              b:[['Group class','Group 5-pack',38],['Personal session','Personal 5-pack',29],['Group 10-pack','another Group 10-pack',54]],
              c:[['Group class','Group 3-pack',44],['Personal session','Personal 3-pack',31],['Group 10-pack','another Group 10-pack',49]]};
+['d','e','f','g'].forEach(function(id, i){ PAIRS[id] = [['Group class','Group 5-pack',[39,43,36,40][i]],['Personal session','Personal 5-pack',[28,32,26,30][i]],['Group 10-pack','another Group 10-pack',[52,56,47,51][i]]]; });
 var ACT = {k:['Keep','Sells a lot and makes good money','#2DB3A6'], p:['Push','Makes good money, but doesn\'t sell much','#E0B252'], r:['Raise price','Sells loads, but makes little per class','#8FA6C2'], t:['Rethink','Doesn\'t sell, doesn\'t make much','#E5765F']};
 
 /* ---------------- daily history (2 years) ---------------- */
@@ -94,7 +105,7 @@ function fcPast(id, d){ var m = fcMap(id), cv = [], tk = [], ys = [];
   return {cov:cv.length ? Math.round(av(cv)) : null, tk:av(tk), years:ys, vals:cv}; }
 function forecastDay(id, d){ var p = fcPast(id, d); return p.cov != null ? p.cov : Math.round(V[id].base * SEAS[d.getMonth()] * DOW[d.getDay()] * hol(d)); }
 // Example weather for the wet season (live in the real app)
-var GEO = {'Pererenan':[-8.645, 115.125], 'Kerobokan':[-8.660, 115.150], 'Renon':[-8.675, 115.233], 'Gili Meno':[-8.350, 116.057], 'Canggu':[-8.650, 115.138], 'Uluwatu':[-8.815, 115.088], 'Seminyak':[-8.690, 115.165], 'Petitenget':[-8.678, 115.153], 'Sanur':[-8.693, 115.262]};
+var GEO = {'Pererenan':[-8.645, 115.125], 'Kerobokan':[-8.660, 115.150], 'Renon':[-8.675, 115.233], 'Semarang':[-6.990, 110.420], 'Purwokerto':[-7.424, 109.239], 'Gili Meno':[-8.350, 116.057], 'Canggu':[-8.650, 115.138], 'Uluwatu':[-8.815, 115.088], 'Seminyak':[-8.690, 115.165], 'Petitenget':[-8.678, 115.153], 'Sanur':[-8.693, 115.262]};
 var LIVE = {};
 function wmo(c){ return c <= 1 ? 'sun' : c === 2 ? 'part' : c <= 48 ? 'cloud' : 'rain'; }
 function wmoTxt(c, night){ return c <= 1 ? (night ? 'Clear' : 'Sunny') : c === 2 ? 'Partly cloudy' : c === 3 ? 'Cloudy' : c <= 48 ? 'Misty' : c >= 95 ? 'Thunderstorms' : c >= 80 ? 'Showers' : 'Rain'; }
@@ -155,7 +166,7 @@ VIDS.forEach(function(id, vi){
   }
   out.forEach(function(g){ g.vip = g.v >= 10; }); // demo: the VIP level is set by the team in membership
   out[0].n = id === 'a' ? 'Sarah K.' : out[0].n; out.forEach(function(g, i){ if (i && g.n === out[0].n) g.n = g.n.split(' ')[0] + ' W.'; }); out[0].bd = 5; out[0].last = 3; out[0].v = 6; out[0].spent = 9.4e6 * (v.spend / 1380000); out[0].country = 'Australia'; out[0].city = 'Sydney'; out[0].src = 'Instagram';
-  out[1].n = id === 'a' ? 'James M.' : out[1].n; out[1].v = {a:14, b:12, c:11}[id] || 14; out[1].spent = 31.2e6 * (v.spend / 1380000); out[1].last = {a:1, b:2, c:4}[id] || 1; out[1].bd = null;
+  out[1].n = id === 'a' ? 'James M.' : out[1].n; out[1].v = {a:14, b:12, c:11, d:12, e:13, f:10, g:11}[id] || 14; out[1].spent = 31.2e6 * (v.spend / 1380000); out[1].last = {a:1, b:2, c:4, d:3, e:1, f:5, g:2}[id] || 1; out[1].bd = null;
   G[id] = out;
 });
 function gTag(g, sh){
@@ -236,10 +247,10 @@ var ICON = {group:'M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6', overview:'M3 12l9-8 
   menu:'M3 4h18v17H3zM3 9h18M8 2v4M16 2v4M7 13h3M14 13h3M7 17h3', marketing:'M3 11l16-6v14L3 13zM7 13v5', forecast:'M3 17l6-6 4 4 8-8M15 7h6v6', analytics:'M4 20V10M10 20V4M16 20v-7M22 20H2', data:'M12 3c4.4 0 8 1.3 8 3s-3.6 3-8 3-8-1.3-8-3 3.6-3 8-3zM4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6'};
 var TABS = [['overview','Overview'],['forecast','Forecast'],['guests','Clients'],['menu','Classes'],['marketing','Marketing'],['analytics','Sales'],['data','Data']];
 function shell(){
-  var VSUB = {a:'Kerobokan', b:'Pererenan', c:'Renon, Denpasar'};
+  var VSUB = {a:'Kerobokan', b:'Pererenan', c:'Renon, Denpasar', d:'Semarang', e:'Semarang', f:'Semarang', g:'Purwokerto'};
   document.body.style.setProperty('--vc', S.v === 'all' ? '' : V[S.v].col); document.body.classList.toggle('vcol', S.v !== 'all');
-  var VLG = {a:'https://app.getmavis.co/demo-guest/p-lil-logo.png', b:'https://app.getmavis.co/demo-guest/p-lil-logo.png', c:'https://app.getmavis.co/demo-guest/p-lil-logo.png'};
-  function tile(id){ if (id === 'all') return '<span class="vt lg all"><i style="background:' + V.a.col + '"></i><i style="background:' + V.b.col + '"></i><i style="background:' + V.c.col + '"></i></span>';
+  var VLG = {}; VIDS.forEach(function(id){ VLG[id] = 'https://app.getmavis.co/demo-guest/p-lil-logo.png'; });
+  function tile(id){ if (id === 'all') return '<span class="vt lg all">' + VIDS.slice(0, 3).map(function(x){ return '<i style="background:' + V[x].col + '"></i>'; }).join('') + '</span>';
     return '<span class="vt lg" style="background:' + V[id].col + '"><img src="' + VLG[id] + '" alt=""></span>'; }
   var cur = S.v;
   if ($('vnav')) $('vnav').innerHTML = (VIDS.length > 1 ? [['all','All studios']] : []).concat(VIDS.map(function(id){ return [id, V[id].name]; })).map(function(x){
@@ -253,8 +264,8 @@ function shell(){
     return '<button class="nv' + (on ? ' on' : '') + '" data-t="' + t[0] + '"><svg viewBox="0 0 24 24"><path d="' + BOICON[t[0]] + '"/></svg>' + t[1] + (t[0] === 'quest' ? '<span class="soon">Preview</span>' : '') + '</button>'; }).join('');
   if ($('nav3')) $('nav3').innerHTML = ADD.map(function(t){ var on = S.v !== 'all' && S.tab === t[0];
     return '<button class="nv later' + (on ? ' on' : '') + '" data-t="' + t[0] + '"><svg viewBox="0 0 24 24"><path d="' + ADDICON[t[0]] + '"/></svg>' + t[1] + '<span class="soon">' + 'Own app' + '</span></button>'; }).join('');
-  var LOGO = {a:['https://app.getmavis.co/demo-guest/p-lil-logo.png', 46], b:['https://app.getmavis.co/demo-guest/p-lil-logo.png', 46], c:['https://app.getmavis.co/demo-guest/p-lil-logo.png', 46]};
-  if ($('brand')) $('brand').innerHTML = S.v === 'all' ? '<div class="bgrp">LILATES</div><div class="bsub">3 BALI STUDIOS</div>'
+  var LOGO = {}; VIDS.forEach(function(id){ LOGO[id] = ['https://app.getmavis.co/demo-guest/p-lil-logo.png', 46]; });
+  if ($('brand')) $('brand').innerHTML = S.v === 'all' ? '<div class="bgrp">LILATES</div><div class="bsub">7 STUDIOS · BALI AND JAVA</div>'
     : '<div class="bgrp">LILATES</div><div class="bsub">' + V[S.v].area.toUpperCase() + '</div>';
   if ($('nav4')) $('nav4').innerHTML = CLUB.map(function(t){ var on = S.v !== 'all' && S.tab === t[0]; return '<button class="nv later' + (on ? ' on' : '') + '" data-t="' + t[0] + '"><svg viewBox="0 0 24 24"><path d="' + ADDICON[t[0]] + '"/></svg>' + t[1] + '<span class="soon">To agree</span></button>'; }).join('');
   if ($('nav5')) $('nav5').innerHTML = MODE ? '<div class="nv later nvoff" aria-disabled="true"><svg viewBox="0 0 24 24"><path d="' + ADDICON.settings + '"/></svg>Settings<span class="soon">To design</span></div>' : '';
@@ -341,7 +352,7 @@ function pGroup(){
   var R = RANGE[S.range];
   var h = head('ALL STUDIOS · LAST ' + R.name.toUpperCase() + ' TO YESTERDAY', 'Your group at a glance');
   h += '<div class="hero">' + k('TAKINGS', rp(tot.tk), chg(pct(tot.tk, tot.ptk), 'on last year')) + k('CLASSES BOOKED', num(tot.cov), chg(pct(tot.cov, tot.pcov), 'on last year')) +
-    k('AVG PER CLASS', rp(tot.tk / tot.cov), 'across all 3') + k('MEMBERS', num(tot.mem), '<span class="up">↑ ' + num(VIDS.reduce(function(a, id){ return a + st[id].newM; }, 0)) + '</span> new') + k('GOOGLE RATING', (VIDS.reduce(function(a, id){ return a + V[id].rating * V[id].reviews; }, 0) / VIDS.reduce(function(a, id){ return a + V[id].reviews; }, 0)).toFixed(1) + ' ★', num(VIDS.reduce(function(a, id){ return a + Math.round(V[id].newRev * st[id].mult); }, 0)) + ' new reviews') + '</div>';
+    k('AVG PER CLASS', rp(tot.tk / tot.cov), 'across all ' + VIDS.length) + k('MEMBERS', num(tot.mem), '<span class="up">↑ ' + num(VIDS.reduce(function(a, id){ return a + st[id].newM; }, 0)) + '</span> new') + k('GOOGLE RATING', (VIDS.reduce(function(a, id){ return a + V[id].rating * V[id].reviews; }, 0) / VIDS.reduce(function(a, id){ return a + V[id].reviews; }, 0)).toFixed(1) + ' ★', num(VIDS.reduce(function(a, id){ return a + Math.round(V[id].newRev * st[id].mult); }, 0)) + ' new reviews') + '</div>';
   h += '<div class="grid g3">' + VIDS.map(function(id){ var s = st[id], v = V[id];
     return '<div class="vc" style="background:' + v.grad + '"><div class="vn">' + v.name + '</div><div class="va">' + v.area + '</div><div class="vs">' +
       '<div><b>' + rp(s.c.tk) + '</b><span>takings · ' + (pct(s.c.tk, s.ly.tk) >= 0 ? '↑' : '↓') + Math.abs(pct(s.c.tk, s.ly.tk)).toFixed(0) + '%</span></div><div><b>' + num(s.c.cov) + '</b><span>booked</span></div>' +
@@ -460,7 +471,7 @@ function pGuests(){
   var allV = G[id].reduce(function(a, g){ return a + g.v * g.party; }, 0), allS = G[id].reduce(function(a, g){ return a + g.spent; }, 0), sc = s.c.avg / (allS / allV);
   h += '<div class="grid" style="grid-template-columns:minmax(0,1fr)">';
   h += '<div class="card bkc"><h3>Bookings</h3><div class="sub">From Rezerv · last ' + R.lbl + '</div>' +
-    (function(){ var bk = {a:[72, 5.4], b:[68, 4.6], c:[55, 6.8]}[id], empty = Math.round(s.c.cov * bk[0] / 100 * bk[1] / 100);
+    (function(){ var bk = {a:[72, 5.4], b:[68, 4.6], c:[55, 6.8], d:[58, 6.1], e:[62, 5.2], f:[54, 6.6], g:[50, 5.8]}[id], empty = Math.round(s.c.cov * bk[0] / 100 * bk[1] / 100);
       return '<div class="bkr"><div class="bkl"><b>' + bk[0] + '%</b><span>booked online in Rezerv</span></div>' + '<div class="trk bkt"><i style="width:' + bk[0] + '%;background:#0D9488"></i></div>' + '</div>' +
         '<div class="bkr"><div class="bkl"><b>' + (100 - bk[0]) + '%</b><span>booked on WhatsApp</span></div>' + '<div class="trk bkt"><i style="width:' + (100 - bk[0]) + '%;background:#9AA6B5"></i></div>' + '</div>' +
         '<div class="bkr"><div class="bkl"><b>' + bk[1] + '%</b><span>didn\'t show or cancelled late</span></div>' + '<div class="trk bkt"><i style="width:' + Math.max(2, bk[1]) + '%;background:#B3412F"></i></div>' + '</div>' +
@@ -529,7 +540,7 @@ var SLOTS = ['7am','8am','9am','10am','12pm','5pm','6pm','7pm'], SDAYS = [1,2,3,
 var SLOTB = [.92,.84,.78,.62,.46,.8,.97,.74];   // how full each time usually is (weekdays)
 function fillAt(id, di, si){ var g = SDAYS[di], wk = g === 0 ? .62 : g === 6 ? (si < 4 ? 1.02 : .5) : g === 5 ? (si >= 5 ? .72 : .95) : 1, r = rng(300 + di * 11 + si * 7 + id.charCodeAt(0) * 3)();
   if (g === 0 && si >= 4) return null; if (g === 6 && si >= 6) return null;   // no classes Sunday afternoon or Saturday evening
-  return Math.max(.2, Math.min(1, SLOTB[si] * wk * ({a:1, b:.96, c:.9}[id]) + (r - .5) * .08)); }
+  return Math.max(.2, Math.min(1, SLOTB[si] * wk * ({a:1, b:.96, c:.9, d:.88, e:.94, f:.84, g:.86}[id]) + (r - .5) * .08)); }
 function fillCard(id){ var h = '<div class="card"><h3>When classes fill up</h3><div class="sub">How full each class is · last 4 weeks · from Rezerv</div><div class="tw"><table class="fillt"><tr><th></th>' + SDAYS.map(function(g){ return '<th>' + DN[g].slice(0, 3) + '</th>'; }).join('') + '</tr>';
   var top = null; SLOTS.forEach(function(sl, si){ h += '<tr><td><b>' + sl + '</b></td>' + SDAYS.map(function(g, di){ var x = fillAt(id, di, si); if (x === null) return '<td class="fx">–</td>';
       if (g >= 1 && g <= 4 && (!top || x > top.x)) top = {x:x, si:si};
@@ -547,7 +558,7 @@ function pMarketing(){
   var h = head('MARKETING · LAST ' + R.lbl.toUpperCase(), 'How people find ' + v.name);
   var ADS = {a:[['Instagram: "Your first class"', 3.2e6, 140, 9], ['Google search: pilates canggu', 2.8e6, 120, 9], ['Instagram: Christmas gift class packs', 1.6e6, 52, 6], ['Facebook: Group class Rp 180k', 1.1e6, 30, 9]],
              b:[['Instagram: "Your first class"', 2.6e6, 118, 9], ['Google search: pilates pererenan', 2.2e6, 104, 9], ['Instagram: 20% off a membership', 1.3e6, 44, 6], ['Facebook: Duo session, bring a friend', 0.9e6, 22, 9]],
-             c:[['Instagram: "Your first class"', 2.1e6, 110, 9], ['Google search: pilates denpasar', 1.9e6, 98, 9], ['Instagram: Christmas gift class packs', 1.1e6, 40, 6], ['Facebook: Couple session', 0.7e6, 18, 9]]}[id]
+             c:[['Instagram: "Your first class"', 2.1e6, 110, 9], ['Google search: pilates denpasar', 1.9e6, 98, 9], ['Instagram: Christmas gift class packs', 1.1e6, 40, 6], ['Facebook: Couple session', 0.7e6, 18, 9]],d:[['Instagram: "Your first class"', 1.2e6, 70, 9], ['Google search: pilates semarang', 1.0e6, 60, 9], ['Instagram: Christmas gift class packs', 0.5e6, 22, 6]],e:[['Instagram: "Your first class"', 1.4e6, 82, 9], ['Google search: pilates semarang', 1.1e6, 66, 9], ['Instagram: Christmas gift class packs', 0.6e6, 26, 6]],f:[['Instagram: "Your first class"', 0.9e6, 54, 9], ['Google search: pilates semarang', 0.8e6, 46, 9], ['Instagram: Christmas gift class packs', 0.4e6, 16, 6]],g:[['Instagram: "Your first class"', 0.8e6, 50, 9], ['Google search: pilates purwokerto', 0.7e6, 44, 9], ['Instagram: Christmas gift class packs', 0.3e6, 14, 6]]}[id]
     .map(function(a){ var sp = a[1] * m, cl = Math.max(1, Math.round(a[2] * m * a[3])); return [a[0], sp, cl, sp / cl]; });
   var tsp = 0, tcl = 0; ADS.forEach(function(a){ tsp += a[1]; tcl += a[2]; });
   h += '<div class="hero">' + k('GOOGLE PROFILE VIEWS', num(48200 * m), chg(14, 'on the ' + R.lbl + ' before')) + k('INSTAGRAM REACH', num(96400 * m), chg(22, 'on the ' + R.lbl + ' before')) + k('WEBSITE VISITS', num(11800 * m), chg(9, 'on the ' + R.lbl + ' before')) +
@@ -555,7 +566,7 @@ function pMarketing(){
   var I = {pin:'M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z', g:'M21 21l-4.3-4.3M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14z', i:'M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4zM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8z', w:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3a14 14 0 0 1 0 18', p:'M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z'};
   h += '<div class="mt m3" style="margin-top:16px">' + [['p','#2F7D4F','Calls and WhatsApps from Google', num(186 * m), '↑ 11%'], ['pin','#33506F','Asked Google for directions', num(2240 * m), '↑ 18%'], ['w','#C4973B','Clicks to book in Rezerv', num(1060 * m), '↑ 9%']].map(function(x){
     return '<div class="mtc"><div class="ic" style="background:' + x[1] + '"><svg viewBox="0 0 24 24"><path d="' + I[x[0]] + '"/></svg></div><div class="t">' + x[2] + '</div><div class="v">' + x[3] + '</div><div class="s"><span class="up">' + x[4] + '</span> on the ' + R.lbl + ' before' + '</div></div>'; }).join('') + '</div>';
-  var kw = {a:[['pilates canggu', 2, 4], ['reformer pilates bali', 3, 5], ['pilates kerobokan', 1, 2], ['private pilates bali', 4, 7], ['pilates near me', 6, 9]], b:[['pilates pererenan', 1, 2], ['pilates canggu', 5, 7], ['reformer pilates bali', 4, 6], ['private pilates bali', 6, 8], ['pilates near me', 7, 10]], c:[['pilates denpasar', 1, 3], ['pilates renon', 1, 1], ['reformer pilates bali', 6, 8], ['private pilates denpasar', 2, 4], ['pilates sanur', 8, 12]]}[id];
+  var kw = {a:[['pilates canggu', 2, 4], ['reformer pilates bali', 3, 5], ['pilates kerobokan', 1, 2], ['private pilates bali', 4, 7], ['pilates near me', 6, 9]], b:[['pilates pererenan', 1, 2], ['pilates canggu', 5, 7], ['reformer pilates bali', 4, 6], ['private pilates bali', 6, 8], ['pilates near me', 7, 10]], c:[['pilates denpasar', 1, 3], ['pilates renon', 1, 1], ['reformer pilates bali', 6, 8], ['private pilates denpasar', 2, 4], ['pilates sanur', 8, 12]], d:[['pilates semarang', 2, 3], ['reformer pilates semarang', 2, 4], ['pilates studio semarang', 3, 5], ['private pilates semarang', 3, 6]], e:[['pilates semarang', 1, 2], ['reformer pilates semarang', 1, 3], ['pilates thamrin semarang', 1, 1], ['private pilates semarang', 2, 4]], f:[['pilates semarang', 4, 6], ['pilates puri anjasmoro', 1, 2], ['reformer pilates semarang', 4, 5], ['private pilates semarang', 5, 7]], g:[['pilates purwokerto', 1, 1], ['reformer pilates purwokerto', 1, 2], ['pilates studio purwokerto', 1, 3], ['private pilates purwokerto', 2, 3]]}[id];
   h += '<div class="grid g2"><div class="card"><h3>Google ranking</h3><div class="sub">Where you show up when people search · the lower the better</div><table><tr><th>SEARCH</th><th>NOW</th><th>3 MONTHS AGO</th></tr>' +
     kw.map(function(x){ return '<tr><td><b>' + x[0] + '</b></td><td><b>#' + x[1] + '</b></td><td>#' + x[2] + ' ' + (x[2] > x[1] ? '<span class="up">↑ ' + (x[2] - x[1]) + '</span>' : '') + '</td></tr>'; }).join('') + '</table>' + (function(){ var up = kw.filter(function(x){ return x[2] > x[1]; }).length, dn = kw.filter(function(x){ return x[2] < x[1]; }).length; return up > dn ? '<div class="ins">Up on ' + up + ' of ' + kw.length + ' searches in the last 3 months.</div>' : dn > up ? '<div class="ins">Down on ' + dn + ' of ' + kw.length + ' searches in the last 3 months.</div>' : ''; })() + '</div>';
   h += '<div class="card"><h3>Ads: what you got for the money</h3><div class="sub">Spend vs clicks · last ' + R.lbl + '</div><table><tr><th>AD</th><th>SPENT</th><th>CLICKS</th><th>PER CLICK</th></tr>' +
@@ -564,7 +575,7 @@ function pMarketing(){
   // Instagram: added by Mavis every Monday from the Instagram screenshot (weekly, so it doesn't follow the 7/30/12 switch)
   var ig = {a:{f:21400, w:[142, 158, 176], en:[5200, 4700], pv:[3300, 3000], best:['Reel: A morning reformer flow', 24800, 1460, 212, 64, 'p-lil-group']},
             b:{f:21400, w:[142, 158, 176], en:[5200, 4700], pv:[3300, 3000], best:['Reel: A morning reformer flow', 24800, 1460, 212, 64, 'p-lil-group']},
-            c:{f:6800, w:[48, 55, 61], en:[1900, 1700], pv:[1200, 1100], best:['Reel: Inside Lilates Renon', 9400, 620, 74, 22, 'p-lil-renon']}}[id];
+            c:{f:6800, w:[48, 55, 61], en:[1900, 1700], pv:[1200, 1100], best:['Reel: Inside Lilates Renon', 9400, 620, 74, 22, 'p-lil-renon']},d:{f:21400, w:[142, 158, 176], en:[5200, 4700], pv:[3300, 3000], best:['Reel: A morning reformer flow', 24800, 1460, 212, 64, 'p-lil-group']},e:{f:21400, w:[142, 158, 176], en:[5200, 4700], pv:[3300, 3000], best:['Reel: A morning reformer flow', 24800, 1460, 212, 64, 'p-lil-group']},f:{f:21400, w:[142, 158, 176], en:[5200, 4700], pv:[3300, 3000], best:['Reel: A morning reformer flow', 24800, 1460, 212, 64, 'p-lil-group']},g:{f:21400, w:[142, 158, 176], en:[5200, 4700], pv:[3300, 3000], best:['Reel: A morning reformer flow', 24800, 1460, 212, 64, 'p-lil-group']}}[id];
   var wmax = Math.max.apply(null, ig.w), wsum = ig.w[0] + ig.w[1] + ig.w[2];
   function igSt(l, now, last){ return '<div class="igs"><div class="t">' + l + '</div><div class="v">' + num(now) + '</div><div class="s">' + chg(pct(now, last), 'on last week') + '</div></div>'; }
   h += '<div class="card igc"><div class="igh"><div class="ic" style="background:#8E3E8C"><svg viewBox="0 0 24 24"><path d="' + I.i + '"/></svg></div><div><h3>Instagram</h3><div class="sub">This week · from the weekly Instagram screenshot</div></div></div><div class="igg">' +
@@ -575,9 +586,9 @@ function pMarketing(){
     (ig.w[2] > ig.w[1] && ig.w[1] > ig.w[0] ? '<div class="ins">New followers are up 3 weeks in a row.</div>' : ig.w[2] < ig.w[1] && ig.w[1] < ig.w[0] ? '<div class="ins">New followers are down 3 weeks in a row.</div>' : '') + '</div>';
   var rv = {a:[[5,'Chloe M.','1 day ago','Best reformer class I have done in Bali. Small group, real attention.'], [5,'Ben T.','2 days ago','The instructors fix your form every rep. Calm, beautiful studio.'], [4,'Hannah L.','3 days ago','Loved it, the 6pm class is always full so book early.'], [3,'Marcus D.','5 days ago','Great class, but parking on the street is hard.'], [5,'Sofia R.','6 days ago','My back feels better after one month. Coming three times a week now.']],
             b:[[5,'Lucy K.','1 day ago','Light, calm studio close to the beach. Perfect morning class.'], [5,'James P.','2 days ago','Private session was worth every rupiah.'], [5,'Mia S.','3 days ago','Lovely teachers, they remember your name.'], [4,'Tom H.','5 days ago','Great classes, wish there were more evening times.'], [5,'Ella W.','6 days ago','Did the duo with my sister, so much fun.']],
-            c:[[5,'Dewi A.','1 day ago','Warm studio and very professional teachers.'], [5,'Putri S.','2 days ago','Best pilates in Denpasar.'], [4,'Rizky P.','3 days ago','Good class, the evening slots fill fast.'], [2,'Sinta W.','5 days ago','Class started 10 minutes late.'], [5,'Ayu K.','6 days ago','The couple session is a great date idea.']]}[id]
+            c:[[5,'Dewi A.','1 day ago','Warm studio and very professional teachers.'], [5,'Putri S.','2 days ago','Best pilates in Denpasar.'], [4,'Rizky P.','3 days ago','Good class, the evening slots fill fast.'], [2,'Sinta W.','5 days ago','Class started 10 minutes late.'], [5,'Ayu K.','6 days ago','The couple session is a great date idea.']], d:[[5,'Rina P.','1 day ago','Teachers are so patient, perfect for beginners.'], [5,'Hendra W.','2 days ago','Clean studio, small classes.'], [4,'Maya S.','4 days ago','Great class, the evening ones fill fast.'], [5,'Lia K.','6 days ago','My back pain is much better.']], e:[[5,'Citra A.','1 day ago','Best pilates studio in Semarang.'], [5,'Andre T.','2 days ago','Very professional, great reformers.'], [5,'Novi R.','3 days ago','Love the morning class.'], [4,'Yudi H.','5 days ago','Parking is a bit hard but worth it.']], f:[[5,'Dina M.','1 day ago','Friendly teachers, calm studio.'], [4,'Sari L.','3 days ago','Good class, wish there were more times.'], [5,'Tika W.','5 days ago','Great private session.'], [2,'Budi S.','6 days ago','Class started late.']], g:[[5,'Ayu P.','1 day ago','Finally real reformer pilates in Purwokerto.'], [5,'Rahmat D.','3 days ago','Teachers are excellent.'], [5,'Fitri N.','4 days ago','Small groups, lots of attention.'], [4,'Wulan K.','6 days ago','Evening classes are always full.']]}[id]
     .map(function(r, i, all){ var low = all.map(function(x, k){ return k; }).sort(function(x, y){ return all[x][0] - all[y][0]; }).slice(0, v.unrep); return r.concat([low.indexOf(i) < 0]); });
-  var TOP = {a:['instructors', 72, 'small groups', 48, 'calm studio', 36, 'parking', 9], b:['instructors', 58, 'near the beach', 31, 'private sessions', 27, 'not enough evening classes', 7], c:['instructors', 49, 'professional', 30, 'couple session', 18, 'evening classes full', 6]}[id];
+  var TOP = {a:['instructors', 72, 'small groups', 48, 'calm studio', 36, 'parking', 9], b:['instructors', 58, 'near the beach', 31, 'private sessions', 27, 'not enough evening classes', 7], c:['instructors', 49, 'professional', 30, 'couple session', 18, 'evening classes full', 6], d:['instructors', 31, 'beginners', 18, 'clean studio', 14, 'evening classes full', 5], e:['instructors', 38, 'professional', 22, 'morning classes', 15, 'parking', 6], f:['instructors', 24, 'calm studio', 12, 'private sessions', 9, 'class started late', 4], g:['instructors', 22, 'small groups', 13, 'reformers', 11, 'evening classes full', 5]}[id];
   var rat = [], rl = []; for (var i = 5; i >= 0; i--){ rl.push(MN[(TODAY.getMonth() + 12 - i) % 12]); rat.push(+(v.rating - .25 + (5 - i) * .05).toFixed(2)); }
   h += '<div class="grid g12"><div class="card"><h3>Google rating</h3><div class="sub">Last 6 months</div>' + line({w:440, labels:rl, series:[{vals:rat, color:'#E0A920', fill:true}], h:200, fmt:function(x){ return x.toFixed(1); }}) +
     hbar('5 ★', 78, '#E0A920', '78%') + hbar('4 ★', 14, '#E0A920', '14%') + hbar('3 ★', 4, '#E0A920', '4%') + hbar('1–2 ★', 4, '#B3412F', '4%') + '</div>';
@@ -856,6 +867,7 @@ var QV = {
   c:{age:[18,36,26,14,6], stars:[.7,.22,.05,.03], contact:.72, offers:.8, from:[6,70,8,10,6],
      said:['Best pilates in Denpasar.','4|Class started a bit late.','Friend told me about it. Booking the 3-pack.','The couple session was a great idea.','4|Evening classes fill fast.','Very professional teachers.','Coming back on Saturday.','My posture is better already.']}
 };
+['d','e','f','g'].forEach(function(id){ QV[id] = {age:[20,38,26,12,4], stars:[.72,.22,.04,.02], contact:.74, offers:.8, from:[2,88,4,3,3], said:['Teachers are so patient.','4|Evening classes fill fast.','Friend told me about it. Booking a 5-pack.','My posture is better already.','4|Class started a bit late.','Clean and calm studio.','Coming back on Saturday.','Best pilates in town.']}; });
 var QAGE = ['Under 25', '25-34', '35-44', '45-54', '55+'], QFROM = ['Australia', 'Indonesia', 'Europe', 'Asia', 'Other'];
 function qData(id){ var q = QV[id], c = per(id, 30), n = Math.round(c.cov * .05), r = rng(900 + id.charCodeAt(0) * 7), pick = function(w){ var t = w.reduce(function(a, b){ return a + b; }, 0), x = r() * t; for (var i = 0; i < w.length; i++){ x -= w[i]; if (x < 0) return i; } return w.length - 1; };
   var A = []; for (var i = 0; i < n; i++){ var st = 5 - pick(q.stars), con = r() < q.contact; A.push({st:st, age:pick(q.age), from:pick(q.from), con:con, off:con && r() < q.offers, said:''}); var last = A[A.length - 1]; if (r() < .22){ var cm = q.said[A.filter(function(a){ return a.said; }).length % q.said.length], m = /^(\d)\|/.exec(cm); last.said = cm.replace(/^\d\|/, ''); last.st = m ? +m[1] : 5; } }
