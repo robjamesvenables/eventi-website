@@ -359,3 +359,15 @@ footer .fcols b{color:var(--green)}
  .mtiles span{font-size:15px}
  #menu{padding-top:56px}
 }
+/* v10 */
+.cwrap{position:relative}
+.cnext{display:none}
+@media(max-width:900px){
+ .cnext{display:grid;place-items:center;position:absolute;right:-6px;top:calc(36% + 14px);z-index:3;width:46px;height:46px;border-radius:50%;border:0;background:rgba(242,237,227,.92);color:#14110E;font-size:30px;line-height:1;padding-bottom:4px;box-shadow:0 8px 24px rgba(0,0,0,.45);cursor:pointer;transition:opacity .3s}
+ .cnext.gone{opacity:0;pointer-events:none}
+ .hc{bottom:104px}
+ .hc .tag{font-size:15px;font-weight:500}
+ .hc .sub{font-size:12.5px;margin-top:3px}
+ .award{top:auto;bottom:86px;font-size:9.5px;letter-spacing:.14em;opacity:.7}
+ .award i{width:14px}
+}
