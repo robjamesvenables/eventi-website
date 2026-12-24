@@ -38,7 +38,7 @@ var WA = 'https://wa.me/6282340040199';
   ov.querySelectorAll('nav a').forEach(function(a){ a.addEventListener('click', function(){ shut(); }); });
 
   var solid = document.body.hasAttribute('data-solid');
-  function onScroll(){ top.classList.toggle('on', solid || scrollY > 60); }
+  function onScroll(){ top.classList.toggle('on', solid || scrollY > 60); var h = document.querySelector('.hero'); document.body.classList.toggle('athero', !!h && scrollY < h.offsetHeight - innerHeight * .6); }
   addEventListener('scroll', onScroll, {passive:true}); onScroll();
 
   try { navigator.sendBeacon('/api/hit', new Blob([JSON.stringify({p:location.pathname})], {type:'application/json'})); } catch (e) {}

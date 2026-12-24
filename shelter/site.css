@@ -375,3 +375,10 @@ footer .fcols b{color:var(--green)}
 @media(max-width:900px){.cprev{display:grid;place-items:center;position:absolute;left:-6px;top:calc(36% + 14px);z-index:3;width:46px;height:46px;border-radius:50%;border:0;background:rgba(242,237,227,.92);color:#14110E;font-size:30px;line-height:1;padding-bottom:4px;box-shadow:0 8px 24px rgba(0,0,0,.45);cursor:pointer;transition:opacity .3s}.cprev.gone{opacity:0;pointer-events:none}}
 /* v12: every menu photo framed the same, phone and desktop */
 .mtiles img,.mtiles button:last-child img{aspect-ratio:4/3!important;object-fit:cover;object-position:50% 50%}
+/* v13: hero words at the very bottom; the phone bar waits until you scroll past the video */
+@media(max-width:900px){
+ .hc{bottom:46px}
+ .award{bottom:24px}
+ body.athero .pbar{opacity:0;transform:translateY(20px);pointer-events:none}
+ .pbar{transition:opacity .3s,transform .3s}
+}
