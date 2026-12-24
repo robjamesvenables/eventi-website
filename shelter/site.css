@@ -444,3 +444,9 @@ footer .fcols b{color:var(--green)}
  .mtiles b{font-size:11.5vw!important}
  .mtiles span{font-size:13.5px}
 }
+/* v22 phone: titles a touch smaller, menu names clearly smaller than titles */
+@media(max-width:900px){
+ .sec .kick,.mbox .kick,.bookbox .kick{font-size:11vw!important}
+ .mtiles button,.mtiles button:last-child{height:150px}
+ .mtiles b{font-size:8.5vw!important;line-height:.9}
+}
