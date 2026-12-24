@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta property="og:title" content="Mavis Insights · Lilates"><meta property="og:description" content="Insights for Lilates Kerobokan, Pererenan and Renon. Example data."><meta property="og:type" content="website"><meta property="og:url" content="https://getmavis.vercel.app/lilates-insights/"><meta property="og:image" content="https://getmavis.vercel.app/brand/og-mavis-square.jpg?v=1"><meta name="twitter:card" content="summary">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0F1E2E">
+<title>Mavis Insights · Lilates</title>
+<link rel="preload" href="/boyncow/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/intelligence/style.css?v=73">
+<style>.tbar{display:none!important}.tbar+main{padding-top:18px}main .card table td:first-child{white-space:normal}.pvf.dark,.pvf.dark .pvb{background:#201F24!important}.dk-h span,.dk-s,.dk-t small,.qst{color:#DDAF5B}.dk-c{background:#2C2B31;border-color:#3A3940}.dk-c.hi{border-color:#DDAF5B;box-shadow:0 0 0 1px #DDAF5B}.dk-t p{color:#D4CCC0}.qch span.on,.qgo{background:#DDAF5B;border-color:#DDAF5B;color:#201F24}.qok i{background:#DDAF5B}</style>
+</head>
+<body>
+<div class="topb">
+ <button class="burger" id="burger" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+ <a class="wm" href="#all/group" aria-label="Mavis Insights, all studios"><em>M</em>avis<i>.</i><b class="wprod">Insights</b></a>
+ <button class="vtop" id="vtop"></button>
+</div>
+<div class="app">
+ <aside class="side" id="side">
+  <a class="wm" href="#all/group" aria-label="Mavis Insights, all studios"><em>M</em>avis<i>.</i><b class="wprod">Insights</b></a>
+    <div class="brand" id="brand"></div>
+  <div><div class="lbl">STUDIOS</div><nav id="vnav"></nav></div>
+  <div><div class="lbl">ANALYTICS</div><nav id="nav"></nav></div>
+  <div><div class="lbl">CLIENT FEEDBACK</div><nav id="nav2"></nav><nav id="nav4"></nav></div>
+  <div><div class="lbl">ALSO FROM MAVIS</div><nav id="nav3"></nav></div>
+  <div><div class="lbl">SETTINGS</div><nav id="nav5"></nav></div>
+  <div class="sfoot">Example data · nothing here is real</div>
+ </aside>
+ <div class="mainw"><div class="tbar"><button class="vsel" id="vsel" aria-haspopup="true"></button></div><main id="main"></main><div class="cpy">© 2026 PT Mavis Digital Solutions. All rights reserved.</div></div>
+</div>
+<div class="dim" id="dim"></div>
+<div class="sheet" id="sheet"></div>
+<div class="vdd" id="vdd"></div>
+<div class="toast" id="toast"></div>
+<script>window.MV={group:1}</script>
+<script src="/lilates-insights/app.js?v=1"></script>
+<script>(function(){var sent={};function s(x){if(sent[x])return;sent[x]=1;try{navigator.sendBeacon("/api/hit",new Blob([JSON.stringify({p:location.pathname+(x?" · "+x:"")})],{type:"application/json"}))}catch(e){}}
+s("opened");function pg(){var h=(location.hash||"").replace("#","");if(!h)return;var m=h.split("/"),v={all:"All studios",a:"Lilates Kerobokan",b:"Lilates Pererenan",c:"Lilates Renon"}[m[0]]||m[0];s(v+(m[1]&&m[0]!=="all"?" · "+m[1]:""))}
+setTimeout(pg,800);addEventListener("hashchange",function(){setTimeout(pg,300)})})();</script>
+</body>
+</html>
