@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Menus · Shelter Pererenan, Bali</title>
+<meta name="description" content="Lunch, dinner, vegan and drinks menus at Shelter, Pererenan. Wood-fired Middle Eastern and Mediterranean.">
+<meta property="og:image" content="https://getmavis.vercel.app/shelter/img/octopus.jpg">
+<meta name="theme-color" content="#12100D">
+<link rel="stylesheet" href="/shelter/site.css?v=4">
+</head>
+<body>
+<section class="ph"><img src="/shelter/img/g/flame.jpg" alt=""><div class="wrap"><div class="kick">The menus</div><h1>Cooked over wood.</h1><p>Made to share. Order a few snacks, a few plates, and something from the fire.</p></div></section>
+<div class="mtabs"><div class="wrap" id="tabs"></div></div>
+<section class="sec" style="padding-top:30px"><div class="wrap"><div class="mgrid" id="list"></div>
+<p class="mnote" style="margin-top:30px">Prices in thousand rupiah. Some of our dishes contain nuts. All prices are subject to 10.7% government tax and 7% service charge.</p>
+<div class="mpics" id="pics"></div>
+<div class="acts" style="margin-top:34px"><a class="btn b-cream" id="bk" target="_blank" rel="noopener">Book a table</a></div>
+</div></section>
+<script src="/shelter/menus.js?v=1"></script>
+<script src="/shelter/site.js?v=4"></script>
+<script>
+var PICS = {lunch:['chicken','g/flatbread','g/pretzel','salmon'], dinner:['octopus','scallops','kofta','pork'], vegan:['g/bread','dessert','g/table','garden'], drinks:['drinks','g/cocktails','g/drink','bar']};
+var keys = Object.keys(MENUS), cur = (location.hash || '').slice(1);
+if (!MENUS[cur]) cur = 'dinner';
+document.getElementById('bk').href = BOOK;
+function draw(){
+  document.getElementById('tabs').innerHTML = keys.map(function(k){ return '<button data-k="' + k + '"' + (k === cur ? ' class="on"' : '') + '>' + MENUS[k].name + '</button>'; }).join('');
+  var sec = MENUS[cur].sec, half = Math.ceil(sec.reduce(function(t, s){ return t + s[1].length + 2; }, 0) / 2), cols = [[], []], n = 0;
+  sec.forEach(function(s){ cols[n < half ? 0 : 1].push(s); n += s[1].length + 2; });
+  document.getElementById('list').innerHTML = cols.map(function(c){ return '<div>' + c.map(function(s){
+    return '<div class="mgroup"><h3>' + s[0] + '</h3>' + s[1].map(function(i){ return '<div class="mrow"><div><b>' + i[0] + '</b>' + (i[2] ? '<small>' + i[2] + '</small>' : '') + '</div><span>' + i[1] + '</span></div>'; }).join('') + '</div>'; }).join('') + '</div>'; }).join('');
+  document.getElementById('pics').innerHTML = PICS[cur].map(function(p){ return '<img src="/shelter/img/' + p + '.jpg" alt="" loading="lazy">'; }).join('');
+}
+document.getElementById('tabs').addEventListener('click', function(e){ var b = e.target.closest('button'); if (!b) return; cur = b.dataset.k; history.replaceState(history.state, '', '#' + cur); draw(); });
+addEventListener('hashchange', function(){ var h = location.hash.slice(1); if (MENUS[h]) { cur = h; draw(); } });
+draw();
+</script>
+</body>
+</html>
