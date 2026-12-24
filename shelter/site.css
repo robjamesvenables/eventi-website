@@ -420,3 +420,20 @@ footer .fcols b{color:var(--green)}
 @media(max-width:900px){.igrid{grid-template-columns:repeat(3,1fr);gap:4px;margin-top:26px!important}.igrid img{border-radius:3px}.igrid img.lit{transform:scale(1.06)}}
 @media(prefers-reduced-motion:reduce){.igrid img{transition:none}}
 @media(min-width:901px){.igrid+*,.wrap:has(.igrid)+.wrap.after{margin-top:40px!important}}
+/* v20 phone: poster-size titles */
+@media(max-width:900px){
+ .sec .kick,.mbox .kick,.bookbox .kick{font-size:16vw!important;font-weight:900;letter-spacing:-.03em!important;line-height:.86!important;word-spacing:.05em}
+ .sec h2,.mbox h2{margin-top:12px}
+ .rowhead{flex-direction:column;align-items:flex-start!important;gap:16px}
+}
+/* v20 phone: big menu cards */
+@media(max-width:900px){
+ .mbox{padding:0!important;background:none!important;border:0!important;box-shadow:none!important}
+ .mtiles{grid-template-columns:1fr!important;gap:10px!important}
+ .mtiles button,.mtiles button:last-child{display:block;height:210px;border:0;border-radius:18px;background:#000;grid-column:auto}
+ .mtiles img,.mtiles button:last-child img{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto!important;opacity:.6}
+ .mtiles button:after{display:block;background:linear-gradient(90deg,rgba(0,0,0,.75),rgba(0,0,0,.1))}
+ .mtiles i{position:absolute;left:18px;right:18px;bottom:16px;padding:0;background:none;gap:8px}
+ .mtiles b{font-size:15vw!important;font-weight:900;letter-spacing:-.03em;line-height:.85;color:var(--cream)}
+ .mtiles span{font-size:14px;opacity:.85}
+}
