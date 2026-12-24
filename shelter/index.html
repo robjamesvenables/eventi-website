@@ -10,7 +10,7 @@
 <meta property="og:image" content="https://getmavis.vercel.app/shelter/img/hero.jpg">
 <meta name="theme-color" content="#12100D">
 <link rel="preload" href="/boyncow/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/shelter/site.css?v=10">
+<link rel="stylesheet" href="/shelter/site.css?v=11">
 </head>
 <body>
 
@@ -41,7 +41,7 @@
         <button data-m="dinner"><img src="/shelter/img/octopus.jpg" alt="" loading="lazy"><i><b>Dinner</b><span>Snacks, small plates, the fire</span></i></button>
         <button data-m="vegan"><img src="/shelter/img/g/bread.jpg" alt="" loading="lazy"><i><b>Vegan</b><span>Fully plant-based</span></i></button>
         <button data-m="dinner" data-s="Desserts"><img src="/shelter/img/dessert.jpg" alt="" loading="lazy"><i><b>Desserts</b><span>Wood-roasted and sweet</span></i></button>
-        <button data-m="drinks"><img src="/shelter/img/g/cocktails.jpg" alt="" loading="lazy"><i><b>Drinks</b><span>Cocktails, wine, spirits</span></i></button>
+        <button data-m="drinks"><img src="/shelter/img/cocktail.jpg" alt="" loading="lazy"><i><b>Drinks</b><span>Cocktails, wine, spirits</span></i></button>
       </div>
     </div>
   </div>
@@ -74,7 +74,7 @@
 
 <section class="sec" id="members" style="padding-top:0">
   <div class="wrap mem">
-    <div class="phonewrap"><video class="phone" src="/shelter/img/members-app.mp4?v=2" poster="/shelter/img/members-app.jpg" autoplay muted loop playsinline preload="metadata" aria-label="The Shelter members app"></video></div>
+    <div class="phonewrap"><video class="phone" src="/shelter/img/members-app.mp4?v=3" poster="/shelter/img/members-app.jpg" autoplay muted loop playsinline preload="metadata" aria-label="The Shelter members app"></video></div>
     <div>
       <div class="kick">Members</div>
       <h2>Become a Shelter regular</h2>
@@ -94,7 +94,7 @@
   <div class="wrap">
     <div class="kick">The team</div>
     <h2>The people behind the fire</h2>
-    <div class="cwrap"><button class="cnext" aria-label="See more of the team">›</button><div class="crew5" id="crew">
+    <div class="cwrap"><button class="cprev gone" aria-label="Back">‹</button><button class="cnext" aria-label="See more of the team">›</button><div class="crew5" id="crew">
       <figure><img src="/shelter/img/stephen.jpg" alt="Stephen Moore" loading="lazy"><figcaption><b>Stephen Moore</b><span>Co-owner and Culinary Director</span></figcaption></figure>
       <figure><img src="/shelter/img/team-fran.jpg" alt="Francisco Benedicto Borges" loading="lazy"><figcaption><b>Francisco Benedicto Borges</b><span>Executive Chef</span></figcaption></figure>
       <figure><img src="/shelter/img/team-sean.jpg" alt="Sean Hogen" loading="lazy"><figcaption><b>Sean Hogen</b><span>Head of Operations</span></figcaption></figure>
@@ -180,8 +180,10 @@ document.querySelector('.mtiles').addEventListener('click', function(e){
 });
 sheet.querySelector('.x').onclick = closeLayer;
 var crew = document.getElementById('crew'), cn = document.querySelector('.cnext');
+var cp = document.querySelector('.cprev');
 cn.onclick = function(){ crew.scrollBy({left: crew.clientWidth * .75, behavior: 'smooth'}); };
-crew.addEventListener('scroll', function(){ cn.classList.toggle('gone', crew.scrollLeft + crew.clientWidth >= crew.scrollWidth - 8); }, {passive:true});
+cp.onclick = function(){ crew.scrollBy({left: -crew.clientWidth * .75, behavior: 'smooth'}); };
+crew.addEventListener('scroll', function(){ cn.classList.toggle('gone', crew.scrollLeft + crew.clientWidth >= crew.scrollWidth - 8); cp.classList.toggle('gone', crew.scrollLeft < 8); }, {passive:true});
 var lb = document.getElementById('lb');
 document.getElementById('marq').addEventListener('click', function(e){ if (e.target.tagName !== 'IMG') return; document.getElementById('lbi').src = e.target.src; openLayer(lb); });
 lb.addEventListener('click', function(e){ if (e.target.id !== 'lbi') closeLayer(); });
