@@ -382,3 +382,25 @@ footer .fcols b{color:var(--green)}
  body.athero .pbar{opacity:0;transform:translateY(20px);pointer-events:none}
  .pbar{transition:opacity .3s,transform .3s}
 }
+/* v14: one even rhythm on phone */
+@media(max-width:900px){
+ section.sec{padding:44px 0}
+ .hero+section.sec{padding-top:52px}
+ .sec h2,.mbox h2{margin-top:10px}
+ .rowhead{gap:0}
+ .rowhead>.btn{margin-top:18px}
+ .mtiles,.up,.place,.crew5,.marq,.pol,.fam,.perks,.rows,.find>img,.phonewrap{margin-top:26px!important}
+ .mem,.find,.space{gap:0}
+ .mem .phonewrap{margin-top:0!important;margin-bottom:30px}
+ .acts.after,.wrap.after,.sec .acts{margin-top:24px!important}
+ .find>img{margin-top:30px!important}
+ .marq+.lb+.wrap.after,.wrap.after{margin-top:24px!important}
+ .mbox{padding:28px 20px 24px}
+ .perks{margin-bottom:24px}
+ .lede{margin-top:10px}
+}
+.ph+section.sec{padding-top:64px}
+.mtabs+section.sec{padding-top:30px}
+.mnote{margin-top:30px}
+@media(max-width:900px){.ph+section.sec{padding-top:44px}.mtabs+section.sec{padding-top:20px}.mnote{margin-top:24px}.mpics{margin-top:24px}.past{margin-top:26px}.stats{margin:22px 0 24px}.bookbox{margin-top:0}}
+@media(max-width:900px){.space>img{margin-bottom:28px}.evc{grid-template-columns:1fr!important}.bookbox .kick{font-size:30px}}
