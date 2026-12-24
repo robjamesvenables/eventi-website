@@ -437,3 +437,10 @@ footer .fcols b{color:var(--green)}
  .mtiles b{font-size:15vw!important;font-weight:900;letter-spacing:-.03em;line-height:.85;color:var(--cream)}
  .mtiles span{font-size:14px;opacity:.85}
 }
+/* v21 phone: titles toned down a notch */
+@media(max-width:900px){
+ .sec .kick,.mbox .kick,.bookbox .kick{font-size:12vw!important;line-height:.9!important}
+ .mtiles button,.mtiles button:last-child{height:172px}
+ .mtiles b{font-size:11.5vw!important}
+ .mtiles span{font-size:13.5px}
+}
