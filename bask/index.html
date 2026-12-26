@@ -9,7 +9,7 @@
 <meta property="og:description" content="This is how life should feel.">
 <meta property="og:image" content="https://getmavis.vercel.app/bask/img/h-2.jpg">
 <meta name="theme-color" content="#0A0A0A">
-<link rel="stylesheet" href="/bask/site.css?v=34">
+<link rel="stylesheet" href="/bask/site.css?v=35">
 </head>
 <body>
 
@@ -255,7 +255,7 @@
   // gallery: a soft highlight travels across the photos
   (function(){ var g = document.getElementById('gal'); if (!g) return; var imgs = g.querySelectorAll('img'), n = 0, t = null;
     function step(){ imgs.forEach(function(im){ im.classList.remove('lit'); }); imgs[n % imgs.length].classList.add('lit'); n++; }
-    new IntersectionObserver(function(es){ if (es[0].isIntersecting){ if (!t){ step(); t = setInterval(step, 1200); } } else { clearInterval(t); t = null; } }, {threshold: .25}).observe(g);
+    new IntersectionObserver(function(es){ if (es[0].isIntersecting){ if (!t){ step(); t = setInterval(step, 650); } } else { clearInterval(t); t = null; } }, {threshold: .25}).observe(g);
   })();
 
   // WhatsApp button: message changes with the section you're looking at
