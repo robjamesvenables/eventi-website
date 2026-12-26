@@ -701,3 +701,6 @@ body.athero .waf{opacity:0;pointer-events:none;transform:translateY(20px)}
 .igrid img.lit{transform:scale(1.05);filter:brightness(1.08);box-shadow:0 10px 30px rgba(0,0,0,.55);z-index:2}
 @media(max-width:900px){.igrid{grid-template-columns:repeat(3,1fr);gap:4px;margin-top:10px}.igrid img{border-radius:3px}.igrid img.lit{transform:scale(1.06)}}
 @media(prefers-reduced-motion:reduce){.igrid img{transition:none}}
+/* v34 breathing room between menu tiles and gallery */
+.igrid{margin-top:44px}
+@media(max-width:900px){.igrid{margin-top:36px}}
