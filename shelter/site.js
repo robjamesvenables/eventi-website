@@ -21,12 +21,14 @@ var WA = 'https://wa.me/6282340040199';
     '<div><b>Visit</b><p>Jl. Pantai Pererenan No.133</p><p>Pererenan, Bali</p><p>Daily 12pm to midnight</p></div>' +
     '<div><b>Contact</b><a href="tel:+6282340040199">+62 823 4004 0199</a><a href="' + WA + '" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:info@shelterbali.com">info@shelterbali.com</a><a href="mailto:events@shelterbali.com">events@shelterbali.com</a></div>' +
     '<div><b>Explore</b>' + links.map(function(l){ return '<a href="' + l[0] + '">' + l[1] + '</a>'; }).join('') + '<a href="https://instagram.com/shelter.pererenan" target="_blank" rel="noopener">Instagram</a></div>' +
-    '</div><div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center"><img src="/shelter/img/sh-wordmark.png" alt="Shelter"><span>© 2026 Shelter Bali</span></div></div>';
+    '</div><div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center"><img src="/shelter/img/sh-wordmark.png" alt="Shelter"><span>© ' + new Date().getFullYear() + ' Shelter Bali</span></div></div>';
   document.body.appendChild(foot);
-  var bar = document.createElement('div');
-  bar.className = 'pbar';
-  bar.innerHTML = '<a class="bk" href="' + BOOK + '" target="_blank" rel="noopener">Book a table</a><a href="' + WA + '" target="_blank" rel="noopener">WhatsApp</a>';
-  document.body.appendChild(bar);
+  // floating WhatsApp button (replaces the old bottom bar)
+  var waf = document.createElement('a');
+  waf.className = 'waf'; waf.target = '_blank'; waf.rel = 'noopener'; waf.setAttribute('aria-label', 'WhatsApp Shelter');
+  waf.href = 'https://wa.me/6282340040199?text=' + encodeURIComponent("Hi Shelter, I'd like to book a table");
+  waf.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>';
+  document.body.appendChild(waf);
 
   // anything that opens (phone menu, photo viewer) gets a history step, so the back button closes it
   window.openLayer = function(el){ el.classList.add('on'); document.body.style.overflow = 'hidden'; history.pushState({layer:1}, ''); };

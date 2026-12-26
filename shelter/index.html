@@ -10,7 +10,7 @@
 <meta property="og:image" content="https://getmavis.vercel.app/shelter/img/hero.jpg">
 <meta name="theme-color" content="#12100D">
 <link rel="preload" href="/boyncow/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/shelter/site.css?v=25">
+<link rel="stylesheet" href="/shelter/site.css?v=26">
 </head>
 <body>
 
@@ -156,7 +156,7 @@
 })();
 </script>
 <script src="/shelter/menus.js?v=1"></script>
-<script src="/shelter/site.js?v=5"></script>
+<script src="/shelter/site.js?v=6"></script>
 <script>
 var sheet = document.getElementById('sheet');
 document.querySelector('.mtiles').addEventListener('click', function(e){
@@ -185,7 +185,6 @@ if(!matchMedia('(max-width:900px)').matches)return;
 var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('lit',e.intersectionRatio>.8)})},{threshold:[0,.8,1]});
 c.querySelectorAll('figure').forEach(function(f){io.observe(f)});})();
 </script>
-<a class="waf" href="https://wa.me/6282340040199?text=Hi%20Shelter%2C%20I%27d%20like%20to%20book%20a%20table" target="_blank" rel="noopener" aria-label="WhatsApp Shelter"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg></a>
 <script>(function(){var w=document.querySelector(".waf"),h=document.querySelector(".hero");if(!w||!h||!("IntersectionObserver" in window))return;new IntersectionObserver(function(e){w.classList.toggle("hide",e[0].isIntersecting)},{threshold:.35}).observe(h);})();
 var yr=document.getElementById("yr");if(yr)yr.textContent=new Date().getFullYear();</script>
 </body>
