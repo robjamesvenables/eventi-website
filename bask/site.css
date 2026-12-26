@@ -582,3 +582,35 @@ button.tl{border:0;border-bottom:1px solid currentColor;border-radius:0;backgrou
 /* v25 phone hero: drone video; desktop keeps the photos */
 .hero .hv{display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 @media(max-width:700px){.hero .hv{display:block}.hslides .sl{display:none}}
+/* v26 getting here */
+.gh-photo{position:relative;margin-top:40px}
+.gh-photo img{width:100%;height:56vh;min-height:340px;max-height:620px;object-fit:cover;display:block}
+.gh-pin{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:10px;background:var(--gold);color:#0A0A0A;font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:12px 18px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.gh-pin i{width:10px;height:10px;border-radius:50%;background:#0A0A0A;box-shadow:0 0 0 0 rgba(10,10,10,.5);animation:ping 2s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(10,10,10,.55)}80%,100%{box-shadow:0 0 0 12px rgba(10,10,10,0)}}
+.gh-routes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:-56px;position:relative;z-index:2}
+.gh-r{background:#161616;border-radius:20px;padding:24px 24px 26px;display:flex;flex-direction:column;border:1px solid rgba(255,255,255,.06)}
+.gi{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;background:rgba(205,168,107,.14);color:var(--gold);flex:none}
+.gi svg{width:22px;height:22px}
+.gh-r b{font-size:clamp(34px,4vw,48px);font-weight:900;text-transform:uppercase;letter-spacing:-.03em;line-height:.95;color:var(--gold);margin-top:18px}
+.gh-r em{font-style:normal;font-size:16px;font-weight:700;color:#fff;margin-top:10px}
+.gh-r small{font-size:14px;color:rgba(245,241,234,.6);margin-top:4px}
+.gh-tide{display:flex;align-items:center;gap:14px;margin-top:14px;background:var(--gold);color:#0A0A0A;border-radius:20px;padding:16px 20px;font-size:16px;font-weight:700}
+.gh-tide .gi{background:rgba(10,10,10,.12);color:#0A0A0A}
+.gh-contact{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.gh-c{display:flex;align-items:center;gap:16px;background:#161616;border:1px solid rgba(255,255,255,.06);border-radius:20px;padding:20px;color:#fff;transition:border-color .3s}
+.gh-c:hover{border-color:var(--gold)}
+.gh-c div{flex:1;min-width:0}
+.gh-c b{display:block;font-size:17px;font-weight:800}
+.gh-c small{display:block;font-size:13.5px;color:rgba(245,241,234,.6);margin-top:3px;overflow:hidden;text-overflow:ellipsis}
+.gh-c:after{content:'';width:16px;height:16px;flex:none;background:var(--gold);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 5l7 7-7 7'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 5l7 7-7 7'/%3E%3C/svg%3E") center/contain no-repeat}
+@media(max-width:700px){
+ .gh-photo{margin-top:28px}.gh-photo img{height:auto;aspect-ratio:4/3;min-height:0}
+ .gh-routes{grid-template-columns:1fr;gap:10px;margin-top:-34px}
+ .gh-r{display:grid;grid-template-columns:auto 1fr;column-gap:16px;align-items:center;padding:18px 20px}
+ .gh-r .gi{grid-row:span 3}
+ .gh-r b{margin-top:0;font-size:30px}.gh-r em{margin-top:6px;font-size:15px}.gh-r small{font-size:13.5px}
+ .gh-tide,.gh-contact{margin-top:10px}.gh-tide{font-size:15px;padding:14px 16px}
+ .gh-contact{grid-template-columns:1fr;gap:10px}
+}
+.gh-pin{border-radius:8px}
