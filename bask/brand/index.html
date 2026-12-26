@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>BASK Brand Guide</title>
+<meta name="description" content="How BASK looks, sounds and feels.">
+<meta property="og:image" content="https://getmavis.vercel.app/bask/img/home-dine.jpg">
+<meta name="theme-color" content="#0A0A0A">
+<link rel="stylesheet" href="/bask/site.css?v=2">
+<style>
+.bg-cover{background:var(--ink);color:var(--sand);min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;padding:40px 0}
+.bg-cover .mk{width:min(70vw,560px);margin:auto 0}
+.bg-cover .ln{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:14px;color:rgba(245,241,234,.6);border-top:1px solid var(--lined);padding-top:18px}
+.num{font-size:13px;font-weight:700;letter-spacing:.2em;color:var(--gold-d);margin-bottom:16px}
+.dark .num{color:var(--gold)}
+.words{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:40px}
+.words div{border-top:2px solid var(--ink);padding-top:16px}
+.words b{font-size:22px;font-weight:800;letter-spacing:-.01em}
+.words p{font-size:15px;color:var(--mut);margin-top:6px}
+.logos{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:40px}
+.logos .lb2{border-radius:20px;aspect-ratio:16/9;display:grid;place-items:center;position:relative}
+.logos .lb2 img{width:46%}
+.logos .lb2 span{position:absolute;left:18px;bottom:14px;font-size:13px;font-weight:600;opacity:.7}
+.l-ink{background:var(--ink);color:var(--sand)}.l-sand{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.l-photo{background:url(/bask/img/home-dine.jpg) center/cover;color:#fff}.l-gold{background:var(--gold);color:var(--ink)}
+.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:0 28px;margin-top:36px;border-top:1px solid var(--line)}
+.rules div{padding:18px 0 16px;border-bottom:1px solid var(--line)}
+.rules b{font-size:16.5px;font-weight:600}.rules p{font-size:14.5px;color:var(--mut);margin-top:4px}
+.swatches{display:grid;grid-template-columns:2fr 1.4fr 1fr 1fr 1fr;gap:12px;margin-top:40px}
+.sw{border-radius:18px;min-height:240px;padding:18px;display:flex;flex-direction:column;justify-content:flex-end}
+.sw b{font-size:18px;font-weight:800}.sw span{font-size:13px;opacity:.75;margin-top:4px}
+.sw small{font-size:12px;opacity:.65;margin-top:10px;line-height:1.4}
+.ratio{display:flex;height:16px;border-radius:999px;overflow:hidden;margin-top:18px}
+.type{margin-top:40px;border-top:1px solid var(--line)}
+.type>div{display:grid;grid-template-columns:200px 1fr;gap:24px;padding:28px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.type .lab{font-size:13px;color:var(--mut);line-height:1.6}.type .lab b{display:block;color:var(--ink);font-size:15px}
+.t-disp{font-size:clamp(44px,6vw,88px);font-weight:900;text-transform:uppercase;letter-spacing:-.035em;line-height:.9}
+.t-head{font-size:clamp(24px,2.4vw,32px);font-weight:800;letter-spacing:-.015em;line-height:1.15}
+.t-body{font-size:18px;line-height:1.6;max-width:620px}
+.t-small{font-size:13px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-d)}
+.photos{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:40px}
+.photos img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:14px}
+.do{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:40px}
+.do>div{border-radius:20px;padding:28px}
+.do .y{background:#fff}.do .n{background:transparent;border:1px solid var(--line)}
+.do h4{font-size:13px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;margin-bottom:16px}
+.do .y h4{color:#3d7a52}.do .n h4{color:#b04a3a}
+.do li{list-style:none;font-size:16px;padding:9px 0;border-bottom:1px solid var(--line)}
+.do li:last-child{border:0}
+.voice{margin-top:40px;border-top:1px solid var(--line)}
+.voice>div{display:grid;grid-template-columns:1fr 1fr;gap:28px;padding:22px 0;border-bottom:1px solid var(--line)}
+.voice .w{font-size:18px;font-weight:600}.voice .x{font-size:16px;color:var(--mut);text-decoration:line-through;text-decoration-color:rgba(176,74,58,.5)}
+.ui{display:flex;gap:12px;flex-wrap:wrap;margin-top:40px;align-items:center}
+.ui .card{background:#fff;border-radius:20px;overflow:hidden;width:300px}
+.ui .card img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.ui .card>div{padding:18px 20px 20px}
+.ui .card h3{font-size:20px;font-weight:800}.ui .card .meta{font-size:13px;font-weight:600;color:var(--gold-d);margin-top:6px}
+@media(max-width:1000px){
+ .words,.rules{grid-template-columns:1fr 1fr}
+ .logos,.do{grid-template-columns:1fr}
+ .swatches{grid-template-columns:1fr 1fr}
+ .sw{min-height:150px}
+ .sw:first-child{grid-column:span 2}
+ .type>div{grid-template-columns:1fr;gap:10px}
+ .t-disp{font-size:12vw}
+ .photos{grid-template-columns:1fr 1fr}
+ .voice>div{grid-template-columns:1fr;gap:6px}
+ .rules{grid-template-columns:1fr}
+ .ui .card{width:100%}
+}
+</style>
+</head>
+<body>
+
+<section class="bg-cover">
+  <div class="wrap"><span class="num">BRAND GUIDE</span></div>
+  <div class="wrap"><img class="mk" src="/bask/img/logo-white.png" alt="BASK"><div class="sub" style="margin-top:26px">How BASK looks, sounds and feels. One page for anyone making anything for us.</div></div>
+  <div class="wrap ln"><span>BASK Gili Meno</span><span>Version 1 · 2027</span></div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="num">01 · THE FEELING</div>
+    <div class="kick">This is how life should feel</div>
+    <p class="lead">That line is the brand. Everything we make, from a menu to an Instagram post, should feel like the first hour after you arrive: slower, warmer, a bit barefoot, quietly well looked after.</p>
+    <div class="words">
+      <div><b>Easy</b><p>Nothing forced. We never shout or oversell.</p></div>
+      <div><b>Warm</b><p>Sunset light, people smiling, a welcome that feels personal.</p></div>
+      <div><b>Design-led</b><p>Clean lines, good materials, nothing cluttered.</p></div>
+      <div><b>Island</b><p>Sand, sea and reef. Gili Meno is part of who we are.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sand2">
+  <div class="wrap">
+    <div class="num">02 · LOGO</div>
+    <div class="kick">The logo</div>
+    <div class="sub">The BASK wordmark, with the A as an arrow. Use the files from our media kit, never redraw it.</div>
+    <div class="logos">
+      <div class="lb2 l-ink"><img src="/bask/img/logo-white.png" alt=""><span>White on black · first choice</span></div>
+      <div class="lb2 l-sand"><img src="/bask/img/logo-black.png" alt=""><span>Black on white or sand</span></div>
+      <div class="lb2 l-photo"><img src="/bask/img/logo-white.png" alt=""><span>White on a calm photo</span></div>
+      <div class="lb2 l-gold"><img src="/bask/img/logo-black.png" alt=""><span>Black on gold · sparingly</span></div>
+    </div>
+    <div class="rules">
+      <div><b>Give it space</b><p>Keep clear space around it at least the height of the K.</p></div>
+      <div><b>Not too small</b><p>At least 80px wide on screen, 25mm in print.</p></div>
+      <div><b>Never change it</b><p>No stretching, outlines, shadows, gradients or new colours.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="num">03 · COLOUR</div>
+    <div class="kick">Colour</div>
+    <div class="sub">Mostly black and sand, with gold as the accent. Gold is for buttons and small details, never big areas of text.</div>
+    <div class="swatches">
+      <div class="sw" style="background:#0A0A0A;color:#F5F1EA"><b>Black</b><span>#0A0A0A</span><small>Logo, headlines, night sections</small></div>
+      <div class="sw" style="background:#F5F1EA;color:#0A0A0A;border:1px solid var(--line)"><b>Sand</b><span>#F5F1EA</span><small>Backgrounds, the everyday base</small></div>
+      <div class="sw" style="background:#ECE4D7;color:#0A0A0A"><b>Stone</b><span>#ECE4D7</span><small>Second background</small></div>
+      <div class="sw" style="background:#CDA86B;color:#0A0A0A"><b>Gold</b><span>#CDA86B</span><small>Buttons and accents</small></div>
+      <div class="sw" style="background:#A8844B;color:#fff"><b>Deep gold</b><span>#A8844B</span><small>Small gold text on light</small></div>
+    </div>
+    <div class="ratio"><span style="flex:45;background:#F5F1EA;border:1px solid var(--line)"></span><span style="flex:35;background:#0A0A0A"></span><span style="flex:13;background:#ECE4D7"></span><span style="flex:7;background:#CDA86B"></span></div>
+    <div class="sub" style="font-size:14px;margin-top:10px">Roughly: sand 45%, black 35%, stone 13%, gold 7%. Pomona keeps its own pink and is never mixed into BASK.</div>
+  </div>
+</section>
+
+<section class="sec sand2">
+  <div class="wrap">
+    <div class="num">04 · TYPE</div>
+    <div class="kick">Type</div>
+    <div class="sub">One typeface: Inter. Free from Google Fonts, works everywhere. No script, serif or italic fonts.</div>
+    <div class="type">
+      <div><div class="lab"><b>Display</b>Inter Black, capitals, tight</div><div class="t-disp">The beach club</div></div>
+      <div><div class="lab"><b>Heading</b>Inter Extra Bold</div><div class="t-head">Beachfront 1 Bed Suite</div></div>
+      <div><div class="lab"><b>Body</b>Inter Regular, 16 to 18px</div><div class="t-body">An infinity pool on the sand, cabanas and daybeds, an open fire kitchen and a cellar worth exploring.</div></div>
+      <div><div class="lab"><b>Label</b>Inter Bold, capitals, spaced</div><div class="t-small">Sunset sessions · daily</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="num">05 · PHOTOGRAPHY</div>
+    <div class="kick">Photos</div>
+    <div class="sub">Real moments at BASK in natural light. The sea, the pool, the fire, food on the table and people at ease.</div>
+    <div class="photos">
+      <img src="/bask/img/home-dine.jpg" alt="" loading="lazy"><img src="/bask/img/flame-1.jpg" alt="" loading="lazy"><img src="/bask/img/act-nest.jpg" alt="" loading="lazy"><img src="/bask/img/rosalee-7.jpg" alt="" loading="lazy">
+    </div>
+    <div class="do">
+      <div class="y"><h4>Do</h4><ul><li>Golden hour and soft daylight</li><li>Wide shots that show the beach and space</li><li>Food from above or close, on our plates</li><li>People relaxed, not posing</li></ul></div>
+      <div class="n"><h4>Don't</h4><ul><li>Heavy filters or oversaturated blues</li><li>Stock photos of places that aren't BASK</li><li>Busy text on top of photos</li><li>Flash, harsh light or messy tables</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec dark">
+  <div class="wrap">
+    <div class="num">06 · TONE OF VOICE</div>
+    <div class="kick">How we sound</div>
+    <div class="sub">Short, warm and plain. Write the way the team would say it to a guest at the bar.</div>
+    <div class="voice" style="border-color:var(--lined)">
+      <div style="border-color:var(--lined)"><div class="w">Quiet mornings, social afternoons, sunset sessions.</div><div class="x" style="color:rgba(245,241,234,.5)">Experience an unparalleled fusion of luxury and leisure.</div></div>
+      <div style="border-color:var(--lined)"><div class="w">Fourteen seats, below ground.</div><div class="x" style="color:rgba(245,241,234,.5)">Discover our exclusive, intimate fine-dining concept.</div></div>
+      <div style="border-color:var(--lined)"><div class="w">Book a daybed.</div><div class="x" style="color:rgba(245,241,234,.5)">Secure your premium daybed experience today!</div></div>
+    </div>
+    <div class="rules" style="border-color:var(--lined)">
+      <div style="border-color:var(--lined)"><b>Short sentences</b><p style="color:rgba(245,241,234,.6)">If it can be said in five words, use five.</p></div>
+      <div style="border-color:var(--lined)"><b>Real details</b><p style="color:rgba(245,241,234,.6)">"14 seats" beats "intimate". Facts sell better than adjectives.</p></div>
+      <div style="border-color:var(--lined)"><b>Easy on the extras</b><p style="color:rgba(245,241,234,.6)">One emoji at most, no capitals for shouting, no exclamation marks.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sand2">
+  <div class="wrap">
+    <div class="num">07 · ON SCREEN</div>
+    <div class="kick">Buttons and cards</div>
+    <div class="sub">Rounded pill buttons. Gold for the main action, black or outline for the rest.</div>
+    <div class="ui">
+      <a class="btn b-gold" href="#">Book your stay</a><a class="btn b-ink" href="#">Check dates</a><a class="btn b-line" href="#">Ask about transfers</a>
+    </div>
+    <div class="ui">
+      <div class="card"><img src="/bask/img/v/suite1-1.jpg" alt="" loading="lazy"><div><h3>Beachfront 1 Bed Suite</h3><div class="meta">75m² · infinity pool</div><a class="btn b-ink" style="height:42px;margin-top:16px" href="#">Book</a></div></div>
+    </div>
+    <div class="acts"><a class="btn b-ink" href="/bask/">See it on the website</a></div>
+  </div>
+</section>
+
+<footer style="padding-bottom:60px">
+  <div class="wrap" style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center"><img class="fl" src="/bask/img/logo-white.png" alt="BASK"><span>BASK brand guide · questions to info@baskgilimeno.com</span></div>
+</footer>
+<script>try { navigator.sendBeacon('/api/hit', new Blob([JSON.stringify({p: location.pathname})], {type: 'application/json'})); } catch (e) {}</script>
+</body>
+</html>
