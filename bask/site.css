@@ -573,3 +573,6 @@ button.tl{border:0;border-bottom:1px solid currentColor;border-radius:0;backgrou
 .vc img{position:static!important;height:auto!important;aspect-ratio:4/3!important;width:100%;object-fit:cover}
 .vc:after{display:none!important}
 .vc .vb{position:static!important;padding:20px 22px 24px!important;background:#111}
+/* v22 stay: square feature, shorter card photos on phone */
+@media(max-width:700px){.feat2 img{aspect-ratio:1/1!important}.feat2 b{font-size:8vw!important}.feat2 div{text-align:left;bottom:26px}
+.vc img{aspect-ratio:5/4!important}}
