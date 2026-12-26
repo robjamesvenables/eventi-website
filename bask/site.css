@@ -709,3 +709,7 @@ body.athero .waf{opacity:0;pointer-events:none;transform:translateY(20px)}
 .igrid img.lit{transform:scale(1.1);filter:brightness(1.15) saturate(1.1);box-shadow:0 0 0 2px var(--gold),0 14px 36px rgba(0,0,0,.6);z-index:3}
 @media(max-width:900px){.igrid img.lit{transform:scale(1.12)}}
 .igrid img.lit{box-shadow:0 14px 36px rgba(0,0,0,.6)}
+/* v37 back to the original gentle pop, keeping the quicker speed */
+.igrid img{filter:brightness(.8);transition:transform .5s ease,filter .5s ease,box-shadow .5s ease}
+.igrid img.lit{transform:scale(1.05);filter:brightness(1.08);box-shadow:0 10px 30px rgba(0,0,0,.55);z-index:2}
+@media(max-width:900px){.igrid img.lit{transform:scale(1.06)}}
