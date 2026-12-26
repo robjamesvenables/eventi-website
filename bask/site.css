@@ -485,3 +485,54 @@ footer .fl{height:28px;width:auto}
 .mbtns{gap:22px 30px}
 .dark .mbtns .tl{color:var(--gold)}
 .bcx .tl{color:#fff}
+
+/* Also at BASK: two venue cards in BASK style */
+.ven{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:40px}
+.vcard{position:relative;border:0;padding:0;border-radius:22px;overflow:hidden;aspect-ratio:4/5;background:#000;color:#fff;text-align:left;font:inherit;cursor:pointer}
+.vcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s}
+.vcard:hover img{transform:scale(1.04)}
+.vcard:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(0,0,0,.88))}
+.vcard i{position:absolute;z-index:2;left:24px;right:24px;bottom:22px;font-style:normal;display:flex;flex-direction:column;gap:8px}
+.vcard small{font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.vcard b{font-size:clamp(34px,4vw,56px);font-weight:900;text-transform:uppercase;letter-spacing:-.03em;line-height:.9}
+.vcard span{font-size:15px;color:rgba(255,255,255,.82)}
+.vcard .tl{color:var(--gold);align-self:flex-start;margin-top:6px;font-size:12px}
+/* venue sheets: each venue's own look inside */
+.xs{position:fixed;inset:0;z-index:90;display:flex;flex-direction:column;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+.xs.on{opacity:1;visibility:visible}
+.xsh{display:flex;align-items:center;justify-content:space-between;padding:14px 20px}
+.xsh b{font-size:17px;font-weight:800}
+.xsh .x{width:44px;height:44px;border-radius:50%;border:0;font-size:17px}
+.xsi{flex:1;overflow-y:auto}
+.xhero img{width:100%;max-height:62vh;object-fit:cover}
+.xb{max-width:820px;margin:0 auto;padding:32px 20px 48px}
+.xl{font-size:18px;line-height:1.65;margin-top:22px}
+.xc{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center;padding:30px 0;border-top:1px solid rgba(255,255,255,.12);margin-top:30px}
+.xc img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px}
+.xc small{font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;opacity:.55}
+.xc b{display:block;font-size:26px;font-weight:700;letter-spacing:-.02em;margin-top:6px}
+.xc p{font-size:15.5px;line-height:1.6;margin-top:8px;opacity:.8}
+.xbar{display:grid;place-items:center;height:58px;padding-bottom:env(safe-area-inset-bottom);font-size:13px;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
+.xstrip{display:grid;grid-auto-flow:column;grid-auto-columns:60%;gap:10px;overflow-x:auto;scrollbar-width:none;margin-top:28px}
+.xstrip::-webkit-scrollbar{display:none}
+.xstrip img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:14px;cursor:zoom-in}
+.rx{background:#202020;color:#EDEAE0}
+.rx .xsh .x{background:rgba(255,255,255,.1);color:#fff}
+.rx .rlogo{width:min(420px,85%);height:auto}
+.rx .xc b{color:#CBC108}
+.rx .xbar{background:#CBC108;color:#202020}
+.px{background:#F1D2D3;color:#3a1d1a}
+.px .xsh .x{background:rgba(58,29,26,.1);color:#3a1d1a}
+.px .plogo{width:220px;height:auto}
+.px .rows,.px .rows div{border-color:rgba(58,29,26,.18)}
+.px .rows span{color:rgba(58,29,26,.65)}
+.px .tl{color:#3a1d1a}
+.px .xbar{background:#3a1d1a;color:#F1D2D3}
+@media(max-width:1000px){
+ .ven{grid-template-columns:1fr;gap:12px;margin-top:26px}
+ .vcard{aspect-ratio:4/4.4}
+ .vcard b{font-size:11vw}
+ .xc{grid-template-columns:1fr;gap:16px;padding:24px 0;margin-top:24px}
+ .xb{padding:26px 20px 40px}
+}
+button.tl{border:0;border-bottom:1px solid currentColor;border-radius:0;background:none;font-family:inherit;padding:0 0 8px}
