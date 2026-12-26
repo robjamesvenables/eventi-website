@@ -401,3 +401,18 @@ footer .fl{height:28px;width:auto}
 .jump{display:block}
 .jw{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
 .jw::-webkit-scrollbar{display:none}
+.kick em{color:var(--gold-d)}
+.pill4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:40px}
+.pill4 a{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:3/4;color:#fff;background:#000}
+.pill4 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s}
+.pill4 a:hover img{transform:scale(1.05)}
+.pill4 a:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.8))}
+.pill4 i{position:absolute;z-index:2;left:20px;right:20px;bottom:18px;font-style:normal}
+.pill4 b{display:block;font-size:clamp(26px,2.4vw,36px);font-weight:900;text-transform:uppercase;letter-spacing:-.03em;line-height:.95}
+.pill4 span{display:block;font-size:14px;opacity:.85;margin-top:6px}
+#menus .strip{margin-top:30px}
+@media(max-width:1000px){
+ .pill4{grid-template-columns:1fr 1fr;gap:10px;margin-top:26px}
+ .pill4 b{font-size:7vw}.pill4 span{font-size:12.5px}
+ .pill4 i{left:14px;right:14px;bottom:12px}
+}
