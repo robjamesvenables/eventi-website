@@ -12,7 +12,7 @@ var BOOK = 'https://baskgilimeno.com/book', TABLE = 'https://booking.resdiary.co
   document.body.insertBefore(top, document.body.firstChild);
   var ov = document.createElement('div');
   ov.className = 'ov';
-  ov.innerHTML = '<button class="x" aria-label="Close">✕</button><nav><a href="/bask/">Home</a>' + nav + '<a href="/bask/#find">Find us</a></nav><a class="btn b-gold" href="' + BOOK + '" target="_blank" rel="noopener">Book your stay</a>';
+  ov.innerHTML = '<button class="x" aria-label="Close">✕</button><nav><a href="/bask/">Home</a>' + nav + '<a href="/bask/#find">Find us</a></nav><a class="tl" href="' + BOOK + '" target="_blank" rel="noopener">Book your stay</a>';
   document.body.appendChild(ov);
   var foot = document.createElement('footer');
   foot.innerHTML = '<div class="wrap"><div class="fcols">' +
