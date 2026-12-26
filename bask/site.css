@@ -695,3 +695,9 @@ body.athero .waf{opacity:0;pointer-events:none;transform:translateY(20px)}
 .bar-wa{display:flex;align-items:center;justify-content:center;gap:10px;height:58px;background:#0A0A0A;color:#fff;font-size:13px;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
 .bar-wa svg{width:20px;height:20px;color:#25D366}
 @media(max-width:700px){.bar-wa,.bar-gold{font-size:11.5px;letter-spacing:.14em}}
+/* v33 gallery: Instagram-style grid with a travelling highlight */
+.igrid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:14px}
+.igrid img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px;cursor:zoom-in;filter:brightness(.8);transition:transform .9s ease,filter .9s ease,box-shadow .9s ease;position:relative}
+.igrid img.lit{transform:scale(1.05);filter:brightness(1.08);box-shadow:0 10px 30px rgba(0,0,0,.55);z-index:2}
+@media(max-width:900px){.igrid{grid-template-columns:repeat(3,1fr);gap:4px;margin-top:10px}.igrid img{border-radius:3px}.igrid img.lit{transform:scale(1.06)}}
+@media(prefers-reduced-motion:reduce){.igrid img{transition:none}}
