@@ -424,5 +424,5 @@ footer .fl{height:28px;width:auto}
 @media(max-width:1000px){.stats{grid-template-columns:1fr 1fr;gap:0 16px}.stats div{padding:16px 0 4px}.stats b{font-size:14vw}.stats span{font-size:11.5px}}
 /* the falling A */
 .fa{display:inline-block;transform-origin:50% 58%;transition:transform 1.1s cubic-bezier(.6,-0.35,.25,1.35),margin 1.1s ease}
-.fell .fa{transform:rotate(90deg) translateX(-.03em);margin:0 .05em}
+.fell .fa{transform:translateY(-.085em) rotate(90deg);margin:0 .05em}
 @media(prefers-reduced-motion:reduce){.fa{transition:none}}
