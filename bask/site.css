@@ -614,3 +614,32 @@ button.tl{border:0;border-bottom:1px solid currentColor;border-radius:0;backgrou
  .gh-contact{grid-template-columns:1fr;gap:10px}
 }
 .gh-pin{border-radius:8px}
+/* v27 */
+/* beach club: arrow only, sits beside the name */
+.spc .sb{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+.spc .sb h3{flex:1}
+.spc .tl{font-size:0!important;letter-spacing:0;gap:0!important;margin:0!important;padding:0!important;flex:none;width:34px;height:34px;border-radius:50%;background:rgba(205,168,107,.18);justify-content:center;align-self:flex-end}
+.spc .tl:after{width:15px!important;height:15px}
+.spc article:after{background:linear-gradient(180deg,rgba(0,0,0,0) 50%,rgba(0,0,0,.8))}
+/* menu tiles: arrow */
+.mtiles button:before{content:'';position:absolute;z-index:3;right:18px;bottom:18px;width:38px;height:38px;border-radius:50%;background:rgba(205,168,107,.18) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23CDA86B' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 5l7 7-7 7'/%3E%3C/svg%3E") center/16px no-repeat;transition:transform .3s}
+.mtiles button:hover:before{transform:translateX(3px)}
+@media(max-width:700px){.mtiles button:before{top:50%;bottom:auto;margin-top:-19px}}
+/* getting here: calmer route cards on phone */
+@media(max-width:700px){
+ .gh-r{padding:14px 16px;column-gap:14px;border-radius:16px}
+ .gh-r .gi{width:38px;height:38px}.gh-r .gi svg{width:19px;height:19px}
+ .gh-r b{font-size:21px}.gh-r em{font-size:14px;margin-top:3px}.gh-r small{font-size:13px;margin-top:1px}
+}
+/* map pin: gold dot with a ripple, small dark tag above */
+.gh-pin{background:none!important;box-shadow:none!important;padding:0!important;border-radius:0!important;flex-direction:column;gap:12px;color:#fff}
+.gh-pin span{position:relative;white-space:nowrap;background:rgba(10,10,10,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;font-size:11px;font-weight:700;letter-spacing:.2em;padding:9px 14px;border-radius:6px;border:1px solid rgba(205,168,107,.45)}
+.gh-pin span:after{content:'';position:absolute;left:50%;bottom:-6px;width:10px;height:10px;background:rgba(10,10,10,.72);border-right:1px solid rgba(205,168,107,.45);border-bottom:1px solid rgba(205,168,107,.45);transform:translateX(-50%) rotate(45deg)}
+.gh-pin span b{color:var(--gold);font-weight:800}
+.gh-pin i{width:16px;height:16px;background:var(--gold)!important;border:3px solid #fff;animation:ring 2s infinite!important;box-shadow:0 0 0 0 rgba(205,168,107,.7)}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(205,168,107,.75)}70%,100%{box-shadow:0 0 0 22px rgba(205,168,107,0)}}
+.spc .tl{background:var(--gold)!important;color:#0A0A0A!important}
+.mtiles button:before{background:var(--gold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230A0A0A' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 5l7 7-7 7'/%3E%3C/svg%3E") center/16px no-repeat}
+.gh-pin i{box-sizing:border-box;width:20px!important;height:20px!important;border-radius:50%;display:block}
+.gh-r b{font-size:clamp(26px,2.6vw,36px)}
+@media(max-width:700px){.gh-r b{font-size:21px}}
