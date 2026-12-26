@@ -685,3 +685,13 @@ button.tl{border:0;border-bottom:1px solid currentColor;border-radius:0;backgrou
 .rv-c{background:#0A0A0A;border:0}
 .rv-c .rv-s{color:var(--gold)}
 .rv-c blockquote{color:#fff}
+/* v32 floating WhatsApp, no bottom bar */
+.waf{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:45;width:58px;height:58px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center;box-shadow:0 10px 28px rgba(0,0,0,.35);transition:transform .25s,opacity .4s}
+.waf svg{width:30px;height:30px}
+.waf:hover{transform:scale(1.06)}
+body.athero .waf{opacity:0;pointer-events:none;transform:translateY(20px)}
+.vdf{display:flex!important}
+.vdf a{flex:1}
+.bar-wa{display:flex;align-items:center;justify-content:center;gap:10px;height:58px;background:#0A0A0A;color:#fff;font-size:13px;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
+.bar-wa svg{width:20px;height:20px;color:#25D366}
+@media(max-width:700px){.bar-wa,.bar-gold{font-size:11.5px;letter-spacing:.14em}}
