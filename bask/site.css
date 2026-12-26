@@ -716,3 +716,9 @@ body.athero .waf{opacity:0;pointer-events:none;transform:translateY(20px)}
 /* v38 book a table: under the intro and inside each menu */
 .dine-bk{margin-top:20px;color:var(--gold)!important}
 .sheet .shb{flex:none;padding-bottom:env(safe-area-inset-bottom);height:calc(58px + env(safe-area-inset-bottom))}
+/* v39 audit fixes */
+@media(max-width:420px){.rv-top{flex-direction:column;align-items:flex-start;gap:14px}.rv-n{font-size:34vw}.rv-top p{max-width:none}}
+.tl{padding-top:10px!important;padding-bottom:10px!important}
+.dine-bk{margin-top:10px}
+.vcard:after{background:linear-gradient(180deg,rgba(0,0,0,0) 25%,rgba(0,0,0,.55) 55%,rgba(0,0,0,.9))!important}
+.vcard small{color:#fff!important;opacity:.9;text-shadow:0 1px 10px rgba(0,0,0,.7)}
