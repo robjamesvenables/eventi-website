@@ -677,3 +677,11 @@ button.tl{border:0;border-bottom:1px solid currentColor;border-radius:0;backgrou
 }
 .rv-row{grid-template-columns:repeat(3,1fr)}
 @media(max-width:700px){.rv-row{scroll-padding-left:20px}.rv-row:after{content:'';flex:0 0 10px}}
+/* v31 reviews on gold so it splits Stay and Dine */
+.rv{background:var(--gold)!important;color:#0A0A0A;border:0}
+.rv-n{color:#0A0A0A}
+.rv-top .rv-s{color:#0A0A0A}
+.rv-top p{color:rgba(10,10,10,.72)}
+.rv-c{background:#0A0A0A;border:0}
+.rv-c .rv-s{color:var(--gold)}
+.rv-c blockquote{color:#fff}
