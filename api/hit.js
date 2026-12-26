@@ -36,8 +36,13 @@ module.exports = async (req, res) => {
   if (/bot|crawl|spider|preview|facebookexternalhit|WhatsApp|Slack|Telegram|HeadlessChrome|Playwright/i.test(ua)) { res.status(204).end(); return; }
   let city = String(h['x-vercel-ip-city'] || '');
   try { city = decodeURIComponent(city); } catch (e) {}
+  // ?for=greg on the link the visitor opened -> "BASK website demo · Greg" in HQ (from the page address the browser sends along)
+  let who = '';
+  try { who = (new URL(String(h.referer || h.referrer || ''))).searchParams.get('for') || ''; } catch (e) {}
+  who = who.replace(/[^A-Za-z0-9 _-]/g, '').trim().slice(0, 24);
+  if (who) who = who.charAt(0).toUpperCase() + who.slice(1);
   const row = {
-    page,
+    page: who ? (page + ' · for ' + who).slice(0, 110) : page,
     country: String(h['x-vercel-ip-country'] || '').slice(0, 4),
     city: city.slice(0, 60),
     device: device(ua)
