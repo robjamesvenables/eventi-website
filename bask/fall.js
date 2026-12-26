@@ -7,8 +7,15 @@
     nodes.forEach(function(n){
       if (!/[Aa]/.test(n.nodeValue)) return;
       var f = document.createDocumentFragment();
-      n.nodeValue.split(/([Aa])/).forEach(function(part){
-        if (part === 'A' || part === 'a') { var s = document.createElement('span'); s.className = 'fa'; s.textContent = part; f.appendChild(s); }
+      var parts = n.nodeValue.split(/([Aa])/);
+      parts.forEach(function(part, i){
+        if (part === 'A' || part === 'a') {
+          var s = document.createElement('span'); s.className = 'fa'; s.textContent = part;
+          var before = parts[i - 1] || '', after = parts[i + 1] || '';
+          if (!before || /\s$/.test(before)) s.className += ' sl';   // a space already sits before it
+          if (/^\s/.test(after)) s.className += ' sr';               // a space already sits after it
+          f.appendChild(s);
+        }
         else if (part) f.appendChild(document.createTextNode(part));
       });
       n.parentNode.replaceChild(f, n);
