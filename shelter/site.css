@@ -517,3 +517,10 @@ a.fu-r small{color:var(--sage2)}
 .mtiles img{opacity:1!important;filter:brightness(.92)}
 .mtiles button:after{background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.72))!important}
 .pbar{display:none!important}
+/* v27 every remaining pill button (sub-page heroes) becomes the same text link */
+.btn:not(.top *):not(.ov *){background:none!important;border:0!important;border-radius:0!important;padding:10px 0!important;color:var(--sage2)!important;font-size:13px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;gap:10px}
+.soon .btn:not(.top *),.hero .btn:not(.top *){color:var(--cream)!important}
+.btn:not(.top *):not(.ov *):after{content:'';width:15px;height:15px;flex:none;background:currentColor;
+ -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 5l7 7-7 7'/%3E%3C/svg%3E") center/contain no-repeat;
+ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 5l7 7-7 7'/%3E%3C/svg%3E") center/contain no-repeat}
+.ov .btn{border-radius:6px!important}
