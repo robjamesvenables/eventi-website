@@ -9,20 +9,20 @@
 <meta property="og:description" content="This is how life should feel.">
 <meta property="og:image" content="https://getmavis.vercel.app/bask/img/home-dine.jpg">
 <meta name="theme-color" content="#0A0A0A">
-<link rel="stylesheet" href="/bask/site.css?v=5">
+<link rel="stylesheet" href="/bask/site.css?v=6">
 </head>
 <body>
 
 <header class="top" id="top">
   <a class="lg" href="/bask/" aria-label="BASK home"><img class="w" src="/bask/img/logo-white.png" alt="BASK"><img class="k" src="/bask/img/logo-black.png" alt="BASK"></a>
-  <nav><a href="#stay">Stay</a><a href="#beachclub">Beach Club</a><a href="#menus">Menus</a><a href="#rosalee">Rosalee</a><a href="#own">Own a villa</a><a href="#discover">Discover</a></nav>
+  <nav><a href="#beachclub">Beach Club</a><a href="#stay">Stay</a><a href="#menus">Menus</a><a href="#rosalee">Rosalee</a><a href="#own">Own a villa</a><a href="#discover">Discover</a></nav>
   <a class="btn b-gold bk" href="https://baskgilimeno.com/book" target="_blank" rel="noopener">Book your stay</a>
   <button class="burger" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </header>
 
 <div class="ov" id="ov">
   <button class="x" aria-label="Close">✕</button>
-  <nav><a href="#stay">Stay</a><a href="#beachclub">Beach Club</a><a href="#menus">Menus</a><a href="#rosalee">Rosalee</a><a href="#own">Own a villa</a><a href="#discover">Discover</a><a href="#wellbeing">Wellbeing</a><a href="#find">Find us</a></nav>
+  <nav><a href="#beachclub">Beach Club</a><a href="#stay">Stay</a><a href="#menus">Menus</a><a href="#rosalee">Rosalee</a><a href="#own">Own a villa</a><a href="#discover">Discover</a><a href="#wellbeing">Wellbeing</a><a href="#find">Find us</a></nav>
   <a class="btn b-gold" href="https://baskgilimeno.com/book" target="_blank" rel="noopener">Book your stay</a>
 </div>
 
@@ -30,30 +30,15 @@
   <img class="poster" src="/bask/img/film.jpg" alt="">
   <video src="/bask/img/film.mp4" poster="/bask/img/film.jpg" autoplay muted loop playsinline></video>
   <img class="mark" src="/bask/img/logo-white.png" alt="BASK">
-  <div class="hc">
-    <div class="tag">Gili Meno. This is how life should feel.</div>
-    <div class="acts"><a class="btn b-gold" href="https://baskgilimeno.com/book" target="_blank" rel="noopener">Book your stay</a><a class="btn b-white" href="https://booking.resdiary.com/widget/Standard/BASKBeachClub/1248" target="_blank" rel="noopener">Book a table</a></div>
-  </div>
 </section>
 
-<section class="sec" id="stay">
-  <div class="wrap rowhead">
-    <div><div class="kick">Stay</div><div class="sub">Seven villas and studios, from garden views to the beachfront. Find your space.</div></div>
-    <a class="btn b-ink" href="https://baskgilimeno.com/book" target="_blank" rel="noopener">Check dates</a>
-  </div>
-  <div class="cwrap">
-    <button class="carr prev hide" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
-    <div class="villas" id="villas"></div>
-    <button class="carr next" aria-label="More"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
-  </div>
-</section>
 
-<section class="sec dark" id="beachclub">
+
+<section class="sec bcx" id="beachclub">
   <div class="wrap">
     <div class="kick">The beach club</div>
     <div class="sub">Quiet mornings, social afternoons, sunset sessions.</div>
-    <div class="bc">
-      <div class="ph"><img src="/bask/img/bc-vvip.jpg" alt="BASK Beach Club pool deck" loading="lazy"></div>
+    <div class="bc one">
       <div>
         <p class="lead" style="margin-top:0">An infinity pool by the sea, cabanas and daybeds, and a restaurant built around an open kitchen: fresh fish every day, flame-cooked steaks, wood-fired pizza and bread baked each morning. Music until sunset, then Rosalee below when the sun goes down.</p>
         <div class="spaces" style="margin-top:28px">
@@ -72,14 +57,26 @@
   </div>
 </section>
 
+<section class="sec dark" id="stay">
+  <div class="wrap rowhead">
+    <div><div class="kick">Stay</div><div class="sub">Seven villas and studios, from garden views to the beachfront. Find your space.</div></div>
+    <a class="btn b-gold" href="https://baskgilimeno.com/book" target="_blank" rel="noopener">Check dates</a>
+  </div>
+  <div class="cwrap">
+    <button class="carr prev hide" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+    <div class="villas" id="villas"></div>
+    <button class="carr next" aria-label="More"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+  </div>
+</section>
+
 <section class="sec" id="menus">
   <div class="wrap">
     <div class="kick">The menus</div>
     <div class="sub">Tap a menu to open it.</div>
     <div class="mtiles">
-      <button data-m="breakfast"><img src="/bask/img/serving-1.jpg" alt="" loading="lazy"><i><b>Breakfast</b><span>From 7am on the sand</span></i></button>
-      <button data-m="allday"><img src="/bask/img/bc-food-1.jpg" alt="" loading="lazy"><i><b>All day</b><span>Raw bar, sushi, the grill</span></i></button>
-      <button data-m="drinks"><img src="/bask/img/pomona-cocktails.jpg" alt="" loading="lazy"><i><b>Drinks</b><span>Cocktails by the pool</span></i></button>
+      <button data-m="breakfast"><img src="/bask/img/bc-music-1.jpg" alt="" loading="lazy"><i><b>Breakfast</b><span>From 7am by the pool</span></i></button>
+      <button data-m="allday"><img src="/bask/img/serving-5.jpg" alt="" loading="lazy"><i><b>Food</b><span>Lunch and dinner: sushi, raw bar, the grill</span></i></button>
+      <button data-m="drinks"><img src="/bask/img/bc-food-1.jpg" alt="" loading="lazy"><i><b>Drinks</b><span>Cocktails by the pool</span></i></button>
       <button data-m="wine"><img src="/bask/img/wine-2.jpg" alt="" loading="lazy"><i><b>Wine</b><span>From the cellar</span></i></button>
     </div>
   </div>
@@ -127,7 +124,7 @@
   </div>
 </section>
 
-<section class="sec" id="wellbeing">
+<section class="sec dark" id="wellbeing">
   <div class="wrap well">
     <div>
       <div class="kick">Wellbeing</div>
@@ -144,7 +141,7 @@
         <div><span><b>Tension Relief</b>Head, neck, shoulders and back</span><em>60 min 700k</em></div>
       </div>
       <div class="sub" style="font-size:13.5px;margin-top:12px">Prices in rupiah, plus tax and service.</div>
-      <div class="acts"><a class="btn b-ink" href="mailto:info@baskgilimeno.com?subject=BASK%20Wellbeing%20Reservation">Book a treatment</a></div>
+      <div class="acts"><a class="btn b-gold" href="mailto:info@baskgilimeno.com?subject=BASK%20Wellbeing%20Reservation">Book a treatment</a></div>
     </div>
   </div>
 </section>
@@ -208,7 +205,7 @@
       <div><b>BASK</b><p>Beachfront villas, a beach club and Rosalee, on Gili Meno.</p></div>
       <div><b>Visit</b><p>Jl. Gili Meno, Gili Indah</p><p>Pemenang, Lombok Utara</p><p>NTB 83352, Indonesia</p></div>
       <div><b>Contact</b><a href="https://wa.me/6281237647471" target="_blank" rel="noopener">WhatsApp +62 812 3764 7471</a><a href="mailto:info@baskgilimeno.com">info@baskgilimeno.com</a><a href="https://instagram.com/baskgilimeno" target="_blank" rel="noopener">Instagram</a></div>
-      <div><b>Explore</b><a href="#stay">Stay</a><a href="#beachclub">Beach Club</a><a href="#rosalee">Rosalee</a><a href="#own">Own a villa</a><a href="/bask/brand/">Brand guide</a></div>
+      <div><b>Explore</b><a href="#beachclub">Beach Club</a><a href="#stay">Stay</a><a href="#rosalee">Rosalee</a><a href="#own">Own a villa</a><a href="/bask/brand/">Brand guide</a></div>
     </div>
     <div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center"><img class="fl" src="/bask/img/logo-white.png" alt="BASK"><span>© 2026 BASK Gili Meno</span></div>
   </div>
@@ -247,7 +244,7 @@
      am:['Beachfront, direct beach access','Private lap pool','Three en-suite bedrooms','Full kitchen and wet bar','Shaded daybeds and terraces','Garden with water features','Butler service','In-villa dining','Daily housekeeping','Wi-Fi'], g:['suite3-1286','suite3-1287','suite3-1288','suite3-1289','suite3-1290','suite3-1291']}
   ];
   var v = document.getElementById('villas');
-  v.innerHTML = VILLAS.map(function(x, i){ return '<article class="vc" data-i="' + i + '"><img src="/bask/img/v/' + x.k + '-1.jpg" alt="' + x.name + '" loading="lazy"><div class="vb"><div class="no">0' + (i + 1) + '</div><h3>' + x.name + '</h3><div class="meta">' + x.meta + '</div><p>' + x.line + '</p><div class="vbtn"><button class="btn b-line ex">Explore villa</button><a class="btn b-ink" href="' + BOOK + '" target="_blank" rel="noopener">Book</a></div></div></article>'; }).join('');
+  v.innerHTML = VILLAS.map(function(x, i){ return '<article class="vc" data-i="' + i + '"><img src="/bask/img/v/' + x.k + '-1.jpg" alt="' + x.name + '" loading="lazy"><div class="vb"><div class="no">0' + (i + 1) + ' · ' + x.meta + '</div><h3>' + x.name + '</h3><p>' + x.line + '</p><div class="vbtn"><button class="btn b-white ex">Explore villa</button><a class="btn b-gold" href="' + BOOK + '" target="_blank" rel="noopener">Book</a></div></div></article>'; }).join('');
   var prev = document.querySelector('.carr.prev'), next = document.querySelector('.carr.next');
   function step(d){ var c = v.querySelector('.vc'); v.scrollBy({left: d * (c.offsetWidth + 18), behavior: 'smooth'}); }
   prev.onclick = function(){ step(-1); }; next.onclick = function(){ step(1); };
@@ -282,7 +279,7 @@
   vd.querySelector('.vds').addEventListener('scroll', function(){ var s = this; vd.querySelector('.vdc').textContent = (Math.round(s.scrollLeft / s.clientWidth) + 1) + ' / ' + s.children.length; }, {passive: true});
 
   // menus: the real menu pages
-  var MENUS = {breakfast: ['Breakfast', 4], allday: ['All day', 7], drinks: ['Drinks', 11], wine: ['Wine', 8]};
+  var MENUS = {breakfast: ['Breakfast', 4], allday: ['Food', 7], drinks: ['Drinks', 11], wine: ['Wine', 8]};
   var sheet = document.getElementById('sheet');
   document.querySelectorAll('.mtiles button').forEach(function(b){ b.onclick = function(){
     var m = MENUS[b.dataset.m]; document.getElementById('shT').textContent = m[0];
@@ -292,7 +289,7 @@
   sheet.querySelector('.x').onclick = close;
 
   // gallery: a soft blip moves photo to photo, left to right, row by row; tap to open
-  var PICS = ['home-dine','bc-cabana','flame-1','suite1','bc-food-2','act-nest','rosalee-2','bc-king-daybed','serving-3','home-relax','wine-4','beachclub-aerial'];
+  var PICS = ['bc-daybeds','bc-cabana','flame-1','suite1','bc-food-2','act-nest','rosalee-2','bc-king-daybed','serving-3','home-relax','wine-4','beachclub-aerial'];
   var g = document.getElementById('grid');
   g.innerHTML = PICS.map(function(p){ var src = p === 'suite1' ? '/bask/img/v/suite1-1.jpg' : '/bask/img/' + p + '.jpg'; return '<img src="' + src + '" alt="" loading="lazy">'; }).join('');
   var imgs = g.querySelectorAll('img'), k = 0, t = null;
