@@ -526,3 +526,7 @@ a.fu-r small{color:var(--sage2)}
 .ov .btn{border-radius:6px!important}
 /* v28 bigger members-app phone on mobile */
 @media(max-width:900px){.phone{width:min(400px,92%)!important;border-radius:40px}.mem{padding-top:0}#members.sec{padding-top:56px}}
+/* v29 four places in the Shelter family */
+.fam{grid-template-columns:repeat(4,1fr)!important}
+@media(max-width:1100px){.fam{grid-template-columns:repeat(2,1fr)!important}}
+@media(max-width:640px){.fam{grid-template-columns:1fr!important}}
