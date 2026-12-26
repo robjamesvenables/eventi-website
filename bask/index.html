@@ -9,7 +9,7 @@
 <meta property="og:description" content="This is how life should feel.">
 <meta property="og:image" content="https://getmavis.vercel.app/bask/img/h-2.jpg">
 <meta name="theme-color" content="#0A0A0A">
-<link rel="stylesheet" href="/bask/site.css?v=18">
+<link rel="stylesheet" href="/bask/site.css?v=19">
 </head>
 <body>
 
@@ -57,7 +57,7 @@
     <div class="kick">Stay</div>
     <div class="sub">Seven villas and studios, from garden views to private pools on the beach.</div>
   </div>
-  <div class="feat wrap"><img src="/bask/img/v/suite1-1.jpg" alt="Beachfront 1 Bed Suite" loading="lazy"><div><small>Beachfront 1 Bed Suite</small><b>Your own infinity pool, on the beach</b></div></div>
+  <div class="feat2"><img src="/bask/img/v/suite3-1289.jpg" alt="The pool at the Beachfront 3 Bed Suite" loading="lazy"><div><small>Beachfront villas</small><b>Your own pool, steps from the sea</b></div></div>
   <div class="cwrap">
     <button class="carr prev hide" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
     <div class="villas" id="villas"></div>
@@ -96,12 +96,12 @@
     <div class="kick">Discover</div>
     <div class="sub">No cars, clear water and turtles all year.</div>
     <div class="disc">
-      <figure><img src="/bask/img/act-nest.jpg" alt="" loading="lazy"><figcaption><b>BASK Nest</b><span>Jason deCaires Taylor's sculpture, now a living reef</span></figcaption></figure>
-      <figure><img src="/bask/img/act-diving.jpg" alt="" loading="lazy"><figcaption><b>Diving &amp; snorkelling</b><span>Reefs and turtles, beginners welcome</span></figcaption></figure>
-      <figure class="tap" id="wtile"><img src="/bask/img/wellbeing.jpg" alt="" loading="lazy"><figcaption><b>Wellbeing</b><span>Massage in your villa · tap for treatments</span></figcaption></figure>
-      <figure><img src="/bask/img/act-island-hopping.jpg" alt="" loading="lazy"><figcaption><b>Island hopping</b><span>Beaches and cafes across the Gilis</span></figcaption></figure>
-      <figure><img src="/bask/img/act-surfing.jpg" alt="" loading="lazy"><figcaption><b>Surfing</b><span>Reef breaks, boards and local guides</span></figcaption></figure>
-      <figure><img src="/bask/img/act-jetski.jpg" alt="" loading="lazy"><figcaption><b>Jet ski</b><span>Hire it through BASK</span></figcaption></figure>
+      <figure data-act="nest"><img src="/bask/img/act-nest.jpg" alt="" loading="lazy"><figcaption><b>BASK Nest</b><span>Snorkel the sculpture</span></figcaption></figure>
+      <figure data-act="dive"><img src="/bask/img/act-diving.jpg" alt="" loading="lazy"><figcaption><b>Diving</b><span>Reefs and turtles</span></figcaption></figure>
+      <figure id="wtile"><img src="/bask/img/wellbeing.jpg" alt="" loading="lazy"><figcaption><b>Wellbeing</b><span>Massage in your villa</span></figcaption></figure>
+      <figure data-act="hop"><img src="/bask/img/act-island-hopping.jpg" alt="" loading="lazy"><figcaption><b>Island hopping</b><span>All three Gilis</span></figcaption></figure>
+      <figure data-act="surf"><img src="/bask/img/act-surfing.jpg" alt="" loading="lazy"><figcaption><b>Surfing</b><span>Reef breaks nearby</span></figcaption></figure>
+      <figure data-act="jet"><img src="/bask/img/act-jetski.jpg" alt="" loading="lazy"><figcaption><b>Jet ski</b><span>Explore the coast</span></figcaption></figure>
     </div>
   </div>
 </section>
@@ -195,6 +195,7 @@
     <div class="acts"><button class="tl" data-m="pfood">Food menu</button><button class="tl" data-m="pdrinks">Drinks menu</button></div>
   </div>
 </div><a class="xbar" href="https://wa.me/6285137349456" target="_blank" rel="noopener">Book on WhatsApp</a></div>
+<div class="xs ax" id="asheet"><div class="xsh"><b class="axt"></b><button class="x" aria-label="Close">✕</button></div><div class="xsi"><div class="xhero"><img class="axi" alt=""></div><div class="xb"><div class="kick axk"></div><p class="xl axp"></p><p class="xl axn" style="font-size:15px;opacity:.7"></p></div></div><a class="xbar axb" target="_blank" rel="noopener">Arrange with reception</a></div>
 <div class="lb" id="lb"><button class="x" aria-label="Close">✕</button><img id="lbi" alt=""></div>
 
 <script>
@@ -270,6 +271,22 @@
   }; });
   document.querySelectorAll('[data-open]').forEach(function(b){ b.onclick = function(){ var el = document.getElementById(b.dataset.open); el.querySelector('.xsi').scrollTop = 0; open(el); }; });
   document.querySelectorAll('.xs .x').forEach(function(x){ x.onclick = close; });
+  // activities: tap a square for the details
+  var ACTS = {
+    nest: ['BASK Nest', '/bask/img/act-nest.jpg', 'An underwater sculpture by Jason deCaires Taylor, just offshore, slowly turning into a living reef. Swim out with a mask and snorkel and see it for yourself.', 'BASK also helps with reef restoration and beach cleaning.'],
+    dive: ['Diving & snorkelling', '/bask/img/act-diving.jpg', 'Coral reefs, tropical fish and turtles all year round, right off the island. There are options for beginners and for certified divers.', 'Ask reception and we will help you plan it.'],
+    hop: ['Island hopping', '/bask/img/act-island-hopping.jpg', 'Day trips between the Gili islands: beaches, cafes and snorkelling spots on Gili Air and Gili Trawangan.', 'Ask reception about boats and times.'],
+    surf: ['Surfing', '/bask/img/act-surfing.jpg', 'Reef breaks and bigger waves close by, with boards and local guides available.', 'Ask reception and we will help you plan it.'],
+    jet: ['Jet ski', '/bask/img/act-jetski.jpg', 'Hire a jet ski through BASK and explore the coastline around the Gilis.', 'Book through reception.']
+  };
+  var as = document.getElementById('asheet');
+  document.querySelectorAll('[data-act]').forEach(function(f){ f.onclick = function(){
+    var a = ACTS[f.dataset.act];
+    as.querySelector('.axt').textContent = a[0]; as.querySelector('.axk').textContent = a[0];
+    as.querySelector('.axi').src = a[1]; as.querySelector('.axp').textContent = a[2]; as.querySelector('.axn').textContent = a[3];
+    as.querySelector('.axb').href = 'https://wa.me/6281237647471?text=' + encodeURIComponent("Hi BASK, I'd like to arrange " + a[0].toLowerCase());
+    as.querySelector('.xsi').scrollTop = 0; open(as);
+  }; });
   document.getElementById('wtile').onclick = function(){ open(document.getElementById('wsheet')); };
 
   // photo viewer
