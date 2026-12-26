@@ -9,7 +9,7 @@
 <meta property="og:description" content="This is how life should feel.">
 <meta property="og:image" content="https://getmavis.vercel.app/bask/img/h-2.jpg">
 <meta name="theme-color" content="#0A0A0A">
-<link rel="stylesheet" href="/bask/site.css?v=24">
+<link rel="stylesheet" href="/bask/site.css?v=25">
 </head>
 <body>
 
@@ -27,6 +27,7 @@
 </div>
 
 <section class="hero hslides">
+  <video class="hv" muted autoplay loop playsinline preload="none"></video>
   <img class="sl on" src="/bask/img/h-2.jpg" alt="">
   <img class="sl" src="/bask/img/h-1.jpg" alt="">
   <img class="sl" src="/bask/img/h-3.jpg" alt="">
@@ -292,6 +293,10 @@
   var lb = document.getElementById('lb');
   document.addEventListener('click', function(e){ var im = e.target.closest('[data-lb] img'); if (!im) return; document.getElementById('lbi').src = im.src; open(lb); });
   lb.addEventListener('click', function(e){ if (e.target.id !== 'lbi') close(); });
+
+  // phone: drone video (only loads on phones)
+  var hv = document.querySelector('.hero .hv');
+  if (hv && matchMedia('(max-width:700px)').matches) { hv.poster = '/bask/vid/fly.jpg'; hv.preload = 'auto'; hv.src = '/bask/vid/fly.mp4'; hv.play && hv.play().catch(function(){}); }
 
   // hero: sharp photos fading one into the next with a slow zoom
   var sl = document.querySelectorAll('.hslides .sl'), k = 0;
