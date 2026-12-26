@@ -722,3 +722,7 @@ body.athero .waf{opacity:0;pointer-events:none;transform:translateY(20px)}
 .dine-bk{margin-top:10px}
 .vcard:after{background:linear-gradient(180deg,rgba(0,0,0,0) 25%,rgba(0,0,0,.55) 55%,rgba(0,0,0,.9))!important}
 .vcard small{color:#fff!important;opacity:.9;text-shadow:0 1px 10px rgba(0,0,0,.7)}
+/* v40 reviews on stone instead of gold */
+.rv{background:var(--stone,#ECE4D7)!important}
+.rv-n{color:#0A0A0A}
+.rv-top .rv-s{color:var(--gold-d,#A8844B)}
