@@ -713,3 +713,6 @@ body.athero .waf{opacity:0;pointer-events:none;transform:translateY(20px)}
 .igrid img{filter:brightness(.8);transition:transform .5s ease,filter .5s ease,box-shadow .5s ease}
 .igrid img.lit{transform:scale(1.05);filter:brightness(1.08);box-shadow:0 10px 30px rgba(0,0,0,.55);z-index:2}
 @media(max-width:900px){.igrid img.lit{transform:scale(1.06)}}
+/* v38 book a table: under the intro and inside each menu */
+.dine-bk{margin-top:20px;color:var(--gold)!important}
+.sheet .shb{flex:none;padding-bottom:env(safe-area-inset-bottom);height:calc(58px + env(safe-area-inset-bottom))}
