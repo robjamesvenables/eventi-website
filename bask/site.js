@@ -7,7 +7,7 @@ var BOOK = 'https://baskgilimeno.com/book', TABLE = 'https://booking.resdiary.co
   var top = document.createElement('header');
   top.className = 'top on'; top.id = 'top';
   top.innerHTML = '<a class="lg" href="/bask/" aria-label="BASK home"><img class="w" src="/bask/img/logo-white.png" alt="BASK"><img class="k" src="/bask/img/logo-black.png" alt="BASK"></a><nav>' + nav + '</nav>' +
-    '<a class="btn b-gold bk" href="' + BOOK + '" target="_blank" rel="noopener">Book your stay</a>' +
+    '<a class="tl bk" href="' + BOOK + '" target="_blank" rel="noopener">Book your stay</a>' +
     '<button class="burger" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>';
   document.body.insertBefore(top, document.body.firstChild);
   var ov = document.createElement('div');
