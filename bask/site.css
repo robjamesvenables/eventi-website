@@ -576,3 +576,6 @@ button.tl{border:0;border-bottom:1px solid currentColor;border-radius:0;backgrou
 /* v22 stay: square feature, shorter card photos on phone */
 @media(max-width:700px){.feat2 img{aspect-ratio:1/1!important}.feat2 b{font-size:8vw!important}.feat2 div{text-align:left;bottom:26px}
 .vc img{aspect-ratio:5/4!important}}
+/* v24 smaller, quieter capacity badge */
+.spc .cap{top:10px;left:10px;gap:4px;font-size:12px;font-weight:700;padding:4px 9px 4px 7px;background:rgba(10,10,10,.4);border-color:rgba(255,255,255,.14)}
+.spc .cap svg{width:13px;height:13px}
