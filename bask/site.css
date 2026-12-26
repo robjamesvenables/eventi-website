@@ -643,3 +643,8 @@ button.tl{border:0;border-bottom:1px solid currentColor;border-radius:0;backgrou
 .gh-pin i{box-sizing:border-box;width:20px!important;height:20px!important;border-radius:50%;display:block}
 .gh-r b{font-size:clamp(26px,2.6vw,36px)}
 @media(max-width:700px){.gh-r b{font-size:21px}}
+/* v28 plain small white arrow, no circle */
+.spc .tl{background:none!important;color:#fff!important;width:18px!important;height:18px!important;border-radius:0!important;margin-bottom:3px!important}
+.spc .tl:after{width:16px!important;height:16px!important}
+.spc .sb h3{min-width:0}
+.mtiles button:before{width:18px;height:18px;border-radius:0;margin-top:-9px!important;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 5l7 7-7 7'/%3E%3C/svg%3E") center/18px no-repeat!important;right:20px}
