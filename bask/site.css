@@ -648,3 +648,13 @@ button.tl{border:0;border-bottom:1px solid currentColor;border-radius:0;backgrou
 .spc .tl:after{width:16px!important;height:16px!important}
 .spc .sb h3{min-width:0}
 .mtiles button:before{width:18px;height:18px;border-radius:0;margin-top:-9px!important;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 5l7 7-7 7'/%3E%3C/svg%3E") center/18px no-repeat!important;right:20px}
+/* v29 */
+/* small logo hidden while the big hero logo is on screen */
+.top .lg{transition:opacity .4s}
+.top:not(.on) .lg{opacity:0;pointer-events:none}
+/* discover tiles: same plain white arrow */
+.disc figure{cursor:pointer}
+.disc figcaption{padding-right:28px}
+.disc figure:before{content:'';position:absolute;z-index:3;right:16px;bottom:18px;width:18px;height:18px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 5l7 7-7 7'/%3E%3C/svg%3E") center/18px no-repeat;transition:transform .3s}
+.disc figure:hover:before{transform:translateX(3px)}
+#dine .mtiles{margin-top:32px}
