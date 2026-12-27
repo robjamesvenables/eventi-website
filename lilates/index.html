@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lilates · Pilates in Bali and Central Java</title>
+<meta name="description" content="Reformer, group and private Pilates with physio-trained instructors. Seven studios in Bali and Central Java.">
+<meta property="og:title" content="Lilates">
+<meta property="og:description" content="Pilates with physio-trained instructors. Seven studios in Bali and Central Java.">
+<meta property="og:image" content="https://getmavis.vercel.app/lilates/img/group.jpg">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#201F24">
+<link rel="icon" href="img/icon-192.png">
+<link rel="apple-touch-icon" href="img/icon-192.png">
+<link rel="preload" href="/boyncow/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url(/boyncow/fonts/inter-latin-wght-normal.woff2) format('woff2')}
+:root{--ink:#201F24;--ink2:#2A2930;--card:#302F36;--line:#403F47;--sand:#E7D9C4;--cream:#F4EEE6;--gold:#DDAF5B;--mu:rgba(244,238,230,.72);--wa:#25D366;--pad:clamp(20px,5vw,72px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html,body,a,button{-webkit-tap-highlight-color:transparent}
+body{font-family:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--ink);color:var(--cream);line-height:1.5;-webkit-font-smoothing:antialiased}
+body.locked{overflow:hidden}
+img,video{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus:not(:focus-visible){outline:none}
+.wrap{max-width:1240px;margin:0 auto;padding:0 var(--pad)}
+.ey{font-size:11.5px;letter-spacing:.28em;text-transform:uppercase;font-weight:600;color:var(--gold);margin-bottom:12px}
+h2{font-weight:600;font-size:clamp(34px,4.6vw,60px);line-height:1.02;letter-spacing:-.03em}
+.lead{font-size:clamp(16px,1.4vw,19px);color:var(--mu);margin-top:14px;max-width:620px}
+section{padding:clamp(60px,8vw,110px) 0}
+
+/* header */
+header{position:fixed;inset:0 0 auto;z-index:30;transition:background .3s}
+header.solid{background:rgba(32,31,36,.96);box-shadow:0 1px 0 var(--line)}
+.hdr{display:flex;align-items:center;justify-content:space-between;padding:14px var(--pad);max-width:1400px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:.32em;font-size:15px}
+.brand img{width:30px;height:30px}
+nav{display:flex;gap:26px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:600}
+nav a{padding:10px 0;color:var(--mu)}nav a:hover{color:var(--cream)}
+.hb{display:inline-flex;align-items:center;gap:8px;background:var(--cream);color:var(--ink);font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase;padding:12px 18px;border-radius:3px}
+@media(max-width:760px){nav{display:none}.hb{padding:10px 14px;font-size:12px}}
+
+/* hero */
+.hero{position:relative;height:100svh;min-height:560px;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center}
+.hero video,.hero .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(rgba(20,19,24,.45),rgba(20,19,24,.35) 45%,rgba(20,19,24,.85))}
+.hx{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center}
+.hx img{width:clamp(96px,14vw,150px);height:auto;filter:drop-shadow(0 4px 20px rgba(0,0,0,.35))}
+.hx .wm{font-size:clamp(34px,6vw,68px);font-weight:500;letter-spacing:.42em;margin:18px 0 0 .42em}
+.hx .sub{font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:var(--sand);margin-top:10px;font-weight:600}
+.haw{position:absolute;z-index:2;bottom:34px;left:0;right:0;display:flex;justify-content:center;gap:12px;align-items:center;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:rgba(244,238,230,.8);font-weight:600}
+.haw i{width:22px;height:1px;background:rgba(244,238,230,.5)}
+
+/* facts */
+.facts{padding:34px 0;border-bottom:1px solid var(--line)}
+.fg{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;text-align:center}
+.fg b{display:block;font-size:clamp(28px,4vw,44px);font-weight:600;letter-spacing:-.02em}
+.fg span{font-size:13px;color:var(--mu)}
+
+/* classes */
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:34px}
+.tile{position:relative;aspect-ratio:4/5;border-radius:6px;overflow:hidden;text-align:left}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.tile:hover img{transform:scale(1.04)}
+.tile::after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(20,19,24,.88))}
+.tile .tx{position:absolute;z-index:2;left:18px;right:44px;bottom:18px}
+.tile b{display:block;font-size:clamp(24px,2.4vw,30px);font-weight:600;letter-spacing:-.01em}
+.tile span{font-size:14px;color:rgba(244,238,230,.85)}
+.tile .ar{position:absolute;z-index:2;right:18px;bottom:20px;font-size:30px;font-weight:300;line-height:1}
+@media(max-width:760px){.tiles{grid-template-columns:1fr;gap:10px}.tile{aspect-ratio:16/10}}
+
+/* founder / approach */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,70px);align-items:center}
+.split .ph{border-radius:6px;overflow:hidden;aspect-ratio:4/5}
+.split .ph img{width:100%;height:100%;object-fit:cover}
+.pts{margin-top:26px;display:grid;gap:14px}
+.pt{display:flex;gap:14px;align-items:flex-start}
+.pt i{flex:none;width:36px;height:36px;border-radius:50%;background:rgba(221,175,91,.14);display:grid;place-items:center;color:var(--gold)}
+.pt i svg{width:18px;height:18px}
+.pt b{display:block;font-weight:600;font-size:16px}.pt span{font-size:14px;color:var(--mu)}
+.approach{background:var(--ink2)}
+@media(max-width:860px){.split{grid-template-columns:1fr}.split .ph{aspect-ratio:4/3}}
+
+/* studios */
+.region{margin-top:34px}
+.region h3{font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:14px}
+.sg{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.st{background:var(--card);border:1px solid var(--line);border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
+.st .im{aspect-ratio:16/10;overflow:hidden}.st .im img{width:100%;height:100%;object-fit:cover}
+.st .bd{padding:16px;display:flex;flex-direction:column;gap:4px;flex:1}
+.st .bd b{font-size:19px;font-weight:600}.st .bd small{color:var(--mu);font-size:13.5px}
+.st .acts{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.st .acts a,.st .acts button{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;padding:10px 13px;border-radius:3px;border:1px solid var(--line)}
+.st .acts .wa{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+.st .acts svg{width:16px;height:16px}
+.sg.java .st .bd{padding:18px}
+@media(max-width:860px){.sg{grid-template-columns:1fr}}
+
+/* members */
+.mem{background:linear-gradient(160deg,#2A2930,#201F24)}
+.perks{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:24px}
+.perk{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px 16px;font-size:15px;display:flex;gap:12px;align-items:center}
+.perk i{color:var(--gold);font-style:normal;font-weight:700}
+.mlink{display:inline-flex;align-items:center;gap:8px;margin-top:22px;color:var(--gold);font-weight:600;padding:10px 0}
+.kr{border-radius:6px;overflow:hidden;aspect-ratio:4/5}.kr img{width:100%;height:100%;object-fit:cover}
+@media(max-width:600px){.perks{grid-template-columns:1fr}}
+
+/* gallery */
+.ghd{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;margin-bottom:24px;flex-wrap:wrap}
+.ghd a{color:var(--gold);font-weight:600;font-size:14px;padding:10px 0}
+.gg{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.gg img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px;cursor:zoom-in;filter:brightness(.8);transition:transform .9s,filter .9s,box-shadow .9s}
+.gg img.lit{transform:scale(1.06);filter:brightness(1.06);box-shadow:0 10px 30px rgba(0,0,0,.55);position:relative;z-index:2}
+@media(max-width:760px){.gg{grid-template-columns:repeat(3,1fr);gap:4px}.gg img{border-radius:3px}}
+
+/* gift */
+.gift .split .ph{aspect-ratio:3/4}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--cream);color:var(--ink);font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;padding:16px 22px;border-radius:3px;margin-top:24px}
+.btn svg{width:18px;height:18px}
+
+/* contact */
+.ct{background:var(--ink2)}
+.cg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:28px}
+.cc{display:flex;flex-direction:column;align-items:center;gap:8px;padding:22px 10px;border-radius:6px;background:var(--card);border:1px solid var(--line);font-weight:600;font-size:15px;text-align:center}
+.cc.p{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+.cc svg{width:24px;height:24px}.cc small{font-weight:400;font-size:12.5px;opacity:.75}
+@media(max-width:600px){.cc{padding:16px 6px;font-size:14px}.cc small{display:none}}
+
+footer{padding:40px 0 calc(40px + env(safe-area-inset-bottom));border-top:1px solid var(--line);color:var(--mu);font-size:13px}
+.fr{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+.fr .brand{color:var(--cream)}
+
+/* floating whatsapp */
+.waf{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:40;width:56px;height:56px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.waf svg{width:30px;height:30px}
+
+/* sheet + lightbox */
+.dim{position:fixed;inset:0;background:rgba(10,10,12,.6);z-index:50;opacity:0;pointer-events:none;transition:opacity .25s}
+.dim.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;z-index:51;left:0;right:0;bottom:0;max-height:88svh;background:var(--ink2);border-radius:14px 14px 0 0;transform:translateY(105%);transition:transform .32s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
+.sheet:not(.on){visibility:hidden;transition:transform .32s cubic-bezier(.2,.8,.2,1),visibility 0s .32s}
+.sheet.on{transform:none}
+@media(min-width:760px){.sheet{left:50%;right:auto;bottom:auto;top:50%;width:640px;max-height:84vh;border-radius:10px;transform:translate(-50%,-46%);opacity:0;pointer-events:none;transition:transform .3s,opacity .3s}.sheet.on{transform:translate(-50%,-50%);opacity:1;pointer-events:auto}}
+.sh-top{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line)}
+.sh-top b{font-size:11.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold)}
+.sh-x{width:44px;height:44px;margin:-10px -12px -10px 0;font-size:30px;line-height:1}
+.sh-b{overflow-y:auto;padding:6px 20px 22px}
+.sh-b h3{font-size:28px;font-weight:600;letter-spacing:-.02em;margin:14px 0 6px}
+.sh-b p{color:var(--mu);font-size:15px}
+.pl{margin-top:16px}
+.pr{display:flex;justify-content:space-between;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line);font-size:16px}
+.pr span{color:var(--mu);font-size:13px;margin-left:6px}.pr b{color:var(--gold);font-weight:600}
+.stabs{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.stabs button{padding:9px 14px;border-radius:3px;border:1px solid var(--line);font-size:13px;font-weight:600}
+.stabs button.on{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+.pimg{margin-top:14px;border-radius:6px;overflow:hidden;background:#fff}
+.sh-b .btn{width:100%;justify-content:center}
+.lb{position:fixed;inset:0;z-index:60;background:rgba(10,10,12,.96);display:flex;align-items:center;justify-content:center;padding:20px}
+.lb[hidden]{display:none}.lb img{max-height:86vh;border-radius:6px}
+.lb button{position:absolute;top:14px;right:14px;width:48px;height:48px;font-size:34px}
+</style>
+</head>
+<body>
+<header id="hdr"><div class="hdr">
+  <a class="brand" href="#top" aria-label="Lilates, back to top"><img src="img/mark.png" alt="">LILATES</a>
+  <nav aria-label="Main"><a href="#classes">Classes</a><a href="#studios">Studios</a><a href="#members">Members</a><a href="#contact">Contact</a></nav>
+  <a class="hb" href="#classes">Book a class</a>
+</div></header>
+
+<main id="top">
+<section class="hero" style="padding:0">
+  <img class="poster" src="img/p-lil-film.jpg" alt="">
+  <video src="img/p-lil-film.mp4" poster="img/p-lil-film.jpg" autoplay muted loop playsinline preload="metadata"></video>
+  <div class="hx"><img src="img/mark.png" alt="Lilates"><div class="wm">LILATES</div><div class="sub">Pilates · Bali and Central Java</div></div>
+  <div class="haw"><i></i>7 studios · since 2010<i></i></div>
+</section>
+
+<div class="facts"><div class="wrap fg">
+  <div><b>7</b><span>studios in Bali and Central Java</span></div>
+  <div><b>2010</b><span>teaching Pilates since</span></div>
+  <div><b>Physio</b><span>trained instructors</span></div>
+</div></div>
+
+<section id="classes"><div class="wrap">
+  <p class="ey">Classes</p>
+  <h2>Find your class</h2>
+  <p class="lead">Reformer and Cadillac classes in small groups, or one-on-one for injuries, posture or your first time. Tap a class for prices.</p>
+  <div class="tiles">
+    <button class="tile" data-cls="group"><img src="img/group-m.jpg" alt="Group reformer class"><span class="tx"><b>Group reformer</b><span>Small groups · from Rp 345k</span></span><span class="ar">›</span></button>
+    <button class="tile" data-cls="personal"><img src="img/personal-m.jpg" alt="Personal session"><span class="tx"><b>Personal session</b><span>One-on-one · from Rp 650k</span></span><span class="ar">›</span></button>
+    <button class="tile" data-cls="duo"><img src="img/renon2-m.jpg" alt="Duo session"><span class="tx"><b>Duo session</b><span>Bring a friend · from Rp 750k</span></span><span class="ar">›</span></button>
+  </div>
+</div></section>
+
+<section class="approach"><div class="wrap split">
+  <div class="ph"><img src="img/founder.jpg" alt="Lila Ratih, founder of Lilates" loading="lazy"></div>
+  <div>
+    <p class="ey">The Lilates way</p>
+    <h2>Pilates with a physio's eye</h2>
+    <p class="lead">Founded by Lila Ratih in 2010. Every instructor is trained in the Lilates Academy, many with physiotherapy backgrounds.</p>
+    <div class="pts">
+      <div class="pt"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M7 8h10M8 13h8M9 18h6"/></svg></i><div><b>Posture assessment</b><span>A personal check before you start, so classes fit your body</span></div></div>
+      <div class="pt"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12h-4l-3 8-4-16-3 8H2"/></svg></i><div><b>Help with injuries and scoliosis</b><span>Sessions planned around what your body needs</span></div></div>
+      <div class="pt"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.5 3-5.5 6.5-5.5s6.5 2 6.5 5.5M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5c2 .6 3.5 2.3 3.5 5.5"/></svg></i><div><b>Small groups, full attention</b><span>Your instructor sees every rep</span></div></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="studios"><div class="wrap">
+  <p class="ey">Studios</p>
+  <h2>Seven studios, one way of teaching</h2>
+  <div class="region"><h3>Bali</h3><div class="sg">
+    <div class="st"><div class="im"><img src="img/space-m.jpg" alt="Lilates Kerobokan" loading="lazy"></div><div class="bd"><b>Lilates Kerobokan</b><small>Kerobokan, Canggu · 7am to 8pm</small><div class="acts"><a class="wa" href="https://wa.me/6281398868966?text=Hi%20Lilates%20Kerobokan%2C%20I%27d%20like%20to%20book%20a%20class" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.3-.5.1-1 .1-1.7-.1-2.9-1-4.9-3.6-5.4-4.3-.4-.6-1-1.8-1-2.9 0-1.2.6-1.8.9-2.1.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.3 0 .5l-.4.6c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.8-1c.2-.2.4-.2.6-.1l1.8.9c.3.1.4.2.5.3.1.2.1.6-.4 1.1z"/></svg>WhatsApp</a><button data-price="kerobokan">Prices</button></div></div></div>
+    <div class="st"><div class="im"><img src="img/pererenan-m.jpg" alt="Lilates Pererenan" loading="lazy"></div><div class="bd"><b>Lilates Pererenan</b><small>Pererenan · 7am to 8pm</small><div class="acts"><a class="wa" href="https://wa.me/6281322772269?text=Hi%20Lilates%20Pererenan%2C%20I%27d%20like%20to%20book%20a%20class" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.3-.5.1-1 .1-1.7-.1-2.9-1-4.9-3.6-5.4-4.3-.4-.6-1-1.8-1-2.9 0-1.2.6-1.8.9-2.1.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.3 0 .5l-.4.6c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.8-1c.2-.2.4-.2.6-.1l1.8.9c.3.1.4.2.5.3.1.2.1.6-.4 1.1z"/></svg>WhatsApp</a><button data-price="pererenan">Prices</button></div></div></div>
+    <div class="st"><div class="im"><img src="img/renon-m.jpg" alt="Lilates Renon" loading="lazy"></div><div class="bd"><b>Lilates Renon</b><small>Renon, Denpasar · 7am to 8pm</small><div class="acts"><a class="wa" href="https://wa.me/6282339210522?text=Hi%20Lilates%20Renon%2C%20I%27d%20like%20to%20book%20a%20class" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.3-.5.1-1 .1-1.7-.1-2.9-1-4.9-3.6-5.4-4.3-.4-.6-1-1.8-1-2.9 0-1.2.6-1.8.9-2.1.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.3 0 .5l-.4.6c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.8-1c.2-.2.4-.2.6-.1l1.8.9c.3.1.4.2.5.3.1.2.1.6-.4 1.1z"/></svg>WhatsApp</a><button data-price="renon">Prices</button></div></div></div>
+  </div></div>
+  <div class="region"><h3>Central Java</h3><div class="sg java">
+    <div class="st"><div class="im"><img src="img/sumbing-m.jpg" alt="Lilates Studio Sumbing" loading="lazy"></div><div class="bd"><b>Lilates Studio Sumbing</b><small>Semarang</small><div class="acts"><a class="wa" href="https://wa.me/6281225999935" target="_blank" rel="noopener">WhatsApp</a><a href="tel:+6281225999935">Call</a></div></div></div>
+    <div class="st"><div class="bd"><b>Lilates Semarang Thamrin</b><small>Semarang</small><div class="acts"><a class="wa" href="https://wa.me/6285329002399" target="_blank" rel="noopener">WhatsApp</a><a href="tel:+6285329002399">Call</a></div></div></div>
+    <div class="st"><div class="bd"><b>Lilates Semarang Puri</b><small>Semarang</small><div class="acts"><a class="wa" href="https://wa.me/6282138031226" target="_blank" rel="noopener">WhatsApp</a><a href="tel:+6282138031226">Call</a></div></div></div>
+    <div class="st"><div class="bd"><b>Lilates Purwokerto</b><small>Purwokerto</small><div class="acts"><a class="wa" href="https://wa.me/6281236889777" target="_blank" rel="noopener">WhatsApp</a><a href="tel:+6281236889777">Call</a></div></div></div>
+  </div></div>
+</div></section>
+
+<section id="members" class="mem"><div class="wrap split">
+  <div>
+    <p class="ey">Members</p>
+    <h2>Lilates members</h2>
+    <p class="lead">Your membership on your phone. Book first, get the members' offers and use your pack at any studio.</p>
+    <div class="perks">
+      <div class="perk"><i>%</i>10% off class packs</div>
+      <div class="perk"><i>★</i>15% off your first private session</div>
+      <div class="perk"><i>+</i>Refer a friend: you both get a free group class</div>
+      <div class="perk"><i>⟳</i>Use your pack at any Lilates studio</div>
+    </div>
+    <a class="mlink" href="https://app.getmavis.co/k/L1LATS" target="_blank" rel="noopener">See the members app ›</a>
+  </div>
+  <div class="kr"><img src="img/lila-m.jpg" alt="A Lilates class" loading="lazy"></div>
+</div></section>
+
+<section id="gallery"><div class="wrap">
+  <div class="ghd"><div><p class="ey">Gallery</p><h2>Inside Lilates</h2></div><a href="https://www.instagram.com/lilatesofficial" target="_blank" rel="noopener">@lilatesofficial ›</a></div>
+  <div class="gg" id="gg">
+    <img src="img/space-m.jpg" data-full="img/space.jpg" alt="" loading="lazy"><img src="img/group-m.jpg" data-full="img/group.jpg" alt="" loading="lazy"><img src="img/cadillac-m.jpg" data-full="img/cadillac.jpg" alt="" loading="lazy"><img src="img/stretch-m.jpg" data-full="img/stretch.jpg" alt="" loading="lazy"><img src="img/personal-m.jpg" data-full="img/personal.jpg" alt="" loading="lazy"><img src="img/renon3-m.jpg" data-full="img/renon3.jpg" alt="" loading="lazy">
+    <img src="img/team-m.jpg" data-full="img/team.jpg" alt="" loading="lazy"><img src="img/pererenan-m.jpg" data-full="img/pererenan.jpg" alt="" loading="lazy"><img src="img/mat-m.jpg" data-full="img/mat.jpg" alt="" loading="lazy"><img src="img/renon2-m.jpg" data-full="img/renon2.jpg" alt="" loading="lazy"><img src="img/lila-m.jpg" data-full="img/lila.jpg" alt="" loading="lazy"><img src="img/sumbing-m.jpg" data-full="img/sumbing.jpg" alt="" loading="lazy">
+  </div>
+</div></section>
+
+<section class="gift approach"><div class="wrap split">
+  <div class="ph"><img src="img/mat-m.jpg" alt="Lilates" loading="lazy"></div>
+  <div>
+    <p class="ey">Gifting</p>
+    <h2>Give the gift of movement</h2>
+    <p class="lead">A class pack for someone you love. Tell us the amount and who it's for, and we'll send it on WhatsApp.</p>
+    <a class="btn" href="https://wa.me/6281398868966?text=Hi%20Lilates%2C%20I%27d%20like%20to%20buy%20a%20class%20pack%20as%20a%20gift" target="_blank" rel="noopener">Buy a gift pack <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div>
+</div></section>
+
+<section id="contact" class="ct"><div class="wrap">
+  <p class="ey">Contact</p>
+  <h2>Book your first class</h2>
+  <p class="lead">Message the studio nearest you, or our team for anything else.</p>
+  <div class="cg">
+    <a class="cc p" href="#classes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Book<small>Pick a class</small></a>
+    <a class="cc" href="https://wa.me/6281398868966" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 12a8 8 0 0 1-11.8 7L4 20l1.1-4A8 8 0 1 1 20 12z"/></svg>WhatsApp<small>+62 813 9886 8966</small></a>
+    <a class="cc" href="mailto:marketing@lilates.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Email<small>marketing@lilates.com</small></a>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap fr">
+  <a class="brand" href="#top"><img src="img/mark.png" alt="">LILATES</a>
+  <span>© <span id="yr">2026</span> Lilates · Pilates in Bali and Central Java</span>
+</div></footer>
+
+<a class="waf" id="waf" href="https://wa.me/6281398868966?text=Hi%20Lilates%2C%20I%27d%20like%20to%20book%20a%20class" target="_blank" rel="noopener" aria-label="WhatsApp Lilates"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.3-.5.1-1 .1-1.7-.1-2.9-1-4.9-3.6-5.4-4.3-.4-.6-1-1.8-1-2.9 0-1.2.6-1.8.9-2.1.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.3 0 .5l-.4.6c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.8-1c.2-.2.4-.2.6-.1l1.8.9c.3.1.4.2.5.3.1.2.1.6-.4 1.1z"/></svg></a>
+
+<div class="dim" id="dim"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT"><div class="sh-top"><b id="shT">Prices</b><button class="sh-x" id="shX" aria-label="Close">×</button></div><div class="sh-b" id="shB"></div></div>
+<div class="lb" id="lb" hidden><img id="lbi" alt=""><button id="lbx" aria-label="Close">×</button></div>
+
+<script>
+(function(){
+var $ = function(id){ return document.getElementById(id); };
+$('yr').textContent = new Date().getFullYear();
+var hdr = $('hdr'); function hs(){ hdr.classList.toggle('solid', scrollY > 40); } addEventListener('scroll', hs, {passive:true}); hs();
+// prices: Kerobokan and Pererenan price lists (Renon from its own price list)
+var CLS = {
+  group:{t:'Group reformer', d:'Small-group reformer and Cadillac classes with full attention from your instructor.', rows:[['1 class','Rp 345k'],['5 classes','Rp 1.375M'],['10 classes','Rp 2.6M']], msg:'a group class'},
+  personal:{t:'Personal session', d:'One-on-one with your instructor. Best for injuries, posture or your first time.', rows:[['1 session','Rp 650k'],['5 sessions','Rp 2.9M'],['10 sessions','Rp 5.6M']], msg:'a personal session'},
+  duo:{t:'Duo session', d:'A private session for two. Bring a friend or your partner.', rows:[['1 session','Rp 750k'],['5 sessions','Rp 3.6M'],['10 sessions','Rp 6.9M']], msg:'a duo session'}
+};
+var STUDIO = {kerobokan:['Lilates Kerobokan','6281398868966'], pererenan:['Lilates Pererenan','6281322772269'], renon:['Lilates Renon','6282339210522']};
+function wa(n, txt){ return 'https://wa.me/' + n + '?text=' + encodeURIComponent('Hi Lilates, I\'d like to book ' + txt); }
+var open = false;
+function show(title, html){ $('shT').textContent = title; $('shB').innerHTML = html; $('shB').scrollTop = 0; $('sheet').classList.add('on'); $('dim').classList.add('on'); document.body.classList.add('locked'); if (!open){ open = true; history.pushState({sh:1}, ''); } }
+function hide(fromPop){ if (!open) return; open = false; $('sheet').classList.remove('on'); $('dim').classList.remove('on'); document.body.classList.remove('locked'); if (!fromPop && history.state && history.state.sh) history.back(); }
+function clsHtml(k){ var c = CLS[k];
+  return '<h3>' + c.t + '</h3><p>' + c.d + '</p><div class="pl">' + c.rows.map(function(r){ return '<div class="pr"><span style="color:inherit;font-size:16px;margin:0">' + r[0] + '</span><b>' + r[1] + '</b></div>'; }).join('') + '</div>' +
+    '<p style="font-size:13px;margin-top:12px">Prices at Kerobokan and Pererenan. Renon and the Central Java studios have their own price lists.</p>' +
+    '<a class="btn" href="' + wa('6281398868966', c.msg) + '" target="_blank" rel="noopener">Book on WhatsApp <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>'; }
+function priceHtml(k){ var s = STUDIO[k];
+  return '<h3>' + s[0] + '</h3><p>The studio\'s full price list.</p><div class="pimg"><img src="img/price2-' + k + '.jpg" alt="' + s[0] + ' prices"></div>' +
+    '<a class="btn" href="' + wa(s[1], 'a class at ' + s[0]) + '" target="_blank" rel="noopener">Book on WhatsApp <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>'; }
+document.addEventListener('click', function(e){
+  var t = e.target.closest('[data-cls]'); if (t){ show('Classes', clsHtml(t.dataset.cls)); return; }
+  var p = e.target.closest('[data-price]'); if (p){ show('Prices', priceHtml(p.dataset.price)); return; }
+});
+$('shX').onclick = function(){ hide(false); }; $('dim').onclick = function(){ hide(false); };
+// gallery: soft highlight + lightbox
+var gg = $('gg'), ims = gg.querySelectorAll('img'), gi = 0, gt = null;
+function step(){ ims.forEach(function(x){ x.classList.remove('lit'); }); ims[gi % ims.length].classList.add('lit'); gi++; }
+if ('IntersectionObserver' in window) new IntersectionObserver(function(es){ if (es[0].isIntersecting){ if (!gt){ step(); gt = setInterval(step, 1200); } } else { clearInterval(gt); gt = null; } }, {threshold:.25}).observe(gg);
+var lbOpen = false;
+gg.addEventListener('click', function(e){ if (e.target.tagName !== 'IMG') return; $('lbi').src = e.target.dataset.full || e.target.src; $('lb').hidden = false; document.body.classList.add('locked'); lbOpen = true; history.pushState({lb:1}, ''); });
+function lbHide(fromPop){ if (!lbOpen) return; lbOpen = false; $('lb').hidden = true; document.body.classList.remove('locked'); if (!fromPop && history.state && history.state.lb) history.back(); }
+$('lb').addEventListener('click', function(e){ if (e.target.id !== 'lbi') lbHide(false); });
+addEventListener('popstate', function(){ if (open) hide(true); if (lbOpen) lbHide(true); });
+addEventListener('keydown', function(e){ if (e.key === 'Escape'){ hide(false); lbHide(false); } });
+try { navigator.sendBeacon('/api/hit', new Blob([JSON.stringify({p:location.pathname})], {type:'application/json'})); } catch (e) {}
+})();
+</script>
+</body>
+</html>
