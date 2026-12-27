@@ -102,7 +102,8 @@ nav a{padding:10px 0;color:var(--mu)}nav a:hover{color:var(--cream)}
 .perks{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:24px}
 .perk{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px 16px;font-size:15px;display:flex;gap:12px;align-items:center}
 .perk i{color:var(--gold);font-style:normal;font-weight:700}
-.mlink{display:inline-flex;align-items:center;gap:8px;margin-top:22px;color:var(--gold);font-weight:600;padding:10px 0}
+.mlink{display:inline-flex;align-items:center;gap:8px;color:var(--gold);font-weight:600;padding:10px 0}
+.macts{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;margin-top:4px}
 .kr{border-radius:6px;overflow:hidden;aspect-ratio:4/5}.kr img{width:100%;height:100%;object-fit:cover}
 @media(max-width:600px){.perks{grid-template-columns:1fr}}
 
@@ -159,12 +160,19 @@ footer{padding:40px 0 calc(40px + env(safe-area-inset-bottom));border-top:1px so
 .lb{position:fixed;inset:0;z-index:60;background:rgba(10,10,12,.96);display:flex;align-items:center;justify-content:center;padding:20px}
 .lb[hidden]{display:none}.lb img{max-height:86vh;border-radius:6px}
 .lb button{position:absolute;top:14px;right:14px;width:48px;height:48px;font-size:34px}
+.cbox{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:34px}
+.cb{display:flex;flex-direction:column;align-items:flex-start;gap:16px;text-align:left;padding:24px;border-radius:8px;border:1px solid var(--line);background:linear-gradient(160deg,#36343c,#2a2930);transition:border-color .2s,transform .2s}
+.cb:hover{border-color:var(--gold);transform:translateY(-2px)}
+.ci{width:64px;height:64px;border-radius:50%;background:rgba(221,175,91,.14);color:var(--gold);display:grid;place-items:center}.ci svg{width:36px;height:36px}
+.ct2 b{display:block;font-size:24px;font-weight:600;letter-spacing:-.01em}.ct2 span{display:block;color:var(--mu);font-size:14.5px;margin-top:4px}
+.cp{margin-top:auto;display:flex;justify-content:space-between;align-items:center;width:100%;padding-top:14px;border-top:1px solid var(--line);color:var(--gold);font-weight:600;font-size:15px}.cp i{font-style:normal;font-size:26px;color:var(--cream);font-weight:300;line-height:1}
+@media(max-width:760px){.cbox{grid-template-columns:1fr;gap:10px}.cb{display:grid;grid-template-columns:56px 1fr;gap:6px 16px;padding:18px}.ci{width:56px;height:56px;grid-row:1}.ci svg{width:30px;height:30px}.ct2{align-self:center}.cp{grid-column:1/3;margin-top:8px}}
 </style>
 </head>
 <body>
 <header id="hdr"><div class="hdr">
   <a class="brand" href="#top" aria-label="Lilates, back to top"><img src="img/mark.png" alt="">LILATES</a>
-  <nav aria-label="Main"><a href="#classes">Classes</a><a href="#studios">Studios</a><a href="#members">Members</a><a href="#contact">Contact</a></nav>
+  <nav aria-label="Main"><a href="#members">Members</a><a href="#classes">Classes</a><a href="#studios">Studios</a><a href="#contact">Contact</a></nav>
   <a class="hb" href="#classes">Book a class</a>
 </div></header>
 
@@ -182,15 +190,27 @@ footer{padding:40px 0 calc(40px + env(safe-area-inset-bottom));border-top:1px so
   <div><b>Physio</b><span>trained instructors</span></div>
 </div></div>
 
+<section id="members" class="mem"><div class="wrap split">
+  <div>
+    <p class="ey">Members</p>
+    <h2>Lilates members</h2>
+    <p class="lead">Your membership on your phone. Book first, get the members' offers and use your pack at any studio.</p>
+    <div class="perks">
+      <div class="perk"><i>%</i>10% off class packs</div>
+      <div class="perk"><i>★</i>15% off your first private session</div>
+      <div class="perk"><i>+</i>Refer a friend: you both get a free group class</div>
+      <div class="perk"><i>⟳</i>Use your pack at any Lilates studio</div>
+    </div>
+    <div class="macts"><a class="btn" href="https://wa.me/6281398868966?text=Hi%20Lilates%2C%20I%27d%20like%20to%20become%20a%20member" target="_blank" rel="noopener">Become a member <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="mlink" href="https://app.getmavis.co/k/L1LATS" target="_blank" rel="noopener">See the members app ›</a></div>
+  </div>
+  <div class="kr"><img src="img/lila-m.jpg" alt="A Lilates class" loading="lazy"></div>
+</div></section>
+
 <section id="classes"><div class="wrap">
   <p class="ey">Classes</p>
   <h2>Find your class</h2>
   <p class="lead">Reformer and Cadillac classes in small groups, or one-on-one for injuries, posture or your first time. Tap a class for prices.</p>
-  <div class="tiles">
-    <button class="tile" data-cls="group"><img src="img/group-m.jpg" alt="Group reformer class"><span class="tx"><b>Group reformer</b><span>Small groups · from Rp 345k</span></span><span class="ar">›</span></button>
-    <button class="tile" data-cls="personal"><img src="img/personal-m.jpg" alt="Personal session"><span class="tx"><b>Personal session</b><span>One-on-one · from Rp 650k</span></span><span class="ar">›</span></button>
-    <button class="tile" data-cls="duo"><img src="img/renon2-m.jpg" alt="Duo session"><span class="tx"><b>Duo session</b><span>Bring a friend · from Rp 750k</span></span><span class="ar">›</span></button>
-  </div>
+  <div class="cbox"><button class="cb" data-cls="group"><span class="ci"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="13" r="4.5"/><circle cx="11" cy="17" r="3.5"/><circle cx="37" cy="17" r="3.5"/><path d="M15 38c0-6 4-11 9-11s9 5 9 11M4 36c0-5 3-8 7-8 2 0 3.5.6 4.6 1.6M44 36c0-5-3-8-7-8-2 0-3.5.6-4.6 1.6"/></svg></span><span class="ct2"><b>Group reformer</b><span>Small groups, full attention</span></span><span class="cp">from Rp 345k<i>›</i></span></button><button class="cb" data-cls="personal"><span class="ci"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="12" r="5"/><path d="M14 40c0-8 4.5-14 10-14s10 6 10 14"/><path d="M8 24l6-3M40 24l-6-3"/></svg></span><span class="ct2"><b>Personal session</b><span>One-on-one, for injuries, posture or your first time</span></span><span class="cp">from Rp 650k<i>›</i></span></button><button class="cb" data-cls="duo"><span class="ci"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="14" r="4.5"/><circle cx="32" cy="14" r="4.5"/><path d="M6 38c0-7 4.5-12 10-12 3 0 5.5 1.4 7.3 3.7M42 38c0-7-4.5-12-10-12-3 0-5.5 1.4-7.3 3.7"/></svg></span><span class="ct2"><b>Duo session</b><span>Bring a friend or your partner</span></span><span class="cp">from Rp 750k<i>›</i></span></button></div>
 </div></section>
 
 <section class="approach"><div class="wrap split">
@@ -223,21 +243,7 @@ footer{padding:40px 0 calc(40px + env(safe-area-inset-bottom));border-top:1px so
   </div></div>
 </div></section>
 
-<section id="members" class="mem"><div class="wrap split">
-  <div>
-    <p class="ey">Members</p>
-    <h2>Lilates members</h2>
-    <p class="lead">Your membership on your phone. Book first, get the members' offers and use your pack at any studio.</p>
-    <div class="perks">
-      <div class="perk"><i>%</i>10% off class packs</div>
-      <div class="perk"><i>★</i>15% off your first private session</div>
-      <div class="perk"><i>+</i>Refer a friend: you both get a free group class</div>
-      <div class="perk"><i>⟳</i>Use your pack at any Lilates studio</div>
-    </div>
-    <a class="mlink" href="https://app.getmavis.co/k/L1LATS" target="_blank" rel="noopener">See the members app ›</a>
-  </div>
-  <div class="kr"><img src="img/lila-m.jpg" alt="A Lilates class" loading="lazy"></div>
-</div></section>
+
 
 <section id="gallery"><div class="wrap">
   <div class="ghd"><div><p class="ey">Gallery</p><h2>Inside Lilates</h2></div><a href="https://www.instagram.com/lilatesofficial" target="_blank" rel="noopener">@lilatesofficial ›</a></div>
