@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta property="og:title" content="Mavis Insights · Sundari"><meta property="og:description" content="Insights for Sundari Wellness, Suenyo Eco Retreat and Villa Navaho. Example data."><meta property="og:type" content="website"><meta property="og:url" content="https://getmavis.vercel.app/sundari-insights/"><meta property="og:image" content="https://getmavis.vercel.app/brand/og-mavis-square.jpg?v=1"><meta name="twitter:card" content="summary">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0F1E2E">
+<title>Mavis Insights · Sundari</title>
+<link rel="preload" href="/boyncow/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/intelligence/style.css?v=73">
+<style>.tbar{display:none!important}.tbar+main{padding-top:18px}main .card table td:first-child{white-space:normal}.pvf.dark,.pvf.dark .pvb{background:#201F24!important}.dk-h span,.dk-s,.dk-t small,.qst{color:#DDAF5B}.dk-c{background:#2C2B31;border-color:#3A3940}.dk-c.hi{border-color:#DDAF5B;box-shadow:0 0 0 1px #DDAF5B}.dk-t p{color:#D4CCC0}.qch span.on,.qgo{background:#DDAF5B;border-color:#DDAF5B;color:#201F24}.qok i{background:#DDAF5B}</style>
+<style>
+.vmini{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:6px 0 12px}
+.vmini>div{background:#F6F4F0;border-radius:12px;padding:12px}
+.vmini small{display:block;font-size:10.5px;font-weight:700;letter-spacing:.08em;color:var(--mu)}
+.vmini b{display:block;font-size:22px;font-weight:800;margin:4px 0 2px;color:var(--navy)}
+.vmini span{font-size:12.5px;color:var(--mu)}
+.card.vhi{box-shadow:inset 0 0 0 2px #0D9488}
+.srcp{display:inline-block;margin-top:12px;font-size:11.5px;font-weight:700;background:#EEF1F4;color:#5B6573;border-radius:20px;padding:3px 10px}
+.krw{display:flex;gap:16px;align-items:center}.krw img{width:110px;flex:none}
+@media(max-width:600px){.vmini{grid-template-columns:1fr 1fr 1fr;gap:6px}.vmini>div{padding:9px}.vmini b{font-size:16px}.vmini span{font-size:11px}.krw img{width:84px}}
+<style>.vgt td{white-space:normal!important}
+@media(max-width:600px){.vgt{width:100%!important;margin-left:0!important;margin-right:0!important;table-layout:fixed}.vgt th:nth-child(1){width:38%}.vgt th:nth-child(2){width:34%}.vgt td{white-space:normal!important;overflow-wrap:break-word;vertical-align:middle}.vgt th:nth-child(3){width:28%}.vgt th:nth-child(4),.vgt td:nth-child(4){display:none}.vgt td,.vgt th{padding-left:6px;padding-right:6px}.vgt td:nth-child(3){white-space:normal}}
+@media(max-width:420px){.vmini{grid-template-columns:1fr}.vmini>div{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:10px}.vmini small{grid-column:1}.vmini b{grid-column:2;grid-row:1/3;margin:0;font-size:20px}.vmini span{grid-column:1}}
+</style>
+</head>
+<body>
+<div class="topb">
+ <button class="burger" id="burger" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+ <a class="wm" href="#all/group" aria-label="Mavis Insights, all venues"><em>M</em>avis<i>.</i><b class="wprod">Insights</b></a>
+ <button class="vtop" id="vtop"></button>
+</div>
+<div class="app">
+ <aside class="side" id="side">
+  <a class="wm" href="#all/group" aria-label="Mavis Insights, all venues"><em>M</em>avis<i>.</i><b class="wprod">Insights</b></a>
+    <div class="brand" id="brand"></div>
+  <div><div class="lbl">VENUES</div><nav id="vnav"></nav></div>
+  <div><div class="lbl">ANALYTICS</div><nav id="nav"></nav></div>
+  <div><div class="lbl">GUEST FEEDBACK</div><nav id="nav2"></nav><nav id="nav4"></nav></div>
+  <div><div class="lbl">ALSO FROM MAVIS</div><nav id="nav3"></nav></div>
+  <div><div class="lbl">SETTINGS</div><nav id="nav5"></nav></div>
+  <div class="sfoot">Example data · nothing here is real</div>
+ </aside>
+ <div class="mainw"><div class="tbar"><button class="vsel" id="vsel" aria-haspopup="true"></button></div><main id="main"></main><div class="cpy">© 2026 PT Mavis Digital Solutions. All rights reserved.</div></div>
+</div>
+<div class="dim" id="dim"></div>
+<div class="sheet" id="sheet"></div>
+<div class="vdd" id="vdd"></div>
+<div class="toast" id="toast"></div>
+<script>window.MV={group:1}</script>
+<script src="/sundari-insights/app.js?v=1"></script>
+<script>(function(){var sent={};function s(x){if(sent[x])return;sent[x]=1;try{navigator.sendBeacon("/api/hit",new Blob([JSON.stringify({p:location.pathname+(x?" · "+x:"")})],{type:"application/json"}))}catch(e){}}
+s("opened");function pg(){var h=(location.hash||"").replace("#","");if(!h)return;var m=h.split("/"),v={all:"All venues",a:"Sundari Wellness",b:"Suenyo Eco Retreat",c:"Villa Navaho"}[m[0]]||m[0];s(v+(m[1]&&m[0]!=="all"?" · "+m[1]:""))}
+setTimeout(pg,800);addEventListener("hashchange",function(){setTimeout(pg,300)})})();</script>
+</body>
+</html>
