@@ -170,12 +170,19 @@ footer{padding:40px 0 calc(40px + env(safe-area-inset-bottom));border-top:1px so
 .phonewrap{display:flex;justify-content:center}
 .phone{width:min(320px,80%);border-radius:44px;border:5px solid #15141A;box-shadow:0 40px 90px rgba(0,0,0,.55),0 0 0 1px #45434c}
 @media(max-width:860px){.mem .phonewrap{order:-1;margin-bottom:30px}.phone{width:min(340px,86%)}}
+.tst .trow{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:28px;padding-bottom:6px;scrollbar-width:none}.tst .trow::-webkit-scrollbar{display:none}
+.tc{flex:0 0 min(320px,82%);scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:22px;display:flex;flex-direction:column;gap:12px}
+.ts{color:var(--gold);letter-spacing:.15em;font-size:14px}.tc blockquote{font-size:16px;line-height:1.55}.tc figcaption{margin-top:auto;font-size:13px;color:var(--mu);font-weight:600;letter-spacing:.04em}
+.aca{background:var(--ink2)}.aca .ph{border-radius:6px;overflow:hidden;aspect-ratio:4/5}.aca .ph img{width:100%;height:100%;object-fit:cover}
+.alist{list-style:none;margin-top:22px;display:grid;gap:10px}.alist li{display:flex;gap:12px;align-items:center;font-size:15.5px}.alist li::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--gold);flex:none}
+.aq{margin-top:26px;border-left:2px solid var(--gold);padding-left:16px;font-size:16.5px;line-height:1.55;color:var(--cream)}.aq span{display:block;margin-top:8px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:600}
+@media(max-width:860px){.aca .ph{order:-1;aspect-ratio:4/3}}
 </style>
 </head>
 <body>
 <header id="hdr"><div class="hdr">
   <a class="brand" href="#top" aria-label="Lilates, back to top"><img src="img/mark.png" alt="">LILATES</a>
-  <nav aria-label="Main"><a href="#classes">Classes</a><a href="#studios">Studios</a><a href="#members">Members</a><a href="#contact">Contact</a></nav>
+  <nav aria-label="Main"><a href="#classes">Classes</a><a href="#academy">Academy</a><a href="#studios">Studios</a><a href="#members">Members</a><a href="#contact">Contact</a></nav>
   <a class="hb" href="#classes">Book a class</a>
 </div></header>
 
@@ -199,7 +206,7 @@ footer{padding:40px 0 calc(40px + env(safe-area-inset-bottom));border-top:1px so
   <p class="ey">Classes</p>
   <h2>Find your class</h2>
   <p class="lead">Reformer and Cadillac classes in small groups, or one-on-one for injuries, posture or your first time. Tap a class for prices.</p>
-  <div class="cbox"><button class="cb" data-cls="group"><span class="ci"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="13" r="4.5"/><circle cx="11" cy="17" r="3.5"/><circle cx="37" cy="17" r="3.5"/><path d="M15 38c0-6 4-11 9-11s9 5 9 11M4 36c0-5 3-8 7-8 2 0 3.5.6 4.6 1.6M44 36c0-5-3-8-7-8-2 0-3.5.6-4.6 1.6"/></svg></span><span class="ct2"><b>Group reformer</b><span>Small groups, full attention</span></span><span class="cp">from Rp 345k<i>›</i></span></button><button class="cb" data-cls="personal"><span class="ci"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="12" r="5"/><path d="M14 40c0-8 4.5-14 10-14s10 6 10 14"/><path d="M8 24l6-3M40 24l-6-3"/></svg></span><span class="ct2"><b>Personal session</b><span>One-on-one, for injuries, posture or your first time</span></span><span class="cp">from Rp 650k<i>›</i></span></button><button class="cb" data-cls="duo"><span class="ci"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="14" r="4.5"/><circle cx="32" cy="14" r="4.5"/><path d="M6 38c0-7 4.5-12 10-12 3 0 5.5 1.4 7.3 3.7M42 38c0-7-4.5-12-10-12-3 0-5.5 1.4-7.3 3.7"/></svg></span><span class="ct2"><b>Duo session</b><span>Bring a friend or your partner</span></span><span class="cp">from Rp 750k<i>›</i></span></button></div>
+  <div class="cbox"><button class="cb" data-cls="group"><span class="ci"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="13" r="4.5"/><circle cx="11" cy="17" r="3.5"/><circle cx="37" cy="17" r="3.5"/><path d="M15 38c0-6 4-11 9-11s9 5 9 11M4 36c0-5 3-8 7-8 2 0 3.5.6 4.6 1.6M44 36c0-5-3-8-7-8-2 0-3.5.6-4.6 1.6"/></svg></span><span class="ct2"><b>Group reformer</b><span>Small groups, full attention. A full-body workout and a social way to stay consistent.</span></span><span class="cp">from Rp 345k<i>›</i></span></button><button class="cb" data-cls="personal"><span class="ci"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="12" r="5"/><path d="M14 40c0-8 4.5-14 10-14s10 6 10 14"/><path d="M8 24l6-3M40 24l-6-3"/></svg></span><span class="ct2"><b>Personal session</b><span>Fully personal. For injury recovery, scoliosis, pre or postnatal changes, or your very first class.</span></span><span class="cp">from Rp 650k<i>›</i></span></button><button class="cb" data-cls="duo"><span class="ci"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="14" r="4.5"/><circle cx="32" cy="14" r="4.5"/><path d="M6 38c0-7 4.5-12 10-12 3 0 5.5 1.4 7.3 3.7M42 38c0-7-4.5-12-10-12-3 0-5.5 1.4-7.3 3.7"/></svg></span><span class="ct2"><b>Duo session</b><span>Semi-private for two, side by side. Partners, friends, or a parent and teen.</span></span><span class="cp">from Rp 750k<i>›</i></span></button></div>
 </div></section>
 
 <section class="approach"><div class="wrap split">
@@ -207,13 +214,29 @@ footer{padding:40px 0 calc(40px + env(safe-area-inset-bottom));border-top:1px so
   <div>
     <p class="ey">The Lilates way</p>
     <h2>Pilates with a physio's eye</h2>
-    <p class="lead">Founded by Lila Ratih in 2010. Every instructor is trained in the Lilates Academy, many with physiotherapy backgrounds.</p>
+    <p class="lead">Lila Ratih was a personal trainer in Jakarta from 1999 to 2004 before Pilates won her over: the precision, the posture, the flexibility. She founded Lilates in 2010, and 15 years on it's seven studios with Pilates and Miracle Touch under one roof.</p>
     <div class="pts">
       <div class="pt"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M7 8h10M8 13h8M9 18h6"/></svg></i><div><b>Posture assessment</b><span>A personal check before you start, so classes fit your body</span></div></div>
       <div class="pt"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12h-4l-3 8-4-16-3 8H2"/></svg></i><div><b>Help with injuries and scoliosis</b><span>Sessions planned around what your body needs</span></div></div>
       <div class="pt"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.5 3-5.5 6.5-5.5s6.5 2 6.5 5.5M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5c2 .6 3.5 2.3 3.5 5.5"/></svg></i><div><b>Small groups, full attention</b><span>Your instructor sees every rep</span></div></div>
     </div>
   </div>
+</div></section>
+<section class="tst"><div class="wrap">
+  <p class="ey">Reviews</p>
+  <h2>Real people, real results</h2>
+  <div class="trow"><figure class="tc"><div class="ts">★★★★★</div><blockquote>“A private session that really improved my balance and breathing, with a view over the paddy fields.”</blockquote><figcaption>Albertha Dita</figcaption></figure><figure class="tc"><div class="ts">★★★★★</div><blockquote>“My favourite Reformer class of every studio I tried. Tough, but so welcoming, with rice field and mountain views.”</blockquote><figcaption>Sofie RF</figcaption></figure><figure class="tc"><div class="ts">★★★★★</div><blockquote>“My favourite Pilates studio in Bali, great whether you're a beginner or advanced.”</blockquote><figcaption>Dewa Ayu Oka D</figcaption></figure><figure class="tc"><div class="ts">★★★★★</div><blockquote>“A calm, beautifully decorated space with kind instructors.”</blockquote><figcaption>Ying Hu</figcaption></figure><figure class="tc"><div class="ts">★★★★★</div><blockquote>“My first time, with a patient instructor. A group class that felt private, plus free water and towels.”</blockquote><figcaption>Ira Maya</figcaption></figure></div>
+</div></section>
+
+<section id="academy" class="aca"><div class="wrap split">
+  <div>
+    <p class="ey">Lilates Academy</p>
+    <h2>Where our instructors keep learning</h2>
+    <p class="lead">A private training programme just for the Lilates team. Every trainer is a certified physiotherapist, and the Academy keeps them growing.</p>
+    <ul class="alist"><li>Physical and mental health education</li><li>Advanced physiotherapy knowledge</li><li>Fascia Release with the Lila Lilates Method</li><li>Human anatomy and functional movement</li><li>Mindful movement and fitness techniques</li></ul>
+    <p class="aq">“Movement is not just about the body. It's about how you connect your body, mind, soul, and your understanding of yourself.”<span>The Lilates way</span></p>
+  </div>
+  <div class="ph"><img src="img/academy.jpg" alt="A Lilates instructor preparing reformer straps" loading="lazy"></div>
 </div></section>
 
 <section id="studios"><div class="wrap">
@@ -239,6 +262,7 @@ footer{padding:40px 0 calc(40px + env(safe-area-inset-bottom));border-top:1px so
   <div class="gg" id="gg">
     <img src="img/space-m.jpg" data-full="img/space.jpg" alt="" loading="lazy"><img src="img/group-m.jpg" data-full="img/group.jpg" alt="" loading="lazy"><img src="img/cadillac-m.jpg" data-full="img/cadillac.jpg" alt="" loading="lazy"><img src="img/stretch-m.jpg" data-full="img/stretch.jpg" alt="" loading="lazy"><img src="img/personal-m.jpg" data-full="img/personal.jpg" alt="" loading="lazy"><img src="img/renon3-m.jpg" data-full="img/renon3.jpg" alt="" loading="lazy">
     <img src="img/team-m.jpg" data-full="img/team.jpg" alt="" loading="lazy"><img src="img/pererenan-m.jpg" data-full="img/pererenan.jpg" alt="" loading="lazy"><img src="img/mat-m.jpg" data-full="img/mat.jpg" alt="" loading="lazy"><img src="img/renon2-m.jpg" data-full="img/renon2.jpg" alt="" loading="lazy"><img src="img/lila-m.jpg" data-full="img/lila.jpg" alt="" loading="lazy"><img src="img/sumbing-m.jpg" data-full="img/sumbing.jpg" alt="" loading="lazy">
+    <img src="img/duo-m.jpg" data-full="img/duo.jpg" alt="" loading="lazy"><img src="img/group2-m.jpg" data-full="img/group2.jpg" alt="" loading="lazy"><img src="img/academy-m.jpg" data-full="img/academy.jpg" alt="" loading="lazy"><img src="img/founder.jpg" data-full="img/founder.jpg" alt="" loading="lazy" style="object-position:center 10%"><img src="img/space-m.jpg" data-full="img/space.jpg" alt="" loading="lazy"><img src="img/renon-m.jpg" data-full="img/renon.jpg" alt="" loading="lazy">
   </div>
 </div></section>
 
