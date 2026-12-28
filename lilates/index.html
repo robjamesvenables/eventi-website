@@ -244,6 +244,10 @@ section.lt .gg img{filter:none!important}
  .tls .tl:nth-child(n+4){grid-column:span 3;aspect-ratio:4/3}
  .tls .tl:nth-child(n+4) .big{font-size:64px}.tls .tl:nth-child(n+4) b{font-size:21px}.tls .tl:nth-child(n+4) small{font-size:13px}
  .tls .tl:nth-child(n+4) img{width:46px;height:46px}.tls .tl:nth-child(n+4) span{left:72px}}
+
+/* Reviews: loop, auto-scroll, swipe + mouse drag (28 Dec) */
+.tst .trow{scroll-snap-type:none!important;scroll-behavior:auto!important;cursor:grab;-webkit-overflow-scrolling:touch}
+.tst .trow.drag{cursor:grabbing;user-select:none}
 </style>
 </head>
 <body>
@@ -424,6 +428,31 @@ addEventListener('popstate', function(){ if (open) hide(true); if (lbOpen) lbHid
 addEventListener('keydown', function(e){ if (e.key === 'Escape'){ hide(false); lbHide(false); } });
 /* TRACKING OFF for now (28 Dec) */ if (0) try { navigator.sendBeacon('/api/hit', new Blob([JSON.stringify({p:location.pathname})], {type:'application/json'})); } catch (e) {}
 })();
+</script>
+<script>
+(function(){var m=document.querySelector('.tst .trow');if(!m)return;var kids=[].slice.call(m.children);
+kids.forEach(function(c){var d=c.cloneNode(true);d.setAttribute('aria-hidden','true');m.appendChild(d)});
+var pos=0,last=0,user=0,touching=false,mine=-1,init=false,dragX=0,dragS=0,dragging=false,moved=false;
+function half(){return m.scrollWidth/2}
+function set(v){mine=Math.round(v);m.scrollLeft=v}
+function norm(){var h=half();if(!h)return;if(pos>=h)pos-=h;if(pos<1)pos+=h}
+m.addEventListener('touchstart',function(){touching=true;user=1e15},{passive:true});
+function rel(){touching=false;user=Date.now()+2500}
+m.addEventListener('touchend',rel,{passive:true});m.addEventListener('touchcancel',rel,{passive:true});
+m.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse')return;dragging=true;moved=false;dragX=e.clientX;dragS=m.scrollLeft;touching=true;user=1e15;m.classList.add('drag')});
+window.addEventListener('pointermove',function(e){if(!dragging)return;var d=e.clientX-dragX;if(Math.abs(d)>4)moved=true;pos=dragS-d;norm();set(pos)});
+window.addEventListener('pointerup',function(){if(!dragging)return;dragging=false;m.classList.remove('drag');rel()});
+m.addEventListener('click',function(e){if(moved){e.preventDefault();e.stopPropagation()}},true);
+m.addEventListener('wheel',function(){user=Date.now()+2500},{passive:true});
+m.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse'&&!touching)user=Date.now()+1e9});
+m.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse'&&!dragging)user=Date.now()+600});
+m.addEventListener('scroll',function(){var sl=m.scrollLeft;if(Math.abs(sl-mine)<=2)return;pos=sl;if(!touching)user=Math.max(user,Date.now()+2500);
+ var h=half();if(!touching&&h){if(pos>=h){pos-=h;set(pos)}else if(pos<1){pos+=h;set(pos)}}},{passive:true});
+function step(ts){var dt=last?Math.min(ts-last,50):16;last=ts;
+ if(!init&&half()>0){pos=1;set(pos);init=true}
+ if(init&&!touching&&Date.now()>=user){pos+=dt*0.035;norm();set(pos)}
+ requestAnimationFrame(step)}
+requestAnimationFrame(step);})();
 </script>
 </body>
 </html>
