@@ -314,12 +314,66 @@ html body .pt i svg{width:24px!important;height:24px!important;stroke-width:2.2}
 html body .pt b{font-size:17px!important}html body .pt span{font-size:15px!important}
 html body .perk{display:flex!important;align-items:center;gap:14px!important;font-size:16px!important}
 html body .perk i{width:42px!important;height:42px!important;min-width:42px;border-radius:12px!important;background:rgba(226,184,102,.1)!important;color:#E2B866!important;display:flex!important;align-items:center;justify-content:center;font-style:normal;font-weight:700;font-size:18px!important}
+
+/* Posh rework (28 Dec) */
+html body{background:#F6F1EA!important}
+html body main>section:not(.hero):not(.tst):not(#studios):not(#members),html body .facts{background:#F6F1EA!important;color:#2A211C!important}
+html body main h2{color:#2A211C!important;font-weight:500!important;letter-spacing:-.02em!important}
+html body main .ey{color:#9C7A57!important;letter-spacing:.28em!important}
+html body main p,html body main .lead{color:#6B5A4E!important}
+html body .facts *{color:#2A211C!important}html body .facts small,html body .facts span{color:#8A7768!important}
+/* dark sections warm espresso */
+html body .tst,html body #studios,html body #members{background:#2A211C!important}
+html body .tst h2,html body #studios h2,html body #members h2{color:#F6F1EA!important}
+html body .tst p,html body #studios p,html body #members p{color:rgba(246,241,234,.75)!important}
+html body .tst .ey,html body #studios .ey,html body #members .ey{color:#C9A27A!important}
+html body .lrv b,html body .lrs{color:#C9A27A!important}
+html body .smap{background:#221B17!important}
+/* hide info-heavy bits */
+html body .pts,html body .perks{display:none!important}
+/* gallery: big swipe strip */
+html body #gallery .gg{display:flex!important;overflow-x:auto;gap:10px;scroll-snap-type:x mandatory;padding-bottom:6px;grid-template-columns:none!important}
+html body #gallery .gg img{flex:0 0 72%;height:auto!important;aspect-ratio:4/5!important;object-fit:cover;border-radius:4px!important;scroll-snap-align:start}
+@media(min-width:860px){html body #gallery .gg img{flex-basis:30%}}
+html body #gallery img{filter:saturate(.85) sepia(.12) contrast(1.03)}
+/* classes as photo tiles */
+html body .cbox{display:grid!important;grid-template-columns:1fr!important;gap:12px!important}
+@media(min-width:860px){html body .cbox{grid-template-columns:repeat(3,1fr)!important}}
+html body .cb{position:relative!important;display:block!important;min-height:380px;border:0!important;border-radius:4px!important;overflow:hidden;padding:0!important;background-color:#2A211C!important;background-size:cover!important;background-position:center!important;box-shadow:none!important}
+html body .cb::before{content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(30,20,14,.78),rgba(30,20,14,0) 55%);z-index:1}
+html body .cb::after{content:'';position:absolute;inset:0;background:rgba(214,150,90,.22);mix-blend-mode:soft-light;z-index:1}
+html body .cb .ci{display:none!important}
+html body .cb .ct2{position:absolute!important;left:22px;bottom:62px;z-index:2}
+html body .cb .ct2>span{display:none!important}
+html body .cb b{color:#fff!important;font-size:30px!important;font-weight:500!important}
+html body .cb .cp{position:absolute!important;left:22px;right:22px;bottom:22px;z-index:2;border:0!important;color:#F1DDC6!important;font-size:16px!important;letter-spacing:.06em}
+/* founder: photo + short text */
+html body .approach img{filter:grayscale(1) sepia(.25) contrast(1.05)!important;border-radius:4px!important}
+html body .tl,html body .tc,html body .smap{border-radius:4px!important}
+html body .tc{background:#352A23!important;border-color:rgba(201,162,122,.2)!important}
+
+html body main>section.tst{background:#2A211C!important}html body .tst .tc *{color:rgba(246,241,234,.88)!important}html body .tst .tc .ts{color:#C9A27A!important}
+/* Shelter-style: photo on top, toned band underneath */
+html body .cb{min-height:0!important;background:none!important;background-color:#5E5149!important;display:flex!important;flex-direction:column!important}
+html body .cb::before,html body .cb::after{display:none!important}
+html body .cb .ph2{display:block!important;width:100%!important;aspect-ratio:4/3;min-height:200px;background-size:cover;background-position:center 30%;position:relative}
+html body .cb .ph2::after{content:'';position:absolute;inset:0;background:rgba(214,150,90,.2);mix-blend-mode:soft-light}
+html body .cb .ct2{position:static!important;padding:18px 20px 4px!important}
+html body .cb .cp{position:static!important;padding:0 20px 18px!important}
+html body .cb b{font-size:26px!important}
+
+html body .cb .ct2{display:flex!important;flex-direction:column;align-items:flex-start!important;text-align:left!important;width:100%;box-sizing:border-box}html body .cb b{text-align:left!important;width:100%}
+html body .cb .ph2{background-size:cover!important}
+/* muted studio tiles */
+html body .tl{filter:saturate(.5) brightness(.9)}
+html body .tl img{filter:saturate(2)}
+html body .tl .big{color:rgba(255,255,255,.12)!important}
 </style>
 </head>
 <body>
 <header id="hdr"><div class="hdr">
   <a class="brand" href="#top" aria-label="Lilates, back to top"><img src="img/mark.png" alt="">LILATES</a>
-  <nav aria-label="Main"><a href="#classes">Classes</a><a href="#academy">Academy</a><a href="#studios">Studios</a><a href="#members">Members</a><a href="#contact">Contact</a></nav>
+  <nav aria-label="Main"><a href="#classes">Classes</a><a href="#studios">Studios</a><a href="#members">Members</a><a href="#contact">Contact</a></nav>
   <a class="hb" href="#classes">Book a class</a>
 </div></header>
 
@@ -339,11 +393,20 @@ html body .perk i{width:42px!important;height:42px!important;min-width:42px;bord
 
 
 
+<section id="gallery" class="lt"><div class="wrap">
+  <div class="ghd"><div><p class="ey">Gallery</p><h2>Inside Lilates</h2></div><a class="igbtn" href="https://www.instagram.com/lilatesofficial" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg>@lilatesofficial</a></div>
+  <div class="gg" id="gg">
+    <img src="img/space-m.jpg" data-full="img/space.jpg" alt="" loading="lazy"><img src="img/group-m.jpg" data-full="img/group.jpg" alt="" loading="lazy"><img src="img/cadillac-m.jpg" data-full="img/cadillac.jpg" alt="" loading="lazy"><img src="img/renon-m.jpg" data-full="img/renon.jpg" alt="" loading="lazy"><img src="img/personal-m.jpg" data-full="img/personal.jpg" alt="" loading="lazy"><img src="img/renon3-m.jpg" data-full="img/renon3.jpg" alt="" loading="lazy">
+    <img src="img/pererenan-m.jpg" data-full="img/pererenan.jpg" alt="" loading="lazy"><img src="img/renon2-m.jpg" data-full="img/renon2.jpg" alt="" loading="lazy"><img src="img/lila-m.jpg" data-full="img/lila.jpg" alt="" loading="lazy"><img src="img/sumbing-m.jpg" data-full="img/sumbing.jpg" alt="" loading="lazy">
+    <img src="img/duo-m.jpg" data-full="img/duo.jpg" alt="" loading="lazy"><img src="img/group2-m.jpg" data-full="img/group2.jpg" alt="" loading="lazy">
+  </div>
+</div></section>
+
 <section id="classes"><div class="wrap">
   <p class="ey">Classes</p>
   <h2>Find your class</h2>
   <p class="lead">Reformer and Cadillac classes in small groups, or one-on-one for injuries, posture or your first time. Tap a class for prices.</p>
-  <div class="cbox"><button class="cb" data-cls="group"><span class="ci"><svg viewBox="0 0 48 44" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10" cy="15" r="6.5"/><path d="M-2 40c0-8 5.4-13 12-13s12 5 12 13"/><circle cx="38" cy="15" r="6.5"/><path d="M26 40c0-8 5.4-13 12-13s12 5 12 13"/><circle cx="24" cy="15" r="6.5"/><path d="M12 40c0-8 5.4-13 12-13s12 5 12 13"/></svg></span><span class="ct2"><b>Group reformer</b><span>Small groups, full attention. A full-body workout and a social way to stay consistent.</span></span><span class="cp">from Rp 345k<i>›</i></span></button><button class="cb" data-cls="personal"><span class="ci"><svg viewBox="0 0 48 44" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="24" cy="15" r="6.5"/><path d="M12 40c0-8 5.4-13 12-13s12 5 12 13"/></svg></span><span class="ct2"><b>Personal session</b><span>Fully personal. For injury recovery, scoliosis, pre or postnatal changes, or your very first class.</span></span><span class="cp">from Rp 650k<i>›</i></span></button><button class="cb" data-cls="duo"><span class="ci"><svg viewBox="0 0 48 44" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="16" cy="15" r="6.5"/><path d="M4 40c0-8 5.4-13 12-13s12 5 12 13"/><circle cx="32" cy="15" r="6.5"/><path d="M20 40c0-8 5.4-13 12-13s12 5 12 13"/></svg></span><span class="ct2"><b>Duo session</b><span>Semi-private for two, side by side. Partners, friends, or a parent and teen.</span></span><span class="cp">from Rp 750k<i>›</i></span></button></div>
+  <div class="cbox"><button class="cb" data-cls="group"><div class="ph2" style="background-image:url(img/group-m.jpg)"></div><span class="ci"><svg viewBox="0 0 48 44" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10" cy="15" r="6.5"/><path d="M-2 40c0-8 5.4-13 12-13s12 5 12 13"/><circle cx="38" cy="15" r="6.5"/><path d="M26 40c0-8 5.4-13 12-13s12 5 12 13"/><circle cx="24" cy="15" r="6.5"/><path d="M12 40c0-8 5.4-13 12-13s12 5 12 13"/></svg></span><span class="ct2"><b>Group reformer</b><span>Small groups, full attention. A full-body workout and a social way to stay consistent.</span></span><span class="cp">from Rp 345k<i>›</i></span></button><button class="cb" data-cls="personal"><div class="ph2" style="background-image:url(img/personal-m.jpg)"></div><span class="ci"><svg viewBox="0 0 48 44" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="24" cy="15" r="6.5"/><path d="M12 40c0-8 5.4-13 12-13s12 5 12 13"/></svg></span><span class="ct2"><b>Personal session</b><span>Fully personal. For injury recovery, scoliosis, pre or postnatal changes, or your very first class.</span></span><span class="cp">from Rp 650k<i>›</i></span></button><button class="cb" data-cls="duo"><div class="ph2" style="background-image:url(img/duo-m.jpg)"></div><span class="ci"><svg viewBox="0 0 48 44" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="16" cy="15" r="6.5"/><path d="M4 40c0-8 5.4-13 12-13s12 5 12 13"/><circle cx="32" cy="15" r="6.5"/><path d="M20 40c0-8 5.4-13 12-13s12 5 12 13"/></svg></span><span class="ct2"><b>Duo session</b><span>Semi-private for two, side by side. Partners, friends, or a parent and teen.</span></span><span class="cp">from Rp 750k<i>›</i></span></button></div>
 </div></section>
 
 <section class="approach lt"><div class="wrap split">
@@ -366,16 +429,7 @@ html body .perk i{width:42px!important;height:42px!important;min-width:42px;bord
   <div class="trow"><figure class="tc"><div class="ts">★★★★★</div><blockquote>“A private session that really improved my balance and breathing, with a view over the paddy fields.”</blockquote><figcaption>Albertha Dita</figcaption></figure><figure class="tc"><div class="ts">★★★★★</div><blockquote>“My favourite Reformer class of every studio I tried. Tough, but so welcoming, with rice field and mountain views.”</blockquote><figcaption>Sofie RF</figcaption></figure><figure class="tc"><div class="ts">★★★★★</div><blockquote>“My favourite Pilates studio in Bali, great whether you're a beginner or advanced.”</blockquote><figcaption>Dewa Ayu Oka D</figcaption></figure><figure class="tc"><div class="ts">★★★★★</div><blockquote>“A calm, beautifully decorated space with kind instructors.”</blockquote><figcaption>Ying Hu</figcaption></figure><figure class="tc"><div class="ts">★★★★★</div><blockquote>“My first time, with a patient instructor. A group class that felt private, plus free water and towels.”</blockquote><figcaption>Ira Maya</figcaption></figure></div>
 </div></section>
 
-<section id="academy" class="aca lt"><div class="wrap split">
-  <div>
-    <p class="ey">Lilates Academy</p>
-    <h2>Where our instructors keep learning</h2>
-    <p class="lead">A private training programme just for the Lilates team. Every trainer is a certified physiotherapist, and the Academy keeps them growing.</p>
-    <ul class="alist"><li>Physical and mental health education</li><li>Advanced physiotherapy knowledge</li><li>Fascia Release with the Lila Lilates Method</li><li>Human anatomy and functional movement</li><li>Mindful movement and fitness techniques</li></ul>
-    <p class="aq">“Movement is not just about the body. It's about how you connect your body, mind, soul, and your understanding of yourself.”<span>The Lilates way</span></p>
-  </div>
-  <div class="ph"><img src="img/stretch.jpg" alt="A Lilates client mid-stretch" loading="lazy"></div>
-</div></section>
+
 
 <section id="studios"><div class="wrap">
   <p class="ey">Studios</p>
@@ -387,16 +441,25 @@ html body .perk i{width:42px!important;height:42px!important;min-width:42px;bord
   <div class="tls"><button class="tl" data-studio="kerobokan" style="background:radial-gradient(120% 110% at 30% 20%,#E88460,#68281A 90%)"><i class="big">KEROBOKAN</i><img src="img/icon-kerobokan.svg" alt="" loading="lazy"><span><b>Kerobokan</b><small><svg viewBox='0 0 24 24' width='16' height='16' fill='currentColor'><path d='M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z'/></svg>Kerobokan, Canggu · Bali</small></span><em>›</em></button><button class="tl" data-studio="pererenan" style="background:radial-gradient(120% 110% at 30% 20%,#ACC096,#344430 90%)"><i class="big">PERERENAN</i><img src="img/icon-pererenan.svg" alt="" loading="lazy"><span><b>Pererenan</b><small><svg viewBox='0 0 24 24' width='16' height='16' fill='currentColor'><path d='M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z'/></svg>Pererenan · Bali</small></span><em>›</em></button><button class="tl" data-studio="renon" style="background:radial-gradient(120% 110% at 30% 20%,#E2A0A0,#623036 90%)"><i class="big">RENON</i><img src="img/icon-renon.svg" alt="" loading="lazy"><span><b>Renon</b><small><svg viewBox='0 0 24 24' width='16' height='16' fill='currentColor'><path d='M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z'/></svg>Renon, Denpasar · Bali</small></span><em>›</em></button><button class="tl" data-studio="sumbing" style="background:radial-gradient(120% 110% at 30% 20%,#70ACAC,#183A40 90%)"><i class="big">SUMBING</i><img src="img/icon-sumbing.svg" alt="" loading="lazy"><span><b>Studio Sumbing</b><small><svg viewBox='0 0 24 24' width='16' height='16' fill='currentColor'><path d='M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z'/></svg>Semarang · Central Java</small></span><em>›</em></button><button class="tl" data-studio="thamrin" style="background:radial-gradient(120% 110% at 30% 20%,#F7AA56,#6E3012 90%)"><i class="big">THAMRIN</i><img src="img/icon-thamrin.svg" alt="" loading="lazy"><span><b>Semarang Thamrin</b><small><svg viewBox='0 0 24 24' width='16' height='16' fill='currentColor'><path d='M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z'/></svg>Semarang · Central Java</small></span><em>›</em></button><button class="tl" data-studio="puri" style="background:radial-gradient(120% 110% at 30% 20%,#E8C470,#684A18 90%)"><i class="big">PURI</i><img src="img/icon-puri.svg" alt="" loading="lazy"><span><b>Semarang Puri</b><small><svg viewBox='0 0 24 24' width='16' height='16' fill='currentColor'><path d='M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z'/></svg>Semarang · Central Java</small></span><em>›</em></button><button class="tl" data-studio="purwokerto" style="background:radial-gradient(120% 110% at 30% 20%,#B084AC,#3A223A 90%)"><i class="big">PURWOKERTO</i><img src="img/icon-purwokerto.svg" alt="" loading="lazy"><span><b>Purwokerto</b><small><svg viewBox='0 0 24 24' width='16' height='16' fill='currentColor'><path d='M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z'/></svg>Purwokerto · Central Java</small></span><em>›</em></button></div>
 </div></section>
 
-
-
-<section id="gallery" class="lt"><div class="wrap">
-  <div class="ghd"><div><p class="ey">Gallery</p><h2>Inside Lilates</h2></div><a class="igbtn" href="https://www.instagram.com/lilatesofficial" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg>@lilatesofficial</a></div>
-  <div class="gg" id="gg">
-    <img src="img/space-m.jpg" data-full="img/space.jpg" alt="" loading="lazy"><img src="img/group-m.jpg" data-full="img/group.jpg" alt="" loading="lazy"><img src="img/cadillac-m.jpg" data-full="img/cadillac.jpg" alt="" loading="lazy"><img src="img/renon-m.jpg" data-full="img/renon.jpg" alt="" loading="lazy"><img src="img/personal-m.jpg" data-full="img/personal.jpg" alt="" loading="lazy"><img src="img/renon3-m.jpg" data-full="img/renon3.jpg" alt="" loading="lazy">
-    <img src="img/pererenan-m.jpg" data-full="img/pererenan.jpg" alt="" loading="lazy"><img src="img/renon2-m.jpg" data-full="img/renon2.jpg" alt="" loading="lazy"><img src="img/lila-m.jpg" data-full="img/lila.jpg" alt="" loading="lazy"><img src="img/sumbing-m.jpg" data-full="img/sumbing.jpg" alt="" loading="lazy">
-    <img src="img/duo-m.jpg" data-full="img/duo.jpg" alt="" loading="lazy"><img src="img/group2-m.jpg" data-full="img/group2.jpg" alt="" loading="lazy">
+<section id="members" class="mem"><div class="wrap split">
+  <div>
+    <p class="ey">Members</p>
+    <h2>Lilates members</h2>
+    <p class="lead">Your membership on your phone. Book first, get the members' offers and use your pack at any studio.</p>
+    <div class="perks">
+      <div class="perk"><i>%</i>10% off class packs</div>
+      <div class="perk"><i>★</i>15% off your first private session</div>
+      <div class="perk"><i>+</i>Refer a friend: you both get a free group class</div>
+      <div class="perk"><i>⟳</i>Use your pack at any Lilates studio</div>
+    </div>
+    <div class="macts"><a class="btn" href="https://wa.me/6281398868966?text=Hi%20Lilates%2C%20I%27d%20like%20to%20become%20a%20member" target="_blank" rel="noopener">Become a member <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
   </div>
+  <div class="phonewrap"><video class="phone" src="img/members-app.mp4?v=2" poster="img/members-app.jpg?v=2" autoplay muted loop playsinline preload="metadata" aria-label="The Lilates members app"></video></div>
 </div></section>
+
+
+
+
 
 <section class="gift approach"><div class="wrap split">
   <div class="gcard-w"><div class="gcard"><img src="img/mark.png" alt=""><div class="gc-t">LILATES</div><div class="gc-s">Gift card</div><div class="gc-b"><span>A class pack, for someone you love</span><b>Rp 1.375M</b></div></div></div>
@@ -419,21 +482,7 @@ html body .perk i{width:42px!important;height:42px!important;min-width:42px;bord
   </div>
 </div></section>
 
-<section id="members" class="mem"><div class="wrap split">
-  <div>
-    <p class="ey">Members</p>
-    <h2>Lilates members</h2>
-    <p class="lead">Your membership on your phone. Book first, get the members' offers and use your pack at any studio.</p>
-    <div class="perks">
-      <div class="perk"><i>%</i>10% off class packs</div>
-      <div class="perk"><i>★</i>15% off your first private session</div>
-      <div class="perk"><i>+</i>Refer a friend: you both get a free group class</div>
-      <div class="perk"><i>⟳</i>Use your pack at any Lilates studio</div>
-    </div>
-    <div class="macts"><a class="btn" href="https://wa.me/6281398868966?text=Hi%20Lilates%2C%20I%27d%20like%20to%20become%20a%20member" target="_blank" rel="noopener">Become a member <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
-  </div>
-  <div class="phonewrap"><video class="phone" src="img/members-app.mp4?v=2" poster="img/members-app.jpg?v=2" autoplay muted loop playsinline preload="metadata" aria-label="The Lilates members app"></video></div>
-</div></section>
+
 </main>
 
 <footer><div class="wrap fr">
