@@ -452,7 +452,7 @@ addEventListener('keydown', function(e){ if (e.key === 'Escape'){ hide(false); l
 <script>
 (function(){var m=document.querySelector('.tst .trow');if(!m)return;var kids=[].slice.call(m.children);
 kids.forEach(function(c){var d=c.cloneNode(true);d.setAttribute('aria-hidden','true');m.appendChild(d)});
-var pos=0,last=0,user=0,touching=false,mine=-1,init=false,dragX=0,dragS=0,dragging=false,moved=false;
+var pos=0,last=0,user=0,touching=false,mine=-1,init=false,dragX=0,dragS=0,dragging=false,moved=false;var vis=false;if('IntersectionObserver' in window)new IntersectionObserver(function(e){vis=e[0].isIntersecting}).observe(m);else vis=true;
 function half(){return m.scrollWidth/2}
 function set(v){mine=Math.round(v);m.scrollLeft=v}
 function norm(){var h=half();if(!h)return;if(pos>=h)pos-=h;if(pos<1)pos+=h}
@@ -470,7 +470,7 @@ m.addEventListener('scroll',function(){var sl=m.scrollLeft;if(Math.abs(sl-mine)<
  var h=half();if(!touching&&h){if(pos>=h){pos-=h;set(pos)}else if(pos<1){pos+=h;set(pos)}}},{passive:true});
 function step(ts){var dt=last?Math.min(ts-last,50):16;last=ts;
  if(!init&&half()>0){pos=1;set(pos);init=true}
- if(init&&!touching&&Date.now()>=user){pos+=dt*0.035;norm();set(pos)}
+ if(init&&vis&&!touching&&Date.now()>=user&&!document.body.classList.contains('locked')){pos+=dt*0.035;norm();set(pos)}
  requestAnimationFrame(step)}
 requestAnimationFrame(step);})();
 </script>
