@@ -15,15 +15,13 @@ function device(ua){
 }
 
 
-// Telegram alert to Rob's phone for every demo visit (bot key lives in Vercel as TG_ALERT_TOKEN - never in code).
+// Telegram alert to Rob's phone for every demo visit - sent via the app (app.getmavis.co), where the bot key lives.
 // Rob's own phone/laptop is skipped once he opens /api/hit?me=1 (sets a "me" cookie for a year).
 async function tg(row, h){
-  const T = process.env.TG_ALERT_TOKEN || ''; if (!T) return;
   if (/(^|;\s*)mavis_me=1/.test(String(h.cookie || ''))) return;
-  const t = new Date(Date.now() + 8 * 3600000).toISOString().slice(11, 16);
-  const text = '\u{1F440} ' + row.page + '\n' + [row.city, row.country].filter(Boolean).join(', ') + ' \u00B7 ' + row.device + ' \u00B7 ' + t;
-  const ac = new AbortController(); const tm = setTimeout(() => ac.abort(), 2500);
-  try { await fetch('https://api.telegram.org/bot' + T + '/sendMessage', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ chat_id: process.env.TG_ALERT_CHAT || '8361135939', text, disable_web_page_preview: true }), signal: ac.signal }); } catch (e) {}
+  const u = 'https://app.getmavis.co/api/gp?a=walert&p=' + encodeURIComponent(row.page) + '&city=' + encodeURIComponent(row.city) + '&cc=' + encodeURIComponent(row.country) + '&d=' + encodeURIComponent(row.device);
+  const ac = new AbortController(); const tm = setTimeout(() => ac.abort(), 3000);
+  try { await fetch(u, { signal: ac.signal }); } catch (e) {}
   clearTimeout(tm);
 }
 
