@@ -279,6 +279,20 @@ html{scrollbar-gutter:stable}
 html body .cb .ci{width:64px!important;height:64px!important;border-radius:50%!important;background:linear-gradient(145deg,#F0C878,#C9963E)!important;color:#1C1A1F!important;display:flex!important;align-items:center;justify-content:center;box-shadow:0 8px 20px -8px rgba(226,184,102,.6)}
 html body .cb .ci svg{width:36px!important;height:36px!important;stroke-width:2.6}
 @media(max-width:860px){html body .cb{grid-template-columns:64px 1fr!important}}
+
+/* Academy photo: tighter crop on phones (28 Dec) */
+@media(max-width:860px){html body #academy .ph img{aspect-ratio:1/1!important;width:100%;height:auto!important;object-fit:cover!important;object-position:55% 70%!important}}
+
+/* Reviews: big Google score + stronger cards (28 Dec) */
+.lrv{display:flex;align-items:center;gap:18px;margin:8px 0 6px}
+.lrv b{font-size:clamp(76px,10vw,112px);font-weight:600;line-height:.9;letter-spacing:-.04em;color:var(--gold)}
+.lrs{display:flex;gap:4px;color:var(--gold)}.lrs svg{width:26px;height:26px}
+.lrv p{margin:8px 0 0;font-size:16px;color:rgba(244,238,230,.85);max-width:320px;line-height:1.4}
+html body .tst .tc{padding:26px!important;min-width:min(330px,82vw)}
+html body .tst .tc blockquote{font-size:18px!important;line-height:1.5!important}
+html body .tst .tc .ts{font-size:20px!important;letter-spacing:3px}
+html body .tst .tc figcaption{font-size:16px!important;font-weight:700}
+@media(max-width:860px){html body .aca .ph{aspect-ratio:1/1!important}html body .aca .ph img{object-position:55% 75%!important}}
 </style>
 </head>
 <body>
@@ -327,6 +341,7 @@ html body .cb .ci svg{width:36px!important;height:36px!important;stroke-width:2.
 <section class="tst"><div class="wrap">
   <p class="ey">Reviews</p>
   <h2>Real people, real results</h2>
+  <div class="lrv"><b>4.9</b><div><span class="lrs"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z" fill="currentColor"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z" fill="currentColor"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z" fill="currentColor"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z" fill="currentColor"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z" fill="currentColor"/></svg></span><p>Rated 4.9 from 114 Google reviews at Lilates Renon</p></div></div>
   <div class="trow"><figure class="tc"><div class="ts">★★★★★</div><blockquote>“A private session that really improved my balance and breathing, with a view over the paddy fields.”</blockquote><figcaption>Albertha Dita</figcaption></figure><figure class="tc"><div class="ts">★★★★★</div><blockquote>“My favourite Reformer class of every studio I tried. Tough, but so welcoming, with rice field and mountain views.”</blockquote><figcaption>Sofie RF</figcaption></figure><figure class="tc"><div class="ts">★★★★★</div><blockquote>“My favourite Pilates studio in Bali, great whether you're a beginner or advanced.”</blockquote><figcaption>Dewa Ayu Oka D</figcaption></figure><figure class="tc"><div class="ts">★★★★★</div><blockquote>“A calm, beautifully decorated space with kind instructors.”</blockquote><figcaption>Ying Hu</figcaption></figure><figure class="tc"><div class="ts">★★★★★</div><blockquote>“My first time, with a patient instructor. A group class that felt private, plus free water and towels.”</blockquote><figcaption>Ira Maya</figcaption></figure></div>
 </div></section>
 
