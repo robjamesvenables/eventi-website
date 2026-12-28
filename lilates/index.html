@@ -265,6 +265,15 @@ section.lt .gg img{filter:none!important}
 html{scrollbar-gutter:stable}
 .sheet{will-change:transform,opacity;backface-visibility:hidden}
 .pimg img{display:block;width:100%;height:auto;aspect-ratio:1080/1800}
+
+/* Price list as real text, big on phones (28 Dec) */
+.prc{display:flex;flex-direction:column;gap:12px}
+.prk{background:#F4EEE6;color:#1C1A1F;border-radius:12px;padding:18px 18px 8px}
+.prk b{display:block;font-size:22px;font-weight:700;letter-spacing:-.01em;color:#1C1A1F}
+.prk small{display:block;font-size:15px;color:#6B6460;margin:2px 0 8px}
+.prr{display:flex;justify-content:space-between;align-items:baseline;padding:12px 0;border-top:1px solid #E3DBD0;font-size:18px;color:#2A2730}
+.prr em{font-style:normal;font-weight:700;font-size:20px;color:#1C1A1F}.prr em i{font-style:normal;font-weight:500;font-size:13px;color:#8A817A;margin-right:4px}
+.prn{text-align:center;font-size:15px;margin:6px 0 0;opacity:.8}
 </style>
 </head>
 <body>
@@ -418,7 +427,7 @@ function clsHtml(k){ var c = CLS[k];
     '<p style="font-size:13px;margin-top:12px">Prices at Kerobokan and Pererenan. Renon and the Central Java studios have their own price lists.</p>' +
     '<a class="btn" href="' + wa('6281398868966', c.msg) + '" target="_blank" rel="noopener">Book on WhatsApp <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>'; }
 function priceHtml(k){ var s = STUDIO[k];
-  return '<h3>' + s[0] + '</h3><p>The studio\'s full price list.</p><div class="pimg"><img src="img/price2-' + k + '.jpg" alt="' + s[0] + ' prices"></div>' +
+  return '<h3>' + s[0] + '</h3><p>The studio\'s full price list.</p>' + prHtml(k) + '' +
     '<a class="btn" href="' + wa(s[1], 'a class at ' + s[0]) + '" target="_blank" rel="noopener">Book on WhatsApp <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>'; }
 document.addEventListener('click', function(e){
   var t = e.target.closest('[data-cls]'); if (t){ show('Classes', clsHtml(t.dataset.cls)); return; }
@@ -426,11 +435,14 @@ document.addEventListener('click', function(e){
 });
 
 var ST={"kerobokan": {"n": "Lilates Kerobokan", "a": "Kerobokan, Canggu", "h": "7am to 8pm", "wa": "6281398868966", "em": "canggu@lilates.com", "bali": true}, "pererenan": {"n": "Lilates Pererenan", "a": "Pererenan", "h": "7am to 8pm", "wa": "6281322772269", "em": "pererenan@lilates.com", "bali": true}, "renon": {"n": "Lilates Renon", "a": "Renon, Denpasar", "h": "7am to 8pm", "wa": "6282339210522", "em": "renon@lilates.com", "bali": true}, "sumbing": {"n": "Lilates Studio Sumbing", "a": "Semarang", "h": "", "wa": "6281225999935", "em": "", "bali": false}, "thamrin": {"n": "Lilates Semarang Thamrin", "a": "Semarang", "h": "", "wa": "6285329002399", "em": "semarang.tamrin@lilates.com", "bali": false}, "puri": {"n": "Lilates Semarang Puri", "a": "Semarang", "h": "", "wa": "6282138031226", "em": "semarang.puri@lilates.com", "bali": false}, "purwokerto": {"n": "Lilates Purwokerto", "a": "Purwokerto", "h": "", "wa": "6281236889777", "em": "purwokerto@lilates.com", "bali": false}};
+var PR={kerobokan:[['Personal','One-to-one with your teacher',[['1 session','650K'],['5 sessions','2.900K'],['10 sessions','5.600K']]],['Duo','You and a friend',[['1 session','750K'],['5 sessions','3.600K'],['10 sessions','6.900K']]],['Group','Small groups, full attention',[['1 session','345K'],['5 sessions','1.375K'],['10 sessions','2.600K']]]],
+renon:[['Group','Small groups, full attention',[['1 session','345K'],['3 sessions','550K'],['10 sessions','1.650K']]],['Couple','You and a friend',[['1 session','750K'],['3 sessions','2.200K'],['5 sessions','3.600K'],['10 sessions','6.900K']]],['Personal','One-to-one with your teacher',[['1 session','650K'],['3 sessions','1.800K'],['5 sessions','2.900K'],['10 sessions','5.600K']]]]};PR.pererenan=PR.kerobokan;
+function prHtml(k){return '<div class="prc">'+PR[k].map(function(c){return '<div class="prk"><b>'+c[0]+'</b><small>'+c[1]+'</small>'+c[2].map(function(r){return '<div class="prr"><span>'+r[0]+'</span><em><i>Rp</i>'+r[1]+'</em></div>'}).join('')+'</div>'}).join('')+'<p class="prn">Members save 10% on class packs</p></div>'}
 function studioHtml(k){var d=ST[k];var t=document.querySelector('.tl[data-studio="'+k+'"]');var bg=t?t.style.background:'#333';
 var pin="<svg viewBox='0 0 24 24' width='18' height='18' fill='currentColor'><path d='M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z'/></svg>";
 var h='<div class="shero" style="background:'+bg+'"><img src="img/icon-'+k+'.svg" alt=""><div><b>'+d.n.replace('Lilates ','')+'</b><span>'+pin+d.a+(d.bali?' · Bali':' · Central Java')+'</span>'+(d.h?'<span>'+d.h+'</span>':'')+'</div></div>';
 h+='<div class="sact"><a class="p" href="https://wa.me/'+d.wa+'?text='+encodeURIComponent('Hi '+d.n+', I\'d like to book a class')+'" target="_blank" rel="noopener">WhatsApp to book</a><a href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(d.n)+'" target="_blank" rel="noopener">Directions</a><a href="tel:+'+d.wa+'">Call</a></div>';
-if(d.bali)h+='<p style="margin-top:22px;font-weight:600;color:var(--cream)">Prices</p><div class="pimg"><img src="img/price2-'+k+'.jpg" alt=""></div>';
+if(d.bali)h+='<p style="margin-top:22px;font-weight:600;font-size:18px;color:var(--cream)">Prices</p>'+prHtml(k);
 else h+='<div class="sprice"><p><b>Prices</b>Each studio has its own price list. Tap below and the studio will send it to you on WhatsApp.</p><a class="btn" href="https://wa.me/'+d.wa+'?text='+encodeURIComponent('Hi '+d.n+', could you send me your price list please?')+'" target="_blank" rel="noopener">Get the price list</a></div>';
 h+='<p class="smail">Or email <a href="mailto:'+d.em+'">'+d.em+'</a></p>';return h}
 document.addEventListener('click',function(e){var t=e.target.closest('[data-studio]');if(t){show('Studio',studioHtml(t.dataset.studio));}});
@@ -475,7 +487,7 @@ function step(ts){var dt=last?Math.min(ts-last,50):16;last=ts;
 requestAnimationFrame(step);})();
 </script>
 <script>
-(function(){function pre(){['kerobokan','pererenan','renon','sumbing','thamrin','puri','purwokerto'].forEach(function(k){var i=new Image();i.src='img/icon-'+k+'.svg';if(k=='kerobokan'||k=='pererenan'||k=='renon'){var p=new Image();p.decoding='async';p.src='img/price2-'+k+'.jpg';}});}
+(function(){function pre(){['kerobokan','pererenan','renon','sumbing','thamrin','puri','purwokerto'].forEach(function(k){var i=new Image();i.src='img/icon-'+k+'.svg';});}
 if('requestIdleCallback' in window)requestIdleCallback(pre,{timeout:3000});else setTimeout(pre,2000);})();
 </script>
 </body>
