@@ -329,7 +329,7 @@ function lbHide(fromPop){ if (!lbOpen) return; lbOpen = false; $('lb').hidden = 
 $('lb').addEventListener('click', function(e){ if (e.target.id !== 'lbi') lbHide(false); });
 addEventListener('popstate', function(){ if (open) hide(true); if (lbOpen) lbHide(true); });
 addEventListener('keydown', function(e){ if (e.key === 'Escape'){ hide(false); lbHide(false); } });
-try { navigator.sendBeacon('/api/hit', new Blob([JSON.stringify({p:location.pathname})], {type:'application/json'})); } catch (e) {}
+/* TRACKING OFF for now (28 Dec) */ if (0) try { navigator.sendBeacon('/api/hit', new Blob([JSON.stringify({p:location.pathname})], {type:'application/json'})); } catch (e) {}
 })();
 </script>
 </body>
