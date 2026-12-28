@@ -190,5 +190,6 @@ c.querySelectorAll('figure').forEach(function(f){io.observe(f)});})();
 </script>
 <script>(function(){var w=document.querySelector(".waf"),h=document.querySelector(".hero");if(!w||!h||!("IntersectionObserver" in window))return;new IntersectionObserver(function(e){w.classList.toggle("hide",e[0].isIntersecting)},{threshold:.35}).observe(h);})();
 var yr=document.getElementById("yr");if(yr)yr.textContent=new Date().getFullYear();</script>
+<script>try { navigator.sendBeacon('/api/hit', new Blob([JSON.stringify({p: location.pathname})], {type: 'application/json'})); } catch (e) {}</script>
 </body>
 </html>
