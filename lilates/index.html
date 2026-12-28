@@ -196,6 +196,12 @@ footer{padding:40px 0 calc(40px + env(safe-area-inset-bottom));border-top:1px so
 .stl em{position:absolute;z-index:2;right:18px;bottom:18px;font-style:normal;font-size:30px;font-weight:300;line-height:1}
 @media(max-width:860px){.stg{grid-template-columns:1fr;gap:10px}}
 .sact{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:18px}.sact a{display:flex;align-items:center;justify-content:center;gap:8px;padding:14px;border-radius:3px;border:1px solid var(--line);font-weight:600;font-size:15px}.sact a.p{grid-column:1/3;background:var(--cream);color:var(--ink);border-color:var(--cream)}
+.gcard-w{display:flex;justify-content:center;align-items:center;padding:30px 0}
+.gcard{width:min(400px,88%);aspect-ratio:1.6;border-radius:16px;background:linear-gradient(135deg,#E7D9C4 0%,#D8C3A3 55%,#C9AE86 100%);color:#201F24;padding:26px 28px;display:flex;flex-direction:column;align-items:flex-start;box-shadow:0 30px 70px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.6);transform:rotate(-4deg)}
+.gcard img{width:42px;height:42px;filter:brightness(0) saturate(100%) invert(11%) sepia(9%) saturate(500%) hue-rotate(210deg)}
+.gc-t{font-size:22px;letter-spacing:.42em;font-weight:600;margin-top:10px}
+.gc-s{font-size:12px;letter-spacing:.3em;text-transform:uppercase;font-weight:700;color:#8A6A3A;margin-top:4px}
+.gc-b{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;width:100%;gap:12px}.gc-b span{font-size:13px;line-height:1.4}.gc-b b{font-size:20px;font-weight:700;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -277,7 +283,7 @@ footer{padding:40px 0 calc(40px + env(safe-area-inset-bottom));border-top:1px so
 </div></section>
 
 <section class="gift approach"><div class="wrap split">
-  <div class="ph"><img src="img/mat-m.jpg" alt="Lilates" loading="lazy"></div>
+  <div class="gcard-w"><div class="gcard"><img src="img/mark.png" alt=""><div class="gc-t">LILATES</div><div class="gc-s">Gift card</div><div class="gc-b"><span>A class pack, for someone you love</span><b>Rp 1.375M</b></div></div></div>
   <div>
     <p class="ey">Gifting</p>
     <h2>Give the gift of movement</h2>
