@@ -298,6 +298,11 @@ html body .tst .tc figcaption{font-size:16px!important;font-weight:700}
 html body .aca .ph img{object-position:center!important}
 @media(max-width:860px){html body .aca .ph img{object-position:center!important}}
 html body img[src*="founder"]{filter:grayscale(1) sepia(.35) contrast(1.08) brightness(.95)}
+
+/* Stretch photo: show the whole frame, no awkward cut-offs (28 Dec) */
+html body .aca .ph{aspect-ratio:1080/650!important}
+@media(max-width:860px){html body .aca .ph{aspect-ratio:1080/650!important}}
+html body .aca .ph img,html body #academy .ph img{object-fit:cover!important;object-position:center!important;aspect-ratio:auto!important;height:100%!important;width:100%!important}
 </style>
 </head>
 <body>
