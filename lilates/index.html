@@ -248,6 +248,10 @@ section.lt .gg img{filter:none!important}
 /* Reviews: loop, auto-scroll, swipe + mouse drag (28 Dec) */
 .tst .trow{scroll-snap-type:none!important;scroll-behavior:auto!important;cursor:grab;-webkit-overflow-scrolling:touch}
 .tst .trow.drag{cursor:grabbing;user-select:none}
+
+/* Instagram button (28 Dec) */
+.igbtn{display:inline-flex!important;align-items:center;gap:10px;font-size:16px!important;font-weight:700!important;padding:12px 18px;border:1.5px solid currentColor;border-radius:6px;color:#9A6B1F!important;text-decoration:none}
+.igbtn:hover{background:rgba(154,107,31,.08)}
 </style>
 </head>
 <body>
@@ -323,7 +327,7 @@ section.lt .gg img{filter:none!important}
 
 
 <section id="gallery" class="lt"><div class="wrap">
-  <div class="ghd"><div><p class="ey">Gallery</p><h2>Inside Lilates</h2></div><a href="https://www.instagram.com/lilatesofficial" target="_blank" rel="noopener">@lilatesofficial ›</a></div>
+  <div class="ghd"><div><p class="ey">Gallery</p><h2>Inside Lilates</h2></div><a class="igbtn" href="https://www.instagram.com/lilatesofficial" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg>@lilatesofficial</a></div>
   <div class="gg" id="gg">
     <img src="img/space-m.jpg" data-full="img/space.jpg" alt="" loading="lazy"><img src="img/group-m.jpg" data-full="img/group.jpg" alt="" loading="lazy"><img src="img/cadillac-m.jpg" data-full="img/cadillac.jpg" alt="" loading="lazy"><img src="img/stretch-m.jpg" data-full="img/stretch.jpg" alt="" loading="lazy"><img src="img/personal-m.jpg" data-full="img/personal.jpg" alt="" loading="lazy"><img src="img/renon3-m.jpg" data-full="img/renon3.jpg" alt="" loading="lazy">
     <img src="img/pererenan-m.jpg" data-full="img/pererenan.jpg" alt="" loading="lazy"><img src="img/renon2-m.jpg" data-full="img/renon2.jpg" alt="" loading="lazy"><img src="img/lila-m.jpg" data-full="img/lila.jpg" alt="" loading="lazy"><img src="img/sumbing-m.jpg" data-full="img/sumbing.jpg" alt="" loading="lazy">
@@ -372,7 +376,6 @@ section.lt .gg img{filter:none!important}
 <footer><div class="wrap fr">
   <a class="brand" href="#top"><img src="img/mark.png" alt="">LILATES</a>
   <span>© <span id="yr">2026</span> Lilates · Pilates in Bali and Central Java</span>
-  <a href="https://www.vecteezy.com/vector-art/137384-siluetas-gym-free-vector" target="_blank" rel="noopener" style="font-size:11px;opacity:.6">Silhouettes by Vecteezy</a>
 </div></footer>
 
 <a class="waf" id="waf" href="https://wa.me/6281398868966?text=Hi%20Lilates%2C%20I%27d%20like%20to%20book%20a%20class" target="_blank" rel="noopener" aria-label="WhatsApp Lilates"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.3-.5.1-1 .1-1.7-.1-2.9-1-4.9-3.6-5.4-4.3-.4-.6-1-1.8-1-2.9 0-1.2.6-1.8.9-2.1.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.3 0 .5l-.4.6c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.8-1c.2-.2.4-.2.6-.1l1.8.9c.3.1.4.2.5.3.1.2.1.6-.4 1.1z"/></svg></a>
