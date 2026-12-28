@@ -234,6 +234,16 @@ section.lt .gg img{filter:none!important}
 .tl em{position:absolute;right:16px;bottom:16px;font-style:normal;font-size:30px}
 .tl::before{content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.45),transparent 60%)}
 
+
+/* Studio tiles: Bali 3 across, Central Java 4 across (28 Dec) */
+@media(min-width:800px){.tls{grid-template-columns:repeat(6,1fr)!important}.tls .tl{grid-column:span 2}
+ .tls .tl:nth-child(n+4){grid-column:span 3}}
+@media(min-width:800px) and (max-width:999px){.tls .tl:nth-child(-n+3){aspect-ratio:1/1}.tls .tl:nth-child(-n+3) .big{font-size:56px}.tls .tl:nth-child(-n+3) img{width:44px;height:44px;left:12px;bottom:12px}.tls .tl:nth-child(-n+3) span{left:12px;right:30px;bottom:64px}.tls .tl:nth-child(-n+3) b{font-size:20px}.tls .tl:nth-child(-n+3) small{font-size:12px}}
+@media(min-width:1000px){.tls .tl:nth-child(n+4) b{font-size:19px!important}.tls .tl:nth-child(n+4) small{font-size:12px!important}.tls .tl:nth-child(n+4) span{right:30px!important}}
+@media(min-width:1000px){.tls{grid-template-columns:repeat(12,1fr)!important}.tls .tl{grid-column:span 4}
+ .tls .tl:nth-child(n+4){grid-column:span 3;aspect-ratio:4/3}
+ .tls .tl:nth-child(n+4) .big{font-size:64px}.tls .tl:nth-child(n+4) b{font-size:21px}.tls .tl:nth-child(n+4) small{font-size:13px}
+ .tls .tl:nth-child(n+4) img{width:46px;height:46px}.tls .tl:nth-child(n+4) span{left:72px}}
 </style>
 </head>
 <body>
