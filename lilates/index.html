@@ -376,6 +376,10 @@ html body #gallery .gg img{width:auto!important;flex:0 0 78%!important;min-width
 html body #gallery .gg img.lit{transform:none!important;box-shadow:none!important}
 @media(min-width:700px){html body #gallery .gg img{flex-basis:calc(33.333% - 7px)!important}}
 @media(min-width:1000px){html body #gallery .gg img{flex-basis:calc(25% - 8px)!important}}
+
+/* Gallery: all 12 photos on tablet/desktop as a grid (29 Dec) */
+@media(min-width:700px){html body #gallery .gg{display:grid!important;grid-template-columns:repeat(4,1fr)!important;overflow:visible!important;gap:8px!important}html body #gallery .gg img{width:100%!important;flex:none!important;aspect-ratio:4/5!important}}
+@media(min-width:1000px){html body #gallery .gg{grid-template-columns:repeat(6,1fr)!important}}
 </style>
 </head>
 <body>
