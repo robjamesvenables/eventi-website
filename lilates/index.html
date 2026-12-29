@@ -368,6 +368,14 @@ html body .cb .ph2{background-size:cover!important}
 html body .tl{filter:saturate(.5) brightness(.9)}
 html body .tl img{filter:saturate(2)}
 html body .tl .big{color:rgba(255,255,255,.12)!important}
+
+/* Gallery strip: no box/scrollbar, peek of next photo, 4 across on desktop (29 Dec) */
+html body #gallery .gg{overflow-y:hidden!important;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+html body #gallery .gg::-webkit-scrollbar{display:none}
+html body #gallery .gg img{width:auto!important;flex:0 0 78%!important;min-width:0}
+html body #gallery .gg img.lit{transform:none!important;box-shadow:none!important}
+@media(min-width:700px){html body #gallery .gg img{flex-basis:calc(33.333% - 7px)!important}}
+@media(min-width:1000px){html body #gallery .gg img{flex-basis:calc(25% - 8px)!important}}
 </style>
 </head>
 <body>
