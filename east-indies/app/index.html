@@ -1,57 +1,37 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Spice Islands · your 3-in-1 app</title>
-<meta name="robots" content="noindex">
-<meta name="theme-color" content="#0D0D0D">
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Spice Islands · your 3-in-1 app</title><meta name="robots" content="noindex"><meta name="theme-color" content="#0D0D0D">
 <style>
-@font-face{font-family:Inter;src:url(/boyncow/fonts/inter-latin-wght-normal.woff2) format('woff2');font-weight:100 900;font-display:swap}
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Inter,system-ui,sans-serif;background:#1b1b1b;color:#F5F3EF;-webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration:none}
-.app{max-width:480px;margin:0 auto;min-height:100vh;background:#0D0D0D;padding:30px 18px 36px}
+@font-face{font-family:Inter;src:url(/boyncow/fonts/inter-latin-wght-normal.woff2) format('woff2');font-weight:100 900}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:Inter,sans-serif;background:#0D0D0D;color:#F5F3EF;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}.t{transition:transform .15s,border-color .15s;animation:up .6s cubic-bezier(.2,.8,.2,1) both}.t:nth-of-type(2){animation-delay:.08s}.t:nth-of-type(3){animation-delay:.16s}.t:active{transform:scale(.98);border-color:#E4B15E}@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}.foot{text-align:center;font-size:12px;color:rgba(245,243,239,.5);margin-top:22px;line-height:1.5}
+.app{max-width:480px;margin:0 auto;padding:30px 18px 36px}
 .tag{font-size:11px;font-weight:800;letter-spacing:.16em;color:rgba(245,243,239,.6);text-transform:uppercase}
-h1{font-size:44px;font-weight:800;letter-spacing:-.055em;line-height:.98;margin:10px 0 12px}
-h1 span{color:#E4B15E}
+h1{font-size:44px;font-weight:800;letter-spacing:-.055em;line-height:.98;margin:10px 0 12px}h1 span{color:#E4B15E}
 .lead{font-size:15px;color:rgba(245,243,239,.78);line-height:1.45}
-.c{position:relative;display:block;border-radius:26px;overflow:hidden;min-height:188px;margin-top:12px;color:#fff;background:#222;animation:up .6s cubic-bezier(.2,.8,.2,1) both}
-.c:nth-of-type(2){animation-delay:.08s}.c:nth-of-type(3){animation-delay:.16s}
-@keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-.c img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
-.c:active img{transform:scale(1.04)}
-.c:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.88) 10%,rgba(0,0,0,.35))}
-.c .n{position:absolute;left:18px;top:16px;z-index:1;width:34px;height:34px;border-radius:50%;background:#E4B15E;color:#0D0D0D;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px}
-.c .go{position:absolute;right:16px;top:16px;z-index:1;display:flex;align-items:center;gap:6px;background:#fff;color:#0D0D0D;font-weight:800;font-size:13px;padding:9px 14px;border-radius:999px}
-.c div{position:absolute;left:18px;right:18px;bottom:18px;z-index:1}
-.c small{font-size:11px;font-weight:800;letter-spacing:.16em;color:#F2C878}
-.c b{display:block;font-size:27px;font-weight:800;letter-spacing:-.03em;margin:4px 0 4px}
-.c p{font-size:13px;opacity:.85;line-height:1.4}
-.how{margin-top:22px;background:#1A1A1A;border-radius:22px;padding:16px 18px}
-.how b{font-size:14px}
-.flow{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:12px;font-weight:700;flex-wrap:wrap}
-.flow span{background:#262626;border-radius:999px;padding:7px 11px}
-.flow i{font-style:normal;color:#E4B15E}
-.foot{text-align:center;font-size:12px;color:rgba(245,243,239,.5);margin-top:22px}
-</style>
-</head>
-<body>
-<div class="app">
-  <img src="/east-indies/img/logo-sidco-w.png" alt="Spice Islands" style="height:58px;margin-bottom:24px">
-  <p class="tag">Spice Islands · demo</p>
-  <h1>Justin, here's your <span>3-in-1</span> app.</h1>
-  <p class="lead">One app for your bars, your reps and your office. Tap a door to see what each one sees.</p>
-
-  <a class="c" href="/east-indies/insider/"><img src="/east-indies/img/g3.jpg" alt=""><span class="n">1</span><span class="go">Open →</span><div><small>FOR YOUR BARS</small><b>Bar / venue</b><p>The Insider: news wall, Share &amp; Win, reorder, chat with their rep, bartender academy</p></div></a>
-  <a class="c" href="/east-indies/team/#rep"><img src="/east-indies/img/g1.jpg" alt=""><span class="n">2</span><span class="go">Open →</span><div><small>FOR YOUR REPS</small><b>Sales rep · Agung</b><p>Today's route, GPS check-in, orders, photo and signature, shelf check</p></div></a>
-  <a class="c" href="/east-indies/team/#office"><img src="/east-indies/img/gede.jpg" alt=""><span class="n">3</span><span class="go">Open →</span><div><small>FOR YOUR OFFICE</small><b>Office · Audrey</b><p>Live board, route planning, CRM, order approvals, weekly insights</p></div></a>
-
-  <div class="how"><b>How they connect</b>
-    <div class="flow"><span>🍸 Bar orders in the Insider</span><i>→</i><span>🛵 Agung confirms &amp; visits</span><i>→</i><span>📊 Audrey sees it live</span></div>
-  </div>
-  <p class="foot">Tap the gold "Back to main view" bar at the top of any screen to come back here.</p>
+.t{display:flex;align-items:center;gap:16px;background:#1A1A1A;border:1.5px solid #2A2A2A;border-radius:24px;padding:18px;margin-top:12px}
+.ic{flex:0 0 76px;height:76px;border-radius:22px;display:flex;align-items:center;justify-content:center}
+.ic svg{width:40px;height:40px}
+.t1 .ic{background:#F5F3EF;color:#0D0D0D}
+.t2 .ic{background:#E4B15E;color:#0D0D0D}
+.t3 .ic{background:#0D0D0D;color:#F5F3EF;border:2px solid #F5F3EF}
+.t div{flex:1;min-width:0}
+.t small{font-size:11px;font-weight:800;letter-spacing:.14em;color:rgba(245,243,239,.55)}
+.t b{display:block;font-size:24px;font-weight:800;letter-spacing:-.03em;margin:3px 0 4px}
+.t p{font-size:13px;color:rgba(245,243,239,.7);line-height:1.4}
+.ar{flex:0 0 36px;height:36px;border-radius:50%;background:#F5F3EF;color:#0D0D0D;display:flex;align-items:center;justify-content:center;font-weight:800}
+.how{margin-top:22px;border-top:1px solid #222;padding-top:18px;display:flex;justify-content:space-between;align-items:center;text-align:center;font-size:11px;font-weight:700;color:rgba(245,243,239,.7)}
+.how span{display:flex;flex-direction:column;align-items:center;gap:6px;flex:1}
+.how i{font-style:normal;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;background:#1A1A1A}
+.how em{font-style:normal;color:#E4B15E;font-size:18px}
+</style></head><body><div class="app">
+<img src="/east-indies/img/logo-sidco-w.png" alt="Spice Islands" style="height:56px;margin-bottom:22px">
+<p class="tag">Spice Islands · demo</p>
+<h1>Justin, here's your <span>3-in-1</span> app.</h1>
+<p class="lead">Tap a door to see what each person sees.</p>
+<a class="t t1" href="/east-indies/insider/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14l-7 9z"/><path d="M12 12v8M8 21h8"/><path d="M16 3l3-2"/></svg></span><div><small>1 · YOUR BARS</small><b>Bar</b><p>Reorder, news wall, chat with the rep</p></div><span class="ar">→</span></a>
+<a class="t t2" href="/east-indies/team/#rep"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><div><small>2 · YOUR REPS</small><b>Sales rep</b><p>Route, check-in, take orders</p></div><span class="ar">→</span></a>
+<a class="t t3" href="/east-indies/team/#office"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><div><small>3 · YOUR OFFICE</small><b>Office</b><p>Live board, approvals, insights</p></div><span class="ar">→</span></a>
+<div class="how"><span><i>🍸</i>Bar orders</span><em>→</em><span><i>🛵</i>Rep delivers</span><em>→</em><span><i>📊</i>Office sees it</span></div>
+<p class="foot">Tap "Back to main view" at the top of any screen to come back here.</p>
 </div>
 <script>try{navigator.sendBeacon('/api/hit',new Blob([JSON.stringify({p:location.pathname})],{type:'application/json'}))}catch(e){}</script>
-</body>
-</html>
+</body></html>
