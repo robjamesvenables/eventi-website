@@ -5,420 +5,820 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Spice Islands Team · reps &amp; office</title>
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#F5F3EF">
+<meta name="theme-color" content="#0D0D0D">
 <style>
 @font-face{font-family:Inter;src:url(/boyncow/fonts/inter-latin-wght-normal.woff2) format('woff2');font-weight:100 900;font-display:swap}
-:root{--bg:#F5F3EF;--bk:#0D0D0D;--tile:#E8E4DD;--tile2:#DDD8CF;--mut:#6B6760;--gold:#C8902F;--green:#1E9E55;--red:#D63C3C;--wh:#fff}
+:root{--bg:#F5F3EF;--bk:#0D0D0D;--tile:#E8E4DD;--tile2:#DCD7CE;--line:rgba(0,0,0,.08);--mut:#6B6760;--gold:#B98324;--goldbg:#F4E7CC;--green:#1E9E55;--greenbg:#DDF1E4;--red:#D13B3B;--redbg:#F8DEDE}
 *{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
 body{font-family:Inter,system-ui,sans-serif;background:#d9d5ce;color:var(--bk);-webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:inherit}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:inherit;-webkit-tap-highlight-color:transparent}
+input{font:inherit}
 img{display:block;max-width:100%}
-.app{max-width:480px;margin:0 auto;min-height:100vh;background:var(--bg);position:relative;overflow-x:hidden;padding-bottom:100px}
+.app{max-width:480px;margin:0 auto;min-height:100vh;background:var(--bg);position:relative;overflow-x:hidden;padding-bottom:104px}
 .scr{display:none}.scr.on{display:block;animation:fade .25s}
 @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .w{padding:0 16px}
 .tag{font-size:11px;font-weight:800;letter-spacing:.16em;color:var(--mut);text-transform:uppercase}
 .h{font-size:32px;font-weight:800;letter-spacing:-.05em;line-height:1.02}
-.hd{display:flex;align-items:center;justify-content:space-between;padding:18px 16px 14px}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 16px 14px}
+.hd>div{min-width:0}
 .av{width:44px;height:44px;border-radius:50%;background:var(--bk);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;flex:0 0 44px;overflow:hidden}
+.av img{width:100%;height:100%;object-fit:cover}
 .av.l{background:var(--tile2);color:var(--bk)}
+.av.s{width:34px;height:34px;flex-basis:34px;font-size:12px}
 .blk{background:var(--bk);color:#fff;border-radius:24px;padding:16px}
-.blk .tag,.blk small{color:rgba(255,255,255,.62)}
+.blk .tag,.blk small,.blk .mut{color:rgba(255,255,255,.62)}
 .tile{background:var(--tile);border-radius:22px;padding:16px}
-.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;background:var(--bk);color:#fff;font-weight:800;font-size:17px;height:58px;border-radius:999px}
+.tile.l{padding:4px 16px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;background:var(--bk);color:#fff;font-weight:800;font-size:17px;height:58px;border-radius:999px;text-align:center}
 .btn.wt{background:#fff;color:var(--bk)}
+.btn.gr{background:var(--green)}
 .btn.ol{background:transparent;border:2px solid var(--bk);color:var(--bk)}
-.chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:6px 11px;border-radius:999px;background:var(--tile)}
+.btn.sm{height:48px;font-size:15px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:6px 11px;border-radius:999px;background:var(--tile);white-space:nowrap}
+.chip.g{background:var(--greenbg);color:var(--green)}.chip.r{background:var(--redbg);color:var(--red)}.chip.y{background:var(--goldbg);color:var(--gold)}.chip.k{background:var(--bk);color:#fff}.chip.w{background:#fff;color:var(--bk)}
 .dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex:0 0 8px}
-.g{background:var(--green)}.y{background:var(--gold)}.r{background:var(--red)}
-.sec{font-size:12px;font-weight:800;letter-spacing:.16em;color:var(--mut);margin:24px 4px 10px;text-transform:uppercase;display:flex;justify-content:space-between}
-.li{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid rgba(0,0,0,.08);width:100%}
+.dot.g{background:var(--green)}.dot.y{background:var(--gold)}.dot.r{background:var(--red)}
+.sec{font-size:12px;font-weight:800;letter-spacing:.16em;color:var(--mut);margin:24px 4px 10px;text-transform:uppercase;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.sec span{letter-spacing:0;text-transform:none;font-weight:700}
+.li{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);width:100%}
 .li:last-child{border:0}
-.li div{flex:1;min-width:0}.li b{display:block;font-size:15px}.li small{font-size:12px;color:var(--mut)}
+.li>div{flex:1;min-width:0}.li b{display:block;font-size:15px}.li small{font-size:12px;color:var(--mut);display:block}
+.li .r{flex:0 0 auto;text-align:right}
 .kpi{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.kpi>div{background:var(--tile);border-radius:20px;padding:14px}
-.kpi b{display:block;font-size:30px;font-weight:800;letter-spacing:-.04em}
+.kpi.k3{grid-template-columns:1fr 1fr 1fr}
+.kpi>div{background:var(--tile);border-radius:20px;padding:14px;min-width:0}
+.kpi b{display:block;font-size:28px;font-weight:800;letter-spacing:-.04em;white-space:nowrap}
+.kpi.k3 b{font-size:22px}
 .kpi small{font-size:12px;color:var(--mut)}
-.nav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:480px;background:rgba(245,243,239,.97);backdrop-filter:blur(10px);border-top:1px solid rgba(0,0,0,.08);display:none;grid-template-columns:repeat(4,1fr);padding:8px 6px calc(10px + env(safe-area-inset-bottom));z-index:12}
+.kpi .dk{background:var(--bk);color:#fff}.kpi .dk small{color:rgba(255,255,255,.6)}
+.kpi .rd{background:var(--redbg)}.kpi .rd b{color:var(--red)}
+.nav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:480px;background:rgba(245,243,239,.97);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);display:none;padding:8px 4px calc(10px + env(safe-area-inset-bottom));z-index:12}
 .nav.on{display:grid}
+#nav-rep{grid-template-columns:repeat(4,1fr)}#nav-office{grid-template-columns:repeat(5,1fr)}
 .nav button{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;font-weight:700;color:rgba(13,13,13,.4);position:relative;padding:4px 0}
 .nav button.on{color:var(--bk)}
 .nav svg{width:23px;height:23px}
-.bdg{position:absolute;top:0;right:24%;background:var(--green);color:#fff;font-size:10px;font-weight:800;border-radius:9px;padding:1px 6px}
-.photo{position:relative;border-radius:26px;overflow:hidden;color:#fff}
+.bdg{position:absolute;top:-2px;left:calc(50% + 6px);background:var(--green);color:#fff;font-size:10px;font-weight:800;border-radius:9px;padding:1px 6px;line-height:16px}
+.photo{position:relative;border-radius:26px;overflow:hidden;color:#fff;background:#222}
 .photo>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .photo:after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.05),rgba(0,0,0,.88))}
 .photo>div{position:relative;z-index:1}
 .photo .tag{color:#F2C878}
-.step{display:flex;align-items:center;gap:8px}
+#snap:not(.shot):after{display:none}
+.step{display:flex;align-items:center;gap:8px;flex:0 0 auto}
 .step button{width:36px;height:36px;border-radius:50%;background:var(--tile2);font-size:18px;font-weight:700;text-align:center}
 .step span{min-width:22px;text-align:center;font-weight:800;font-size:17px}
-.bt{width:42px;height:58px;border-radius:12px;background:var(--tile2);display:flex;align-items:flex-end;justify-content:center;flex:0 0 42px;font-weight:800;font-size:11px;color:#fff;overflow:hidden}
+.bt{width:42px;height:58px;border-radius:12px;background:var(--tile2);display:flex;align-items:flex-end;justify-content:center;flex:0 0 42px;font-weight:800;font-size:10px;color:#fff;overflow:hidden;letter-spacing:.04em}
 .bt img{height:54px;width:auto}
-.bt.sk{background:#1B4FA0;align-items:center;letter-spacing:.06em}
-.bt.cp{background:#B3121F;align-items:center;font-size:9px}
+.bt.sk{background:#1B4FA0;align-items:center}
+.bt.cp{background:#B3121F;align-items:center;font-size:8px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips button{border:1.5px solid rgba(0,0,0,.18);border-radius:999px;padding:9px 14px;font-size:14px;font-weight:700}
 .chips button.on{background:var(--bk);color:#fff;border-color:var(--bk)}
+.hs{display:flex;flex-wrap:nowrap;gap:8px;overflow-x:auto;scrollbar-width:none;margin-left:-16px;margin-right:-16px;padding:0 16px}
+.hs::-webkit-scrollbar{display:none}
+.hs button{flex:0 0 auto}
+.seg{display:flex;background:var(--tile);border-radius:999px;padding:4px;gap:4px}
+.seg button{flex:1;text-align:center;font-size:14px;font-weight:700;padding:10px 6px;border-radius:999px;color:var(--mut)}
+.seg button.on{background:var(--bk);color:#fff}
+.pane{display:none}.pane.on{display:block}
 .bar{height:10px;border-radius:5px;background:var(--tile2);overflow:hidden}
 .bar i{display:block;height:100%;border-radius:5px;background:var(--bk)}
-/* overlays */
-.ov{position:fixed;inset:0;z-index:30;background:var(--bg);overflow:auto;transform:translateX(100%);transition:transform .28s;max-width:480px;margin:0 auto;padding-bottom:40px}
-.ov.on{transform:none}
-.back{width:42px;height:42px;border-radius:50%;background:var(--tile);display:flex;align-items:center;justify-content:center}
+.bar.t{height:6px}
+.search{display:flex;align-items:center;gap:10px;background:var(--tile);border-radius:999px;padding:0 16px;height:48px;margin-bottom:12px}
+.search input{flex:1;min-width:0;border:0;background:none;font-size:16px;outline:none}
+.tog{width:50px;height:30px;border-radius:15px;background:var(--tile2);position:relative;flex:0 0 50px;transition:.2s}
+.tog:after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.tog.on{background:var(--green)}.tog.on:after{left:23px}
+.field{background:var(--tile);border-radius:16px;padding:12px 16px;margin-bottom:8px}
+.field small{font-size:12px;color:var(--mut);display:block}
+.field input{border:0;background:none;font-size:17px;font-weight:700;width:100%;outline:none;margin-top:2px}
+.mapw{border-radius:22px;overflow:hidden;background:#DDE3E3}
+.mapw svg{display:block;width:100%;height:auto}
+.ov{position:fixed;top:0;bottom:0;left:0;right:0;z-index:30;background:var(--bg);overflow-y:auto;overflow-x:hidden;transform:translateX(105%);transition:transform .28s,visibility .28s;max-width:480px;margin:0 auto;padding-bottom:40px;visibility:hidden}
+.ov.on{transform:none;visibility:visible}
+.back{width:42px;height:42px;border-radius:50%;background:var(--tile);display:flex;align-items:center;justify-content:center;flex:0 0 42px}
 .dimbg{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:40;opacity:0;pointer-events:none;transition:opacity .2s}
 .dimbg.on{opacity:1;pointer-events:auto}
-.sheet{position:fixed;left:50%;bottom:0;transform:translate(-50%,105%);width:100%;max-width:480px;max-height:90vh;overflow:auto;background:var(--bg);border-radius:26px 26px 0 0;z-index:41;transition:transform .28s;padding:10px 18px 30px}
-.sheet.on{transform:translate(-50%,0)}
+.sheet{position:fixed;left:50%;bottom:0;transform:translate(-50%,105%);width:100%;max-width:480px;max-height:90vh;overflow-y:auto;background:var(--bg);border-radius:26px 26px 0 0;z-index:41;transition:transform .28s,visibility .28s;padding:10px 18px calc(30px + env(safe-area-inset-bottom));visibility:hidden}
+.sheet.on{transform:translate(-50%,0);visibility:visible}
 .grab{width:44px;height:5px;border-radius:3px;background:rgba(0,0,0,.2);margin:6px auto 14px}
-.x{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:50%;background:var(--tile);font-size:16px;text-align:center}
-.toast{position:fixed;left:50%;bottom:110px;transform:translate(-50%,20px);background:var(--bk);color:#fff;font-weight:700;font-size:14px;padding:12px 18px;border-radius:999px;opacity:0;transition:.25s;z-index:60;pointer-events:none;white-space:nowrap}
+.x{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:50%;background:var(--tile);font-size:16px;text-align:center;z-index:2}
+.sheet .h{padding-right:44px}
+.toast{position:fixed;left:50%;bottom:112px;transform:translate(-50%,20px);background:var(--bk);color:#fff;font-weight:700;font-size:14px;padding:12px 18px;border-radius:999px;opacity:0;transition:.25s;z-index:60;pointer-events:none;max-width:90vw;text-align:center}
 .toast.on{opacity:1;transform:translate(-50%,0)}
-canvas{touch-action:none}
-.m{max-width:80%;padding:11px 14px;border-radius:20px;font-size:15px;line-height:1.4}
+canvas{touch-action:none;display:block}
+.m{max-width:82%;padding:11px 14px;border-radius:20px;font-size:15px;line-height:1.4}
 .m small{display:block;font-size:11px;opacity:.6;margin-top:4px;text-align:right}
 .m.in{background:var(--tile);align-self:flex-start;border-bottom-left-radius:6px}
 .m.out{background:var(--bk);color:#fff;align-self:flex-end;border-bottom-right-radius:6px}
-/* login */
-#login{min-height:100vh;position:relative;color:#fff;background:url(/east-indies/img/gede.jpg) center/cover}
-#login:before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.4),rgba(13,13,13,.85) 50%,#0D0D0D)}
-#login>div{position:relative;padding:70px 24px 40px}
+.typebar{position:sticky;bottom:0;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:var(--bg);display:flex;gap:10px;border-top:1px solid var(--line)}
+.typebar input{flex:1;min-width:0;background:var(--tile);border:0;border-radius:999px;padding:13px 16px;font-size:16px;outline:none}
+.typebar button{flex:0 0 48px;height:48px;border-radius:50%;background:var(--bk);color:#fff;display:flex;align-items:center;justify-content:center}
+.pod{display:flex;align-items:flex-end;gap:8px}
+.pod>div{flex:1;text-align:center;min-width:0}
+.pod .av{margin:0 auto 8px}
+.pod .st{border-radius:16px 16px 8px 8px;background:var(--tile2);padding:12px 4px;font-weight:800}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.grid3 button{position:relative;aspect-ratio:1;border-radius:14px;overflow:hidden}
+.grid3 img{width:100%;height:100%;object-fit:cover}
+.grid3 button.on{outline:4px solid var(--gold);outline-offset:-4px}
+.grid3 span{position:absolute;left:6px;bottom:6px;right:6px;font-size:10px;font-weight:800;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.8);text-align:left}
+.paper{background:#fff;border-radius:18px;padding:18px;box-shadow:0 10px 30px rgba(0,0,0,.08);font-size:13px}
+.paper table{width:100%;border-collapse:collapse;margin-top:12px}
+.paper td,.paper th{padding:7px 4px 7px 0;border-bottom:1px solid #eee;text-align:left;font-size:12px;vertical-align:top}
+.paper th{color:var(--mut);font-weight:700}
+.paper .n{text-align:right;white-space:nowrap}
+.prog{display:flex;gap:6px;margin-top:4px}
+.prog i{flex:1;height:8px;border-radius:4px;background:var(--tile2)}
+.prog i.on{background:var(--green)}
+.tl{position:relative;padding-left:22px}
+.tl:before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:2px;background:var(--tile2)}
+.tl .e{position:relative;padding:8px 0}
+.tl .e:before{content:"";position:absolute;left:-21px;top:13px;width:12px;height:12px;border-radius:50%;background:var(--bk);border:2px solid var(--tile)}
+.tl .e.g:before{background:var(--green)}.tl .e.y:before{background:var(--gold)}.tl .e.r:before{background:var(--red)}
+.tl b{font-size:14px;display:block}.tl small{display:block;font-size:12px;color:var(--mut)}
+.cam{position:relative;width:180px;height:180px;border-radius:50%;margin:16px auto 14px;background:var(--tile);display:flex;align-items:center;justify-content:center;overflow:hidden;border:4px solid var(--bk)}
+.cam img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.offline{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700}
+#login{min-height:100vh;position:relative;color:#fff;background:#0D0D0D url(/east-indies/img/gede.jpg) center/cover}
+#login:before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.4),rgba(13,13,13,.86) 50%,#0D0D0D)}
+#login>div{position:relative;padding:64px 24px 40px}
+.vbar{display:flex;align-items:flex-end;gap:10px;position:relative;margin-top:8px}
+.vbar>div{flex:1;text-align:center;position:relative;z-index:1;min-width:0}.vbar .ba{height:120px;display:flex;align-items:flex-end}.vbar .ba i{width:100%}.vbar .nm{display:block;font-size:12px;font-weight:700;line-height:18px;margin-top:6px}.vbar .vl{display:block;font-size:11px;color:var(--mut);line-height:16px}
+.vbar i{display:block;border-radius:10px;background:var(--bk)}
+.vbar small{font-size:11px;color:var(--mut);margin-top:6px}
+.vbar .tgt{height:0!important;position:absolute;left:0;right:0;border-top:2px dashed rgba(0,0,0,.45);pointer-events:none;z-index:2}
+.wa{background:#25D366;color:#fff}
 </style>
 </head>
 <body>
 <div class="app">
 
-<!-- LOGIN -->
 <section class="scr on" id="login"><div>
   <img src="/east-indies/img/logo-sidco-w.png" alt="Spice Islands" style="height:66px;margin-bottom:28px">
   <p class="tag" style="color:rgba(255,255,255,.6)">Spice Islands · Team</p>
   <p class="h" style="font-size:46px;margin:10px 0 12px">Welcome to<br>work.</p>
   <p style="color:rgba(255,255,255,.8);font-size:15px">Reps and office, one app. Log in with your WhatsApp code.</p>
-  <div style="margin-top:38px;background:rgba(30,30,30,.9);border-radius:18px;padding:16px 18px"><small style="color:rgba(255,255,255,.6);font-size:12px">WhatsApp number</small><div style="font-size:20px;font-weight:700;margin-top:4px">+62 812 •••• 4471</div></div>
-  <p class="tag" style="color:rgba(255,255,255,.6);margin:30px 0 10px">Demo · pick who you are</p>
+  <div style="margin-top:34px;background:rgba(30,30,30,.9);border-radius:18px;padding:16px 18px"><small style="color:rgba(255,255,255,.6);font-size:12px">WhatsApp number</small><div style="font-size:20px;font-weight:700;margin-top:4px">+62 812 •••• 4471</div></div>
+  <p class="tag" style="color:rgba(255,255,255,.6);margin:28px 0 10px">Demo · choose who you are</p>
   <button class="btn wt" data-login="rep">Log in as a rep · Agung</button>
   <button class="btn ol" data-login="office" style="margin-top:10px;border-color:#fff;color:#fff">Log in as office · Audrey</button>
-  <p style="text-align:center;font-size:12px;color:rgba(255,255,255,.55);margin-top:16px">Location is shared only while a rep is on shift</p>
+  <p style="text-align:center;font-size:12px;color:rgba(255,255,255,.55);margin-top:16px">A rep's location is shared only while on shift</p>
   <a href="/east-indies/insider/" style="display:block;text-align:center;font-size:13px;color:rgba(255,255,255,.75);margin-top:22px;text-decoration:underline">← Back to the bars' app</a>
 </div></section>
 
-<!-- ============ REP ============ -->
-<section class="scr" id="r-route">
-  <div class="hd"><div><p class="tag">Canggu · today</p><p class="h" style="font-size:30px;margin-top:6px">Morning, Agung</p></div><button class="av" data-logout>AR</button></div>
+<section class="scr" id="r-today">
+  <div class="hd"><div><p class="tag">Canggu · <span class="today"></span></p><p class="h" style="font-size:30px;margin-top:6px">Morning, Agung</p></div><button class="av" data-scr="r-me" aria-label="My profile"><img src="/east-indies/img/rep-agung.jpg" alt=""></button></div>
   <div class="w">
     <div class="blk" style="display:flex;align-items:center;gap:16px">
-      <svg width="78" height="78" viewBox="0 0 78 78"><circle cx="39" cy="39" r="32" fill="none" stroke="#333" stroke-width="8"/><circle id="ring" cx="39" cy="39" r="32" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-dasharray="20.1 201" transform="rotate(-90 39 39)" style="transition:stroke-dasharray .6s"/><text id="ringt" x="39" y="45" text-anchor="middle" fill="#fff" font-size="18" font-weight="800" font-family="Inter">2/20</text></svg>
-      <div><b style="font-size:18px" id="donet">2 bars done</b><br><small style="font-size:13px" id="dones">31 km route · 1 order · 0 flags</small><div style="margin-top:8px;display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700"><span class="dot g"></span>On shift since 08:55</div></div>
+      <svg width="78" height="78" viewBox="0 0 78 78" style="flex:0 0 78px"><circle cx="39" cy="39" r="32" fill="none" stroke="#333" stroke-width="8"/><circle id="ring" cx="39" cy="39" r="32" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-dasharray="20.1 201" transform="rotate(-90 39 39)" style="transition:stroke-dasharray .6s"/><text id="ringt" x="39" y="45" text-anchor="middle" fill="#fff" font-size="18" font-weight="800" font-family="Inter,sans-serif">2/20</text></svg>
+      <div style="min-width:0"><b style="font-size:18px;display:block" id="donet">2 bars done</b><small style="display:block;font-size:13px;margin-top:2px" id="dones">31 km route · 1 order · 0 flags</small><div style="margin-top:8px;display:flex;gap:10px;flex-wrap:wrap"><span class="offline"><span class="dot g"></span>On shift 08:55</span><span class="offline" style="color:rgba(255,255,255,.7)">✓ Works offline</span></div></div>
     </div>
-    <div class="photo" style="margin-top:12px;min-height:290px;display:flex;align-items:flex-end">
+    <div class="photo" style="margin-top:12px;min-height:300px;display:flex;align-items:flex-end">
       <img src="/east-indies/img/g3.jpg" alt="" id="nimg">
       <div style="padding:18px;width:100%"><p class="tag" id="nlab">Next stop · 3 of 20</p><p style="font-size:28px;font-weight:800;letter-spacing:-.03em;margin:4px 0 2px" id="nname">The Driftwood</p><p style="font-size:13px;opacity:.85" id="nsub">1.8 km · 6 min by bike · due to reorder</p>
-      <div style="display:flex;gap:8px;margin-top:14px"><a class="btn wt" style="height:50px;font-size:15px;flex:1" href="https://maps.google.com" target="_blank" rel="noopener">Navigate</a><button class="btn" style="height:50px;font-size:15px;flex:1;background:var(--green)" data-ov="visit">I've arrived</button></div></div>
+      <div style="display:flex;gap:8px;margin-top:14px"><a class="btn wt sm" style="flex:1" id="navlink" href="https://www.google.com/maps/search/Canggu+Bali" target="_blank" rel="noopener">Navigate</a><button class="btn gr sm" style="flex:1" id="arrive">I've arrived</button></div></div>
     </div>
+    <div class="sec">Today's route <span>31 km · ~2h 10m riding</span></div>
+    <div class="mapw" id="repmap"></div>
     <div class="sec">Coming up</div>
-    <div class="tile" style="padding:4px 16px" id="upcoming">
-      <div class="li"><span class="av l" style="width:34px;height:34px;flex-basis:34px">4</span><div><b>Kopi Laut</b><small>Restaurant · grade B</small></div><small>~11:40</small></div>
-      <div class="li"><span class="av l" style="width:34px;height:34px;flex-basis:34px">5</span><div><b>Rumah Senja</b><small style="color:var(--red)">At risk · 5 wks no order</small></div><small>~12:50</small></div>
-      <div class="li"><span class="av l" style="width:34px;height:34px;flex-basis:34px">6</span><div><b>Salt &amp; Smoke</b><small>Insider fan · 14 scans</small></div><small>~14:00</small></div>
-    </div>
+    <div class="tile l" id="upcoming"></div>
   </div>
 </section>
 
 <section class="scr" id="r-outlets">
-  <div class="hd"><div><p class="tag">My area · Canggu</p><p class="h" style="margin-top:6px">Outlets</p></div><button class="av" data-logout>AR</button></div>
+  <div class="hd"><div><p class="tag">My area · Canggu</p><p class="h" style="margin-top:6px">Outlets</p></div><button class="av" data-scr="r-me" aria-label="My profile"><img src="/east-indies/img/rep-agung.jpg" alt=""></button></div>
   <div class="w">
-    <div class="chips" style="margin-bottom:12px"><button class="on">All 64</button><button>Due visit</button><button>At risk</button><button>Grade A</button></div>
-    <div class="tile" style="padding:4px 16px">
-      <button class="li" data-sheet="outlet"><span class="av">TD</span><div><b>The Driftwood</b><small>Beach bar · A · last order 16 days</small></div><span class="chip" style="background:#fff">Due</span></button>
-      <button class="li" data-sheet="outlet"><span class="av">SS</span><div><b>Salt &amp; Smoke</b><small>Bar · B · last order 1 wk</small></div><span class="chip" style="background:#DDF1E4;color:var(--green)">Ordering</span></button>
-      <button class="li" data-sheet="outlet"><span class="av">RS</span><div><b>Rumah Senja</b><small>Restaurant · B · 5 wks</small></div><span class="chip" style="background:#F8DEDE;color:var(--red)">At risk</span></button>
-      <button class="li" data-sheet="outlet"><span class="av">KL</span><div><b>Kopi Laut</b><small>Restaurant · B · 3 wks</small></div><span class="chip" style="background:#fff">Due</span></button>
-      <button class="li" data-sheet="outlet"><span class="av">BB</span><div><b>Batu Bolong Bar</b><small>Bar · A · visited today</small></div><span class="chip" style="background:#DDF1E4;color:var(--green)">Ordering</span></button>
-    </div>
+    <div class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input placeholder="Search my outlets" id="rsearch"></div>
+    <div class="hs chips" id="rfilt" style="margin-bottom:12px"><button class="on" data-f="all">All</button><button data-f="Due">Due visit</button><button data-f="At risk">At risk</button><button data-f="Ordering">Ordering</button><button data-f="A">Grade A</button></div>
+    <div class="tile l" id="rlist"></div>
   </div>
 </section>
 
 <section class="scr" id="r-chats">
-  <div class="hd"><div><p class="tag">From the bars' Insider app</p><p class="h" style="margin-top:6px">Bar chats</p></div><button class="av" data-logout>AR</button></div>
-  <div class="w">
-    <div class="tile" style="padding:4px 16px">
-      <button class="li" data-ov="chat"><span class="av">TD</span><div><b>The Driftwood</b><small>🛒 New order · London Dry × 6, Matahari × 2</small></div><span class="bdg" style="position:static">1</span></button>
-      <button class="li" data-ov="chat"><span class="av">SS</span><div><b>Salt &amp; Smoke</b><small>📣 Event support · guest bartender, 14 Feb</small></div><span class="bdg" style="position:static">1</span></button>
-      <button class="li" data-ov="chat"><span class="av">LP</span><div><b>Laguna Pool Club</b><small>🏆 Registered for the competition</small></div><span class="bdg" style="position:static">1</span></button>
-      <button class="li" data-ov="chat"><span class="av">KL</span><div><b>Kopi Laut</b><small>You: See you Thursday 👍</small></div><small>Mon</small></button>
-    </div>
-  </div>
+  <div class="hd"><div><p class="tag">From the bars' Insider app</p><p class="h" style="margin-top:6px">Bar chats</p></div><button class="av" data-scr="r-me" aria-label="My profile"><img src="/east-indies/img/rep-agung.jpg" alt=""></button></div>
+  <div class="w"><div class="tile l" id="clist"></div>
+  <p style="font-size:12px;color:var(--mut);text-align:center;margin-top:12px">Orders, event requests and messages from bars land here, in one place.</p></div>
 </section>
 
-<section class="scr" id="r-targets">
-  <div class="hd"><div><p class="tag">This month · day 22 of 31</p><p class="h" style="margin-top:6px">My targets</p></div><button class="av" data-logout>AR</button></div>
-  <div class="w">
-    <div class="blk"><p class="tag">Cases sold</p><p style="font-size:48px;font-weight:800;letter-spacing:-.05em;margin:6px 0 10px">142<span style="font-size:22px;opacity:.55"> / 155</span></p><div class="bar" style="background:#333"><i style="width:92%;background:#fff"></i></div><small style="display:block;margin-top:8px;font-size:13px">13 cases to go · you're #1 this month 🏆</small></div>
+<section class="scr" id="r-me">
+  <div class="w" style="padding-top:18px">
+    <div class="blk" style="display:flex;gap:14px;align-items:center"><span class="av" style="width:72px;height:72px;flex-basis:72px"><img src="/east-indies/img/rep-agung.jpg" alt=""></span><div style="min-width:0"><b style="font-size:22px;letter-spacing:-.02em;display:block">Agung Rahmawan</b><small style="display:block;font-size:13px;margin-top:2px">Sales rep · Canggu · DK 4821 AB</small><span class="chip" style="margin-top:8px;background:#2a2a2a;color:#fff">🏆 #1 this month</span></div></div>
+    <div class="sec">This month</div>
+    <div class="tile"><b style="font-size:40px;letter-spacing:-.05em;display:block">142<span style="font-size:20px;color:var(--mut)"> / 155 cases</span></b><div class="bar" style="margin-top:10px"><i style="width:92%"></i></div><small style="display:block;margin-top:8px;color:var(--mut);font-size:13px">13 cases to go · hit rate 60% · 6 new venues</small></div>
     <div class="sec">By brand</div>
-    <div class="tile">
-      <div style="margin-bottom:14px"><div style="display:flex;justify-content:space-between;font-size:14px;font-weight:700;margin-bottom:6px"><span>Skyy Vodka</span><span>58 / 60</span></div><div class="bar"><i style="width:97%"></i></div></div>
-      <div style="margin-bottom:14px"><div style="display:flex;justify-content:space-between;font-size:14px;font-weight:700;margin-bottom:6px"><span>East Indies Gin</span><span>49 / 55</span></div><div class="bar"><i style="width:89%"></i></div></div>
-      <div style="margin-bottom:14px"><div style="display:flex;justify-content:space-between;font-size:14px;font-weight:700;margin-bottom:6px"><span>Campari</span><span>21 / 25</span></div><div class="bar"><i style="width:84%"></i></div></div>
-      <div><div style="display:flex;justify-content:space-between;font-size:14px;font-weight:700;margin-bottom:6px"><span>Maluku Rum</span><span>14 / 15</span></div><div class="bar"><i style="width:93%"></i></div></div>
-    </div>
+    <div class="tile" id="mybrands"></div>
     <div class="sec">Leaderboard</div>
-    <div class="tile" style="padding:4px 16px">
-      <div class="li"><span class="av">1</span><div><b>Agung R. (you)</b><small>Canggu · hit rate 60%</small></div><b>142</b></div>
-      <div class="li"><span class="av l">2</span><div><b>Wayan S.</b><small>Seminyak · 51%</small></div><b>118</b></div>
-      <div class="li"><span class="av l">3</span><div><b>Putu N.</b><small>Denpasar · 48%</small></div><b>96</b></div>
-      <div class="li"><span class="av l">4</span><div><b>Komang D.</b><small>Jimbaran · 40%</small></div><b>86</b></div>
+    <div class="tile l" id="mylb"></div>
+    <div class="sec">Settings</div>
+    <div class="tile l">
+      <div class="li"><div><b>Language</b><small>Bahasa Indonesia or English</small></div><div class="seg" style="flex:0 0 auto;padding:3px"><button class="on" style="padding:7px 12px">EN</button><button style="padding:7px 12px">ID</button></div></div>
+      <div class="li"><div><b>Works without signal</b><small>0 visits waiting to send</small></div><span class="r"><span class="chip g">✓ Synced</span></span></div>
+      <div class="li"><div><b>Share location on shift</b><small>Switches off when you end your shift</small></div><button class="tog on" data-tog aria-label="Share location"></button></div>
     </div>
+    <button class="btn ol" style="margin-top:16px" data-logout>End shift &amp; log out</button>
   </div>
 </section>
 
-<!-- ============ OFFICE ============ -->
 <section class="scr" id="o-live">
-  <div class="hd"><div><p class="tag">Office · live now</p><p class="h" style="margin-top:6px">Live board</p></div><button class="av" data-logout>AP</button></div>
+  <div class="hd"><div><p class="tag">Office · updated <span class="nowt"></span></p><p class="h" style="margin-top:6px">Live board</p></div><button class="av" data-logout aria-label="Log out">AP</button></div>
   <div class="w">
-    <div class="kpi"><div style="background:var(--bk);color:#fff"><b>23<span style="font-size:16px;opacity:.55">/78</span></b><small style="color:rgba(255,255,255,.6)">Visits done</small></div><div><b>14</b><small>Orders taken</small></div><div><b>37</b><small>Cases sold</small></div><div style="background:#F8DEDE"><b style="color:var(--red)">3</b><small>Flags to review</small></div></div>
-    <div class="sec">Team right now <span style="letter-spacing:0;text-transform:none;display:flex;align-items:center;gap:6px"><span class="dot g"></span>4 on shift</span></div>
-    <div class="tile" style="padding:4px 16px">
-      <button class="li" data-sheet="replay"><span class="av">AR</span><div><b>Agung R. · Canggu</b><small><span class="dot g"></span> At The Driftwood</small><div class="bar" style="margin-top:6px;height:6px"><i style="width:35%"></i></div></div><b>7/20</b></button>
-      <button class="li" data-sheet="replay"><span class="av">WS</span><div><b>Wayan S. · Seminyak</b><small><span class="dot y"></span> Riding to Bar Sore</small><div class="bar" style="margin-top:6px;height:6px"><i style="width:38%"></i></div></div><b>8/21</b></button>
-      <button class="li" data-sheet="replay"><span class="av">KD</span><div><b>Komang D. · Jimbaran</b><small style="color:var(--red)"><span class="dot r"></span> 45 min behind</small><div class="bar" style="margin-top:6px;height:6px"><i style="width:17%;background:var(--red)"></i></div></div><b>3/18</b></button>
-      <button class="li" data-sheet="replay"><span class="av">PN</span><div><b>Putu N. · Denpasar</b><small><span class="dot g"></span> At Warung Hijau</small><div class="bar" style="margin-top:6px;height:6px"><i style="width:26%"></i></div></div><b>5/19</b></button>
-    </div>
+    <div class="kpi"><div class="dk"><b id="kvis">18</b><small>Visits done</small></div><div><b>14</b><small>Orders taken</small></div><div><b>37</b><small>Cases sold</small></div><div class="rd"><b id="kflag">3</b><small>Flags to review</small></div></div>
+    <div class="sec">Team right now <span style="display:flex;align-items:center;gap:6px"><span class="dot g"></span>4 on shift</span></div>
+    <div class="seg" style="margin-bottom:10px"><button class="on" data-pane="lv-list">List</button><button data-pane="lv-map">Map</button></div>
+    <div class="pane on" id="lv-list"><div class="tile l" id="livelist"></div><p style="font-size:12px;color:var(--mut);text-align:center;margin-top:8px">Tap a rep to replay their day</p></div>
+    <div class="pane" id="lv-map"><div class="mapw" id="livemap"></div><div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:8px;font-size:12px;font-weight:700"><span class="offline"><span class="dot g"></span>At a venue</span><span class="offline"><span class="dot y"></span>Riding</span><span class="offline"><span class="dot r"></span>Behind</span></div></div>
     <div class="sec">Flags to review</div>
-    <div class="tile" style="padding:4px 16px">
-      <div class="li"><span class="chip" style="background:#F8DEDE;color:var(--red)">SHORT</span><div><b>Wayan at Kafe Nusa: 4 min</b><small>No photo of the order</small></div></div>
-      <div class="li"><span class="chip" style="background:#F6E8CC;color:var(--gold)">GPS</span><div><b>Putu 600 m from Warung Hijau</b><small>Manager signature received</small></div></div>
-      <div class="li"><span class="chip" style="background:#F8DEDE;color:var(--red)">BEHIND</span><div><b>Komang 45 min behind route</b><small>3 stops may be missed</small></div></div>
-    </div>
+    <div class="tile l" id="flags"></div>
+  </div>
+</section>
+
+<section class="scr" id="o-routes">
+  <div class="hd"><div><p class="tag"><span class="today"></span> · 4 reps · 78 venues</p><p class="h" style="margin-top:6px">Plan routes</p></div><button class="av" data-logout aria-label="Log out">AP</button></div>
+  <div class="w">
+    <div class="tile l" id="routelist"></div>
+    <button class="btn" style="margin-top:12px" id="optall">Optimise all routes</button>
+    <div class="sec">Agung's best route</div>
+    <div class="mapw" id="routemap"></div>
+    <div class="kpi k3" style="margin-top:8px"><div><b>20</b><small>Stops</small></div><div><b>31 km</b><small>Riding</small></div><div><b>2h 10m</b><small>On the bike</small></div></div>
+    <p style="font-size:12px;color:var(--mut);text-align:center;margin-top:10px;line-height:1.5">Grade A bars visited weekly, B every 2 weeks, C monthly. At-risk bars are added automatically.</p>
   </div>
 </section>
 
 <section class="scr" id="o-crm">
-  <div class="hd"><div><p class="tag">312 outlets · 4 areas</p><p class="h" style="margin-top:6px">CRM</p></div><button class="av" data-logout>AP</button></div>
+  <div class="hd"><div><p class="tag">312 outlets · 4 areas</p><p class="h" style="margin-top:6px">CRM</p></div><button class="av" data-logout aria-label="Log out">AP</button></div>
   <div class="w">
-    <div class="chips" style="margin-bottom:12px"><button class="on">All</button><button>Bars 118</button><button>Hotels 41</button><button>Beach clubs 22</button><button>At risk 9</button></div>
-    <div class="tile" style="padding:4px 16px">
-      <button class="li" data-sheet="outlet"><span class="av">TD</span><div><b>The Driftwood</b><small>Beach bar · A · Canggu · Agung</small></div><span class="chip" style="background:#DDF1E4;color:var(--green)">Ordering</span></button>
-      <button class="li" data-sheet="outlet"><span class="av">SO</span><div><b>Sunset Social</b><small>Bar · A · Seminyak · Wayan</small></div><span class="chip" style="background:#F8DEDE;color:var(--red)">At risk</span></button>
-      <button class="li" data-sheet="outlet"><span class="av">CH</span><div><b>The Cliff House</b><small>Hotel · A · Jimbaran · Komang</small></div><span class="chip" style="background:#DDF1E4;color:var(--green)">Ordering</span></button>
-      <button class="li" data-sheet="outlet"><span class="av">LP</span><div><b>Laguna Pool Club</b><small>Beach club · A · Jimbaran</small></div><span class="chip" style="background:#fff">New</span></button>
-      <button class="li" data-sheet="outlet"><span class="av">RS</span><div><b>Rumah Senja</b><small>Restaurant · B · Canggu · Agung</small></div><span class="chip" style="background:#F8DEDE;color:var(--red)">At risk</span></button>
-      <button class="li" data-sheet="outlet"><span class="av">BR</span><div><b>Bottle Shop Renon</b><small>Retail · C · Denpasar · Putu</small></div><span class="chip" style="background:#DDF1E4;color:var(--green)">Ordering</span></button>
+    <div class="seg" style="margin-bottom:14px"><button class="on" data-pane="crm-out">Outlets</button><button data-pane="crm-tgt">Targets &amp; brands</button></div>
+    <div class="pane on" id="crm-out">
+      <div class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input placeholder="Search 312 outlets" id="osearch"></div>
+      <div class="hs chips" id="ofilt" style="margin-bottom:12px"><button class="on" data-f="all">All 312</button><button data-f="Bar">Bars 118</button><button data-f="Restaurant">Restaurants 96</button><button data-f="Hotel">Hotels 41</button><button data-f="Beach club">Beach clubs 22</button><button data-f="Retail">Retail 35</button><button data-f="At risk">At risk 9</button></div>
+      <div class="tile l" id="olist"></div>
+      <div style="display:flex;gap:8px;margin-top:12px"><button class="btn ol sm" data-toast="Upload your outlet list as a CSV file">Import CSV</button><button class="btn sm" data-toast="The new outlet form opens here">+ Add outlet</button></div>
+    </div>
+    <div class="pane" id="crm-tgt">
+      <div class="blk"><p class="tag">Cases vs target · this month</p><p style="font-size:46px;font-weight:800;letter-spacing:-.05em;margin:6px 0 10px">442<span style="font-size:22px;opacity:.55"> / 560</span></p><div class="bar" style="background:#333"><i style="width:79%;background:#fff"></i></div><small style="display:block;margin-top:8px;font-size:13px">79% · on track</small></div>
+      <div class="kpi k3" style="margin-top:8px"><div><b>184</b><small>Active outlets ▲9</small></div><div><b>19/20</b><small>New listings</small></div><div><b>18jt</b><small>Promo of 25jt</small></div></div>
+      <div class="sec">Reps vs monthly target</div>
+      <div class="tile"><div class="vbar" id="repbars"></div><p style="font-size:12px;color:var(--mut);margin-top:10px">Dashed line = 100% of target. Gold and red show who needs support.</p></div>
+      <div class="sec">Brand performance</div>
+      <div class="tile l" id="brandperf"></div>
+      <div class="blk" style="margin-top:12px;display:flex;gap:12px;align-items:center"><span style="font-size:26px">📄</span><div style="flex:1;min-width:0"><b style="font-size:15px;display:block">Brand report ready: Skyy</b><small style="display:block;font-size:12px">Outlets stocking, menu placements, competitor prices</small></div><button class="chip w" data-toast="Sent to the brand owner as a PDF">Send</button></div>
     </div>
   </div>
 </section>
 
-<section class="scr" id="o-appr">
-  <div class="hd"><div><p class="tag">Purchase requests &amp; POs</p><p class="h" style="margin-top:6px">Approvals</p></div><button class="av" data-logout>AP</button></div>
+<section class="scr" id="o-orders">
+  <div class="hd"><div><p class="tag">Purchase requests &amp; POs</p><p class="h" style="margin-top:6px">Orders</p></div><button class="av" data-logout aria-label="Log out">AP</button></div>
   <div class="w">
-    <div class="blk" style="display:flex;justify-content:space-between;align-items:center"><div><p class="tag">Waiting for you</p><p style="font-size:40px;font-weight:800;letter-spacing:-.04em" id="apn">4</p></div><div style="text-align:right"><small>Open orders</small><b style="display:block;font-size:20px">Rp 412jt</b></div></div>
-    <div class="tile" style="padding:4px 16px;margin-top:12px" id="aplist">
-      <button class="li" data-sheet="appr" data-a="URGENT · PR-0421|Bar mats, branded · 300|Bali Print House · 300 pcs × Rp 25.000|Rp 7.500.000|Wayan S. · Sales|Gin night roll-out, Seminyak"><span class="chip" style="background:#F8DEDE;color:var(--red)">URGENT</span><div><b>Bar mats, branded · 300</b><small>Bali Print House · Wayan</small></div><b>Rp 7,5jt</b></button>
-      <button class="li" data-sheet="appr" data-a="PR-0417|Pomelo Pink Gin · 60 cs|Spice Islands Distillery · 60 cs × Rp 690.000|Rp 41.400.000|Justin · Purchasing|Restock before the Matahari launch"><span class="chip" style="background:#fff">PR</span><div><b>Pomelo Pink Gin · 60 cs</b><small>Spice Islands Distillery · Justin</small></div><b>Rp 41jt</b></button>
-      <button class="li" data-sheet="appr" data-a="PR-0424|Skyy Vodka 700ml · 150 cs|Brand principal · 150 cs|Rp 121.000.000|Justin · Purchasing|Monthly Skyy stock"><span class="chip" style="background:#fff">PR</span><div><b>Skyy Vodka 700ml · 150 cs</b><small>Brand principal · Justin</small></div><b>Rp 121jt</b></button>
-      <button class="li" data-sheet="appr" data-a="PR-0422|Motorbike service × 2|Bengkel Canggu · Agung, Komang|Rp 1.600.000|Sari L. · Office|Routine service, 10,000 km"><span class="chip" style="background:#fff">PR</span><div><b>Motorbike service × 2</b><small>Office · Sari</small></div><b>Rp 1,6jt</b></button>
+    <div class="seg" style="margin-bottom:14px"><button class="on" data-pane="ord-ap">Approvals · <span id="apcount">3</span></button><button data-pane="ord-all">All orders</button></div>
+    <div class="pane on" id="ord-ap">
+      <div class="tile l" id="aplist"></div>
+      <div class="tile" style="margin-top:12px"><b style="font-size:14px;display:block">Auto-approve rules</b><small style="display:block;color:var(--mut);font-size:13px;margin-top:6px;line-height:1.6">✓ Repeat orders within ±5% of last price<br>✓ Anything under Rp 2.000.000<br>✓ Stock from Spice Islands Distillery</small><small style="display:block;color:var(--mut);font-size:11px;margin-top:8px">Only people with permission (owner, finance) can change the rules.</small></div>
     </div>
-    <p style="font-size:12px;color:var(--mut);text-align:center;margin-top:12px">Auto-approved: repeat orders within 5% of last price, and anything under Rp 2jt</p>
+    <div class="pane" id="ord-all">
+      <div class="hs chips" id="stfilt" style="margin-bottom:4px"><button class="on" data-f="all">All</button><button data-f="Requested">Requested</button><button data-f="On hold">On hold</button><button data-f="Approved">Approved</button><button data-f="PO sent">PO sent</button><button data-f="To be paid">To be paid</button><button data-f="Paid">Paid</button></div>
+      <div id="allorders"></div>
+      <button class="btn ol sm" style="margin-top:12px" data-toast="Exported to Excel for finance">Export to Excel</button>
+    </div>
   </div>
 </section>
 
 <section class="scr" id="o-ins">
-  <div class="hd"><div><p class="tag">✦ Your week in 60 seconds</p><p class="h" style="margin-top:6px;font-size:28px">Best week yet: 121 cases, up 9%</p></div></div>
+  <div class="hd"><div><p class="tag">✦ Insights</p><p class="h" style="margin-top:6px">Your business</p></div><button class="av" data-logout aria-label="Log out">AP</button></div>
   <div class="w">
-    <div class="tile">
-      <div style="display:flex;justify-content:space-between;align-items:baseline"><b style="font-size:15px">Reps vs target</b><small style="color:var(--mut)">79% · on track</small></div>
-      <div style="display:flex;align-items:flex-end;gap:12px;height:150px;margin-top:16px;position:relative">
-        <div style="position:absolute;left:0;right:0;bottom:122px;border-top:2px dashed rgba(0,0,0,.35)"></div>
-        <div style="flex:1;text-align:center"><div style="height:112px;background:var(--bk);border-radius:10px"></div><small style="font-size:11px;color:var(--mut)">Agung</small></div>
-        <div style="flex:1;text-align:center"><div style="height:103px;background:var(--bk);border-radius:10px"></div><small style="font-size:11px;color:var(--mut)">Wayan</small></div>
-        <div style="flex:1;text-align:center"><div style="height:90px;background:var(--gold);border-radius:10px"></div><small style="font-size:11px;color:var(--mut)">Putu</small></div>
-        <div style="flex:1;text-align:center"><div style="height:77px;background:var(--red);border-radius:10px"></div><small style="font-size:11px;color:var(--mut)">Komang</small></div>
+    <div class="seg" style="margin-bottom:14px"><button class="on" data-pane="ins-week">This week</button><button data-pane="ins-lb">Leaderboard</button><button data-pane="ins-insider">Insider</button></div>
+    <div class="pane on" id="ins-week">
+      <div class="blk"><p class="tag">Your week in 60 seconds · Monday 07:00</p><p style="font-size:24px;font-weight:800;letter-spacing:-.03em;line-height:1.15;margin-top:8px">Best week since launch: 121 cases, up 9%.</p><p style="font-size:14px;color:rgba(255,255,255,.75);margin-top:8px;line-height:1.45">Agung is turning 60% of visits into orders. Three regular venues have gone quiet, and Absolut is undercutting Skyy in Seminyak.</p></div>
+      <div class="sec">Wins</div>
+      <div class="tile l">
+        <div class="li"><span class="av s" style="background:var(--greenbg);color:var(--green)">↑</span><div><b>Agung signed 2 new beach clubs</b><small>Canggu</small></div></div>
+        <div class="li"><span class="av s" style="background:var(--greenbg);color:var(--green)">↑</span><div><b>Gin tastings converted 7 of 10</b><small>Tasting → order within a week</small></div></div>
+        <div class="li"><span class="av s" style="background:var(--greenbg);color:var(--green)">↑</span><div><b>Every planned visit had a photo</b><small>100% proof of visit</small></div></div>
       </div>
+      <div class="sec">Watch out</div>
+      <div class="tile l">
+        <div class="li"><span class="av s" style="background:var(--redbg);color:var(--red)">!</span><div><b>3 regulars haven't ordered in 4–6 weeks</b><small>Rumah Senja, Sunset Social, Jimbaran Bay Grill</small></div></div>
+        <div class="li"><span class="av s" style="background:var(--redbg);color:var(--red)">!</span><div><b>Komang's hit rate 40%, down from 49%</b><small>Fewer visits ending in an order</small></div></div>
+        <div class="li"><span class="av s" style="background:var(--goldbg);color:var(--gold)">!</span><div><b>Wayan had 2 visits under 5 minutes</b><small>Flagged for review</small></div></div>
+      </div>
+      <div class="sec">Competitor watch</div>
+      <div class="tile l">
+        <div class="li"><span class="bt sk">SKYY</span><div><b>Absolut in 9 Seminyak venues</b><small>Rp 75k a shot · Rp 10k below Skyy</small></div></div>
+        <div class="li"><span class="bt" style="background:#2B6CB0;align-items:center">GIN</span><div><b>Bombay on 4 new Canggu menus</b><small>Spotted in shelf checks</small></div></div>
+      </div>
+      <div class="sec">Suggested this week</div>
+      <div class="tile l">
+        <div class="li"><div><b>Add the 3 quiet venues to Thursday's routes</b></div><button class="chip k" data-done="Added to Thursday's routes">Add</button></div>
+        <div class="li"><div><b>Run a Skyy promo night in Seminyak</b></div><button class="chip k" data-done="Task created for Wayan">Create</button></div>
+        <div class="li"><div><b>Pair Komang with Agung for a ride-along day</b></div><button class="chip k" data-done="Ride-along booked for Tuesday">Book</button></div>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:12px"><button class="btn ol sm" data-toast="PDF downloaded">Download PDF</button><button class="btn sm wa" data-toast="Sent to WhatsApp">Send to WhatsApp</button></div>
     </div>
-    <div class="sec">Brands this month</div>
-    <div class="tile" style="padding:4px 16px">
-      <div class="li"><span class="bt sk">SKYY</span><div><b>Skyy Vodka</b><small>141 outlets</small></div><b>204 cs</b></div>
-      <div class="li"><span class="bt"><img src="/east-indies/img/b/london.png" alt=""></span><div><b>East Indies Gin</b><small>112 outlets</small></div><b>158 cs</b></div>
-      <div class="li"><span class="bt cp">CAMPARI</span><div><b>Campari</b><small>64 outlets</small></div><b>52 cs</b></div>
-      <div class="li"><span class="bt"><img src="/east-indies/img/b/tavu.png" alt=""></span><div><b>Maluku Rum</b><small>38 outlets</small></div><b>31 cs</b></div>
+    <div class="pane" id="ins-lb">
+      <div class="seg" style="margin-bottom:14px"><button>Week</button><button class="on">Month</button><button>Year</button></div>
+      <div class="tile"><p class="tag" style="text-align:center;margin-bottom:14px">Agent of the month · by cases sold</p><div class="pod" id="podium"></div></div>
+      <div class="sec">All reps</div>
+      <div class="tile l" id="lbtable"></div>
     </div>
-    <div class="sec">This week</div>
-    <div class="tile" style="padding:4px 16px">
-      <div class="li"><span class="av" style="background:#DDF1E4;color:var(--green)">↑</span><div><b>Gin tastings converted 7 of 10</b><small>Win</small></div></div>
-      <div class="li"><span class="av" style="background:#F8DEDE;color:var(--red)">!</span><div><b>3 regular bars gone quiet</b><small>Rumah Senja, Sunset Social, Jimbaran Bay Grill</small></div></div>
-      <div class="li"><span class="av" style="background:#F8DEDE;color:var(--red)">€</span><div><b>Absolut Rp 10k under Skyy</b><small>Spotted in 9 Seminyak venues</small></div></div>
-      <div class="li"><span class="av" style="background:#F6E8CC;color:var(--gold)">★</span><div><b>Insider: 124 scans, 41 posts</b><small>Salt &amp; Smoke is a big fan, push a deal</small></div></div>
+    <div class="pane" id="ins-insider">
+      <div class="kpi k3"><div class="dk"><b>186</b><small>Keyrings out</small></div><div><b>124</b><small>Scanned · 67%</small></div><div><b>41</b><small>Posts ▲15</small></div><div><b>18</b><small>Requests</small></div><div><b>12</b><small>Deals claimed</small></div><div><b>96jt</b><small>From deals</small></div></div>
+      <div class="sec">Venues</div>
+      <div class="tile l" id="insvenues"></div>
+      <p style="font-size:12px;color:var(--mut);margin:8px 4px 0">"Opportunity" = loves the brand but isn't ordering much yet. Sent to the rep.</p>
+      <div class="sec">Share &amp; Win · 23 entries</div><p style="font-size:12px;color:var(--mut);margin:-4px 4px 10px">Tap a post, then crown the winner.</p>
+      <div class="grid3" id="entries"></div>
+      <button class="btn" style="margin-top:12px" id="crown">👑 Crown this month's winner</button>
+      <button class="btn ol sm" style="margin-top:8px" data-toast="Opens the editor for this month's deal, cocktail and posts">Edit this month's Insider</button>
     </div>
-    <button class="btn" style="margin-top:14px;font-size:15px" data-toast="Added to Thursday's routes">Add the 3 quiet bars to Thursday</button>
-    <button class="btn ol" style="margin-top:10px;font-size:15px" data-toast="Sent to WhatsApp">Send this week to WhatsApp</button>
   </div>
 </section>
 
 <nav class="nav" id="nav-rep">
-  <button class="on" data-scr="r-route"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 20l-5-2V4l5 2 6-2 5 2v14l-5-2z"/><path d="M9 6v14M15 4v14"/></svg>Route</button>
-  <button data-scr="r-outlets"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M3 9h18M9 21V9"/></svg>Outlets</button>
-  <button data-scr="r-chats"><span class="bdg">3</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.8 7L4 20l1.2-4.6A8 8 0 1 1 21 12z"/></svg>Bar chats</button>
-  <button data-scr="r-targets"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Targets</button>
+  <button class="on" data-scr="r-today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 20l-5-2V4l5 2 6-2 5 2v14l-5-2z"/><path d="M9 6v14M15 4v14"/></svg>Today</button>
+  <button data-scr="r-outlets"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6"/></svg>Outlets</button>
+  <button data-scr="r-chats"><span class="bdg" id="chatbdg">3</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.8 7L4 20l1.2-4.6A8 8 0 1 1 21 12z"/></svg>Bar chats</button>
+  <button data-scr="r-me"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Me</button>
 </nav>
 <nav class="nav" id="nav-office">
   <button class="on" data-scr="o-live"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>Live</button>
-  <button data-scr="o-crm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M3 9h18M9 21V9"/></svg>CRM</button>
-  <button data-scr="o-appr"><span class="bdg" id="apb">4</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>Approvals</button>
+  <button data-scr="o-routes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H16a3.5 3.5 0 0 0 0-7H8a3.5 3.5 0 0 1 0-7h7.5"/></svg>Routes</button>
+  <button data-scr="o-crm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6"/></svg>CRM</button>
+  <button data-scr="o-orders"><span class="bdg" id="apbdg">3</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>Orders</button>
   <button data-scr="o-ins"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Insights</button>
 </nav>
 </div>
 
-<!-- VISIT overlay -->
-<div class="ov" id="visit">
-  <div class="hd"><button class="back" data-back><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button>
-    <svg width="70" height="70" viewBox="0 0 70 70"><circle cx="35" cy="35" r="29" fill="none" stroke="#DDD8CF" stroke-width="6"/><circle id="tring" cx="35" cy="35" r="29" fill="none" stroke="#1E9E55" stroke-width="6" stroke-linecap="round" stroke-dasharray="182 182" transform="rotate(-90 35 35)"/><text id="tt" x="35" y="40" text-anchor="middle" fill="#0D0D0D" font-size="14" font-weight="800" font-family="Inter">60:00</text></svg></div>
+<div class="ov" id="setup">
+  <div class="w" style="padding-top:24px">
+    <p class="tag">First time only · 1 minute</p><p class="h" style="margin:6px 0 4px">Set up your profile</p>
+    <p style="color:var(--mut);font-size:14px">Logged in with your WhatsApp code · +62 812 •••• 4471</p>
+    <button class="cam" id="cam" aria-label="Take a selfie"><svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="#6B6760" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button>
+    <p style="text-align:center;font-size:13px;color:var(--mut);margin:0 0 18px" id="camtx">Tap to take a selfie. Your manager sees it on every visit.</p>
+    <div class="field"><small>Full name</small><input value="Agung Rahmawan" aria-label="Full name"></div>
+    <div class="field"><small>Area</small><input value="Canggu" aria-label="Area"></div>
+    <div class="field"><small>Bike plate</small><input value="DK 4821 AB" aria-label="Bike plate"></div>
+    <div class="tile" style="display:flex;gap:12px;align-items:center;margin-top:4px"><div style="flex:1;font-size:13px;line-height:1.45">I agree my location is shared only while I'm on shift, to log my visits.</div><button class="tog" id="consent" data-tog aria-label="Location consent"></button></div>
+    <button class="btn" style="margin-top:16px" id="startday">Start my day</button>
+  </div>
+</div>
+
+<div class="ov" id="venue">
+  <div class="hd"><button class="back" data-back aria-label="Back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button><span class="chip g">✓ Checked in <span class="nowt"></span></span></div>
   <div class="w">
-    <p class="tag">At venue · <span id="arr">arrived now</span></p><p class="h" style="margin:6px 0 12px" id="vname">The Driftwood</p>
-    <div class="blk" style="display:flex;gap:10px;align-items:center;padding:13px 16px"><span class="dot g" style="width:10px;height:10px"></span><small style="font-size:13px;color:#fff">GPS 38 m from the entrance · keyring scanned ✓</small></div>
-    <div class="tile" style="margin-top:10px;display:flex;gap:12px;align-items:flex-start"><span style="font-size:20px">📝</span><div><b style="font-size:14px">You promised last time</b><p style="font-size:13px;color:var(--mut)">Bring a tasting bottle of Matahari Orange for the new cocktail menu.</p></div></div>
+    <div class="blk" style="display:flex;gap:14px;align-items:center">
+      <svg width="80" height="80" viewBox="0 0 86 86" style="flex:0 0 80px"><circle cx="43" cy="43" r="40" fill="rgba(30,158,85,.2)"/><circle cx="43" cy="43" r="26" fill="rgba(30,158,85,.35)"/><circle cx="43" cy="43" r="9" fill="#1E9E55" stroke="#fff" stroke-width="3"/></svg>
+      <div style="min-width:0"><p class="tag" style="color:#6FE09A">You're at the venue</p><b style="font-size:16px;display:block;margin-top:4px">GPS 38 m from the entrance</b><small style="font-size:12px;display:block">Accuracy ±12 m · venue zone 150 m</small></div>
+    </div>
+    <p class="tag" style="margin-top:18px" id="vtype">Beach bar · Canggu</p>
+    <p class="h" style="margin:6px 0 12px" id="vtitle">The Driftwood</p>
+    <div class="kpi k3"><div><b id="vevery">~2 wks</b><small>Orders every</small></div><div><b id="vlast">16 days</b><small>Last order</small></div><div><b id="vcases">31</b><small>Cases (12 mo)</small></div></div>
+    <div class="tile" style="margin-top:10px;display:flex;gap:12px;align-items:flex-start;background:var(--goldbg)"><span style="font-size:20px">📝</span><div><b style="font-size:14px;display:block">You promised last time</b><p style="font-size:13px;color:#5b4a2a;margin-top:2px" id="vprom"></p></div></div>
+    <div class="sec">Who to see</div>
+    <div class="tile l" id="vcontacts"></div>
+    <div class="sec">Stocked &amp; gaps to sell into</div>
+    <div class="chips" id="vbrands"></div>
+    <div class="sec">Recent visits</div>
+    <div class="tile l" id="vhist"></div>
+    <button class="btn" style="margin-top:18px" id="startvisit">Start the visit · 60 min</button>
+    <p style="font-size:12px;color:var(--mut);text-align:center;margin-top:10px">No GPS lock? The visit still goes through, flagged for review.</p>
+  </div>
+</div>
+
+<div class="ov" id="visit">
+  <div class="hd"><button class="back" data-back aria-label="Back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+    <div style="display:flex;align-items:center;gap:10px"><div style="text-align:right"><small style="font-size:11px;color:var(--mut);display:block">left of 60 min</small><b style="font-size:13px" id="arr">arrived now</b></div><svg width="66" height="66" viewBox="0 0 70 70"><circle cx="35" cy="35" r="29" fill="none" stroke="#DCD7CE" stroke-width="6"/><circle id="tring" cx="35" cy="35" r="29" fill="none" stroke="#1E9E55" stroke-width="6" stroke-linecap="round" stroke-dasharray="182 182" transform="rotate(-90 35 35)"/><text id="tt" x="35" y="40" text-anchor="middle" fill="#0D0D0D" font-size="14" font-weight="800" font-family="Inter,sans-serif">60:00</text></svg></div></div>
+  <div class="w">
+    <p class="tag">At venue</p><p class="h" style="margin:6px 0 4px" id="vname">The Driftwood</p>
     <div class="sec">1 · How did it go?</div>
-    <div class="chips" id="outc"><button class="on">Order taken</button><button>No order</button><button>Tasting done</button><button>Follow-up</button></div>
-    <div class="sec">2 · Order</div>
-    <div class="tile" style="padding:4px 14px" id="vorder">
-      <div class="li"><span class="bt sk">SKYY</span><div><b>Skyy Vodka</b><small>Case · 12 × 700ml</small></div><div class="step"><button data-q="-1">−</button><span>2</span><button data-q="1">+</button></div></div>
-      <div class="li"><span class="bt"><img src="/east-indies/img/b/london.png" alt=""></span><div><b>London Dry</b><small>Case · 6 × 70cl</small></div><div class="step"><button data-q="-1">−</button><span>1</span><button data-q="1">+</button></div></div>
-      <div class="li"><span class="bt"><img src="/east-indies/img/b/matahari.png" alt=""></span><div><b>Matahari Orange</b><small>Case · 6 × 70cl</small></div><div class="step"><button data-q="-1">−</button><span>1</span><button data-q="1">+</button></div></div>
-      <div class="li"><span class="bt cp">CAMPARI</span><div><b>Campari</b><small>Case · 6 × 750ml</small></div><div class="step"><button data-q="-1">−</button><span>0</span><button data-q="1">+</button></div></div>
+    <div class="chips" id="outc"><button class="on" data-o="order">Order taken</button><button data-o="none">No order</button><button data-o="tasting">Tasting done</button><button data-o="follow">Follow-up booked</button></div>
+    <div id="ordwrap">
+    <div class="sec">2 · Order <span id="ordtot">4 cases</span></div>
+    <div class="tile l" id="vorder">
+      <div class="li"><span class="bt sk">SKYY</span><div><b>Skyy Vodka</b><small>Case · 12 × 700ml</small></div><div class="step"><button data-q="-1" aria-label="Less">−</button><span>2</span><button data-q="1" aria-label="More">+</button></div></div>
+      <div class="li"><span class="bt"><img src="/east-indies/img/b/london.png" alt=""></span><div><b>London Dry</b><small>Case · 6 × 70cl</small></div><div class="step"><button data-q="-1" aria-label="Less">−</button><span>1</span><button data-q="1" aria-label="More">+</button></div></div>
+      <div class="li"><span class="bt"><img src="/east-indies/img/b/matahari.png" alt=""></span><div><b>Matahari Orange</b><small>Case · 6 × 70cl</small></div><div class="step"><button data-q="-1" aria-label="Less">−</button><span>1</span><button data-q="1" aria-label="More">+</button></div></div>
+      <div class="li"><span class="bt"><img src="/east-indies/img/b/pomelo.png" alt=""></span><div><b>Bali Pomelo Pink</b><small>Case · 6 × 70cl</small></div><div class="step"><button data-q="-1" aria-label="Less">−</button><span>0</span><button data-q="1" aria-label="More">+</button></div></div>
+      <div class="li"><span class="bt cp">CAMPARI</span><div><b>Campari</b><small>Case · 6 × 750ml</small></div><div class="step"><button data-q="-1" aria-label="Less">−</button><span>0</span><button data-q="1" aria-label="More">+</button></div></div>
     </div>
-    <div class="sec">3 · Photo &amp; signature</div>
+    </div>
+    <div class="sec" id="proofh">3 · Photo &amp; signature</div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
-      <div class="photo" style="height:150px;border-radius:20px"><img src="/east-indies/img/g4.jpg" alt=""><div style="position:absolute;left:8px;bottom:8px;z-index:2"><span class="chip" style="background:rgba(0,0,0,.7);color:#fff">Live photo · K7Q2</span></div></div>
-      <div class="tile" style="padding:8px;display:flex;flex-direction:column"><canvas id="sig" width="300" height="180" style="width:100%;height:110px;background:#fff;border-radius:14px"></canvas><small style="font-size:11px;color:var(--mut);text-align:center;margin-top:6px">Bar manager signs here</small></div>
+      <button class="photo" style="height:160px;border-radius:20px;display:flex;align-items:center;justify-content:center;background:var(--tile)" id="snap" aria-label="Take live photo"><span style="position:relative;z-index:2;color:var(--bk);text-align:center;font-size:13px;font-weight:700" id="snaptx"></span></button>
+      <div class="tile" style="padding:8px;display:flex;flex-direction:column"><canvas id="sig" width="300" height="200" style="width:100%;height:118px;background:#fff;border-radius:14px" aria-label="Signature pad"></canvas><small style="font-size:11px;color:var(--mut);text-align:center;margin-top:6px" id="sigtx">Bar manager signs here</small></div>
     </div>
-    <button class="btn" style="margin-top:18px" id="leave">Leave venue</button>
+    <div class="sec" id="shelfh">4 · Shelf check · 30 seconds</div>
+    <div class="chips multi"><button class="on">On the back bar</button><button class="on">On the cocktail menu</button><button>Used as house pour</button></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px"><div class="field" style="margin:0"><small>Skyy per shot</small><input value="Rp 85.000" inputmode="numeric" aria-label="Skyy per shot"></div><div class="field" style="margin:0"><small>East Indies per shot</small><input value="Rp 95.000" inputmode="numeric" aria-label="East Indies per shot"></div></div>
+    <p class="tag" style="margin:14px 4px 8px">Competitors on the shelf</p>
+    <div class="chips multi"><button class="on">Absolut · Rp 75k</button><button class="on">Bombay · Rp 90k</button><button>Tanqueray</button><button data-toast="Add a competitor and its price" data-nosel>+ Add</button></div>
+    <p class="tag" style="margin:14px 4px 8px">Promo materials placed</p>
+    <div class="chips multi"><button class="on">Bar mats ×2</button><button class="on">Table tents ×6</button><button>Ice bucket</button><button>Poster</button></div>
+    <button class="btn" style="margin-top:20px" id="leave">Leave venue</button>
   </div>
 </div>
 
-<!-- CHAT overlay -->
-<div class="ov" id="chat">
-  <div class="hd" style="justify-content:flex-start;gap:12px;border-bottom:1px solid rgba(0,0,0,.08)"><button class="back" data-back><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button><span class="av">TD</span><div><b style="font-size:17px">The Driftwood</b><br><small style="font-size:12px;color:var(--green)">Insider partner bar · grade A</small></div></div>
-  <div style="padding:16px 14px;display:flex;flex-direction:column;gap:8px" id="cmsgs">
-    <div class="m in">Hi Agung! Sending our order through the app 🙏<small>10:20</small></div>
-    <div class="blk" style="align-self:flex-start;width:82%;padding:0;overflow:hidden;border-bottom-left-radius:6px"><div style="padding:10px 14px;font-size:12px;font-weight:800;letter-spacing:.14em;display:flex;justify-content:space-between;background:#262626"><span>🛒 ORDER FROM INSIDER</span><span>10:21</span></div><div style="padding:10px 14px;font-size:14px"><div style="display:flex;justify-content:space-between;padding:3px 0"><span>London Dry</span><b>× 6</b></div><div style="display:flex;justify-content:space-between;padding:3px 0"><span>Matahari Orange</span><b>× 2</b></div></div><div style="padding:0 14px 14px" id="cfwrap"><button class="btn wt" style="height:46px;font-size:15px" id="confirm">Confirm · deliver Thursday</button></div></div>
+<div class="ov" id="chat" style="padding-bottom:0">
+  <div style="min-height:100%;display:flex;flex-direction:column">
+  <div class="hd" style="border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:2;justify-content:flex-start"><button class="back" data-back aria-label="Back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button><span class="av" id="chav">TD</span><div style="flex:1;min-width:0"><b style="font-size:17px;display:block" id="chname">The Driftwood</b><small style="font-size:12px;color:var(--green)">Insider partner bar</small></div><button class="chip" id="chprof">Profile</button></div>
+  <div style="padding:16px 14px;display:flex;flex-direction:column;gap:8px;flex:1" id="cmsgs"></div>
+  <div class="typebar"><input placeholder="Message the bar…" id="chin" aria-label="Message"><button id="chsend" aria-label="Send"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
   </div>
 </div>
 
-<!-- sheets -->
 <div class="dimbg" id="dim"></div>
 <div class="sheet" id="logged"><div class="grab"></div>
   <div style="text-align:center"><div style="width:84px;height:84px;border-radius:50%;background:var(--green);margin:6px auto 14px;display:flex;align-items:center;justify-content:center"><svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></div>
-  <p class="h" style="font-size:28px">Visit logged</p><p style="color:var(--mut);font-size:14px;margin-top:4px" id="lsum">The Driftwood · 46 min</p></div>
-  <div class="tile" style="padding:4px 16px;margin-top:16px">
-    <div class="li"><div><b>GPS arrive / leave</b></div><b style="color:var(--green)">✓ ✓</b></div>
-    <div class="li"><div><b>Live photo with code</b></div><b style="color:var(--green)">✓</b></div>
-    <div class="li"><div><b>Manager signature</b></div><b style="color:var(--green)">✓</b></div>
-    <div class="li"><div><b>Order</b></div><b id="lord">2 Skyy · 2 Gin</b></div>
+  <p class="h" style="font-size:28px;padding:0">Visit logged</p><p style="color:var(--mut);font-size:14px;margin-top:4px" id="lsum">The Driftwood</p></div>
+  <div class="tile l" style="margin-top:16px">
+    <div class="li"><div><b>GPS arrive / leave</b></div><b class="r" style="color:var(--green)">✓ ✓</b></div>
+    <div class="li"><div><b>Live photo with code</b></div><b class="r" style="color:var(--green)" id="lcode">✓</b></div>
+    <div class="li"><div><b>Manager signature</b></div><b class="r" style="color:var(--green)">✓</b></div>
+    <div class="li"><div><b>Shelf check</b></div><b class="r" style="color:var(--green)">✓</b></div>
+    <div class="li"><div><b>Outcome</b><small id="lord" style="font-size:14px;color:var(--bk);margin-top:2px">—</small></div></div>
   </div>
-  <button class="btn" style="margin-top:16px" id="gonext">Go to next stop</button>
+  <p style="font-size:12px;color:var(--mut);text-align:center;margin-top:10px">Saved on the phone and sent to the office, even with no signal.</p>
+  <div class="blk" style="margin-top:14px"><p class="tag" id="nxlab">Next · stop 4 of 20</p><b style="font-size:20px;display:block;margin-top:4px" id="nxname">Kopi Laut</b><small id="nxsub" style="display:block;font-size:13px;margin-top:2px">2.3 km · 8 min</small></div>
+  <button class="btn" style="margin-top:12px" id="gonext">Go to next stop</button>
 </div>
-<div class="sheet" id="outlet"><div class="grab"></div><button class="x" data-close>✕</button>
-  <div style="display:flex;gap:8px;margin-bottom:10px"><span class="chip" style="background:var(--bk);color:#fff">Grade A</span><span class="chip">Beach bar</span><span class="chip">Weekly visit</span></div>
-  <p class="h" style="font-size:30px">The Driftwood</p><p style="color:var(--mut);font-size:14px;margin:4px 0 14px">Jl. Pantai Batu Bolong, Canggu · Rep: Agung R.</p>
-  <div class="kpi" style="grid-template-columns:1fr 1fr 1fr"><div><b style="font-size:22px">31</b><small>Cases this year</small></div><div><b style="font-size:22px">94jt</b><small>Sales (Rp)</small></div><div><b style="font-size:22px">16d</b><small>Last order</small></div></div>
-  <div class="sec">Brands stocked</div>
-  <div class="chips"><span class="chip" style="background:var(--bk);color:#fff">✓ Skyy</span><span class="chip" style="background:var(--bk);color:#fff">✓ East Indies Gin</span><span class="chip" style="background:var(--bk);color:#fff">✓ Campari</span><span class="chip" style="border:1.5px dashed var(--gold);background:transparent;color:var(--gold)">+ Pomelo Pink</span><span class="chip" style="border:1.5px dashed var(--gold);background:transparent;color:var(--gold)">+ Maluku Rum</span></div>
-  <div class="sec">Insider</div>
-  <div class="tile" style="display:flex;justify-content:space-between"><div><b style="font-size:20px">9</b><br><small style="color:var(--mut)">scans</small></div><div><b style="font-size:20px">3</b><br><small style="color:var(--mut)">posts</small></div><div><b style="font-size:20px">1</b><br><small style="color:var(--mut)">request</small></div><div><b style="font-size:20px;color:var(--green)">▲22%</b><br><small style="color:var(--mut)">orders</small></div></div>
-  <div class="sec">Contacts</div>
-  <div class="tile" style="padding:4px 16px">
-    <div class="li"><span class="av l">MS</span><div><b>Made S.</b><small>Bar manager · best before 2pm</small></div><a class="chip" style="background:var(--green);color:#fff" href="https://wa.me/" target="_blank" rel="noopener">WhatsApp</a></div>
-    <div class="li"><span class="av l">LK</span><div><b>Lisa K.</b><small>Owner · signs off on listings</small></div></div>
-  </div>
-  <div class="sec">Recent visits</div>
-  <div class="tile" style="padding:4px 16px">
-    <div class="li"><div><b>22 Sep · Agung</b><small>Order 2 Skyy · 1 Gin</small></div></div>
-    <div class="li"><div><b>8 Sep · Agung</b><small>Order 3 Skyy</small></div></div>
-    <div class="li"><div><b>25 Aug · Agung</b><small>No order · overstocked</small></div></div>
-  </div>
-</div>
-<div class="sheet" id="replay"><div class="grab"></div><button class="x" data-close>✕</button>
-  <p class="tag">Route replay · today</p><p class="h" style="font-size:28px;margin:6px 0 14px">Agung R. · Canggu</p>
-  <div class="kpi" style="grid-template-columns:1fr 1fr 1fr"><div><b style="font-size:22px">7/20</b><small>Stops</small></div><div><b style="font-size:22px">12 km</b><small>Ridden</small></div><div><b style="font-size:22px">41m</b><small>Avg visit</small></div></div>
-  <div class="tile" style="padding:4px 16px;margin-top:12px">
-    <div class="li"><b style="flex:0 0 48px;font-size:13px">08:55</b><div><b>Shift started</b><small>Location consent on</small></div></div>
-    <div class="li"><b style="flex:0 0 48px;font-size:13px">09:20</b><div><b>Batu Bolong Bar</b><small>38 min · order 3 cases · signed</small></div><span class="dot g"></span></div>
-    <div class="li"><b style="flex:0 0 48px;font-size:13px">10:05</b><div><b>Pantai Kitchen</b><small>44 min · tasting done</small></div><span class="dot g"></span></div>
-    <div class="li"><b style="flex:0 0 48px;font-size:13px">10:32</b><div><b>The Driftwood</b><small>At venue now · photo ✓</small></div><span class="dot y"></span></div>
-  </div>
-</div>
-<div class="sheet" id="appr"><div class="grab"></div><button class="x" data-close>✕</button>
-  <span class="chip" style="background:#F8DEDE;color:var(--red)" id="a0">URGENT · PR-0421</span>
-  <p class="h" style="font-size:28px;margin:10px 0 4px" id="a1">Bar mats, branded</p><p style="color:var(--mut);font-size:14px" id="a2">Bali Print House · 300 pcs × Rp 25.000</p>
-  <div class="blk" style="margin-top:14px;display:flex;justify-content:space-between;align-items:center"><small>Total</small><b style="font-size:26px" id="a3">Rp 7.500.000</b></div>
-  <div class="tile" style="padding:4px 16px;margin-top:10px">
-    <div class="li"><div><small>Requested by</small><b id="a4">Wayan S. · Sales</b></div></div>
-    <div class="li"><div><small>Needed by</small><b>25 Oct</b></div></div>
-    <div class="li"><div><small>Reason</small><b id="a5">Gin night roll-out, Seminyak</b></div></div>
-    <div class="li"><div><small>Attached</small><b>Quote (PDF) · mock-up (photo)</b></div></div>
-  </div>
-  <div class="m in" style="margin-top:12px;max-width:100%" id="a6">You asked: can we get a second quote?<br><b>Wayan:</b> Added. Canggu Prints was Rp 31.000/pc.</div>
-  <button class="btn" style="margin-top:16px;background:var(--green)" id="approve">Approve &amp; send PO</button>
-  <div style="display:flex;gap:8px;margin-top:8px"><button class="btn ol" style="height:50px;font-size:15px" data-close>Ask a question</button><button class="btn ol" style="height:50px;font-size:15px;color:var(--red);border-color:var(--red)" data-close>Reject</button></div>
-</div>
-<div class="toast" id="toast"></div>
+<div class="sheet" id="outlet"><div class="grab"></div><button class="x" data-close aria-label="Close">✕</button><div id="outletbody"></div></div>
+<div class="sheet" id="replay"><div class="grab"></div><button class="x" data-close aria-label="Close">✕</button><div id="replaybody"></div></div>
+<div class="sheet" id="rstops"><div class="grab"></div><button class="x" data-close aria-label="Close">✕</button><div id="rstopsbody"></div></div>
+<div class="sheet" id="appr"><div class="grab"></div><button class="x" data-close aria-label="Close">✕</button><div id="apprbody"></div></div>
+<div class="sheet" id="po"><div class="grab"></div><button class="x" data-close aria-label="Close">✕</button><div id="pobody"></div></div>
+<div class="sheet" id="flag"><div class="grab"></div><button class="x" data-close aria-label="Close">✕</button><div id="flagbody"></div></div>
+<div class="toast" id="toast" role="status"></div>
 
 <script>
 (function(){
-  var role=null,cur='login',ov=null,sh=null,dim=document.getElementById('dim'),toast=document.getElementById('toast');
-  function $(id){return document.getElementById(id)}
-  function say(t){toast.textContent=t;toast.classList.add('on');clearTimeout(say.t);say.t=setTimeout(function(){toast.classList.remove('on')},1800)}
-  function show(id){ if(id===cur) return; $(cur).classList.remove('on'); $(id).classList.add('on'); cur=id; scrollTo(0,0);
-    document.querySelectorAll('.nav button').forEach(function(b){b.classList.toggle('on',b.dataset.scr===id)});
-    $('nav-rep').classList.toggle('on',id.indexOf('r-')===0); $('nav-office').classList.toggle('on',id.indexOf('o-')===0);
-    document.querySelector('meta[name=theme-color]').content=id==='login'?'#0D0D0D':'#F5F3EF'; }
-  function go(id){ show(id); history.pushState({scr:id},''); }
-  function openOv(id){ if(ov) return; ov=$(id); ov.classList.add('on'); history.pushState({scr:cur,ov:id},''); if(id==='visit') startTimer(); if(id==='chat') document.querySelectorAll('#nav-rep .bdg').forEach(function(b){b.remove()}); }
-  function openSh(id){ if(sh) closeSh(); sh=$(id); sh.classList.add('on'); dim.classList.add('on'); history.pushState({scr:cur,ov:ov&&ov.id,sh:id},''); }
-  function closeSh(){ if(!sh) return false; sh.classList.remove('on'); dim.classList.remove('on'); sh=null; return true; }
-  function closeOv(){ if(!ov) return false; ov.classList.remove('on'); ov=null; stopTimer(); return true; }
-  addEventListener('popstate',function(e){ if(closeSh()) return; if(closeOv()) return; var s=e.state; show(s&&s.scr?s.scr:'login'); });
-  history.replaceState({scr:'login'},'');
-  document.querySelectorAll('[data-login]').forEach(function(b){b.onclick=function(){ role=b.dataset.login; go(role==='rep'?'r-route':'o-live'); say(role==='rep'?'Logged in as rep':'Logged in as office'); }});
-  document.querySelectorAll('[data-logout]').forEach(function(b){b.onclick=function(){ go('login'); }});
-  document.querySelectorAll('[data-scr]').forEach(function(b){b.onclick=function(){ go(b.dataset.scr); }});
-  document.querySelectorAll('[data-ov]').forEach(function(b){b.onclick=function(){ openOv(b.dataset.ov); }});
-  var apCur=null;document.querySelectorAll('[data-sheet]').forEach(function(b){b.onclick=function(){ if(b.dataset.a){ apCur=b; var a=b.dataset.a.split('|'); for(var k=0;k<6;k++) $('a'+k).textContent=a[k]; $('a0').style.background=a[0].indexOf('URGENT')===0?'#F8DEDE':'var(--tile)'; $('a0').style.color=a[0].indexOf('URGENT')===0?'var(--red)':'var(--bk)'; $('a6').style.display=a[0].indexOf('URGENT')===0?'':'none'; } openSh(b.dataset.sheet); }});
-  document.querySelectorAll('[data-back],[data-close]').forEach(function(b){b.addEventListener('click',function(){ history.back(); })});
-  dim.onclick=function(){ history.back(); };
-  document.querySelectorAll('[data-toast]').forEach(function(b){b.onclick=function(){ say(b.dataset.toast); }});
-  document.querySelectorAll('.chips').forEach(function(c){ c.querySelectorAll('button').forEach(function(b){ b.onclick=function(){ c.querySelectorAll('button').forEach(function(x){x.classList.remove('on')}); b.classList.add('on'); }; }); });
-  document.querySelectorAll('.step button').forEach(function(b){b.onclick=function(){var s=b.parentNode.querySelector('span');s.textContent=Math.max(0,+s.textContent+ +b.dataset.q)}});
-  // timer
-  var t0,ti;
-  function startTimer(){ t0=Date.now()-(13*60+48)*1000; $('arr').textContent='arrived '+new Date(t0).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}); tick(); ti=setInterval(tick,1000); }
-  function stopTimer(){ clearInterval(ti); }
-  function tick(){ var left=Math.max(0,3600-Math.floor((Date.now()-t0)/1000)),m=Math.floor(left/60),s=left%60; $('tt').textContent=(m<10?'0':'')+m+':'+(s<10?'0':'')+s; $('tring').setAttribute('stroke-dasharray',(182*left/3600).toFixed(1)+' 182'); }
-  // signature
-  var c=$('sig'),x=c.getContext('2d'),drawing=false; x.lineWidth=4;x.lineCap='round';x.strokeStyle='#0D0D0D';
-  function pos(e){var r=c.getBoundingClientRect(),p=e.touches?e.touches[0]:e;return [(p.clientX-r.left)*c.width/r.width,(p.clientY-r.top)*c.height/r.height]}
-  c.addEventListener('pointerdown',function(e){drawing=true;var p=pos(e);x.beginPath();x.moveTo(p[0],p[1])});
-  c.addEventListener('pointermove',function(e){if(!drawing)return;var p=pos(e);x.lineTo(p[0],p[1]);x.stroke()});
-  addEventListener('pointerup',function(){drawing=false});
-  // leave visit
-  var stops=[['The Driftwood','g3.jpg','1.8 km · 6 min by bike · due to reorder'],['Kopi Laut','c-breakfast.jpg','2.3 km · 8 min by bike · grade B'],['Rumah Senja','g6.jpg','3.1 km · 10 min · at risk, 5 wks no order'],['Salt & Smoke','g7.jpg','1.2 km · 4 min · Insider fan']],si=0,done=2,orders=1;
-  $('leave').onclick=function(){
-    var parts=[];document.querySelectorAll('#vorder .li').forEach(function(l){var n=+l.querySelector('.step span').textContent;if(n)parts.push(n+' '+l.querySelector('b').textContent.replace(' Vodka','').replace('London Dry','Gin').replace('Matahari Orange','Matahari'))});
-    $('lord').textContent=parts.join(' · ')||'No order'; if(parts.length) orders++;
-    var mins=Math.max(1,Math.round((Date.now()-t0)/60000)); $('lsum').textContent=stops[si][0]+' · '+mins+' min';
-    openSh('logged');
-  };
-  $('gonext').onclick=function(){
-    done++; si=Math.min(si+1,stops.length-1);
-    $('ring').setAttribute('stroke-dasharray',(201*done/20).toFixed(1)+' 201'); $('ringt').textContent=done+'/20'; $('donet').textContent=done+' bars done'; $('dones').textContent='31 km route · '+orders+' orders · 0 flags';
-    $('nlab').textContent='Next stop · '+(done+1)+' of 20'; $('nname').textContent=stops[si][0]; $('vname').textContent=stops[si][0]; $('nsub').textContent=stops[si][2]; $('nimg').src='/east-indies/img/'+stops[si][1];
-    var up=$('upcoming'); if(up.firstElementChild) up.removeChild(up.firstElementChild);
-    x.clearRect(0,0,c.width,c.height);
-    closeSh(); closeOv(); history.go(-2); say('Next: '+stops[si][0]);
-  };
-  // chat confirm
-  $('confirm').onclick=function(){ $('cfwrap').innerHTML='<div style="font-size:13px;font-weight:700;color:#6FE09A">✓ Confirmed · delivering Thursday</div>'; var m=document.createElement('div');m.className='m out';m.innerHTML='Got it 👍 I\u2019ll bring it with my visit on Thursday.<small>now</small>';$('cmsgs').appendChild(m); say('The bar sees it in their Insider chat'); };
-  // approve
-  $('approve').onclick=function(){ var sup=apCur?apCur.dataset.a.split('|')[2].split(' · ')[0]:'supplier'; if(apCur) apCur.remove(); var n=Math.max(0,+$('apn').textContent-1); $('apn').textContent=n; var b=$('apb'); if(b){ if(n) b.textContent=n; else b.remove(); } history.back(); say('Approved · PO sent to '+sup); };
-  try{navigator.sendBeacon('/api/hit',new Blob([JSON.stringify({p:location.pathname})],{type:'application/json'}))}catch(e){}
+'use strict';
+var $=function(id){return document.getElementById(id)};
+var IMG='/east-indies/img/';
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function now(){return new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})}
+document.querySelectorAll('.today').forEach(function(e){e.textContent=new Date().toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})});
+function stampNow(){document.querySelectorAll('.nowt').forEach(function(e){e.textContent=now()})}
+stampNow();
+var toast=$('toast');
+function say(t){toast.textContent=t;toast.classList.add('on');clearTimeout(say.t);say.t=setTimeout(function(){toast.classList.remove('on')},2200)}
+var CAMSVG='<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:block;margin:0 auto 6px"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Take live photo';
+
+/* ---------- DATA ---------- */
+var REPS={
+ AR:{n:'Agung R.',a:'Canggu',ph:'rep-agung.jpg',done:2,tot:20,st:'At The Driftwood',c:'g',cases:142,tgt:155,vis:134,ord:81,hit:60,nv:6,vs:'▲ 18%',x:82,y:58,km:31,opt:true},
+ WS:{n:'Wayan S.',a:'Seminyak',done:8,tot:21,st:'Riding to Bar Sore',c:'y',cases:118,tgt:140,vis:141,ord:72,hit:51,nv:4,vs:'▲ 6%',x:150,y:112,km:24,opt:true},
+ PN:{n:'Putu N.',a:'Denpasar',done:5,tot:19,st:'At Warung Hijau',c:'g',cases:96,tgt:130,vis:122,ord:58,hit:48,nv:7,vs:'▲ 3%',x:262,y:70,km:27,opt:false},
+ KD:{n:'Komang D.',a:'Jimbaran',done:3,tot:18,st:'45 min behind route',c:'r',cases:86,tgt:135,vis:97,ord:39,hit:40,nv:2,vs:'▼ 9%',x:196,y:214,km:29,opt:false}
+};
+function avHTML(k,cls){var r=REPS[k];return '<span class="av '+(cls||'')+'">'+(r.ph?'<img src="'+IMG+r.ph+'" alt="">':k)+'</span>'}
+
+var STOPS=[
+ ['Batu Bolong Bar','Bar · A','g1.jpg','38 min · order 3 cases · signed','batubolong'],
+ ['Pantai Kitchen','Restaurant · B','c-breakfast.jpg','44 min · tasting done',null],
+ ['The Driftwood','Beach bar · A','g3.jpg','1.8 km · 6 min by bike · due to reorder','driftwood'],
+ ['Kopi Laut','Restaurant · B','g2.jpg','2.3 km · 8 min by bike · due visit','kopilaut','~11:40'],
+ ['Rumah Senja','Restaurant · B','g6.jpg','3.1 km · 10 min · at risk, 5 wks no order','rumahsenja','~12:50'],
+ ['Salt & Smoke','Bar · B','g7.jpg','1.2 km · 4 min · Insider fan, 14 scans','saltsmoke','~14:00'],
+ ['Pererenan Social','Bar · B','g5.jpg','2.0 km · 7 min · grade B',null,'~15:00'],
+ ['Berawa Taproom','Bar · C','c-orange.jpg','1.5 km · 5 min · grade C',null,'~15:50'],
+ ['Nelayan Bar','Bar · B','comp2.jpg','1.9 km · 6 min · grade B',null,'~16:45']
+];
+
+var OUT={
+ driftwood:{n:'The Driftwood',t:'Beach bar',g:'A',area:'Canggu',rep:'AR',st:'Due',last:'16 days',cases:31,sales:'94jt',every:'~2 wks',since:'Mar 2025',img:'g3.jpg',
+  br:['Skyy','East Indies Gin','Campari'],gap:['Pomelo Pink','Maluku Rum'],
+  ct:[['MS','Made S.','Bar manager · best before 2pm',1],['LK','Lisa K.','Owner · signs off on listings',0]],
+  prom:'Bring a tasting bottle of Matahari Orange for the new cocktail menu.',
+  hist:[['22 Dec · Agung','Order · 2 Skyy, 1 gin'],['8 Dec · Agung','Order · 3 Skyy'],['24 Nov · Agung','No order · overstocked']],
+  ins:[9,3,1,'▲ 22%'],promo:'2 bar mats, 6 table tents, 1 tasting bottle and a gin night in November. Rp 3,2jt invested, orders up 22% since.'},
+ kopilaut:{n:'Kopi Laut',t:'Restaurant',g:'B',area:'Canggu',rep:'AR',st:'Due',last:'3 wks',cases:14,sales:'41jt',every:'~3 wks',since:'Jun 2025',img:'g2.jpg',
+  br:['Skyy','East Indies Gin'],gap:['Campari','Matahari Orange'],ct:[['RP','Rina P.','Manager · mornings are best',1]],prom:'Send brunch cocktail ideas using the gin.',
+  hist:[['20 Dec · Agung','No order · overstocked'],['29 Nov · Agung','Order · 2 Skyy']],ins:[0,0,0,'▼ 5%'],promo:'1 tasting bottle in October.'},
+ rumahsenja:{n:'Rumah Senja',t:'Restaurant',g:'B',area:'Canggu',rep:'AR',st:'At risk',last:'5 wks',cases:11,sales:'33jt',every:'~3 wks',since:'Feb 2025',img:'g6.jpg',
+  br:['Skyy'],gap:['East Indies Gin','Campari','Maluku Rum'],ct:[['DA','Dewa A.','Owner',1]],prom:'Find out why orders stopped. New chef?',
+  hist:[['20 Dec · Agung','No order · new menu coming'],['22 Nov · Agung','Order · 2 Skyy']],ins:[2,0,0,'▼ 30%'],promo:'None this year.'},
+ saltsmoke:{n:'Salt & Smoke',t:'Bar',g:'B',area:'Canggu',rep:'AR',st:'Ordering',last:'1 wk',cases:22,sales:'66jt',every:'~10 days',since:'Jan 2025',img:'g7.jpg',
+  br:['Skyy','East Indies Gin','Campari','Maluku Rum'],gap:['Pomelo Pink'],ct:[['JT','Jaya T.','Head bartender',1]],prom:'Bring the Share & Win prize if they win this month.',
+  hist:[['31 Dec · Agung','Order · 2 gin, 1 rum'],['20 Dec · Agung','Order · 3 Skyy']],ins:[14,6,2,'▲ 38%'],promo:'Gin night kit in December. Orders up 38% since.'},
+ batubolong:{n:'Batu Bolong Bar',t:'Bar',g:'A',area:'Canggu',rep:'AR',st:'Ordering',last:'Today',cases:28,sales:'85jt',every:'~2 wks',since:'Nov 2024',img:'g1.jpg',
+  br:['Skyy','East Indies Gin','Campari'],gap:['Maluku Rum'],ct:[['KA','Ketut A.','Bar manager',1]],prom:'Nothing pending.',hist:[['Today · Agung','Order · 3 cases · signed'],['17 Dec · Agung','Order · 2 Skyy']],ins:[6,2,0,'▲ 9%'],promo:'4 bar mats in November.'},
+ sunset:{n:'Sunset Social',t:'Bar',g:'A',area:'Seminyak',rep:'WS',st:'At risk',last:'5 wks',cases:19,sales:'58jt',every:'~2 wks',since:'Aug 2024',img:'g5.jpg',
+  br:['Skyy','East Indies Gin'],gap:['Campari','Pomelo Pink'],ct:[['AN','Ari N.','GM',1]],prom:'Answer the price question about Absolut.',hist:[['28 Dec · Wayan','No order · trying Absolut'],['23 Nov · Wayan','Order · 4 Skyy']],ins:[7,2,0,'▼ 12%'],promo:'10 table tents in October.'},
+ cliff:{n:'The Cliff House',t:'Hotel',g:'A',area:'Jimbaran',rep:'KD',st:'Ordering',last:'9 days',cases:40,sales:'128jt',every:'~2 wks',since:'May 2024',img:'agung.jpg',
+  br:['Skyy','East Indies Gin','Campari','Maluku Rum'],gap:['Nusantara Cold Brew'],ct:[['SW','Sari W.','F&B manager',1]],prom:'Plan stock for wedding season.',hist:[['30 Dec · Komang','Order · 6 cases'],['16 Dec · Komang','Order · 5 cases']],ins:[6,1,1,'▲ 9%'],promo:'Staff training in December.'},
+ laguna:{n:'Laguna Pool Club',t:'Beach club',g:'A',area:'Jimbaran',rep:'KD',st:'New',last:'—',cases:0,sales:'0',every:'—',since:'Jan 2027',img:'comp3.jpg',
+  br:[],gap:['Skyy','East Indies Gin','Campari'],ct:[['MB','Maya B.','Owner',1]],prom:'First meeting. Bring the full range.',hist:[],ins:[11,4,2,'new'],promo:'Registered for the cocktail competition.'},
+ renon:{n:'Bottle Shop Renon',t:'Retail',g:'C',area:'Denpasar',rep:'PN',st:'Ordering',last:'2 wks',cases:17,sales:'48jt',every:'~3 wks',since:'Mar 2024',img:'bottling.jpg',
+  br:['Skyy','East Indies Gin','Maluku Rum'],gap:['Campari'],ct:[['BS','Budi S.','Owner',1]],prom:'Better shelf spot for Matahari Orange.',hist:[['22 Dec · Putu','Order · 4 cases']],ins:[0,0,0,'▲ 4%'],promo:'Shelf wobblers in December.'},
+ hijau:{n:'Warung Hijau',t:'Restaurant',g:'C',area:'Denpasar',rep:'PN',st:'Due',last:'4 wks',cases:8,sales:'22jt',every:'~4 wks',since:'Jul 2025',img:'c-southside.jpg',
+  br:['Skyy'],gap:['East Indies Gin'],ct:[['IW','Intan W.','Owner',1]],prom:'Nothing pending.',hist:[['Today · Putu','At the venue now'],['4 Dec · Putu','Order · 1 Skyy']],ins:[1,0,0,'—'],promo:'None.'}
+};
+function stChip(s){var c={'Ordering':'g','At risk':'r','New':'y','Due':'w'}[s]||'';return '<span class="chip '+c+'">'+s+'</span>'}
+function ini(n){return n.replace(/[^A-Za-z ]/g,'').split(' ').filter(Boolean).slice(0,2).map(function(w){return w[0]}).join('').toUpperCase()}
+function waBtn(){return '<a class="chip wa" href="https://wa.me/" target="_blank" rel="noopener" style="flex:0 0 auto">WhatsApp</a>'}
+
+var CHATS={
+ driftwood:{un:1,prev:'🛒 New order · London Dry ×6, Matahari ×2',msgs:[['in','Hi Agung! Sending our order through the app 🙏','10:20'],['order',[['London Dry',6],['Matahari Orange',2]],'10:21']]},
+ saltsmoke:{un:1,prev:'📣 Event support · guest bartender, Sat 14 Feb',msgs:[['in','Hey! For Valentine\'s night we want a guest bartender and a gin menu. Can you help?','Yesterday'],['event','Guest bartender · cocktail menu','Sat 14 Feb · from 7pm']]},
+ laguna:{un:1,prev:'🏆 Registered for the cocktail competition',msgs:[['in','We registered our team for the competition! When is the brief out?','Mon']]},
+ kopilaut:{un:0,prev:'You: See you on the next visit 👍',msgs:[['in','Thanks for the menu ideas!','Mon'],['out','See you on the next visit 👍','Mon']]}
+};
+
+var ORD=[
+ {g:'Spice Islands Distillery',lines:[
+  {no:'PR-0417',it:'Bali Pomelo Pink Gin 70cl',q:'60 cs',tot:'Rp 41,4jt',by:'Justin',need:'28 Jan',st:'Requested',ap:1,reason:'Restock before the Valentine\'s push',unit:'Rp 690.000'},
+  {no:'PR-0418',it:'East Indies London Dry 70cl',q:'200 cs',tot:'Rp 132jt',by:'Justin',need:'28 Jan',st:'Approved',unit:'Rp 660.000'},
+  {no:'PO-0233',it:'East Indies 50ml miniatures',q:'40 cs',tot:'Rp 12,6jt',by:'Sari L.',need:'3 Feb',st:'PO sent',unit:'Rp 315.000'}]},
+ {g:'Brand principal · Skyy & Campari',lines:[
+  {no:'PR-0425',it:'Skyy Vodka 700ml top-up',q:'80 cs',tot:'Rp 64,5jt',by:'Justin',need:'20 Jan',st:'Requested',ap:1,reason:'Seminyak promo night to answer Absolut',unit:'Rp 806.000'},
+  {no:'PO-0231',it:'Skyy Vodka 700ml',q:'150 cs',tot:'Rp 121jt',by:'Justin',need:'30 Jan',st:'To be paid',paid:2,unit:'Rp 806.000'},
+  {no:'PO-0230',it:'Campari 750ml',q:'50 cs',tot:'Rp 47jt',by:'Justin',need:'30 Jan',st:'PO sent',unit:'Rp 940.000'}]},
+ {g:'Bali Print House',lines:[
+  {no:'PR-0421',it:'Bar mats, East Indies branded',q:'300 pcs',tot:'Rp 7,5jt',by:'Wayan S.',need:'25 Jan',st:'On hold',ap:1,urgent:1,reason:'Gin night roll-out, Seminyak',unit:'Rp 25.000',qa:1},
+  {no:'PR-0420',it:'Table tents, gin menu',q:'500 pcs',tot:'Rp 4,2jt',by:'Agung R.',need:'1 Feb',st:'Approved',unit:'Rp 8.400'},
+  {no:'PO-0228',it:'Gin night posters A2',q:'80 pcs',tot:'Rp 2,5jt',by:'Sari L.',need:'25 Jan',st:'Paid',paid:4,unit:'Rp 31.250'}]},
+ {g:'Office & vehicles',lines:[
+  {no:'PR-0422',it:'Motorbike service ×2 (Agung, Komang)',q:'2',tot:'Rp 1,6jt',by:'Sari L.',need:'24 Jan',st:'Approved',auto:1,unit:'Rp 800.000'},
+  {no:'PR-0419',it:'Printer paper & stationery',q:'1 lot',tot:'Rp 2,3jt',by:'Office',need:'4 Feb',st:'Approved',unit:'Rp 2.300.000'}]}
+];
+function allLines(){var a=[];ORD.forEach(function(g){g.lines.forEach(function(l){l.sup=g.g;a.push(l)})});return a}
+function sChip(s,u){if(u)return '<span class="chip r">Urgent</span>';var c={'Requested':'w','On hold':'y','Approved':'g','PO sent':'k','To be paid':'y','Paid':'g'}[s]||'';return '<span class="chip '+c+'">'+s+'</span>'}
+
+/* ---------- MAP ---------- */
+var RPTS=[[44,62],[72,74],[100,86],[128,98],[156,112],[184,124],[212,136],[240,150],[266,140],[276,112],[250,98],[224,88],[198,74],[174,62],[150,48],[126,40],[102,32],[86,48],[66,42],[50,28]];
+function routeSVG(done,plan){
+  var s='<svg viewBox="0 0 360 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Route in Canggu">';
+  s+='<rect width="360" height="220" fill="#DCE3E3"/><path d="M0,0H360V220H236C176,204 96,176 0,146Z" fill="#EDE9E2"/>';
+  s+='<path d="M0,96C80,110 170,150 250,200M40,0C60,40 90,70 120,120M180,0C190,50 210,100 250,160M300,0C300,60 300,140 310,220M120,120C190,110 250,100 330,60" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>';
+  [['PERERENAN',10,18],['BERAWA',292,200],['BATU BOLONG',104,170],['INDIAN OCEAN',14,206]].forEach(function(l){s+='<text x="'+l[1]+'" y="'+l[2]+'" font-family="Inter,sans-serif" font-size="9" font-weight="800" letter-spacing="1.5" fill="'+(l[0]==='INDIAN OCEAN'?'#9AAAAA':'#8F8A80')+'">'+l[0]+'</text>'});
+  s+='<path d="M'+RPTS.map(function(p){return p.join(',')}).join('L')+'" fill="none" stroke="#0D0D0D" stroke-width="3" '+(plan?'':'stroke-dasharray="6 5"')+' stroke-linejoin="round" stroke-linecap="round"/>';
+  if(!plan&&done>0)s+='<path d="M'+RPTS.slice(0,done+1).map(function(p){return p.join(',')}).join('L')+'" fill="none" stroke="#0D0D0D" stroke-width="3" stroke-linejoin="round"/>';
+  RPTS.forEach(function(p,i){var isN=!plan&&i===done,dn=!plan&&i<done;var fill=dn?'#0D0D0D':(isN?'#1E9E55':'#fff');var r=isN?12:9;
+    if(isN)s+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="20" fill="#1E9E55" opacity=".22"/>';
+    s+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+r+'" fill="'+fill+'" stroke="'+((dn||isN)?'#fff':'#0D0D0D')+'" stroke-width="2"/>';
+    s+='<text x="'+p[0]+'" y="'+(p[1]+(isN?4:3))+'" text-anchor="middle" font-family="Inter,sans-serif" font-size="'+(isN?11:8.5)+'" font-weight="800" fill="'+((dn||isN)?'#fff':'#0D0D0D')+'">'+(i+1)+'</text>';});
+  return s+'</svg>';
+}
+function mapSVG(o){
+  o=o||{};
+  var s='<svg viewBox="0 0 360 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Map of south Bali">';
+  s+='<rect width="360" height="250" fill="#DCE3E3"/>';
+  s+='<path d="M0,0H360V92C344,98 330,110 322,124C314,140 304,152 290,160C276,168 262,172 252,182C246,190 250,198 262,206C276,214 286,226 282,240L278,250H148C140,244 130,236 134,226C138,216 150,210 162,206C176,200 188,190 194,178C198,168 190,156 180,146C166,132 150,120 132,108C110,92 86,76 62,58C42,44 20,32 0,26Z" fill="#EDE9E2"/>';
+  s+='<path d="M20,22C60,42 90,70 120,90M150,10C150,60 160,110 190,150M240,0C250,40 250,80 260,110M300,20C280,50 270,90 262,140M120,90C170,100 220,110 262,110M190,150C200,170 210,200 214,240" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>';
+  [['CANGGU',8,16],['SEMINYAK',96,136],['DENPASAR',232,30],['JIMBARAN',150,246],['SANUR',300,112]].forEach(function(l){s+='<text x="'+l[1]+'" y="'+l[2]+'" font-family="Inter,sans-serif" font-size="9" font-weight="800" letter-spacing="1.5" fill="#8F8A80">'+l[0]+'</text>'});
+  if(o.reps){
+    [[60,40],[100,72],[140,96],[170,124],[230,80],[284,58],[250,124],[206,196],[180,222],[300,140],[122,60],[212,60],[44,30],[160,108],[240,210]].forEach(function(v){s+='<circle cx="'+v[0]+'" cy="'+v[1]+'" r="3" fill="#0D0D0D" opacity=".3"/>'});
+    Object.keys(REPS).forEach(function(k){var r=REPS[k];var col={g:'#1E9E55',y:'#B98324',r:'#D13B3B'}[r.c];
+      s+='<circle cx="'+r.x+'" cy="'+r.y+'" r="21" fill="'+col+'" opacity=".2"/><circle cx="'+r.x+'" cy="'+r.y+'" r="13" fill="#0D0D0D" stroke="'+col+'" stroke-width="3"/><text x="'+r.x+'" y="'+(r.y+3.5)+'" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" font-weight="800" fill="#fff">'+k+'</text>';});
+  }
+  return s+'</svg>';
+}
+
+/* ---------- LAYERS + NAV ---------- */
+var stack=[],cur='login',dim=$('dim');
+function hasSheet(){return stack.some(function(e){return e.classList.contains('sheet')})}
+function openL(id){var el=$(id);if(stack.indexOf(el)>-1)return;el.scrollTop=0;el.classList.add('on');stack.push(el);dim.classList.toggle('on',hasSheet());document.body.style.overflow='hidden';history.pushState({scr:cur,l:stack.length},'');}
+function popL(){var el=stack.pop();if(!el)return;el.classList.remove('on');if(el.id==='visit')stopTimer();dim.classList.toggle('on',hasSheet());if(!stack.length)document.body.style.overflow='';}
+function show(id){if(id===cur)return;$(cur).classList.remove('on');$(id).classList.add('on');cur=id;scrollTo(0,0);
+  document.querySelectorAll('.nav button').forEach(function(b){b.classList.toggle('on',b.dataset.scr===id)});
+  $('nav-rep').classList.toggle('on',id.indexOf('r-')===0);$('nav-office').classList.toggle('on',id.indexOf('o-')===0);
+  document.querySelector('meta[name=theme-color]').content=id==='login'?'#0D0D0D':'#F5F3EF';stampNow();}
+function go(id){if(id===cur)return;show(id);history.pushState({scr:id,l:stack.length},'');}
+addEventListener('popstate',function(e){var st=e.state||{scr:'login',l:0};while(stack.length>(st.l||0))popL();if(st.scr&&st.scr!==cur)show(st.scr);});
+history.replaceState({scr:'login',l:0},'');
+document.addEventListener('click',function(e){
+  var t=e.target.closest('[data-scr]');if(t){e.preventDefault();go(t.dataset.scr);return;}
+  t=e.target.closest('[data-back],[data-close]');if(t){history.back();return;}
+  t=e.target.closest('[data-logout]');if(t){go('login');return;}
+  t=e.target.closest('[data-outlet]');if(t){openOutlet(t.dataset.outlet);return;}
+  t=e.target.closest('[data-toast]');if(t){say(t.dataset.toast);}
+  t=e.target.closest('[data-tog]');if(t){t.classList.toggle('on');}
+  t=e.target.closest('[data-done]');if(t){say(t.dataset.done);t.textContent='✓ Done';t.className='chip g';t.removeAttribute('data-done');}
+});
+dim.onclick=function(){history.back()};
+document.querySelectorAll('.seg').forEach(function(sg){sg.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){sg.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});if(b.dataset.pane){var par=sg.parentNode;Array.prototype.forEach.call(par.children,function(p){if(p.classList.contains('pane'))p.classList.toggle('on',p.id===b.dataset.pane)});}})})});
+document.querySelectorAll('.chips').forEach(function(c){c.addEventListener('click',function(e){var b=e.target.closest('button');if(!b||b.hasAttribute('data-nosel')||b.closest('[data-confirm],[data-accept]'))return;if(c.classList.contains('multi'))b.classList.toggle('on');else c.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});c.dispatchEvent(new CustomEvent('pick',{detail:b}));})});
+
+/* ---------- LOGIN ---------- */
+var setupDone=false;
+document.querySelectorAll('[data-login]').forEach(function(b){b.addEventListener('click',function(){
+  if(b.dataset.login==='rep'){go('r-today');if(!setupDone)openL('setup');else say('Welcome back, Agung');}
+  else{go('o-live');say('Logged in as Audrey · office');}
+})});
+$('cam').onclick=function(){if($('cam').querySelector('img'))return;$('cam').insertAdjacentHTML('beforeend','<img src="'+IMG+'rep-agung.jpg" alt="Selfie">');$('camtx').textContent='Looking good ✓ You can retake it any time.';};
+$('startday').onclick=function(){
+  if(!$('cam').querySelector('img')){say('Take your selfie first');return;}
+  if(!$('consent').classList.contains('on')){say('Switch on location consent to start');return;}
+  setupDone=true;history.back();setTimeout(function(){say('Shift started · have a good day, Agung')},300);
+};
+
+/* ---------- REP: TODAY ---------- */
+var si=2,done=2,orders=1;
+function renderUpcoming(){var h='';for(var i=si+1;i<Math.min(si+4,STOPS.length);i++){var s=STOPS[i];h+='<button class="li"'+(s[4]?' data-outlet="'+s[4]+'"':'')+'><span class="av l s">'+(i+1)+'</span><div><b>'+esc(s[0])+'</b><small'+(s[3].indexOf('risk')>-1?' style="color:var(--red)"':'')+'>'+esc(s[3])+'</small></div><small class="r">'+(s[5]||'')+'</small></button>'}$('upcoming').innerHTML=h||'<div class="li"><div><b>That was the last stop</b></div></div>';}
+function renderNext(){var s=STOPS[si];$('nlab').textContent='Next stop · '+(si+1)+' of 20';$('nname').textContent=s[0];$('nsub').textContent=s[3];$('nimg').src=IMG+s[2];$('navlink').href='https://www.google.com/maps/search/'+encodeURIComponent(s[0]+' Canggu Bali');}
+function renderRepMap(){$('repmap').innerHTML=routeSVG(done);}
+renderUpcoming();renderRepMap();
+$('arrive').onclick=function(){fillVenue(STOPS[si]);stampNow();openL('venue');};
+function fillVenue(s){var o=OUT[s[4]]||{n:s[0],t:s[1].split(' · ')[0],g:s[1].split(' · ')[1],area:'Canggu',last:'3 wks',cases:9,every:'~3 wks',since:'2025',prom:'Nothing pending.',ct:[['MG','Manager','Ask for the bar manager',1]],br:['Skyy'],gap:['East Indies Gin','Campari'],hist:[['Dec · Agung','Order · 1 Skyy']]};
+  $('vtitle').textContent=o.n;$('vname').textContent=o.n;$('vtype').textContent=o.t+' · grade '+o.g+' · customer since '+o.since;$('vevery').textContent=o.every;$('vlast').textContent=o.last;$('vcases').textContent=o.cases;$('vprom').textContent=o.prom;
+  $('vcontacts').innerHTML=o.ct.map(function(c){return '<div class="li"><span class="av l">'+c[0]+'</span><div><b>'+esc(c[1])+'</b><small>'+esc(c[2])+'</small></div>'+(c[3]?waBtn():'')+'</div>'}).join('');
+  $('vbrands').innerHTML=o.br.map(function(b){return '<span class="chip k">✓ '+esc(b)+'</span>'}).join('')+o.gap.map(function(b){return '<span class="chip" style="border:1.5px dashed var(--gold);background:transparent;color:var(--gold)">+ '+esc(b)+'</span>'}).join('');
+  $('vhist').innerHTML=o.hist.length?o.hist.map(function(h){return '<div class="li"><div><b>'+esc(h[0])+'</b><small>'+esc(h[1])+'</small></div></div>'}).join(''):'<div class="li"><div><b>First visit</b><small>No history yet</small></div></div>';}
+$('startvisit').onclick=function(){resetVisit();openL('visit');startTimer();};
+
+var t0,ti,photo=false,signed=false;
+var sig=$('sig'),sx=sig.getContext('2d'),drawing=false;sx.lineWidth=4;sx.lineCap='round';sx.lineJoin='round';sx.strokeStyle='#0D0D0D';
+function resetVisit(){photo=false;signed=false;var im=$('snap').querySelector('img');if(im)im.remove();$('snaptx').innerHTML=CAMSVG;$('snaptx').style.cssText='position:relative;z-index:2;color:var(--bk);text-align:center;font-size:13px;font-weight:700';$('snap').classList.remove('shot');sx.clearRect(0,0,sig.width,sig.height);$('sigtx').textContent='Bar manager signs here';
+  var first=$('outc').querySelector('[data-o=order]');$('outc').querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===first)});setOutcome('order');}
+resetVisit();
+function startTimer(){t0=Date.now();$('arr').textContent='arrived '+now();tick();clearInterval(ti);ti=setInterval(tick,1000);}
+function stopTimer(){clearInterval(ti);}
+function tick(){var left=Math.max(0,3600-Math.floor((Date.now()-t0)/1000)),m=Math.floor(left/60),s=left%60;$('tt').textContent=(m<10?'0':'')+m+':'+(s<10?'0':'')+s;$('tring').setAttribute('stroke-dasharray',(182*left/3600).toFixed(1)+' 182');}
+function sumOrder(){var n=0;document.querySelectorAll('#vorder .step span').forEach(function(s){n+=+s.textContent});$('ordtot').textContent=n+(n===1?' case':' cases');return n;}
+document.querySelectorAll('#vorder .step button').forEach(function(b){b.addEventListener('click',function(){var s=b.parentNode.querySelector('span');s.textContent=Math.max(0,+s.textContent+ +b.dataset.q);sumOrder();})});
+sumOrder();
+function setOutcome(o){$('ordwrap').style.display=o==='order'?'':'none';$('proofh').textContent=(o==='order'?'3':'2')+' · Photo & signature';$('shelfh').textContent=(o==='order'?'4':'3')+' · Shelf check · 30 seconds';}
+$('outc').addEventListener('pick',function(e){setOutcome(e.detail.dataset.o)});
+$('snap').onclick=function(){if(photo)return;photo=true;var A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',code='';for(var i=0;i<4;i++)code+=A[Math.floor(Math.random()*A.length)];$('snap').insertAdjacentHTML('afterbegin','<img src="'+IMG+'g4.jpg" alt="Live photo">');$('snaptx').innerHTML='<span class="chip" style="background:rgba(0,0,0,.72);color:#fff">Live · code '+code+'</span>';$('snaptx').style.cssText='position:absolute;left:8px;bottom:8px;z-index:2';$('snap').dataset.code=code;$('snap').classList.add('shot');};
+function pos(e){var r=sig.getBoundingClientRect();return [(e.clientX-r.left)*sig.width/r.width,(e.clientY-r.top)*sig.height/r.height]}
+sig.addEventListener('pointerdown',function(e){drawing=true;try{sig.setPointerCapture(e.pointerId)}catch(_){}var p=pos(e);sx.beginPath();sx.moveTo(p[0],p[1]);});
+sig.addEventListener('pointermove',function(e){if(!drawing)return;var p=pos(e);sx.lineTo(p[0],p[1]);sx.stroke();if(!signed){signed=true;$('sigtx').textContent='Signed '+now()+' ✓';}});
+sig.addEventListener('pointerup',function(){drawing=false});sig.addEventListener('pointercancel',function(){drawing=false});
+$('leave').onclick=function(){
+  var o=$('outc').querySelector('.on').dataset.o;
+  if(!photo){say('Take the live photo first');$('snap').scrollIntoView({behavior:'smooth',block:'center'});return;}
+  if(!signed){say('Ask the bar manager to sign');sig.scrollIntoView({behavior:'smooth',block:'center'});return;}
+  var parts=[],n=0;if(o==='order'){document.querySelectorAll('#vorder .li').forEach(function(l){var q=+l.querySelector('.step span').textContent;if(q){n+=q;parts.push(q+' × '+l.querySelector('b').textContent)}});}
+  if(o==='order'&&!n){say('Add at least one case, or choose "No order"');return;}
+  $('lord').textContent=o==='order'?parts.join(', '):{none:'No order',tasting:'Tasting done',follow:'Follow-up booked'}[o];if(o==='order')orders++;
+  $('lcode').textContent='✓ '+($('snap').dataset.code||'');
+  var mins=Math.max(1,Math.round((Date.now()-t0)/60000));$('lsum').textContent=STOPS[si][0]+' · '+mins+' min · left '+now();
+  var last=si>=STOPS.length-1;var nx=STOPS[Math.min(si+1,STOPS.length-1)];
+  $('nxlab').textContent=last?'Route done':'Next · stop '+(si+2)+' of 20';$('nxname').textContent=last?'Great day 👏':nx[0];$('nxsub').textContent=last?'':nx[3].split(' · ').slice(0,2).join(' · ');
+  $('gonext').textContent=last?'Back to today':'Go to next stop';
+  openL('logged');
+};
+$('gonext').onclick=function(){
+  if(si<STOPS.length-1){done++;si++;REPS.AR.done=done;REPS.AR.st='Riding to '+STOPS[si][0];REPS.AR.c='y';}
+  $('ring').setAttribute('stroke-dasharray',(201*done/20).toFixed(1)+' 201');$('ringt').textContent=done+'/20';$('donet').textContent=done+' bars done';$('dones').textContent='31 km route · '+orders+(orders===1?' order':' orders')+' · 0 flags';
+  renderNext();renderUpcoming();renderRepMap();renderLive();
+  var k=stack.length;while(stack.length)popL();history.go(-k);setTimeout(function(){say('Riding to '+STOPS[si][0])},350);
+};
+
+/* ---------- OUTLETS ---------- */
+var rf='all';
+function outletRow(id,showRep){var o=OUT[id];return '<button class="li" data-outlet="'+id+'"><span class="av">'+ini(o.n)+'</span><div><b>'+esc(o.n)+'</b><small>'+o.t+' · '+o.g+' · '+o.area+(showRep&&REPS[o.rep]?' · '+REPS[o.rep].n.split(' ')[0]:'')+'</small><small>Last order '+o.last+'</small></div><span class="r">'+stChip(o.st)+'</span></button>'}
+function renderR(){var q=$('rsearch').value.toLowerCase();var h=Object.keys(OUT).filter(function(id){var o=OUT[id];return o.rep==='AR'&&(rf==='all'||o.st===rf||o.g===rf)&&o.n.toLowerCase().indexOf(q)>-1}).map(function(id){return outletRow(id,false)}).join('');$('rlist').innerHTML=h||'<div class="li"><div><b>No outlets match</b></div></div>';}
+$('rfilt').addEventListener('pick',function(e){rf=e.detail.dataset.f;renderR()});$('rsearch').addEventListener('input',renderR);renderR();
+function openOutlet(id){var o=OUT[id];if(!o)return;var r=REPS[o.rep];
+  var h='<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;padding-right:44px"><span class="chip k">Grade '+o.g+'</span><span class="chip">'+o.t+'</span>'+stChip(o.st)+'</div>';
+  h+='<div class="photo" style="height:150px;margin-bottom:12px;border-radius:20px"><img src="'+IMG+o.img+'" alt=""></div>';
+  h+='<p class="h" style="font-size:30px">'+esc(o.n)+'</p><p style="color:var(--mut);font-size:14px;margin:4px 0 14px">'+o.area+' · rep: '+(r?r.n:'—')+' · customer since '+o.since+'</p>';
+  h+='<div class="kpi k3"><div><b>'+o.cases+'</b><small>Cases (12 mo)</small></div><div><b>'+o.sales+'</b><small>Sales (Rp)</small></div><div><b>'+o.last+'</b><small>Last order</small></div></div>';
+  h+='<div class="sec">Brands stocked</div><div class="chips">'+o.br.map(function(b){return '<span class="chip k">✓ '+esc(b)+'</span>'}).join('')+o.gap.map(function(b){return '<span class="chip" style="border:1.5px dashed var(--gold);background:transparent;color:var(--gold)">+ '+esc(b)+'</span>'}).join('')+'</div>';
+  if(o.gap.length)h+='<p style="font-size:12px;color:var(--mut);margin:8px 4px 0">'+o.gap.length+' brand'+(o.gap.length>1?'s':'')+' not stocked yet · flagged for the next visit</p>';
+  h+='<div class="sec">Insider</div><div class="tile" style="display:flex;justify-content:space-between;text-align:center;gap:6px"><div><b style="font-size:20px;display:block">'+o.ins[0]+'</b><small style="color:var(--mut)">scans</small></div><div><b style="font-size:20px;display:block">'+o.ins[1]+'</b><small style="color:var(--mut)">posts</small></div><div><b style="font-size:20px;display:block">'+o.ins[2]+'</b><small style="color:var(--mut)">requests</small></div><div><b style="font-size:20px;display:block;color:'+(String(o.ins[3]).indexOf('▼')>-1?'var(--red)':'var(--green)')+'">'+o.ins[3]+'</b><small style="color:var(--mut)">orders</small></div></div>';
+  h+='<div class="sec">Contacts</div><div class="tile l">'+o.ct.map(function(c){return '<div class="li"><span class="av l">'+c[0]+'</span><div><b>'+esc(c[1])+'</b><small>'+esc(c[2])+'</small></div>'+(c[3]?waBtn():'')+'</div>'}).join('')+'</div>';
+  h+='<div class="sec">Promo support</div><div class="tile"><p style="font-size:14px;line-height:1.45">'+esc(o.promo)+'</p></div>';
+  h+='<div class="sec">Visit history</div><div class="tile l">'+(o.hist.length?o.hist.map(function(x){return '<div class="li"><div><b>'+esc(x[0])+'</b><small>'+esc(x[1])+'</small></div></div>'}).join(''):'<div class="li"><div><b>No visits yet</b></div></div>')+'</div>';
+  $('outletbody').innerHTML=h;openL('outlet');}
+
+/* ---------- CHATS ---------- */
+var chatId='driftwood';
+function unread(){return Object.keys(CHATS).reduce(function(a,k){return a+CHATS[k].un},0)}
+function renderChats(){$('clist').innerHTML=Object.keys(CHATS).map(function(k){var c=CHATS[k],o=OUT[k];return '<button class="li" data-chat="'+k+'"><span class="av">'+ini(o.n)+'</span><div><b>'+esc(o.n)+'</b><small>'+esc(c.prev)+'</small></div>'+(c.un?'<span class="r"><span class="chip" style="background:var(--green);color:#fff;padding:3px 8px">'+c.un+'</span></span>':'<small class="r">'+(c.msgs[c.msgs.length-1][2])+'</small>')+'</button>'}).join('');
+  var u=unread(),b=$('chatbdg');b.style.display=u?'':'none';b.textContent=u;}
+renderChats();
+$('clist').addEventListener('click',function(e){var b=e.target.closest('[data-chat]');if(b)openChat(b.dataset.chat)});
+function drawChat(){var c=CHATS[chatId];$('cmsgs').innerHTML=c.msgs.map(msgHTML).join('');}
+function openChat(k){chatId=k;var o=OUT[k];CHATS[k].un=0;renderChats();$('chname').textContent=o.n;$('chav').textContent=ini(o.n);drawChat();openL('chat');}
+function msgHTML(m){
+  if(m[0]==='order')return '<div class="blk" style="align-self:flex-start;width:86%;padding:0;overflow:hidden;border-bottom-left-radius:6px"><div style="padding:10px 14px;font-size:11px;font-weight:800;letter-spacing:.12em;display:flex;justify-content:space-between;background:#262626"><span>🛒 ORDER FROM INSIDER</span><span>'+m[2]+'</span></div><div style="padding:10px 14px;font-size:14px">'+m[1].map(function(i){return '<div style="display:flex;justify-content:space-between;padding:3px 0"><span>'+esc(i[0])+'</span><b>× '+i[1]+'</b></div>'}).join('')+'</div><div style="padding:0 14px 14px">'+(m.ok?'<div style="font-size:13px;font-weight:700;color:#6FE09A">✓ Confirmed · delivering with Thursday\'s visit</div>':'<button class="btn wt sm" data-confirm>Confirm · deliver Thursday</button>')+'</div></div>';
+  if(m[0]==='event')return '<div class="tile" style="align-self:flex-start;width:86%;border-bottom-left-radius:6px;background:var(--goldbg)"><p class="tag" style="color:var(--gold)">📣 Event support request</p><b style="display:block;font-size:16px;margin-top:6px">'+esc(m[1])+'</b><small style="display:block;color:#5b4a2a;margin-top:2px">'+esc(m[2])+'</small><div style="margin-top:10px">'+(m.ok?'<div style="font-size:13px;font-weight:700;color:var(--green)">✓ Accepted · on your calendar</div>':'<button class="btn sm" data-accept>Accept request</button>')+'</div></div>';
+  return '<div class="m '+m[0]+'">'+esc(m[1])+'<small>'+m[2]+'</small></div>';}
+$('cmsgs').addEventListener('click',function(e){var c=CHATS[chatId];
+  if(e.target.closest('[data-confirm]')){c.msgs.forEach(function(m){if(m[0]==='order')m.ok=1});c.msgs.push(['out','Got it 👍 I\'ll bring it with my visit on Thursday.',now()]);c.prev='You: Got it 👍';drawChat();renderChats();say('The bar sees this in their Insider chat');}
+  if(e.target.closest('[data-accept]')){c.msgs.forEach(function(m){if(m[0]==='event')m.ok=1});c.msgs.push(['out','Yes! Let\'s do it. I\'ll confirm the bartender by Friday 🍸',now()]);c.prev='You: Yes! Let\'s do it';drawChat();renderChats();say('Added to your calendar and the office board');}
+});
+function sendChat(){var i=$('chin');var v=i.value.trim();if(!v)return;var c=CHATS[chatId];c.msgs.push(['out',v,now()]);c.prev='You: '+v;i.value='';drawChat();renderChats();$('chat').scrollTop=$('chat').scrollHeight;}
+$('chsend').onclick=sendChat;$('chin').addEventListener('keydown',function(e){if(e.key==='Enter')sendChat()});
+$('chprof').onclick=function(){openOutlet(chatId)};
+
+/* ---------- ME ---------- */
+var BR=[['Skyy Vodka',58,60],['East Indies Gin',49,55],['Campari',21,25],['Maluku Rum',14,15]];
+$('mybrands').innerHTML=BR.map(function(b,i){return '<div style="'+(i<BR.length-1?'margin-bottom:14px':'')+'"><div style="display:flex;justify-content:space-between;font-size:14px;font-weight:700;margin-bottom:6px"><span>'+b[0]+'</span><span>'+b[1]+' / '+b[2]+'</span></div><div class="bar"><i style="width:'+Math.round(b[1]/b[2]*100)+'%"></i></div></div>'}).join('');
+function lbOrder(){return Object.keys(REPS).sort(function(a,b){return REPS[b].cases-REPS[a].cases})}
+$('mylb').innerHTML=lbOrder().map(function(k,i){var r=REPS[k];return '<div class="li"><span class="av s '+(k==='AR'?'':'l')+'">'+(i+1)+'</span><div><b>'+r.n+(k==='AR'?' (you)':'')+'</b><small>'+r.a+' · hit rate '+r.hit+'%</small></div><b class="r">'+r.cases+'</b></div>'}).join('');
+
+/* ---------- LIVE ---------- */
+function renderLive(){
+  var d=0,t=0;Object.keys(REPS).forEach(function(k){d+=REPS[k].done;t+=REPS[k].tot});$('kvis').innerHTML=d+'<span style="font-size:16px;opacity:.55">/'+t+'</span>';
+  $('livelist').innerHTML=Object.keys(REPS).map(function(k){var r=REPS[k];return '<button class="li" data-rep="'+k+'">'+avHTML(k)+'<div><b>'+r.n+' · '+r.a+'</b><small style="'+(r.c==='r'?'color:var(--red)':'')+'"><span class="dot '+r.c+'"></span> '+esc(r.st)+'</small><div class="bar t" style="margin-top:6px"><i style="width:'+Math.round(r.done/r.tot*100)+'%;background:'+(r.c==='r'?'var(--red)':'var(--bk)')+'"></i></div></div><b class="r">'+r.done+'/'+r.tot+'</b></button>'}).join('');
+  $('livemap').innerHTML=mapSVG({reps:1});
+}
+renderLive();
+$('livelist').addEventListener('click',function(e){var b=e.target.closest('[data-rep]');if(b)openReplay(b.dataset.rep)});
+var FLAGS=[
+ {k:'SHORT',c:'r',t:'Wayan at Kafe Nusa: 4 min',s:'No photo of the order',rep:'WS',d:'The visit lasted 4 minutes, from 10:41. GPS arrive and leave match the venue, but there was no live photo and no signature.'},
+ {k:'GPS',c:'y',t:'Putu 600 m from Warung Hijau',s:'Manager signature received',rep:'PN',d:'Check-in was 600 m from the venue, but the bar manager signed and a live photo (code 8HQ2) was taken. Most likely weak GPS indoors.'},
+ {k:'BEHIND',c:'r',t:'Komang 45 min behind route',s:'3 stops may be missed today',rep:'KD',d:'Komang is at stop 3 of 18, 45 minutes behind plan. Suggest moving the last 3 Jimbaran stops to tomorrow.'}
+];
+function renderFlags(){$('flags').innerHTML=FLAGS.length?FLAGS.map(function(f,i){return '<button class="li" data-flag="'+i+'"><span class="chip '+f.c+'" style="min-width:64px;justify-content:center">'+f.k+'</span><div><b>'+esc(f.t)+'</b><small>'+esc(f.s)+'</small></div><span class="r" style="color:var(--mut);font-size:20px">›</span></button>'}).join(''):'<div class="li"><div><b>All clear ✓</b><small>No flags to review</small></div></div>';$('kflag').textContent=FLAGS.length;}
+renderFlags();
+$('flags').addEventListener('click',function(e){var b=e.target.closest('[data-flag]');if(!b)return;var f=FLAGS[+b.dataset.flag];
+  $('flagbody').innerHTML='<span class="chip '+f.c+'">'+f.k+'</span><p class="h" style="font-size:26px;margin:10px 0 8px">'+esc(f.t)+'</p><div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">'+avHTML(f.rep,'s')+'<small style="color:var(--mut);font-size:13px">'+REPS[f.rep].n+' · '+REPS[f.rep].a+'</small></div><div class="tile"><p style="font-size:14px;line-height:1.5">'+esc(f.d)+'</p></div><div style="display:flex;gap:8px;margin-top:14px"><button class="btn ol sm" data-msgrep="'+f.rep+'">Message '+REPS[f.rep].n.split(' ')[0]+'</button><button class="btn gr sm" data-resolve="'+b.dataset.flag+'">Mark reviewed</button></div>';openL('flag');});
+$('flagbody').addEventListener('click',function(e){var r=e.target.closest('[data-resolve]');if(r){FLAGS.splice(+r.dataset.resolve,1);renderFlags();history.back();say('Marked as reviewed');return;}var m=e.target.closest('[data-msgrep]');if(m){history.back();say('WhatsApp opened to '+REPS[m.dataset.msgrep].n);}});
+var RNAMES={WS:['Seminyak Social','Kafe Nusa','Laut Biru','Cafe Kembang','Rooftop 88','Sunset Social','Villa Bar','Petitenget Club'],PN:['Renon Corner','Bottle Shop Renon','Kopi Pagi','Teuku Bar','Sanglah Grill'],KD:['The Cliff House','Bukit Cafe','Kedonganan Fish Bar']};
+function openReplay(k){var r=REPS[k];var tl=[['08:55','Shift started','Location consent on','']];
+  if(k==='AR'){var times=['09:20','10:05','10:32','11:24','12:40','13:55','14:50','15:40','16:30'];for(var i=0;i<done;i++){var s=STOPS[i];tl.push([times[i],'Stop '+(i+1)+' · '+s[0],i<2?s[3]:'Visit logged · photo ✓ · signed','g'])}}
+  else{var nm=RNAMES[k];for(var j=0;j<r.done;j++){tl.push([(9+j)+(j%2?':40':':05'),'Stop '+(j+1)+' · '+nm[j%nm.length],(28+j*4)+' min · '+(j%3===1?'no order':'order '+(2+j%3)+' cases'),(k==='WS'&&j===1)?'r':'g'])}}
+  tl.push(['Now',r.st,'',r.c]);
+  var h='<p class="tag">Route replay · today</p><div style="display:flex;align-items:center;gap:12px;margin:8px 0 14px;padding-right:44px">'+avHTML(k)+'<p class="h" style="font-size:24px;padding:0">'+r.n+' · '+r.a+'</p></div>';
+  if(k==='AR')h+='<div class="mapw" style="margin-bottom:10px">'+routeSVG(done)+'</div>';
+  h+='<div class="kpi k3"><div><b>'+r.done+'/'+r.tot+'</b><small>Stops</small></div><div><b>'+Math.round(r.km*r.done/r.tot+3)+' km</b><small>Ridden</small></div><div><b>'+(k==='KD'?'52':'41')+' min</b><small>Avg visit</small></div></div>';
+  h+='<div class="sec">Timeline</div><div class="tile"><div class="tl">'+tl.map(function(e){return '<div class="e '+e[3]+'"><b>'+e[0]+' · '+esc(e[1])+'</b>'+(e[2]?'<small>'+esc(e[2])+'</small>':'')+'</div>'}).join('')+'</div></div>';
+  h+='<p style="font-size:12px;color:var(--mut);text-align:center;margin-top:10px;line-height:1.5">Every stop has GPS, a live photo and a signature, so there are no "was anyone really there?" questions.</p>';
+  $('replaybody').innerHTML=h;openL('replay');}
+
+/* ---------- ROUTES ---------- */
+function renderRoutes(){$('routelist').innerHTML=Object.keys(REPS).map(function(k){var r=REPS[k];return '<button class="li" data-route="'+k+'">'+avHTML(k)+'<div><b>'+r.n+'</b><small>'+r.a+' · '+r.tot+' stops · '+r.km+' km</small></div><span class="r">'+(r.opt?'<span class="chip g">✓ Optimised</span>':'<span class="chip y">Not planned</span>')+'</span></button>'}).join('');
+  var all=Object.keys(REPS).every(function(k){return REPS[k].opt});$('optall').textContent=all?'✓ All routes optimised':'Optimise all routes';}
+renderRoutes();
+$('routemap').innerHTML=routeSVG(0,true);
+$('optall').onclick=function(){var ks=Object.keys(REPS).filter(function(k){return !REPS[k].opt});if(!ks.length){say('All routes are already optimised');return;}var b=this;b.textContent='Optimising…';setTimeout(function(){ks.forEach(function(k){REPS[k].opt=true});renderRoutes();say('Routes sent to each rep\'s phone');},900);};
+$('routelist').addEventListener('click',function(e){var b=e.target.closest('[data-route]');if(!b)return;var k=b.dataset.route,r=REPS[k];
+  var h='<p class="tag">Today · '+r.a+'</p><div style="display:flex;align-items:center;gap:12px;margin:8px 0 14px;padding-right:44px">'+avHTML(k)+'<p class="h" style="font-size:26px;padding:0">'+r.n+'</p></div>';
+  if(k==='AR')h+='<div class="tile l">'+STOPS.map(function(s,i){return '<div class="li"><span class="av s '+(i<done?'':'l')+'">'+(i+1)+'</span><div><b>'+esc(s[0])+'</b><small>'+s[1]+(i<done?' · done':(i===done?' · next':''))+'</small></div><span style="color:var(--mut);font-size:16px;letter-spacing:-2px">⋮⋮</span></div>'}).join('')+'<div class="li"><div><small>+ '+(20-STOPS.length)+' more stops</small></div></div></div>';
+  else{var nm=RNAMES[k];h+='<div class="tile l">'+nm.map(function(n,i){return '<div class="li"><span class="av s '+(i<r.done?'':'l')+'">'+(i+1)+'</span><div><b>'+esc(n)+'</b><small>'+(i<r.done?'done':'planned')+'</small></div><span style="color:var(--mut);font-size:16px;letter-spacing:-2px">⋮⋮</span></div>'}).join('')+'<div class="li"><div><small>+ '+(r.tot-nm.length)+' more stops</small></div></div></div>';}
+  h+='<p style="font-size:12px;color:var(--mut);text-align:center;margin-top:10px">Drag to reorder, or let the app choose the quickest order.</p><button class="btn" style="margin-top:12px" data-opt1="'+k+'">'+(r.opt?'✓ Optimised · run again':'Optimise this route')+'</button>';
+  $('rstopsbody').innerHTML=h;openL('rstops');});
+$('rstopsbody').addEventListener('click',function(e){var b=e.target.closest('[data-opt1]');if(!b)return;REPS[b.dataset.opt1].opt=true;renderRoutes();history.back();say('Route optimised and sent to '+REPS[b.dataset.opt1].n.split(' ')[0]);});
+
+/* ---------- CRM ---------- */
+var of='all';
+function renderO(){var q=$('osearch').value.toLowerCase();var h=Object.keys(OUT).filter(function(id){var o=OUT[id];return (of==='all'||o.t===of||o.st===of)&&o.n.toLowerCase().indexOf(q)>-1}).map(function(id){return outletRow(id,true)}).join('');$('olist').innerHTML=(h||'<div class="li"><div><b>No outlets match</b></div></div>')+'<div class="li"><div><small style="text-align:center">Showing 10 sample outlets of 312 in this demo</small></div></div>';}
+$('ofilt').addEventListener('pick',function(e){of=e.detail.dataset.f;renderO()});$('osearch').addEventListener('input',renderO);renderO();
+(function(){var H=110;$('repbars').innerHTML='<div class="tgt" style="bottom:'+(40+H)+'px"></div>'+lbOrder().map(function(k){var r=REPS[k];var p=r.cases/r.tgt;var col=p>=.82?'var(--bk)':(p>=.68?'var(--gold)':'var(--red)');return '<div><div class="ba"><i style="height:'+Math.round(p*H)+'px;background:'+col+'"></i></div><span class="nm">'+r.n.split(' ')[0]+'</span><span class="vl">'+r.cases+'/'+r.tgt+'</span></div>'}).join('');})();
+var BP=[['sk','SKYY','Skyy Vodka',204,141],['ei','london.png','East Indies Gin',158,112],['cp','CAMPARI','Campari',52,64],['ei','tavu.png','Maluku Rum',31,38]];
+$('brandperf').innerHTML=BP.map(function(b){return '<div class="li"><span class="bt '+(b[0]==='ei'?'':b[0])+'">'+(b[0]==='ei'?'<img src="'+IMG+'b/'+b[1]+'" alt="">':b[1])+'</span><div><b>'+b[2]+'</b><small>'+b[4]+' outlets stocking</small><div class="bar t" style="margin-top:6px"><i style="width:'+Math.round(b[3]/204*100)+'%"></i></div></div><b class="r">'+b[3]+' cs</b></div>'}).join('');
+
+/* ---------- ORDERS ---------- */
+var apLine=null;
+function renderOrders(){
+  var ap=allLines().filter(function(l){return l.ap});
+  $('aplist').innerHTML=ap.length?ap.map(function(l){return '<button class="li" data-no="'+l.no+'"><div><b>'+esc(l.it)+'</b><small>'+l.q+' · '+esc(l.sup.split(' · ')[0])+'</small><small>'+esc(l.by)+' · needed '+l.need+'</small></div><span class="r" style="display:flex;flex-direction:column;align-items:flex-end;gap:4px"><b style="font-size:14px">'+l.tot+'</b>'+sChip(l.st,l.urgent)+'</span></button>'}).join(''):'<div class="li"><div><b>All caught up ✓</b><small>Nothing waiting for you</small></div></div>';
+  $('apcount').textContent=ap.length;var b=$('apbdg');b.style.display=ap.length?'':'none';b.textContent=ap.length;
+  var f=$('stfilt').querySelector('.on').dataset.f;
+  $('allorders').innerHTML=ORD.map(function(g){var ls=g.lines.filter(function(l){return f==='all'||l.st===f});if(!ls.length)return '';return '<p class="tag" style="margin:16px 4px 8px">'+esc(g.g)+'</p><div class="tile l">'+ls.map(function(l){return '<button class="li" data-no="'+l.no+'"><div><b>'+esc(l.it)+'</b><small>'+l.no+' · '+l.q+' · '+esc(l.by)+'</small><small>Needed '+l.need+(l.auto?' · auto-approved':'')+'</small></div><span class="r" style="display:flex;flex-direction:column;align-items:flex-end;gap:4px"><b style="font-size:14px">'+l.tot+'</b>'+sChip(l.st,l.urgent)+'</span></button>'}).join('')+'</div>'}).join('')||'<div class="tile" style="margin-top:12px"><b>No orders with this status</b></div>';
+}
+renderOrders();
+$('stfilt').addEventListener('pick',renderOrders);
+function findLine(no){return allLines().filter(function(l){return l.no===no})[0]}
+$('o-orders').addEventListener('click',function(e){var b=e.target.closest('[data-no]');if(!b)return;var l=findLine(b.dataset.no);if(!l)return;if(l.ap)openAppr(l);else openPO(l);});
+function openAppr(l){apLine=l;
+  var h='<span class="chip '+(l.urgent?'r':'')+'">'+(l.urgent?'URGENT · ':'')+l.no+'</span><p class="h" style="font-size:28px;margin:10px 0 4px">'+esc(l.it)+'</p><p style="color:var(--mut);font-size:14px">'+esc(l.sup)+' · '+l.q+' × '+l.unit+'</p>';
+  h+='<div class="blk" style="margin-top:14px;display:flex;justify-content:space-between;align-items:center"><small>Total</small><b style="font-size:26px">'+l.tot+'</b></div>';
+  h+='<div class="tile l" style="margin-top:10px"><div class="li"><div><small>Requested by</small><b>'+esc(l.by)+'</b></div></div><div class="li"><div><small>Needed by</small><b>'+l.need+'</b></div></div><div class="li"><div><small>Reason</small><b>'+esc(l.reason||'—')+'</b></div></div><div class="li"><div><small>Attached</small><b>📄 Quote (PDF)'+(l.qa?' · 🖼 Mock-up':'')+'</b></div></div></div>';
+  if(l.qa)h+='<div class="tile" style="margin-top:10px;background:var(--goldbg)"><p class="tag" style="color:var(--gold)">On hold · your question</p><p style="font-size:14px;margin-top:6px"><b>You:</b> Can we get a second quote?</p><p style="font-size:14px;margin-top:4px"><b>Wayan:</b> Added. Canggu Prints was Rp 31.000/pc.</p></div>';
+  h+='<button class="btn gr" style="margin-top:16px" data-approve>Approve &amp; send PO</button><div style="display:flex;gap:8px;margin-top:8px"><button class="btn ol sm" data-ask>Ask a question</button><button class="btn ol sm" style="color:var(--red);border-color:var(--red)" data-reject>Reject</button></div><p style="font-size:12px;color:var(--mut);text-align:center;margin-top:10px">Your e-signature goes on the purchase order</p>';
+  $('apprbody').innerHTML=h;openL('appr');}
+$('apprbody').addEventListener('click',function(e){
+  if(e.target.closest('[data-approve]')){apLine.ap=0;apLine.st='PO sent';apLine.urgent=0;apLine.no=apLine.no.replace('PR','PO');renderOrders();history.back();say('Approved · '+apLine.no+' sent to '+apLine.sup.split(' · ')[0]);}
+  else if(e.target.closest('[data-ask]')){history.back();say('Question sent to '+apLine.by);}
+  else if(e.target.closest('[data-reject]')){var ln=apLine;ORD.forEach(function(g){g.lines=g.lines.filter(function(x){return x!==ln})});renderOrders();history.back();say('Rejected · '+ln.by+' has been told');}
+});
+function openPO(l){var steps=['Requested','Approved','PO sent','To be paid','Paid'];var si2=Math.max(0,steps.indexOf(l.st));var paid=l.paid||0;
+  var h='<div style="display:flex;gap:6px;padding-right:44px"><span class="chip">'+l.no+'</span>'+sChip(l.st)+'</div><p class="h" style="font-size:26px;margin:10px 0 12px">'+esc(l.it)+'</p>';
+  h+='<div class="paper"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px"><div style="min-width:0"><b style="font-size:14px;display:block">PT. Pulau Rempah Indonesia</b><div style="color:var(--mut);font-size:11px;margin-top:2px">Keramas, Gianyar, Bali</div></div><div style="text-align:right;flex:0 0 auto"><b style="letter-spacing:.1em;font-size:10px;display:block">PURCHASE ORDER</b><div style="font-size:12px;margin-top:2px">'+l.no.replace('PR','PO')+'</div></div></div>';
+  h+='<div style="display:flex;gap:14px;margin-top:12px;font-size:12px"><div style="flex:1;min-width:0"><div style="color:var(--mut);font-size:10px;font-weight:800;letter-spacing:.1em">SUPPLIER</div>'+esc(l.sup)+'</div><div style="flex:0 0 auto"><div style="color:var(--mut);font-size:10px;font-weight:800;letter-spacing:.1em">DELIVER BY</div>'+l.need+'</div></div>';
+  h+='<table><tr><th>Item</th><th class="n">Qty</th><th class="n">Total</th></tr><tr><td>'+esc(l.it)+'<div style="color:var(--mut);font-size:11px">'+l.unit+' each</div></td><td class="n">'+l.q+'</td><td class="n"><b>'+l.tot+'</b></td></tr></table>';
+  h+='<div style="display:flex;justify-content:space-between;gap:10px;margin-top:10px;font-size:12px"><span style="color:var(--mut)">Payment terms</span><b style="text-align:right">50% on PO, 50% on delivery</b></div>';
+  if(si2>=1)h+='<div style="margin-top:14px;display:flex;align-items:center;gap:10px"><svg width="90" height="30" viewBox="0 0 120 40"><path d="M6 28c10-20 18-20 20-6s8 10 14-4 10-8 12 4 10 6 16-6 12 2 18 6 14-4 22-6" fill="none" stroke="#0D0D0D" stroke-width="2.4" stroke-linecap="round"/></svg><div style="font-size:11px;color:var(--mut)">Approved · e-signed by Audrey P.</div></div>';
+  h+='</div>';
+  if(l.st==='To be paid'||l.st==='Paid'){h+='<div class="sec">Payments <span>'+(paid*25)+'% paid</span></div><div class="tile"><div class="prog">'+[1,2,3,4].map(function(i){return '<i class="'+(i<=paid?'on':'')+'"></i>'}).join('')+'</div><div style="display:flex;justify-content:space-between;font-size:11px;color:var(--mut);margin-top:6px"><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div></div>';}
+  h+='<div class="sec">History</div><div class="tile"><div class="tl"><div class="e"><b>Requested by '+esc(l.by)+'</b><small>Quote attached</small></div>'+(si2>=1?'<div class="e g"><b>Approved · Audrey P.</b><small>'+(l.auto?'Auto-approved under Rp 2jt':'E-signed')+'</small></div>':'')+(si2>=2?'<div class="e g"><b>PO sent to supplier</b><small>As a PDF</small></div>':'')+(paid>=1?'<div class="e g"><b>'+(Math.min(paid,3)*25)+'% paid</b><small>Transfer receipt attached</small></div>':'')+(paid>=4?'<div class="e g"><b>Paid in full · closed</b><small>Receipts on file</small></div>':'')+'</div></div>';
+  if(l.st==='To be paid')h+='<button class="btn" style="margin-top:14px" data-pay="'+l.no+'">Record a payment</button>';
+  else if(l.st==='Approved')h+='<button class="btn" style="margin-top:14px" data-send="'+l.no+'">Send PO to supplier</button>';
+  $('pobody').innerHTML=h;$('po').scrollTop=0;if(stack.indexOf($('po'))<0)openL('po');}
+$('pobody').addEventListener('click',function(e){var p=e.target.closest('[data-pay]');if(p){var l=findLine(p.dataset.pay);l.paid=Math.min(4,(l.paid||0)+1);if(l.paid>=4)l.st='Paid';renderOrders();openPO(l);say((l.paid*25)+'% paid · receipt saved');return;}
+  var s=e.target.closest('[data-send]');if(s){var l2=findLine(s.dataset.send);l2.st='PO sent';renderOrders();openPO(l2);say('PO emailed to '+l2.sup.split(' · ')[0]);}});
+
+/* ---------- INSIGHTS ---------- */
+(function(){var o=lbOrder();var pos=[o[1],o[0],o[2]],hts=[86,118,64],lab=['#2','#1','#3'];
+  $('podium').innerHTML=pos.map(function(k,i){var r=REPS[k];return '<div>'+(i===1?'<div style="font-size:22px;margin-bottom:4px">👑</div>':'')+avHTML(k,i===1?'':'l')+'<b style="display:block;font-size:14px">'+r.n+'</b><small style="display:block;color:var(--mut);font-size:12px;margin-bottom:8px">'+r.cases+' cases</small><div class="st" style="height:'+hts[i]+'px;'+(i===1?'background:var(--bk);color:#fff':'')+'">'+lab[i]+'</div></div>'}).join('');
+  $('lbtable').innerHTML=o.map(function(k,i){var r=REPS[k];return '<div class="li">'+avHTML(k,'s'+(r.ph?'':' l'))+'<div><b>'+(i+1)+'. '+r.n+' · '+r.a+'</b><small>'+r.vis+' visits · '+r.ord+' orders · hit rate '+r.hit+'%</small><small>'+r.nv+' new venues</small></div><span class="r"><b style="font-size:15px;display:block">'+r.cases+' cs</b><small style="color:'+(r.vs.indexOf('▼')>-1?'var(--red)':'var(--green)')+'">'+r.vs+'</small></span></div>'}).join('');
+})();
+var INSV=[['saltsmoke',14,6,2,'Today','▲ 38%','Star','g'],['driftwood',9,3,1,'Yesterday','▲ 22%','Engaged','k'],['laguna',11,4,2,'2 days','new','Opportunity','y'],['sunset',7,2,0,'3 days','▼ 12%','Opportunity','y'],['cliff',6,1,1,'1 wk','▲ 9%','Engaged','k'],['kopilaut',0,0,0,'—','▼ 5%','Quiet','']];
+$('insvenues').innerHTML=INSV.map(function(v){var o=OUT[v[0]];return '<button class="li" data-outlet="'+v[0]+'"><span class="av">'+ini(o.n)+'</span><div><b>'+esc(o.n)+'</b><small>'+v[1]+' scans · '+v[2]+' posts · '+v[3]+' requests</small><small>Orders '+v[5]+' · last scan '+v[4]+'</small><span class="chip '+(v[7]||'w')+'" style="margin-top:6px">'+v[6]+'</span></div></button>'}).join('');
+var ENT=[['g4.jpg','Salt & Smoke'],['c-negroni.jpg','The Driftwood'],['c-spritz.jpg','Laguna Pool Club'],['g1.jpg','Batu Bolong Bar'],['c-cosmo.jpg','Sunset Social'],['c-gt.jpg','The Cliff House']];
+$('entries').innerHTML=ENT.map(function(e,i){return '<button data-ent="'+i+'" class="'+(i===0?'on':'')+'" aria-label="'+esc(e[1])+'"><img src="'+IMG+e[0]+'" alt=""><span>'+esc(e[1])+'</span></button>'}).join('');
+$('entries').addEventListener('click',function(e){var b=e.target.closest('[data-ent]');if(!b)return;$('entries').querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});$('crown').textContent='👑 Crown '+ENT[+b.dataset.ent][1];});
+$('crown').onclick=function(){var b=$('entries').querySelector('.on');var n=ENT[+b.dataset.ent][1];this.textContent='✓ '+n+' crowned';say(n+' wins · posted to every bar\'s wall');};
+
+try{navigator.sendBeacon('/api/hit',new Blob([JSON.stringify({p:location.pathname})],{type:'application/json'}))}catch(e){}
 })();
 </script>
 </body>
