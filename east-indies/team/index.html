@@ -294,7 +294,7 @@ canvas{touch-action:none;display:block}
 <section class="scr" id="o-ins">
   <div class="hd"><div><p class="tag">✦ Insights</p><p class="h" style="margin-top:6px">Your business</p></div><button class="av" data-logout aria-label="Log out">AP</button></div>
   <div class="w">
-    <div class="seg" style="margin-bottom:14px"><button class="on" data-pane="ins-week">This week</button><button data-pane="ins-lb">Leaderboard</button><button data-pane="ins-insider">Insider</button></div>
+    <div class="seg" style="margin-bottom:14px"><button class="on" data-pane="ins-week">Week</button><button data-pane="ins-sales">Sales</button><button data-pane="ins-lb">Reps</button><button data-pane="ins-insider">Insider</button></div>
     <div class="pane on" id="ins-week">
       <div class="blk"><p class="tag">Your week in 60 seconds · Monday 07:00</p><p style="font-size:24px;font-weight:800;letter-spacing:-.03em;line-height:1.15;margin-top:8px">Best week since launch: 121 cases, up 9%.</p><p style="font-size:14px;color:rgba(255,255,255,.75);margin-top:8px;line-height:1.45">Agung is turning 60% of visits into orders. Three regular venues have gone quiet, and Absolut is undercutting Skyy in Seminyak.</p></div>
       <div class="sec">Wins</div>
@@ -321,6 +321,24 @@ canvas{touch-action:none;display:block}
         <div class="li"><div><b>Pair Komang with Agung for a ride-along day</b></div><button class="chip k" data-done="Ride-along booked for Tuesday">Book</button></div>
       </div>
       <div style="display:flex;gap:8px;margin-top:12px"><button class="btn ol sm" data-toast="PDF downloaded">Download PDF</button><button class="btn sm wa" data-toast="Sent to WhatsApp">Send to WhatsApp</button></div>
+    </div>
+    <div class="pane" id="ins-sales">
+      <div class="blk"><p class="tag">Revenue · this month</p><div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:6px"><b style="font-size:44px;letter-spacing:-.05em">Rp 1,33 M</b><span class="chip g" style="background:#1f3a29;color:#6FE09A">▲ 12% vs Dec</span></div><small style="display:block;font-size:13px;margin-top:4px">442 cases · gross margin 31% · Rp 412jt profit</small></div>
+      <div class="sec">Cases per week <span>last 12 weeks</span></div>
+      <div class="tile" style="padding:14px 12px 10px"><div id="wkchart"></div><div style="display:flex;justify-content:space-between;font-size:11px;color:var(--mut);margin-top:4px"><span>Oct</span><span>Nov</span><span>Dec</span><span>This week</span></div><p style="font-size:13px;margin-top:10px"><b>Up 44% in 12 weeks.</b> <span style="color:var(--mut)">Best week since launch: 121 cases.</span></p></div>
+      <div class="sec">Revenue &amp; margin by brand</div>
+      <div class="tile l" id="brandrev"></div>
+      <div class="tile" style="margin-top:8px;background:var(--goldbg)"><p style="font-size:13px;line-height:1.45;color:#5b4a2a"><b>East Indies sells fewer cases than Skyy but makes the most money.</b> Every extra case of our own gin earns about 2× the margin of Skyy.</p></div>
+      <div class="sec">Sales by area</div>
+      <div class="tile" id="arearev"></div>
+      <div class="sec">Top 5 bars <span>this month</span></div>
+      <div class="tile l" id="topbars"></div>
+      <div class="sec">Dropping <span>vs last month</span></div>
+      <div class="tile l" id="dropbars"></div>
+      <div class="sec">Distribution <span>% of 312 outlets stocking</span></div>
+      <div class="tile" id="distrib"></div>
+      <p style="font-size:12px;color:var(--mut);text-align:center;margin-top:12px;line-height:1.5">Built automatically from real orders, visits and PO costs. Nobody types a number.</p>
+      <div style="display:flex;gap:8px;margin-top:10px"><button class="btn ol sm" data-toast="Exported to Excel">Export to Excel</button><button class="btn sm" data-toast="PDF downloaded">Download PDF</button></div>
     </div>
     <div class="pane" id="ins-lb">
       <div class="seg" style="margin-bottom:14px"><button>Week</button><button class="on">Month</button><button>Year</button></div>
@@ -823,6 +841,25 @@ $('entries').innerHTML=ENT.map(function(e,i){return '<button data-ent="'+i+'" cl
 $('entries').addEventListener('click',function(e){var b=e.target.closest('[data-ent]');if(!b)return;$('entries').querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});$('crown').textContent='👑 Crown '+ENT[+b.dataset.ent][1];});
 $('crown').onclick=function(){var b=$('entries').querySelector('.on');var n=ENT[+b.dataset.ent][1];this.textContent='✓ '+n+' crowned';say(n+' wins · posted to every bar\'s wall');};
 
+
+/* ---------- SALES ---------- */
+(function(){
+  var W=[84,88,92,90,97,101,99,104,108,111,112,121],mx=142,cw=320,ch=130,bw=cw/W.length;
+  var svg='<svg viewBox="0 0 '+cw+' '+(ch+18)+'" style="width:100%;height:auto;display:block">';
+  W.forEach(function(v,i){var h=v/mx*ch,x=i*bw+4,last=i===W.length-1;svg+='<rect x="'+x+'" y="'+(ch-h)+'" width="'+(bw-8)+'" height="'+h+'" rx="5" fill="'+(last?'#B98324':'#0D0D0D')+'" opacity="'+(last?1:.82)+'"/>';if(last)svg+='<text x="'+(x+(bw-8)/2)+'" y="'+(ch-h-6)+'" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="800" fill="#B98324">121</text>';});
+  var a=W[0],b=W[W.length-1];svg+='<line x1="'+(bw/2)+'" y1="'+(ch-a/mx*ch-6)+'" x2="'+(cw-bw/2)+'" y2="'+(ch-b/mx*ch-14)+'" stroke="#1E9E55" stroke-width="2.5" stroke-dasharray="5 4" stroke-linecap="round"/>';
+  $('wkchart').innerHTML=svg+'</svg>';
+  var BRV=[['sk','SKYY','Skyy Vodka',204,'540jt',24],['ei','london.png','East Indies Gin',158,'580jt',41],['cp','CAMPARI','Campari',52,'150jt',22],['ei','tavu.png','Maluku Rum',31,'60jt',35]];
+  $('brandrev').innerHTML=BRV.map(function(b){var rv=parseInt(b[4]);return '<div class="li"><span class="bt '+(b[0]==='ei'?'':b[0])+'">'+(b[0]==='ei'?'<img src="'+IMG+'b/'+b[1]+'" alt="">':b[1])+'</span><div><b>'+b[2]+'</b><small>'+b[3]+' cases · margin '+b[5]+'%</small><div class="bar t" style="margin-top:6px"><i style="width:'+Math.round(rv/580*100)+'%;'+(b[5]>=35?'background:var(--green)':'')+'"></i></div></div><span class="r"><b style="font-size:15px;display:block">Rp '+b[4]+'</b><small style="color:'+(b[5]>=35?'var(--green)':'var(--mut)')+'">'+b[5]+'% margin</small></span></div>'}).join('');
+  var AR=[['Canggu & Seminyak','Agung',430],['Seminyak','Wayan',360],['Denpasar','Putu',290],['Jimbaran','Komang',250]];
+  $('arearev').innerHTML=AR.map(function(a,i){return '<div style="'+(i<AR.length-1?'margin-bottom:14px':'')+'"><div style="display:flex;justify-content:space-between;gap:8px;font-size:14px;font-weight:700;margin-bottom:6px"><span>'+a[0]+' <span style="color:var(--mut);font-weight:600">· '+a[1]+'</span></span><span>Rp '+a[2]+'jt</span></div><div class="bar"><i style="width:'+Math.round(a[2]/430*100)+'%"></i></div></div>'}).join('');
+  var TOP=[['cliff','The Cliff House','Hotel · Jimbaran','128jt','▲ 9%'],['driftwood','Potato Head','Beach club · Seminyak','94jt','▲ 22%'],['batubolong','Batu Bolong Bar','Bar · Canggu','85jt','▲ 9%'],['saltsmoke','Salt & Smoke','Bar · Canggu','66jt','▲ 38%'],['renon','Bottle Shop Renon','Retail · Denpasar','48jt','▲ 4%']];
+  $('topbars').innerHTML=TOP.map(function(t,i){return '<button class="li" data-outlet="'+t[0]+'"><span class="av s">'+(i+1)+'</span><div><b>'+esc(t[1])+'</b><small>'+t[2]+'</small></div><span class="r"><b style="font-size:15px;display:block">Rp '+t[3]+'</b><small style="color:var(--green)">'+t[4]+'</small></span></button>'}).join('');
+  var DROP=[['rumahsenja','Rumah Senja','No order in 5 weeks','▼ 30%'],[null,'Jimbaran Bay Grill','No order in 6 weeks','▼ 22%'],['sunset','Sunset Social','Trying Absolut','▼ 12%'],['hijau','Warung Hijau','Due a visit','▼ 8%'],['kopilaut','Kopi Laut','Overstocked','▼ 5%']];
+  $('dropbars').innerHTML=DROP.map(function(t){return '<button class="li"'+(t[0]?' data-outlet="'+t[0]+'"':'')+'><span class="av s" style="background:var(--redbg);color:var(--red)">↓</span><div><b>'+esc(t[1])+'</b><small>'+t[2]+'</small></div><b class="r" style="color:var(--red)">'+t[3]+'</b></button>'}).join('')+'<div class="li"><div><button class="chip k" data-done="Added to this week\'s routes">Add all 5 to this week\'s routes</button></div></div>';
+  var DI=[['Skyy Vodka',141],['East Indies Gin',112],['Campari',64],['Maluku Rum',38]];
+  $('distrib').innerHTML=DI.map(function(d,i){var pc=Math.round(d[1]/312*100);return '<div style="'+(i<DI.length-1?'margin-bottom:14px':'')+'"><div style="display:flex;justify-content:space-between;font-size:14px;font-weight:700;margin-bottom:6px"><span>'+d[0]+'</span><span>'+pc+'% <span style="color:var(--mut);font-weight:600">· '+d[1]+' outlets</span></span></div><div class="bar"><i style="width:'+pc+'%"></i></div></div>'}).join('')+'<p style="font-size:12px;color:var(--mut);margin-top:12px">East Indies is in 112 outlets. Every rep visit flags the ones that stock Skyy but not our gin yet.</p>';
+})();
 (function(){var h=location.hash.replace('#','');if(h==='rep'||h==='office'){var b=document.querySelector('[data-login='+h+']');cur='login';b.click();history.replaceState({scr:cur,l:stack.length},'');}else{location.replace('/east-indies/app/');}})();
 try{navigator.sendBeacon('/api/hit',new Blob([JSON.stringify({p:location.pathname})],{type:'application/json'}))}catch(e){}
 })();
