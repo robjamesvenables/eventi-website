@@ -272,6 +272,18 @@ footer{padding:70px 0 120px;border-top:1px solid var(--line)}
   .dcard{min-height:520px}
 }
 .rail,.cgrid{scroll-padding-left:22px}
+
+/* hero layout: seal in the content flow so it never overlaps */
+.hero .hc{padding-top:110px}
+.seal{position:absolute;right:22px;top:0;left:auto;animation:sway 6s ease-in-out infinite}
+.hero h1{max-width:calc(100% - 240px)}
+@media (max-width:900px){
+  .seal{position:relative;right:auto;top:auto;display:block;width:112px;margin:0 4px 14px auto}
+  .hero h1{max-width:none;margin-top:6px}
+  .hcard .ha{top:18px;right:18px;bottom:auto;width:36px;height:36px}
+  .hl b{font-size:clamp(16px,4.6vw,19px)}
+}
+@media (min-width:600px) and (max-width:900px){.hth{height:150px;flex-basis:150px}.hth img{height:138px}.seal{width:140px}}
 </style>
 </head>
 <body>
@@ -292,7 +304,9 @@ footer{padding:70px 0 120px;border-top:1px solid var(--line)}
 <section class="hero">
   <img src="/east-indies/img/hero.jpg" alt="Bartender pouring an East Indies Gin cocktail">
   <div class="dim"></div><div class="dim2"></div>
-  <div class="seal" aria-label="Double Gold, Asia World Spirits Competition 2026"><svg viewBox="0 0 200 200" overflow="visible">
+  
+  <div class="hc">
+    <div class="seal" aria-label="Double Gold, Asia World Spirits Competition 2026"><svg viewBox="0 0 200 200" overflow="visible">
 <defs><radialGradient id="gg" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#FFF1C9"/><stop offset=".45" stop-color="#E4B15E"/><stop offset="1" stop-color="#8A5518"/></radialGradient>
 <linearGradient id="gt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F2C878"/><stop offset="1" stop-color="#C58A35"/></linearGradient>
 <path id="arc" d="M34,100 a66,66 0 1,1 132,0 a66,66 0 1,1 -132,0"/></defs>
@@ -305,7 +319,6 @@ footer{padding:70px 0 120px;border-top:1px solid var(--line)}
 <text x="100" y="103" text-anchor="middle" font-family="Inter" font-weight="800" font-size="23" letter-spacing="-.5" fill="url(#gt)">DOUBLE</text>
 <text x="100" y="128" text-anchor="middle" font-family="Inter" font-weight="800" font-size="23" letter-spacing="-.5" fill="url(#gt)">GOLD</text>
 </svg></div>
-  <div class="hc">
     
     <h1>Raising Indonesian <em>spirits.</em></h1>
     <p>Award-winning gin, rum and coffee liqueur, distilled in small batches on Keramas Beach, Bali.</p>
