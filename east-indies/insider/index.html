@@ -8,203 +8,297 @@
 <meta name="theme-color" content="#0D0D0D">
 <style>
 @font-face{font-family:Inter;src:url(/boyncow/fonts/inter-latin-wght-normal.woff2) format('woff2');font-weight:100 900;font-display:swap}
-:root{--bk:#0D0D0D;--wh:#F5F3EF;--card:#1A1A1A;--mut:rgba(245,243,239,.62);--gold:#E4B15E}
+:root{--bk:#0D0D0D;--wh:#F5F3EF;--card:#1A1A1A;--card2:#222;--mut:rgba(245,243,239,.6);--gold:#E4B15E;--green:#25D366}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Inter,system-ui,sans-serif;background:#222;color:var(--wh);-webkit-font-smoothing:antialiased}
+body{font-family:Inter,system-ui,sans-serif;background:#1b1b1b;color:var(--wh);-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 img{display:block;max-width:100%}
-.app{max-width:480px;margin:0 auto;min-height:100vh;background:var(--bk);position:relative;padding-bottom:40px}
-/* header */
-.hd{position:relative;padding:20px 20px 26px;background:url(/east-indies/img/g3.jpg) 50% 30%/cover}
-.hd:before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.35),rgba(13,13,13,1))}
-.hd>*{position:relative}
-.hrow{display:flex;align-items:center;justify-content:space-between}
-.hrow img{height:38px;width:auto}
-.tag{font-size:11px;font-weight:800;letter-spacing:.18em;background:var(--wh);color:var(--bk);padding:6px 10px;border-radius:999px}
-.hi{margin-top:64px}
-.hi small{font-size:12px;font-weight:700;letter-spacing:.18em;color:var(--mut);text-transform:uppercase}
-.hi h1{font-size:40px;font-weight:800;letter-spacing:-.045em;line-height:1;margin:8px 0 10px}
-.hi p{color:var(--mut);font-size:15px}
-/* deal */
+.app{max-width:480px;margin:0 auto;min-height:100vh;background:var(--bk);position:relative;padding-bottom:96px;overflow-x:hidden}
+.tab{display:none}.tab.on{display:block;animation:fade .25s}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .wrap{padding:0 16px}
-.deal{margin-top:6px;border-radius:24px;background:var(--wh);color:var(--bk);padding:20px;display:flex;gap:14px;align-items:center}
-.deal .bt{flex:0 0 74px;height:110px;display:flex;align-items:flex-end;justify-content:center;background:#E9E5DF;border-radius:16px}
-.deal .bt img{height:100px;width:auto}
+.sec{font-size:12px;font-weight:800;letter-spacing:.18em;color:var(--mut);margin:28px 4px 12px;text-transform:uppercase;display:flex;justify-content:space-between;align-items:center}
+.sec a{letter-spacing:0;text-transform:none;font-size:13px;color:var(--wh);text-decoration:underline;text-underline-offset:3px}
+.topbar{position:sticky;top:0;z-index:10;background:rgba(13,13,13,.94);backdrop-filter:blur(10px);padding:14px 16px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #1f1f1f}
+.topbar img{height:34px;width:auto}
+.topbar b{font-size:20px;font-weight:800;letter-spacing:-.03em}
+.hero{position:relative;min-height:600px;overflow:hidden;display:flex;flex-direction:column}
+.slides{position:absolute;inset:0}
+.slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;animation:kb 20s infinite}
+.slides img:nth-child(1){animation-delay:0s}.slides img:nth-child(2){animation-delay:5s}.slides img:nth-child(3){animation-delay:10s}.slides img:nth-child(4){animation-delay:15s}
+@keyframes kb{0%{opacity:0;transform:scale(1.02)}5%{opacity:1}25%{opacity:1}30%{opacity:0;transform:scale(1.14)}100%{opacity:0}}
+.hero .dim{position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.55) 45%,var(--bk) 92%)}
+.hero>*:not(.slides):not(.dim){position:relative}
+.hrow{display:flex;align-items:center;justify-content:space-between;padding:16px 16px 0}
+.hrow img{height:44px;width:auto}
+.badge{display:flex;align-items:center;gap:8px;background:rgba(13,13,13,.6);backdrop-filter:blur(8px);border:1px solid rgba(228,177,94,.5);border-radius:999px;padding:6px 12px 6px 6px;font-size:12px;font-weight:700}
+.badge i{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFF1C9,#E4B15E 50%,#8A5518);display:flex;align-items:center;justify-content:center;color:#2a1800;font-style:normal;font-size:12px}
+.hello{padding:60px 18px 0}
+.hello small{font-size:12px;font-weight:800;letter-spacing:.18em;color:var(--mut);text-transform:uppercase}
+.hello h1{font-size:50px;font-weight:800;letter-spacing:-.055em;line-height:.92;margin:10px 0 12px;animation:up .8s cubic-bezier(.2,.8,.2,1) both}
+.hello p{color:rgba(245,243,239,.8);font-size:15px;animation:up .8s .12s cubic-bezier(.2,.8,.2,1) both}
+@keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.lineup{display:flex;align-items:flex-end;justify-content:center;margin-top:auto;padding:26px 0 18px}
+.lineup img{height:140px;width:auto;margin-left:-20px;filter:drop-shadow(0 18px 20px rgba(0,0,0,.6));animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+.lineup img:first-child{margin-left:0}
+.lineup img:nth-child(1){height:112px;animation-delay:.2s}.lineup img:nth-child(2){animation-delay:.3s}.lineup img:nth-child(3){height:152px;animation-delay:.4s}
+.lineup img:nth-child(4){height:172px;animation-delay:.5s;z-index:2}.lineup img:nth-child(5){height:152px;animation-delay:.6s}.lineup img:nth-child(6){animation-delay:.7s}.lineup img:nth-child(7){height:112px;animation-delay:.8s}
+@keyframes rise{from{opacity:0;transform:translateY(70px)}to{opacity:1;transform:none}}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0 16px}
+.stats div{background:var(--card);border-radius:18px;padding:14px 12px}
+.stats b{display:block;font-size:26px;font-weight:800;letter-spacing:-.04em}
+.stats small{font-size:12px;color:var(--mut)}
+.deal{margin-top:14px;border-radius:26px;background:var(--wh);color:var(--bk);padding:18px;display:flex;gap:14px;align-items:center}
+.deal .bt{flex:0 0 80px;height:118px;display:flex;align-items:flex-end;justify-content:center;background:#E9E5DF;border-radius:18px}
+.deal .bt img{height:108px;width:auto}
 .deal small{font-size:11px;font-weight:800;letter-spacing:.16em;color:#6B6760}
-.deal b{display:block;font-size:21px;font-weight:800;letter-spacing:-.03em;line-height:1.1;margin:4px 0 6px}
+.deal b{display:block;font-size:22px;font-weight:800;letter-spacing:-.03em;line-height:1.08;margin:4px 0 6px}
 .deal p{font-size:13px;color:#5E5A54}
-.deal .go{margin-top:10px;display:inline-block;background:var(--bk);color:var(--wh);font-weight:700;font-size:14px;padding:9px 14px;border-radius:999px}
-/* grid */
-.sec{font-size:12px;font-weight:800;letter-spacing:.18em;color:var(--mut);margin:26px 4px 12px;text-transform:uppercase}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.tile{position:relative;border-radius:22px;overflow:hidden;background:var(--card);min-height:150px;padding:16px;text-align:left;display:flex;flex-direction:column;justify-content:flex-end}
-.tile.ph{color:var(--wh)}
-.tile.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.tile.ph:after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,0) 30%,rgba(0,0,0,.85))}
-.tile>span,.tile>i{position:relative;z-index:1}
-.tile i{position:absolute;top:14px;left:14px;width:42px;height:42px;border-radius:13px;background:var(--wh);color:var(--bk);display:flex;align-items:center;justify-content:center}
-.tile i svg{width:22px;height:22px}
-.tile b{display:block;font-size:18px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
-.tile small{display:block;font-size:13px;color:var(--mut);margin-top:3px}
-.tile.wide{grid-column:span 2;min-height:120px}
-.tile.light{background:var(--wh);color:var(--bk)}.tile.light small{color:#5E5A54}.tile.light i{background:var(--bk);color:var(--wh)}
-/* rep */
-.rep{margin-top:12px;border-radius:22px;background:var(--card);padding:16px;display:flex;align-items:center;gap:14px}
-.av{width:52px;height:52px;border-radius:50%;background:var(--wh);color:var(--bk);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px}
-.rep div{flex:1}.rep b{display:block;font-size:16px}.rep small{color:var(--mut);font-size:13px}
-.wa{background:#25D366;color:#fff;font-weight:700;font-size:14px;padding:10px 14px;border-radius:999px}
-.foot{text-align:center;color:rgba(245,243,239,.35);font-size:12px;margin-top:26px}
-.repbtn{display:block;margin:12px auto 0;font-size:12px;color:rgba(245,243,239,.45);text-decoration:underline}
-/* sheets */
-.dim{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:20;opacity:0;pointer-events:none;transition:opacity .2s}
-.dim.on{opacity:1;pointer-events:auto}
+.pill{display:inline-flex;align-items:center;gap:6px;margin-top:10px;background:var(--bk);color:var(--wh);font-weight:700;font-size:14px;padding:10px 16px;border-radius:999px}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.quick button{background:var(--card);border-radius:20px;padding:14px 4px 12px;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:12px;font-weight:700;text-align:center;position:relative}
+.quick i{width:44px;height:44px;border-radius:14px;background:var(--wh);color:var(--bk);display:flex;align-items:center;justify-content:center}
+.quick i svg,.nav svg,.ic svg{width:22px;height:22px}
+.dot{position:absolute;top:8px;right:14px;min-width:18px;height:18px;border-radius:9px;background:var(--green);color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;padding:0 5px}
+.sw{position:relative;border-radius:26px;overflow:hidden;min-height:190px;display:flex;align-items:flex-end;margin-top:14px}
+.sw img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sw:after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,0) 20%,rgba(0,0,0,.88))}
+.sw div{position:relative;z-index:1;padding:18px}
+.sw small{font-size:11px;font-weight:800;letter-spacing:.16em;color:var(--gold)}
+.sw b{display:block;font-size:22px;font-weight:800;letter-spacing:-.03em;margin-top:4px}
+.sw p{font-size:13px;color:rgba(245,243,239,.8)}
+.compose{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:20px;padding:12px 14px;margin-top:14px;cursor:pointer}
+.av{width:42px;height:42px;border-radius:50%;background:var(--wh);color:var(--bk);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;flex:0 0 42px;overflow:hidden}
+.av img{width:100%;height:100%;object-fit:cover}
+.av.si{background:var(--wh)}.av.si img{object-fit:contain;padding:6px}
+.compose .t{flex:1;color:var(--mut);font-size:15px}
+.compose .ic{flex:0 0 40px;width:40px;height:40px;border-radius:12px;background:var(--wh);color:var(--bk);display:flex;align-items:center;justify-content:center}
+.post{background:var(--card);border-radius:24px;margin-top:14px;overflow:hidden}
+.ph{display:flex;align-items:center;gap:10px;padding:14px 14px 10px}
+.ph div{flex:1}.ph b{display:block;font-size:15px}.ph small{font-size:12px;color:var(--mut)}
+.ph em{font-style:normal;font-size:10px;font-weight:800;letter-spacing:.12em;background:var(--wh);color:var(--bk);padding:4px 8px;border-radius:999px}
+.ph em.g{background:var(--gold)}
+.ptx{padding:0 14px 12px;font-size:15px;line-height:1.45}
+.pimg{width:100%;aspect-ratio:4/3;object-fit:cover}
+.pimg.bt{object-fit:contain;background:#E9E5DF;padding:18px 0}
+.pact{display:flex;gap:18px;padding:12px 14px;font-size:14px;color:var(--mut);align-items:center}
+.pact button{display:flex;align-items:center;gap:6px}
+.pact svg{width:22px;height:22px}
+.like.on{color:#FF5A6E}.like.on svg{fill:#FF5A6E;stroke:#FF5A6E}
+.cm{border-top:1px solid #262626;padding:10px 14px 14px;font-size:14px;display:flex;gap:10px;align-items:flex-start}
+.cm .av{width:30px;height:30px;flex-basis:30px;font-size:11px}
+.cm b{font-size:13px}.cm p{color:rgba(245,243,239,.82)}
+.chathd{display:flex;align-items:center;gap:12px}
+.chathd .av{width:44px;height:44px}
+.chathd b{display:block;font-size:17px}.chathd small{font-size:12px;color:var(--green)}
+.msgs{padding:16px 14px 10px;display:flex;flex-direction:column;gap:8px}
+.day{align-self:center;font-size:12px;color:var(--mut);background:var(--card);padding:5px 12px;border-radius:999px;margin:6px 0}
+.m{max-width:80%;padding:11px 14px;border-radius:20px;font-size:15px;line-height:1.4}
+.m small{display:block;font-size:11px;color:var(--mut);margin-top:4px;text-align:right}
+.m.in{background:var(--card2);align-self:flex-start;border-bottom-left-radius:6px}
+.m.out{background:var(--wh);color:var(--bk);align-self:flex-end;border-bottom-right-radius:6px}
+.m.out small{color:#77736c}
+.ordercard{align-self:flex-end;width:80%;background:var(--wh);color:var(--bk);border-radius:20px;border-bottom-right-radius:6px;overflow:hidden}
+.ordercard .oh{background:#2A2A2A;color:var(--wh);padding:10px 14px;font-size:12px;font-weight:800;letter-spacing:.14em;display:flex;justify-content:space-between}
+.ordercard ul{list-style:none;padding:10px 14px;font-size:14px}
+.ordercard li{display:flex;justify-content:space-between;padding:4px 0}
+.ordercard .st{padding:0 14px 12px;font-size:12px;color:#2E8B57;font-weight:700}
+.sys{align-self:center;display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mut);background:#141414;border:1px solid #262626;padding:8px 12px;border-radius:14px}
+.sys i{width:18px;height:18px;border-radius:50%;background:var(--green);display:flex;align-items:center;justify-content:center;color:#fff;font-style:normal;font-size:11px}
+.typebar{position:fixed;left:50%;transform:translateX(-50%);bottom:72px;width:100%;max-width:480px;padding:10px 14px;background:var(--bk);display:none;gap:10px;border-top:1px solid #1f1f1f;z-index:9}
+body.chat .typebar{display:flex}
+.typebar input{flex:1;min-width:0;background:var(--card);border:0;border-radius:999px;padding:13px 16px;color:var(--wh);font:inherit;font-size:16px}
+.typebar button{flex:0 0 46px;width:46px;height:46px;border-radius:50%;background:var(--wh);color:var(--bk);display:flex;align-items:center;justify-content:center}
+#t-chat{padding-bottom:70px}
+.prod{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:18px;padding:10px 12px;margin-bottom:10px}
+.prod .pi{width:50px;height:70px;border-radius:12px;background:#E9E5DF;display:flex;align-items:flex-end;justify-content:center;flex:0 0 50px}
+.prod .pi img{height:64px;width:auto}
+.prod div{flex:1;min-width:0}.prod b{display:block;font-size:15px}.prod small{color:var(--mut);font-size:12px}
+.step{display:flex;align-items:center;gap:8px;flex:0 0 auto!important}
+.step button{width:36px;height:36px;border-radius:50%;background:#2A2A2A;font-size:18px;font-weight:700}
+.step span{min-width:20px;text-align:center;font-weight:800}
+.cta{display:block;width:100%;text-align:center;background:var(--wh);color:var(--bk);font-weight:800;font-size:16px;padding:16px;border-radius:999px;margin-top:14px}
+.note{font-size:12px;color:var(--mut);text-align:center;margin-top:10px}
+.rc{border-radius:22px;overflow:hidden;background:var(--card);margin-bottom:12px}
+.rc img{width:100%;height:220px;object-fit:cover}
+.rc div{padding:14px 16px}
+.rc b{font-size:19px;font-weight:800}
+.rc ul{list-style:none;margin-top:8px;font-size:14px;color:var(--mut);line-height:1.6}
+.nav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:480px;background:rgba(13,13,13,.97);backdrop-filter:blur(10px);border-top:1px solid #222;display:grid;grid-template-columns:repeat(5,1fr);padding:8px 6px calc(10px + env(safe-area-inset-bottom));z-index:12}
+.nav button{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;font-weight:700;color:rgba(245,243,239,.45);position:relative;padding:4px 0}
+.nav button.on{color:var(--wh)}
+.nav .dot{top:0;right:22%}
+.dimbg{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:20;opacity:0;pointer-events:none;transition:opacity .2s}
+.dimbg.on{opacity:1;pointer-events:auto}
 .sheet{position:fixed;left:50%;bottom:0;transform:translate(-50%,105%);width:100%;max-width:480px;max-height:90vh;overflow:auto;background:var(--bk);border-radius:26px 26px 0 0;z-index:21;transition:transform .28s;padding:10px 18px 30px}
 .sheet.on{transform:translate(-50%,0)}
 .grab{width:44px;height:5px;border-radius:3px;background:#444;margin:6px auto 14px}
-.sheet h2{font-size:28px;font-weight:800;letter-spacing:-.04em;line-height:1.05}
+.sheet h2{font-size:28px;font-weight:800;letter-spacing:-.04em;line-height:1.05;padding-right:44px}
 .sheet .sub{color:var(--mut);font-size:14px;margin:6px 0 16px}
 .x{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:50%;background:#222;font-size:16px}
-.prod{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:18px;padding:10px 12px;margin-bottom:10px}
-.prod .pi{width:46px;height:64px;border-radius:12px;background:#E9E5DF;display:flex;align-items:flex-end;justify-content:center;flex:0 0 46px}
-.prod .pi img{height:58px;width:auto}
-.prod div{flex:1}.prod b{display:block;font-size:15px}.prod small{color:var(--mut);font-size:12px}
-.step{display:flex;align-items:center;gap:10px}
-.step button{width:34px;height:34px;border-radius:50%;background:#2A2A2A;font-size:18px;font-weight:700}
-.step span{min-width:20px;text-align:center;font-weight:800}
-.cta{display:block;width:100%;text-align:center;background:var(--wh);color:var(--bk);font-weight:800;font-size:16px;padding:16px;border-radius:999px;margin-top:14px}
-.cta.g{background:#25D366;color:#fff}
-.note{font-size:12px;color:var(--mut);text-align:center;margin-top:10px}
-.rc{border-radius:20px;overflow:hidden;background:var(--card);margin-bottom:12px}
-.rc img{width:100%;height:200px;object-fit:cover}
-.rc div{padding:14px 16px}
-.rc b{font-size:18px;font-weight:800}
-.rc ul{list-style:none;margin-top:8px;font-size:14px;color:var(--mut);line-height:1.6}
-.up{border:2px dashed #444;border-radius:20px;padding:26px;text-align:center;color:var(--mut);margin-bottom:14px}
-.up b{display:block;color:var(--wh);font-size:16px;margin:8px 0 2px}
-.lead{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #222}
-.lead em{font-style:normal;width:26px;font-weight:800;color:var(--gold)}
-.lead img{width:48px;height:48px;border-radius:12px;object-fit:cover}
-.lead div{flex:1;font-size:14px}.lead small{color:var(--mut);display:block}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
 .chips button{border:1.5px solid #3A3A3A;border-radius:999px;padding:9px 14px;font-size:14px;font-weight:600}
 .chips button.on{background:var(--wh);color:var(--bk);border-color:var(--wh)}
-textarea{width:100%;min-height:90px;background:var(--card);border:0;border-radius:16px;color:var(--wh);font:inherit;padding:14px;font-size:15px}
-/* rep check-in */
+textarea{width:100%;min-height:90px;background:var(--card);border:0;border-radius:16px;color:var(--wh);font:inherit;padding:14px;font-size:16px}
 .ok{text-align:center;padding:10px 6px 0}
-.ok .tick{width:88px;height:88px;border-radius:50%;background:#25D366;margin:10px auto 16px;display:flex;align-items:center;justify-content:center}
-.ok .tick svg{width:44px;height:44px;stroke:#fff}
-.ok h2{font-size:30px}
+.ok .tick{width:88px;height:88px;border-radius:50%;background:var(--green);margin:10px auto 16px;display:flex;align-items:center;justify-content:center}
 .kv{background:var(--card);border-radius:18px;padding:6px 16px;margin-top:18px;text-align:left}
 .kv div{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid #262626;font-size:14px}
 .kv div:last-child{border:0}.kv span{color:var(--mut)}
+.toast{position:fixed;left:50%;bottom:150px;transform:translate(-50%,20px);background:var(--wh);color:var(--bk);font-weight:700;font-size:14px;padding:12px 18px;border-radius:999px;opacity:0;transition:.25s;z-index:30;pointer-events:none;white-space:nowrap}
+.toast.on{opacity:1;transform:translate(-50%,0)}
 </style>
 </head>
 <body>
 <div class="app">
-  <div class="hd">
-    <div class="hrow"><img src="/east-indies/img/logo-sidco-w.png" alt="Spice Islands Distilling Co." style="height:46px"><span class="tag">INSIDER</span></div>
-    <div class="hi"><small>Partner bar</small><h1>Welcome,<br>your bar team.</h1><p>East Indies Gin, Maluku Rum and Nusantara Cold Brew, one scan away.</p></div>
-  </div>
 
+<section class="tab on" id="t-home">
+  <div class="hero">
+    <div class="slides" aria-hidden="true"><img src="/east-indies/img/g3.jpg" alt=""><img src="/east-indies/img/gede.jpg" alt=""><img src="/east-indies/img/comp5.jpg" alt=""><img src="/east-indies/img/hero.jpg" alt=""></div>
+    <div class="dim"></div>
+    <div class="hrow"><img src="/east-indies/img/logo-sidco-w.png" alt="Spice Islands"><span class="badge"><i>★</i>INSIDER · PARTNER BAR</span></div>
+    <div class="hello"><small>Good evening</small><h1>Welcome,<br>your bar team.</h1><p>Orders, news, training and your rep, all in one place.</p></div>
+    <div class="lineup"><img src="/east-indies/img/b/tavu.png" alt=""><img src="/east-indies/img/b/pomelo.png" alt=""><img src="/east-indies/img/b/archipelago.png" alt=""><img src="/east-indies/img/b/london.png" alt=""><img src="/east-indies/img/b/banda.png" alt=""><img src="/east-indies/img/b/matahari.png" alt=""><img src="/east-indies/img/b/nusantara.png" alt=""></div>
+  </div>
+  <div class="stats"><div><b>14</b><small>Bottles this month</small></div><div><b>3</b><small>Staff trained</small></div><div><b>Thu</b><small>Next rep visit</small></div></div>
   <div class="wrap">
-    <div class="deal">
-      <div class="bt"><img src="/east-indies/img/b/matahari.png" alt=""></div>
-      <div><small>THIS MONTH · EXAMPLE</small><b>New: Matahari Orange</b><p>Order 6 this month and we'll send a bottle of Bali Pomelo Pink for your team.</p><button class="go" data-open="order">Order now</button></div>
+    <div class="deal"><div class="bt"><img src="/east-indies/img/b/matahari.png" alt=""></div><div><small>NEW THIS MONTH · EXAMPLE</small><b>Matahari Orange has landed</b><p>Order 6 and we'll send a bottle of Bali Pomelo Pink for your team.</p><button class="pill" data-tab="order">Order now →</button></div></div>
+    <div class="sec">Quick</div>
+    <div class="quick">
+      <button data-tab="order"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6 5 3H2"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg></i>Reorder</button>
+      <button data-tab="chat"><span class="dot">2</span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.8 7L4 20l1.2-4.6A8 8 0 1 1 21 12z"/></svg></i>My rep</button>
+      <button data-open="support"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l18-8-8 18-2-8z"/></svg></i>Events</button>
+      <button data-open="comp"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3a3 3 0 0 1-3 4M7 5H4a3 3 0 0 0 3 4"/></svg></i>Compete</button>
     </div>
-
-    <div class="sec">For your bar</div>
-    <div class="grid">
-      <button class="tile light" data-open="order"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6 5 3H2"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg></i><span><b>Reorder stock</b><small>Straight to your rep</small></span></button>
-      <button class="tile ph" data-open="academy"><img src="/east-indies/img/c-negroni.jpg" alt=""><span><b>Bartender academy</b><small>Recipes &amp; serves</small></span></button>
-      <button class="tile ph" data-open="share"><img src="/east-indies/img/g4.jpg" alt=""><span><b>Share &amp; Win</b><small>Best post wins monthly</small></span></button>
-      <button class="tile" data-open="support"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l18-8-8 18-2-8z"/></svg></i><span><b>Event support</b><small>Menus, guest shifts, stock</small></span></button>
-      <button class="tile ph wide" data-open="comp"><img src="/east-indies/img/comp5.jpg" alt="" style="object-position:50% 25%"><span><b>Cocktail competition</b><small>Enter your bartenders for next year</small></span></button>
-    </div>
-
-    <div class="sec">Your rep</div>
-    <div class="rep"><span class="av">EI</span><div><b>Your Spice Islands rep</b><small>Next visit: Thursday</small></div><a class="wa" href="https://wa.me/6281138882020?text=Hi%2C%20message%20from%20our%20bar%20via%20Spice%20Islands%20Insider" target="_blank" rel="noopener">WhatsApp</a></div>
-
-    <p class="foot">Spice Islands Insider · only for our partner bars<br>Spice Islands Distilling Co. · Keramas, Bali</p>
-    <button class="repbtn" data-open="rep">Demo: what the rep sees when they scan</button>
+    <div class="sec">Latest on the wall <a href="#" data-tab="wall">See all</a></div>
+    <div class="post" data-tab="wall" style="cursor:pointer"><div class="ph"><span class="av si"><img src="/east-indies/img/logo-sidco.png" alt=""></span><div><b>Spice Islands</b><small>2h</small></div><em class="g">DOUBLE GOLD</em></div><p class="ptx">London Dry just took Double Gold at the Asia World Spirits Competition 2026. Thank you to every bar pouring it 🥂</p></div>
+    <button class="sw" data-tab="wall" style="width:100%;text-align:left"><img src="/east-indies/img/g4.jpg" alt=""><div><small>SHARE &amp; WIN · THIS MONTH</small><b>Post your East Indies serve</b><p>Best post wins a bottle of every gin. Tap to enter.</p></div></button>
   </div>
+</section>
+
+<section class="tab" id="t-wall">
+  <div class="topbar"><b>Wall</b><img src="/east-indies/img/logo-sidco-w.png" alt=""></div>
+  <div class="wrap">
+    <div class="compose" data-open="share"><span class="av">YB</span><span class="t">Share your serve for Share &amp; Win…</span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="12" cy="12" r="3.5"/></svg></span></div>
+    <div class="post"><div class="ph"><span class="av si"><img src="/east-indies/img/logo-sidco.png" alt=""></span><div><b>Spice Islands</b><small>2h</small></div><em class="g">DOUBLE GOLD</em></div><p class="ptx">London Dry just took Double Gold at the Asia World Spirits Competition 2026. Thank you to every bar pouring it 🥂</p><img class="pimg bt" src="/east-indies/img/b/london.png" alt=""><div class="pact"><button class="like"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg><span>64</span></button><span>12 comments</span></div><div class="cm"><span class="av">PB</span><div><b>Partner bar · Canggu</b><p>Congrats team! Our guests love it in a martini.</p></div></div></div>
+    <div class="post"><div class="ph"><span class="av si"><img src="/east-indies/img/logo-sidco.png" alt=""></span><div><b>Spice Islands</b><small>Yesterday</small></div><em>NEW</em></div><p class="ptx">Matahari Orange is here. Ask your rep for a tasting bottle this week.</p><img class="pimg" src="/east-indies/img/c-spritz.jpg" alt=""><div class="pact"><button class="like"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg><span>41</span></button><span>6 comments</span></div></div>
+    <div class="post"><div class="ph"><span class="av"><img src="/east-indies/img/g4.jpg" alt=""></span><div><b>Partner bar · Seminyak</b><small>2 days ago · Share &amp; Win entry</small></div><em>ENTRY</em></div><p class="ptx">Friday night, Banda Negronis all round.</p><img class="pimg" src="/east-indies/img/g4.jpg" alt=""><div class="pact"><button class="like"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg><span>38</span></button><span>4 comments</span></div></div>
+    <div class="post"><div class="ph"><span class="av si"><img src="/east-indies/img/logo-sidco.png" alt=""></span><div><b>Spice Islands</b><small>Last week</small></div><em>COMPETITION</em></div><p class="ptx">What a final. Thank you to every bartender who entered the Spice Islands Cocktail Competition. Next year's dates coming soon.</p><img class="pimg" src="/east-indies/img/comp5.jpg" alt="" style="object-position:50% 25%"><div class="pact"><button class="like"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg><span>112</span></button><span>23 comments</span></div></div>
+  </div>
+</section>
+
+<section class="tab" id="t-order">
+  <div class="topbar"><b>Reorder</b><img src="/east-indies/img/logo-sidco-w.png" alt=""></div>
+  <div class="wrap" style="padding-top:14px" id="prods">
+    <div class="prod"><span class="pi"><img src="/east-indies/img/b/archipelago.png" alt=""></span><div><b>Archipelago Dry</b><small>East Indies Gin · 70cl</small></div><div class="step"><button data-q="-1">−</button><span>0</span><button data-q="1">+</button></div></div>
+    <div class="prod"><span class="pi"><img src="/east-indies/img/b/london.png" alt=""></span><div><b>London Dry</b><small>East Indies Gin · 70cl</small></div><div class="step"><button data-q="-1">−</button><span>0</span><button data-q="1">+</button></div></div>
+    <div class="prod"><span class="pi"><img src="/east-indies/img/b/pomelo.png" alt=""></span><div><b>Bali Pomelo Pink</b><small>East Indies Gin · 70cl</small></div><div class="step"><button data-q="-1">−</button><span>0</span><button data-q="1">+</button></div></div>
+    <div class="prod"><span class="pi"><img src="/east-indies/img/b/banda.png" alt=""></span><div><b>Banda Fine Spiced</b><small>East Indies Gin · 70cl</small></div><div class="step"><button data-q="-1">−</button><span>0</span><button data-q="1">+</button></div></div>
+    <div class="prod"><span class="pi"><img src="/east-indies/img/b/matahari.png" alt=""></span><div><b>Matahari Orange</b><small>East Indies Gin · 70cl</small></div><div class="step"><button data-q="-1">−</button><span>0</span><button data-q="1">+</button></div></div>
+    <div class="prod"><span class="pi"><img src="/east-indies/img/b/nusantara.png" alt=""></span><div><b>Nusantara Cold Brew</b><small>Coffee liqueur</small></div><div class="step"><button data-q="-1">−</button><span>0</span><button data-q="1">+</button></div></div>
+    <div class="prod"><span class="pi"><img src="/east-indies/img/b/luli.png" alt=""></span><div><b>Maluku Rum Luli</b><small>Rum</small></div><div class="step"><button data-q="-1">−</button><span>0</span><button data-q="1">+</button></div></div>
+    <div class="prod"><span class="pi"><img src="/east-indies/img/b/tavu.png" alt=""></span><div><b>Maluku Rum Tavu</b><small>Rum</small></div><div class="step"><button data-q="-1">−</button><span>0</span><button data-q="1">+</button></div></div>
+    <button class="cta" id="send">Send order to my rep</button>
+    <p class="note">It lands in your chat with your rep, who confirms price and delivery.</p>
+  </div>
+</section>
+
+<section class="tab" id="t-chat">
+  <div class="topbar"><div class="chathd"><span class="av si"><img src="/east-indies/img/logo-sidco.png" alt=""></span><div><b>Your Spice Islands rep</b><small>● Online · visits Thursday</small></div></div></div>
+  <div class="msgs" id="msgs">
+    <span class="day">Monday</span>
+    <div class="m in">Hi team! Matahari Orange has just landed. Want me to bring a tasting bottle on Thursday?<small>10:12</small></div>
+    <div class="m out">Yes please! We're also running low on London Dry.<small>10:20</small></div>
+    <div class="ordercard"><div class="oh"><span>ORDER</span><span>SENT</span></div><ul><li><span>London Dry</span><b>× 6</b></li><li><span>Matahari Orange</span><b>× 2</b></li></ul><div class="st">✓ Confirmed by your rep</div></div>
+    <div class="m in">Got it 👍 Delivering with my visit on Thursday.<small>10:24</small></div>
+    <span class="day">Last Thursday</span>
+    <div class="sys"><i>✓</i>Rep visit logged · 14:10 · at your bar</div>
+    <div class="m in">Great to see you all. Don't forget to post for Share &amp; Win, you're in the top 3!<small>14:35</small></div>
+  </div>
+</section>
+
+<section class="tab" id="t-learn">
+  <div class="topbar"><b>Academy</b><img src="/east-indies/img/logo-sidco-w.png" alt=""></div>
+  <div class="wrap" style="padding-top:14px">
+    <div class="rc"><img src="/east-indies/img/c-gt.jpg" alt=""><div><b>The perfect G&amp;T</b><ul><li>50ml East Indies Archipelago Dry</li><li>150ml premium tonic</li><li>Lots of ice, lime wedge</li></ul></div></div>
+    <div class="rc"><img src="/east-indies/img/c-negroni.jpg" alt=""><div><b>Spiced Negroni</b><ul><li>30ml Banda Fine Spiced gin</li><li>30ml Campari · 30ml sweet vermouth</li><li>Stir over ice, orange peel</li></ul></div></div>
+    <div class="rc"><img src="/east-indies/img/c-aviation.jpg" alt=""><div><b>London Aviation</b><ul><li>50ml East Indies London Dry</li><li>20ml lemon · 15ml maraschino</li><li>A dash of crème de violette, shake and strain</li></ul></div></div>
+    <button class="cta" data-open="rep" style="background:#222;color:var(--wh);font-size:14px">Demo: what the rep sees when they scan the keyring</button>
+  </div>
+</section>
+
+<div class="typebar"><input placeholder="Message your rep…" id="chatin"><button id="chatsend" aria-label="Send"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+
+<nav class="nav">
+  <button class="on" data-tab="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</button>
+  <button data-tab="wall"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M3 9h18M9 21V9"/></svg>Wall</button>
+  <button data-tab="order"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6 5 3H2"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg>Order</button>
+  <button data-tab="chat"><span class="dot">2</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.8 7L4 20l1.2-4.6A8 8 0 1 1 21 12z"/></svg>Chat</button>
+  <button data-tab="learn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 22h8M12 15v7M5 3h14l-7 12z"/></svg>Academy</button>
+</nav>
 </div>
 
-<div class="dim" id="dim"></div>
-
-<div class="sheet" id="order"><div class="grab"></div><button class="x" data-close>✕</button>
-  <h2>Reorder stock</h2><p class="sub">Pick what you need. It goes straight to your rep on WhatsApp.</p>
-  <div class="prod"><span class="pi"><img src="/east-indies/img/b/archipelago.png" alt=""></span><div><b>Archipelago Dry</b><small>East Indies Gin · 70cl</small></div><div class="step"><button data-q="-1">−</button><span>0</span><button data-q="1">+</button></div></div>
-  <div class="prod"><span class="pi"><img src="/east-indies/img/b/london.png" alt=""></span><div><b>London Dry</b><small>East Indies Gin · 70cl</small></div><div class="step"><button data-q="-1">−</button><span>0</span><button data-q="1">+</button></div></div>
-  <div class="prod"><span class="pi"><img src="/east-indies/img/b/pomelo.png" alt=""></span><div><b>Bali Pomelo Pink</b><small>East Indies Gin · 70cl</small></div><div class="step"><button data-q="-1">−</button><span>0</span><button data-q="1">+</button></div></div>
-  <div class="prod"><span class="pi"><img src="/east-indies/img/b/banda.png" alt=""></span><div><b>Banda Fine Spiced</b><small>East Indies Gin · 70cl</small></div><div class="step"><button data-q="-1">−</button><span>0</span><button data-q="1">+</button></div></div>
-  <div class="prod"><span class="pi"><img src="/east-indies/img/b/matahari.png" alt=""></span><div><b>Matahari Orange</b><small>East Indies Gin · 70cl</small></div><div class="step"><button data-q="-1">−</button><span>0</span><button data-q="1">+</button></div></div>
-  <div class="prod"><span class="pi"><img src="/east-indies/img/b/nusantara.png" alt=""></span><div><b>Nusantara Cold Brew</b><small>Coffee liqueur</small></div><div class="step"><button data-q="-1">−</button><span>0</span><button data-q="1">+</button></div></div>
-  <div class="prod"><span class="pi"><img src="/east-indies/img/b/luli.png" alt=""></span><div><b>Maluku Rum Luli</b><small>Rum</small></div><div class="step"><button data-q="-1">−</button><span>0</span><button data-q="1">+</button></div></div>
-  <div class="prod"><span class="pi"><img src="/east-indies/img/b/tavu.png" alt=""></span><div><b>Maluku Rum Tavu</b><small>Rum</small></div><div class="step"><button data-q="-1">−</button><span>0</span><button data-q="1">+</button></div></div>
-  <a class="cta g" id="sendorder" href="#" target="_blank" rel="noopener">Send order to my rep</a>
-  <p class="note">Your rep confirms price and delivery.</p>
-</div>
-
-<div class="sheet" id="academy"><div class="grab"></div><button class="x" data-close>✕</button>
-  <h2>Bartender academy</h2><p class="sub">Classic serves your team can make in a minute.</p>
-  <div class="rc"><img src="/east-indies/img/c-gt.jpg" alt=""><div><b>The perfect G&amp;T</b><ul><li>50ml East Indies Archipelago Dry</li><li>150ml premium tonic</li><li>Lots of ice, lime wedge</li></ul></div></div>
-  <div class="rc"><img src="/east-indies/img/c-negroni.jpg" alt=""><div><b>Spiced Negroni</b><ul><li>30ml Banda Fine Spiced gin</li><li>30ml Campari · 30ml sweet vermouth</li><li>Stir over ice, orange peel</li></ul></div></div>
-  <div class="rc"><img src="/east-indies/img/c-aviation.jpg" alt=""><div><b>London Aviation</b><ul><li>50ml East Indies London Dry</li><li>20ml lemon · 15ml maraschino</li><li>A dash of crème de violette, shake and strain</li></ul></div></div>
-</div>
-
-<div class="sheet" id="share"><div class="grab"></div><button class="x" data-close>✕</button>
-  <h2>Share &amp; Win</h2><p class="sub">Post any of our spirits on Instagram, upload it here. The most creative post each month wins.</p>
-  <div class="up"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 16V4M6 10l6-6 6 6"/><path d="M4 20h16"/></svg><b>Upload your post</b>Screenshot or link</div>
-  <div class="sec" style="margin-top:6px">This month · example</div>
-  <div class="lead"><em>1</em><img src="/east-indies/img/g1.jpg" alt=""><div>Your bar could be here<small>12 posts this month</small></div></div>
-  <div class="lead"><em>2</em><img src="/east-indies/img/g6.jpg" alt=""><div>Partner bar<small>9 posts</small></div></div>
-  <div class="lead"><em>3</em><img src="/east-indies/img/g7.jpg" alt=""><div>Partner bar<small>7 posts</small></div></div>
-</div>
-
+<div class="dimbg" id="dim"></div>
 <div class="sheet" id="support"><div class="grab"></div><button class="x" data-close>✕</button>
-  <h2>Event support</h2><p class="sub">Tell us what's coming up and what you need.</p>
+  <h2>Event support</h2><p class="sub">Tell us what's coming up and what you need. It goes to your rep.</p>
   <div class="chips"><button>Cocktail menu</button><button>Guest bartender</button><button>Extra stock</button><button>Branded items</button><button>Photos / social</button></div>
   <textarea placeholder="Date, event and anything else we should know"></textarea>
-  <a class="cta" id="sendsupport" href="#" target="_blank" rel="noopener">Send to my rep</a>
+  <button class="cta" data-sendsheet="support">Send to my rep</button>
 </div>
-
 <div class="sheet" id="comp"><div class="grab"></div><button class="x" data-close>✕</button>
   <h2>Spice Islands Cocktail Competition</h2><p class="sub">Every year Indonesia's best bartenders battle it out, all the way to a live grand final.</p>
   <div class="rc"><img src="/east-indies/img/comp1.jpg" alt=""><div><b>Enter your team</b><ul><li>Register your interest now</li><li>We'll send the brief and dates as soon as they're out</li></ul></div></div>
-  <a class="cta" href="https://wa.me/6281138882020?text=Hi%2C%20our%20bar%20would%20like%20to%20enter%20the%20Spice%20Islands%20Cocktail%20Competition" target="_blank" rel="noopener">Register our interest</a>
+  <button class="cta" data-sendsheet="comp">Register our interest</button>
 </div>
-
+<div class="sheet" id="share"><div class="grab"></div><button class="x" data-close>✕</button>
+  <h2>Share &amp; Win</h2><p class="sub">Post your serve on Instagram, then add it here. The most creative post each month wins a bottle of every gin.</p>
+  <div style="border:2px dashed #444;border-radius:20px;padding:30px;text-align:center;color:var(--mut)"><b style="display:block;color:var(--wh);font-size:16px;margin-bottom:4px">Add a photo or Instagram link</b>It goes straight onto the wall</div>
+  <button class="cta" data-sendsheet="share">Post to the wall</button>
+</div>
 <div class="sheet" id="rep"><div class="grab"></div><button class="x" data-close>✕</button>
-  <div class="ok">
-    <div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></div>
-    <h2>Visit logged</h2><p class="sub">The rep scans the same keyring at the bar. No typing, no photos needed.</p>
-    <div class="kv"><div><span>Bar</span><b>Your bar</b></div><div><span>Time</span><b id="t">Today</b></div><div><span>Location</span><b>At the venue ✓</b></div><div><span>Last order</span><b>12 days ago</b></div></div>
-    <a class="cta" href="#" data-close>Back</a>
-    <p class="note">Part of the Spice Islands rep app · example</p>
-  </div>
+  <div class="ok"><div class="tick"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></div>
+  <h2 style="padding:0">Visit logged</h2><p class="sub">The rep scans the same keyring behind the bar. No typing, no photos needed.</p>
+  <div class="kv"><div><span>Bar</span><b>Your bar</b></div><div><span>Time</span><b id="vt">Today</b></div><div><span>Location</span><b>At the venue ✓</b></div><div><span>Last order</span><b>12 days ago</b></div></div>
+  <p class="note">Part of the Spice Islands rep app · example</p></div>
 </div>
+<div class="toast" id="toast"></div>
 
 <script>
 (function(){
-  var dim=document.getElementById('dim'),open=null;
-  function show(id){var el=document.getElementById(id); if(!el||open) return; open=el; el.classList.add('on'); dim.classList.add('on'); document.body.style.overflow='hidden'; history.pushState({s:1},'');}
-  function shut(){ if(!open) return; open.classList.remove('on'); dim.classList.remove('on'); open=null; document.body.style.overflow=''; }
-  addEventListener('popstate',shut);
-  function back(){ if(open) history.back(); }
+  var cur='home',open=null,dim=document.getElementById('dim'),toast=document.getElementById('toast');
+  function setTab(t,push){ if(t===cur) return; document.getElementById('t-'+cur).classList.remove('on'); document.getElementById('t-'+t).classList.add('on');
+    document.querySelectorAll('.nav button').forEach(function(b){b.classList.toggle('on',b.dataset.tab===t)});
+    document.body.classList.toggle('chat',t==='chat');
+    if(t==='chat'){ document.querySelectorAll('.dot').forEach(function(d){d.remove()}); setTimeout(function(){scrollTo(0,document.body.scrollHeight)},30);} else scrollTo(0,0);
+    if(push) history.pushState({tab:t},''); cur=t; }
+  function show(id){ var el=document.getElementById(id); if(!el||open) return; open=el; el.classList.add('on'); dim.classList.add('on'); document.body.style.overflow='hidden'; history.pushState({sheet:id,tab:cur},''); }
+  function shutSheet(){ if(!open) return false; open.classList.remove('on'); dim.classList.remove('on'); open=null; document.body.style.overflow=''; return true; }
+  addEventListener('popstate',function(e){ if(shutSheet()) return; var st=e.state; setTab(st&&st.tab?st.tab:'home',false); });
+  history.replaceState({tab:'home'},'');
+  document.querySelectorAll('[data-tab]').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();setTab(b.dataset.tab,true)})});
   document.querySelectorAll('[data-open]').forEach(function(b){b.addEventListener('click',function(){show(b.dataset.open)})});
-  document.querySelectorAll('[data-close]').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();back()})});
-  dim.onclick=back;
-  // order steppers + WhatsApp message
-  var so=document.getElementById('sendorder');
-  function buildOrder(){ var lines=[]; document.querySelectorAll('#order .prod').forEach(function(p){var n=+p.querySelector('.step span').textContent; if(n) lines.push(n+' x '+p.querySelector('b').textContent);});
-    so.href='https://wa.me/6281138882020?text='+encodeURIComponent('Hi, order from our bar via Spice Islands Insider:\n'+(lines.join('\n')||'(nothing selected yet)')); }
-  document.querySelectorAll('#order .step button').forEach(function(b){b.addEventListener('click',function(){var s=b.parentNode.querySelector('span');s.textContent=Math.max(0,+s.textContent+ +b.dataset.q);buildOrder()})});
-  buildOrder();
-  document.querySelectorAll('.chips button').forEach(function(c){c.addEventListener('click',function(){c.classList.toggle('on');sup()})});
-  var ss=document.getElementById('sendsupport'),ta=document.querySelector('#support textarea');
-  function sup(){var ch=[].map.call(document.querySelectorAll('.chips button.on'),function(c){return c.textContent}).join(', ');ss.href='https://wa.me/6281138882020?text='+encodeURIComponent('Hi, event support request via Spice Islands Insider\nNeed: '+(ch||'-')+'\n'+ta.value);}
-  ta.addEventListener('input',sup); sup();
-  var d=new Date();document.getElementById('t').textContent='Today, '+d.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
+  document.querySelectorAll('[data-close]').forEach(function(b){b.addEventListener('click',function(){ if(open) history.back(); })});
+  dim.onclick=function(){ if(open) history.back(); };
+  function say(t){toast.textContent=t;toast.classList.add('on');setTimeout(function(){toast.classList.remove('on')},1800)}
+  document.querySelectorAll('.like').forEach(function(b){b.addEventListener('click',function(){var s=b.querySelector('span'),on=b.classList.toggle('on');s.textContent=+s.textContent+(on?1:-1)})});
+  document.querySelectorAll('#prods .step button').forEach(function(b){b.addEventListener('click',function(){var s=b.parentNode.querySelector('span');s.textContent=Math.max(0,+s.textContent+ +b.dataset.q)})});
+  var msgs=document.getElementById('msgs');
+  function now(){return new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})}
+  function today(){ if(!msgs.querySelector('.today')){var d=document.createElement('span');d.className='day today';d.textContent='Today';msgs.appendChild(d);} }
+  document.getElementById('send').onclick=function(){
+    var items=[];document.querySelectorAll('#prods .prod').forEach(function(p){var n=+p.querySelector('.step span').textContent;if(n)items.push([p.querySelector('b').textContent,n]);p.querySelector('.step span').textContent=0;});
+    if(!items.length){say('Pick at least one bottle');return;}
+    today();
+    var c=document.createElement('div');c.className='ordercard';c.innerHTML='<div class="oh"><span>ORDER</span><span>SENT '+now()+'</span></div><ul>'+items.map(function(i){return '<li><span>'+i[0]+'</span><b>× '+i[1]+'</b></li>'}).join('')+'</ul><div class="st">Waiting for your rep to confirm…</div>';
+    msgs.appendChild(c); setTab('chat',true); say('Order sent to your rep');
+    setTimeout(function(){c.querySelector('.st').textContent='✓ Confirmed by your rep';var m=document.createElement('div');m.className='m in';m.innerHTML='Thanks! All in stock, I\u2019ll bring it on Thursday 👍<small>'+now()+'</small>';msgs.appendChild(m);scrollTo(0,document.body.scrollHeight)},1800);
+  };
+  function sendChat(){var i=document.getElementById('chatin');if(!i.value.trim())return;today();
+    var m=document.createElement('div');m.className='m out';m.innerHTML=i.value.replace(/</g,'&lt;')+'<small>'+now()+'</small>';msgs.appendChild(m);i.value='';scrollTo(0,document.body.scrollHeight);}
+  document.getElementById('chatsend').onclick=sendChat;document.getElementById('chatin').addEventListener('keydown',function(e){if(e.key==='Enter')sendChat()});
+  document.querySelectorAll('.chips button').forEach(function(c){c.addEventListener('click',function(){c.classList.toggle('on')})});
+  document.querySelectorAll('[data-sendsheet]').forEach(function(b){b.addEventListener('click',function(){history.back();say(b.dataset.sendsheet==='share'?'Posted to the wall':'Sent to your rep')})});
+  document.getElementById('vt').textContent='Today, '+now();
   try{navigator.sendBeacon('/api/hit',new Blob([JSON.stringify({p:location.pathname})],{type:'application/json'}))}catch(e){}
 })();
 </script>
