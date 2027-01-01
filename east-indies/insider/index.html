@@ -19,7 +19,7 @@ img{display:block;max-width:100%}
 .wrap{padding:0 16px}
 .sec{font-size:12px;font-weight:800;letter-spacing:.18em;color:var(--mut);margin:28px 4px 12px;text-transform:uppercase;display:flex;justify-content:space-between;align-items:center}
 .sec a{letter-spacing:0;text-transform:none;font-size:13px;color:var(--wh);text-decoration:underline;text-underline-offset:3px}
-.topbar{position:sticky;top:0;z-index:10;background:rgba(13,13,13,.94);backdrop-filter:blur(10px);padding:14px 16px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #1f1f1f}
+.topbar{position:sticky;top:0;z-index:10;background:rgba(13,13,13,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);padding:14px 16px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #1f1f1f}
 .topbar img{height:34px;width:auto}
 .topbar b{font-size:20px;font-weight:800;letter-spacing:-.03em}
 .hero{position:relative;min-height:600px;overflow:hidden;display:flex;flex-direction:column}
@@ -31,7 +31,7 @@ img{display:block;max-width:100%}
 .hero>*:not(.slides):not(.dim){position:relative}
 .hrow{display:flex;align-items:center;justify-content:space-between;padding:16px 16px 0}
 .hrow img{height:44px;width:auto}
-.badge{display:flex;align-items:center;gap:8px;background:rgba(13,13,13,.6);backdrop-filter:blur(8px);border:1px solid rgba(228,177,94,.5);border-radius:999px;padding:6px 12px 6px 6px;font-size:12px;font-weight:700}
+.badge{display:flex;align-items:center;gap:8px;background:rgba(13,13,13,.6);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(228,177,94,.5);border-radius:999px;padding:6px 12px 6px 6px;font-size:12px;font-weight:700}
 .badge i{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFF1C9,#E4B15E 50%,#8A5518);display:flex;align-items:center;justify-content:center;color:#2a1800;font-style:normal;font-size:12px}
 .hello{padding:60px 18px 0}
 .hello small{font-size:12px;font-weight:800;letter-spacing:.18em;color:var(--mut);text-transform:uppercase}
@@ -124,7 +124,7 @@ body.chat .typebar{display:flex}
 .rc div{padding:14px 16px}
 .rc b{font-size:19px;font-weight:800}
 .rc ul{list-style:none;margin-top:8px;font-size:14px;color:var(--mut);line-height:1.6}
-.nav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:480px;background:rgba(13,13,13,.97);backdrop-filter:blur(10px);border-top:1px solid #222;display:grid;grid-template-columns:repeat(4,1fr);padding:8px 6px calc(10px + env(safe-area-inset-bottom));z-index:12}
+.nav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:480px;background:rgba(13,13,13,.97);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid #222;display:grid;grid-template-columns:repeat(4,1fr);padding:8px 6px calc(10px + env(safe-area-inset-bottom));z-index:12}
 .nav button{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;font-weight:700;color:rgba(245,243,239,.45);position:relative;padding:4px 0}
 .nav button.on{color:var(--wh)}
 .nav .dot{top:0;right:22%}
@@ -237,7 +237,6 @@ textarea{width:100%;min-height:90px;background:var(--card);border:0;border-radiu
     <div class="rc"><img src="/east-indies/img/c-gt.jpg" alt=""><div><b>The perfect G&amp;T</b><ul><li>50ml East Indies Archipelago Dry</li><li>150ml premium tonic</li><li>Lots of ice, lime wedge</li></ul></div></div>
     <div class="rc"><img src="/east-indies/img/c-negroni.jpg" alt=""><div><b>Spiced Negroni</b><ul><li>30ml Banda Fine Spiced gin</li><li>30ml Campari · 30ml sweet vermouth</li><li>Stir over ice, orange peel</li></ul></div></div>
     <div class="rc"><img src="/east-indies/img/c-aviation.jpg" alt=""><div><b>London Aviation</b><ul><li>50ml East Indies London Dry</li><li>20ml lemon · 15ml maraschino</li><li>A dash of crème de violette, shake and strain</li></ul></div></div>
-    <button class="cta" data-open="rep" style="background:#222;color:var(--wh);font-size:14px">Demo: what the rep sees when they scan the keyring</button>
   </div>
 </section>
 
@@ -313,7 +312,7 @@ textarea{width:100%;min-height:90px;background:var(--card);border:0;border-radiu
   document.querySelectorAll('.chips button').forEach(function(c){c.addEventListener('click',function(){c.classList.toggle('on')})});
   document.querySelectorAll('[data-sendsheet]').forEach(function(b){b.addEventListener('click',function(){history.back();say(b.dataset.sendsheet==='share'?'Posted to the wall':'Sent to your rep')})});
   document.getElementById('vt').textContent='Today, '+now();
-  (function(){var v=document.getElementById('cvid'),b=document.getElementById('cvbtn');b.addEventListener('click',function(){setTimeout(function(){try{v.currentTime=0;var p=v.play();if(p&&p.catch)p.catch(function(){})}catch(e){}},250)});addEventListener('popstate',function(){try{v.pause()}catch(e){}});})();
+  (function(){var v=document.getElementById('cvid'),b=document.getElementById('cvbtn');b.addEventListener('click',function(){try{v.currentTime=0;v.muted=false;var p=v.play();if(p&&p.catch)p.catch(function(){v.muted=true;v.play().catch(function(){})})}catch(e){}});addEventListener('popstate',function(){try{v.pause()}catch(e){}});})();
   document.querySelectorAll('[data-say]').forEach(function(b){b.addEventListener('click',function(){say(b.dataset.say)})});
   try{navigator.sendBeacon('/api/hit',new Blob([JSON.stringify({p:location.pathname})],{type:'application/json'}))}catch(e){}
 })();
