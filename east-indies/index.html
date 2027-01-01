@@ -298,6 +298,57 @@ footer{padding:70px 0 120px;border-top:1px solid var(--line)}
 @media (max-width:1100px){.chart{grid-template-columns:1fr 1fr}.chart div:last-child{grid-column:span 2}}
 @media (max-width:900px){.story .sgrid{grid-template-columns:1fr;gap:28px}.map{aspect-ratio:1}}
 @media (max-width:520px){.chart{grid-template-columns:1fr}.chart div:last-child{grid-column:auto}}
+
+/* WOW hero */
+.slides{position:absolute;inset:0;overflow:hidden}
+.slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;animation:kb 24s infinite}
+.slides img:nth-child(1){animation-delay:0s;object-position:62% 40%}
+.slides img:nth-child(2){animation-delay:6s;object-position:50% 40%}
+.slides img:nth-child(3){animation-delay:12s;object-position:50% 25%}
+.slides img:nth-child(4){animation-delay:18s;object-position:50% 40%}
+@keyframes kb{0%{opacity:0;transform:scale(1.02)}4%{opacity:1}25%{opacity:1}30%{opacity:0;transform:scale(1.14)}100%{opacity:0;transform:scale(1.14)}}
+.slides img:nth-child(1){opacity:1}
+.hero .dim{background:rgba(0,0,0,.5)}
+.hero h1{animation:up .9s cubic-bezier(.2,.8,.2,1) both}
+.hero .hc>p{animation:up .9s .15s cubic-bezier(.2,.8,.2,1) both}
+@keyframes up{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+.lineup{display:flex;align-items:flex-end;justify-content:flex-start;margin:30px 0 6px;padding-left:6px}
+.lineup img{height:230px;width:auto;margin-left:-26px;filter:drop-shadow(0 22px 26px rgba(0,0,0,.6));animation:rise 1s cubic-bezier(.2,.8,.2,1) both;transition:transform .3s}
+.lineup img:first-child{margin-left:0}
+.lineup img.hero-b{height:270px;z-index:2}
+.lineup img:nth-child(1){animation-delay:.25s;height:200px}.lineup img:nth-child(2){animation-delay:.35s}.lineup img:nth-child(3){animation-delay:.45s;height:250px}
+.lineup img:nth-child(4){animation-delay:.55s}.lineup img:nth-child(5){animation-delay:.65s;height:250px}.lineup img:nth-child(6){animation-delay:.75s}.lineup img:nth-child(7){animation-delay:.85s;height:190px}
+.lineup img:hover{transform:translateY(-14px)}
+@keyframes rise{from{opacity:0;transform:translateY(80px)}to{opacity:1;transform:none}}
+@media (min-width:1101px){
+  .hero .hc{display:grid;grid-template-columns:1fr auto;grid-template-areas:"h l" "p l" "c l";column-gap:40px;align-items:end}
+  .hero h1{grid-area:h;max-width:none}.hero .hc>p{grid-area:p}.hero .cta{grid-area:c}
+  .lineup{grid-area:l;margin:0 0 -30px}
+  .hero h1{font-size:clamp(70px,7.6vw,118px)}
+  .hero .hc{max-width:1320px}
+  .lineup img{height:270px;margin-left:-34px}.lineup img.hero-b{height:340px}
+  .lineup img:nth-child(1){height:230px}.lineup img:nth-child(3),.lineup img:nth-child(5){height:300px}.lineup img:nth-child(7){height:220px}
+  .seal{top:-10px;right:10px}
+}
+@media (max-width:900px){
+  .lineup{justify-content:center;margin:26px -10px 10px;padding:0}
+  .lineup img{height:150px;margin-left:-22px}.lineup img.hero-b{height:178px}
+  .lineup img:nth-child(1),.lineup img:nth-child(7){height:124px}.lineup img:nth-child(3),.lineup img:nth-child(5){height:162px}
+  .hero .hc{padding-bottom:40px}
+}
+/* botanical marquee */
+.marq{background:#0D0D0D;border-block:1px solid #222;overflow:hidden;padding:22px 0}
+.mt{display:flex;gap:28px;width:max-content;animation:mq 38s linear infinite;align-items:center}
+.mt span{font-size:clamp(30px,4.6vw,56px);font-weight:800;letter-spacing:-.04em;color:#F5F3EF;white-space:nowrap}
+.mt span:nth-of-type(even){color:rgba(245,243,239,.32)}
+.mt i{font-style:normal;color:#E4B15E;font-size:22px}
+@keyframes mq{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.slides img,.mt,.lineup img,.hero h1,.hero .hc>p{animation:none!important}.slides img:nth-child(1){opacity:1}}
+@media (min-width:901px) and (max-width:1100px){
+  .seal{position:relative;right:auto;top:auto;display:block;width:150px;margin:0 4px 14px auto}
+  .hero h1{max-width:none}
+  .lineup{justify-content:center}
+}
 </style>
 </head>
 <body>
@@ -316,7 +367,7 @@ footer{padding:70px 0 120px;border-top:1px solid var(--line)}
 </div>
 
 <section class="hero">
-  <img src="/east-indies/img/hero.jpg" alt="Bartender pouring an East Indies Gin cocktail">
+  <div class="slides" aria-hidden="true"><img src="/east-indies/img/hero.jpg" alt=""><img src="/east-indies/img/gede.jpg" alt=""><img src="/east-indies/img/comp5.jpg" alt=""><img src="/east-indies/img/g4.jpg" alt=""></div>
   <div class="dim"></div><div class="dim2"></div>
   
   <div class="hc">
@@ -336,12 +387,17 @@ footer{padding:70px 0 120px;border-top:1px solid var(--line)}
     
     <h1>Raising Indonesian <em>spirits.</em></h1>
     <p>Award-winning gin, rum and coffee liqueur, distilled in small batches on Keramas Beach, Bali.</p>
+    <div class="lineup" aria-label="The Spice Islands range">
+      <img src="/east-indies/img/b/tavu.png" alt="Maluku Rum Tavu"><img src="/east-indies/img/b/pomelo.png" alt="Bali Pomelo Pink"><img src="/east-indies/img/b/archipelago.png" alt="Archipelago Dry"><img class="hero-b" src="/east-indies/img/b/london.png" alt="London Dry"><img src="/east-indies/img/b/banda.png" alt="Banda Fine Spiced"><img src="/east-indies/img/b/matahari.png" alt="Matahari Orange"><img src="/east-indies/img/b/nusantara.png" alt="Nusantara Cold Brew">
+    </div>
     <div class="cta">
       <a class="hcard" href="#range"><span class="hth" style="background:#E9E5DF"><img src="/east-indies/img/b/london.png" alt=""></span><span class="hl"><small>Explore</small><b>Our spirits</b></span><span class="ha">→</span></a>
       <a class="hcard" href="https://wa.me/6281138882020?text=Hi%20Spice%20Islands%2C%20I%27d%20like%20to%20book%20a%20distillery%20visit" target="_blank" rel="noopener"><span class="hth"><img class="ph" src="/east-indies/img/gede.jpg" alt=""></span><span class="hl"><small>Book a tour</small><b>Visit us</b></span><span class="ha">→</span></a>
     </div>
   </div>
 </section>
+
+<div class="marq" aria-hidden="true"><div class="mt"><span>Torch ginger flower</span><i>✦</i><span>Batak pepper</span><i>✦</i><span>Bali pomelo</span><i>✦</i><span>Banda nutmeg</span><i>✦</i><span>Kintamani orange</span><i>✦</i><span>Toraja coffee</span><i>✦</i><span>Hibiscus</span><i>✦</i><span>Torch ginger flower</span><i>✦</i><span>Batak pepper</span><i>✦</i><span>Bali pomelo</span><i>✦</i><span>Banda nutmeg</span><i>✦</i><span>Kintamani orange</span><i>✦</i><span>Toraja coffee</span><i>✦</i><span>Hibiscus</span><i>✦</i></div></div>
 
 <div class="proof"><div class="wrap pgrid">
   <div class="pc"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8M9 3v4a6 6 0 0 0-3 5.2V20a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1v-7.8A6 6 0 0 0 15 7V3"/><path d="M6 14h12"/></svg></i><b>550<span>L</span></b><p>Copper still, hand made in Germany</p></div>
