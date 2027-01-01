@@ -284,20 +284,34 @@ footer{padding:70px 0 120px;border-top:1px solid var(--line)}
   .hl b{font-size:clamp(16px,4.6vw,19px)}
 }
 @media (min-width:600px) and (max-width:900px){.hth{height:150px;flex-basis:150px}.hth img{height:138px}.seal{width:140px}}
+
+.story .sgrid{display:grid;grid-template-columns:1.1fr 1fr;gap:44px;align-items:center}
+.story blockquote{margin-top:26px;border-left:3px solid var(--wh);padding:6px 0 6px 18px;font-size:18px;font-weight:600;line-height:1.45;color:var(--wh)}
+.story blockquote span{display:block;margin-top:8px;font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+.map{border-radius:28px;overflow:hidden;aspect-ratio:9/10}
+.map img{width:100%;height:100%;object-fit:cover}
+.chart{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:30px}
+.chart div{background:#0D0D0D;color:#F5F3EF;border-radius:22px;padding:22px 20px}
+.chart em{font-style:normal;font-size:44px;font-weight:800;letter-spacing:-.05em;display:block;line-height:1;margin-bottom:16px;opacity:.9}
+.chart b{display:block;font-size:19px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.chart p{font-size:14px;color:rgba(245,243,239,.7);margin-top:8px}
+@media (max-width:1100px){.chart{grid-template-columns:1fr 1fr}.chart div:last-child{grid-column:span 2}}
+@media (max-width:900px){.story .sgrid{grid-template-columns:1fr;gap:28px}.map{aspect-ratio:1}}
+@media (max-width:520px){.chart{grid-template-columns:1fr}.chart div:last-child{grid-column:auto}}
 </style>
 </head>
 <body>
 
 <header class="top" id="top">
   <a class="lg" href="#"><img class="lw" src="/east-indies/img/logo-sidco-w.png" alt="Spice Islands Distilling Co."><img class="lk" src="/east-indies/img/logo-sidco.png" alt=""></a>
-  <nav><a href="#range">Our spirits</a><a href="#distillery">Distillery</a><a href="#cocktails">Cocktails</a><a href="#trade">For bars</a><a href="#competition">Competition</a></nav>
+  <nav><a href="#story">Story</a><a href="#range">Our spirits</a><a href="#distillery">Distillery</a><a href="#cocktails">Cocktails</a><a href="#trade">For bars</a><a href="#competition">Competition</a></nav>
   <a class="btn b-cu" href="https://www.yourdrinkystore.com/" target="_blank" rel="noopener">Shop</a>
   <button class="burger" id="burger" aria-label="Menu"><i></i></button>
 </header>
 
 <div class="menu" id="menu">
   <button class="x" aria-label="Close">✕</button>
-  <a href="#range">Our spirits</a><a href="#distillery">Distillery</a><a href="#cocktails">Cocktails</a><a href="#trade">For bars</a><a href="#competition">Competition</a><a href="#find">Shop &amp; find us</a>
+  <a href="#story">Our story</a><a href="#range">Our spirits</a><a href="#distillery">Distillery</a><a href="#cocktails">Cocktails</a><a href="#trade">For bars</a><a href="#competition">Competition</a><a href="#find">Shop &amp; find us</a>
   <a class="btn b-cu" href="https://wa.me/6281138882020?text=Hi%20Spice%20Islands%2C%20I%27d%20like%20to%20book%20a%20distillery%20visit" target="_blank" rel="noopener">Book a distillery visit</a>
 </div>
 
@@ -336,6 +350,19 @@ footer{padding:70px 0 120px;border-top:1px solid var(--line)}
   <div class="pc"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 18c2 0 2-1.5 4-1.5S8 18 10 18s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5"/><circle cx="12" cy="9" r="3.5"/><path d="M12 2v1.5M5.5 9H4M20 9h-1.5M7.4 4.4l1 1M16.6 4.4l-1 1"/></svg></i><b>Bali</b><p>Distilled on Keramas Beach</p></div>
 </div></div>
 
+<section class="sec story" id="story">
+  <div class="wrap sgrid">
+    <div>
+      <div class="kick">Our story</div>
+      <h2>Once worth more than gold.</h2>
+      <p class="lede">In the 1500s, spice from these islands was so precious in Europe that it was worth more than gold, and the race to reach it launched the age of exploration.</p>
+      <p class="lede" style="margin-top:14px">Indonesia is still the Spice Islands: home to around 10% of the world's plant species. A distiller's paradise. We use those same spices and botanicals to make spirits for today.</p>
+      <blockquote>“Indonesia is a very rich archipelago, producing pepper, nutmegs, galingale, cubebs, and cloves, and all the precious spices that can be found in the world.”<span>Marco Polo</span></blockquote>
+    </div>
+    <div class="map"><img src="/east-indies/img/map.jpg" alt="Old map of the Spice Islands" loading="lazy"></div>
+  </div>
+</section>
+
 <section class="sec light" id="range">
   <div class="wrap rowhead">
     <div><div class="kick">Our spirits</div><h2>Indonesia,<br>in a bottle.</h2><p class="lede">Botanicals from across the archipelago: torch ginger, Batak pepper, Bali pomelo, Banda nutmeg. Swipe to see the range.</p></div>
@@ -369,7 +396,21 @@ footer{padding:70px 0 120px;border-top:1px solid var(--line)}
   </div>
 </section>
 
-<section class="sec light" id="cocktails" style="padding-top:40px">
+<section class="sec light" id="charter">
+  <div class="wrap">
+    <div class="kick">Our charter</div>
+    <h2>How we raise Indonesian spirits.</h2>
+    <div class="chart">
+      <div><em>01</em><b>In love with Indonesian produce</b><p>Nutmeg from Banda, coffee from the Toraja highlands, torch ginger flower. We search the archipelago for the best flavours.</p></div>
+      <div><em>02</em><b>We never compromise, ever</b><p>Only the best will do. No artificial flavouring, no fake products, no shortcuts.</p></div>
+      <div><em>03</em><b>True to our word</b><p>A promise made is a promise kept. We're open about how we make everything, so come and see.</p></div>
+      <div><em>04</em><b>We innovate</b><p>We never stop experimenting with Indonesian flavours and the latest techniques. We lead, not follow.</p></div>
+      <div><em>05</em><b>One big happy family</b><p>Our team, partners, suppliers, customers and the communities of Bali. We train, we teach and we give back.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="cocktails" style="padding-top:40px">
   <div class="wrap">
     <div class="kick">Cocktails</div>
     <h2>What to mix tonight.</h2><p class="lede">Swipe through our favourite serves.</p>
@@ -391,7 +432,7 @@ footer{padding:70px 0 120px;border-top:1px solid var(--line)}
     <div class="tphoto"><img src="/east-indies/img/g3.jpg" alt="Bartender at an East Indies night" loading="lazy"></div>
     <div>
       <div class="kick">For bars &amp; restaurants</div>
-      <h2>Pour East Indies at your bar.</h2>
+      <h2>Pour our spirits at your bar.</h2>
       <p class="lede">Already on the shelves of Bali's top bars, from independent cocktail spots to five-star hotels.</p>
       <div class="tlist">
         <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></i><div><b>Your own rep</b><span>Someone who visits, knows your bar and looks after your orders.</span></div></div>
@@ -399,7 +440,7 @@ footer{padding:70px 0 120px;border-top:1px solid var(--line)}
         <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3a3 3 0 0 1-3 4M7 5H4a3 3 0 0 0 3 4"/></svg></i><div><b>The cocktail competition</b><span>Your bartenders can compete with Indonesia's best every year.</span></div></div>
         <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l18-8-8 18-2-8z"/></svg></i><div><b>Bottles collected and recycled</b><span>We take the empties back around Bali.</span></div></div>
       </div>
-      <a class="btn b-cu" href="https://wa.me/6281138882020?text=Hi%20Spice%20Islands%2C%20I%27d%20like%20to%20stock%20East%20Indies%20at%20my%20venue" target="_blank" rel="noopener">Become a stockist</a>
+      <a class="btn b-cu" href="https://wa.me/6281138882020?text=Hi%20Spice%20Islands%2C%20I%27d%20like%20to%20stock%20your%20spirits%20at%20my%20venue" target="_blank" rel="noopener">Become a stockist</a>
     </div>
   </div>
 </section>
