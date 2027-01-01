@@ -414,6 +414,7 @@ canvas{touch-action:none;display:block}
       <div class="tile" style="padding:8px;display:flex;flex-direction:column"><canvas id="sig" width="300" height="200" style="width:100%;height:118px;background:#fff;border-radius:14px" aria-label="Signature pad"></canvas><small style="font-size:11px;color:var(--mut);text-align:center;margin-top:6px" id="sigtx">Bar manager signs here</small></div>
     </div>
     <div class="sec" id="shelfh">4 · Shelf check · 30 seconds</div>
+    <div class="tile" id="detect" style="display:none;margin-bottom:10px;background:var(--bk);color:#fff;gap:12px;align-items:center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#6FE09A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 28px"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M8 12l3 3 5-6"/></svg><div><small style="font-size:10px;font-weight:800;letter-spacing:.14em;color:#6FE09A;display:block">AUTO-DETECTED FROM THE PHOTO</small><b style="font-size:14px;display:block;margin-top:2px">Skyy ×1 · East Indies ×2 · Absolut ×2 · Bombay ×1</b></div></div>
     <div class="chips multi"><button class="on">On the back bar</button><button class="on">On the cocktail menu</button><button>Used as house pour</button></div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px"><div class="field" style="margin:0"><small>Skyy per shot</small><input value="Rp 85.000" inputmode="numeric" aria-label="Skyy per shot"></div><div class="field" style="margin:0"><small>East Indies per shot</small><input value="Rp 95.000" inputmode="numeric" aria-label="East Indies per shot"></div></div>
     <p class="tag" style="margin:14px 4px 8px">Competitors on the shelf</p>
@@ -634,7 +635,7 @@ $('startvisit').onclick=function(){resetVisit();openL('visit');startTimer();};
 
 var t0,ti,photo=false,signed=false;
 var sig=$('sig'),sx=sig.getContext('2d'),drawing=false;sx.lineWidth=4;sx.lineCap='round';sx.lineJoin='round';sx.strokeStyle='#0D0D0D';
-function resetVisit(){photo=false;signed=false;var im=$('snap').querySelector('img');if(im)im.remove();$('snaptx').innerHTML=CAMSVG;$('snaptx').style.cssText='position:relative;z-index:2;color:var(--bk);text-align:center;font-size:13px;font-weight:700';$('snap').classList.remove('shot');sx.clearRect(0,0,sig.width,sig.height);$('sigtx').textContent='Bar manager signs here';
+function resetVisit(){photo=false;signed=false;$('detect').style.display='none';var im=$('snap').querySelector('img');if(im)im.remove();$('snaptx').innerHTML=CAMSVG;$('snaptx').style.cssText='position:relative;z-index:2;color:var(--bk);text-align:center;font-size:13px;font-weight:700';$('snap').classList.remove('shot');sx.clearRect(0,0,sig.width,sig.height);$('sigtx').textContent='Bar manager signs here';
   var first=$('outc').querySelector('[data-o=order]');$('outc').querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===first)});setOutcome('order');}
 resetVisit();
 function startTimer(){t0=Date.now();$('arr').textContent='arrived '+now();tick();clearInterval(ti);ti=setInterval(tick,1000);}
@@ -645,7 +646,7 @@ document.querySelectorAll('#vorder .step button').forEach(function(b){b.addEvent
 sumOrder();
 function setOutcome(o){$('ordwrap').style.display=o==='order'?'':'none';$('proofh').textContent=(o==='order'?'3':'2')+' · Photo & signature';$('shelfh').textContent=(o==='order'?'4':'3')+' · Shelf check · 30 seconds';}
 $('outc').addEventListener('pick',function(e){setOutcome(e.detail.dataset.o)});
-$('snap').onclick=function(){if(photo)return;photo=true;var A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',code='';for(var i=0;i<4;i++)code+=A[Math.floor(Math.random()*A.length)];$('snap').insertAdjacentHTML('afterbegin','<img src="'+IMG+'g4.jpg" alt="Live photo">');$('snaptx').innerHTML='<span class="chip" style="background:rgba(0,0,0,.72);color:#fff">Live · code '+code+'</span>';$('snaptx').style.cssText='position:absolute;left:8px;bottom:8px;z-index:2';$('snap').dataset.code=code;$('snap').classList.add('shot');};
+$('snap').onclick=function(){if(photo)return;photo=true;var A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',code='';for(var i=0;i<4;i++)code+=A[Math.floor(Math.random()*A.length)];$('snap').insertAdjacentHTML('afterbegin','<img src="'+IMG+'g4.jpg" alt="Live photo">');$('snaptx').innerHTML='<span class="chip" style="background:rgba(0,0,0,.72);color:#fff">Live · code '+code+'</span>';$('snaptx').style.cssText='position:absolute;left:8px;bottom:8px;z-index:2';$('snap').dataset.code=code;$('snap').classList.add('shot');$('detect').style.display='flex';};
 function pos(e){var r=sig.getBoundingClientRect();return [(e.clientX-r.left)*sig.width/r.width,(e.clientY-r.top)*sig.height/r.height]}
 sig.addEventListener('pointerdown',function(e){drawing=true;try{sig.setPointerCapture(e.pointerId)}catch(_){}var p=pos(e);sx.beginPath();sx.moveTo(p[0],p[1]);});
 sig.addEventListener('pointermove',function(e){if(!drawing)return;var p=pos(e);sx.lineTo(p[0],p[1]);sx.stroke();if(!signed){signed=true;$('sigtx').textContent='Signed '+now()+' ✓';}});
