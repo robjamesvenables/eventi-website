@@ -22,11 +22,32 @@ h1{font-size:44px;font-weight:800;letter-spacing:-.055em;line-height:.98;margin:
 .how span{display:flex;flex-direction:column;align-items:center;gap:6px;flex:1}
 .how i{font-style:normal;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;background:#1A1A1A}
 .how em{font-style:normal;color:#E4B15E;font-size:18px}
+.fan{position:relative;height:360px;margin:14px -18px 6px;overflow:hidden}.fan .glow{position:absolute;left:50%;top:46%;width:420px;height:420px;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(228,177,94,.38),rgba(228,177,94,.08) 45%,transparent 68%);animation:pulse 5s ease-in-out infinite}
+.fan .ph{position:absolute;top:22px;left:50%;width:148px;height:320px;border-radius:26px;overflow:hidden;border:5px solid #262626;background:#000;box-shadow:0 24px 50px rgba(0,0,0,.6)}
+.fan .ph img{width:100%;height:100%;object-fit:cover;object-position:top}
+.fan .p2{z-index:3;transform:translateX(-50%);animation:rise2 .9s .25s cubic-bezier(.2,.8,.2,1) both,float2 6s 1.2s ease-in-out infinite;border-color:#E4B15E}
+.fan .p1{z-index:2;transform:translateX(-128%) rotate(-11deg) scale(.9);animation:rise1 .9s .05s cubic-bezier(.2,.8,.2,1) both}
+.fan .p3{z-index:2;transform:translateX(28%) rotate(11deg) scale(.9);animation:rise3 .9s .15s cubic-bezier(.2,.8,.2,1) both}
+.fan .lb{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);font-size:11px;font-weight:800;letter-spacing:.06em;padding:5px 11px;border-radius:999px;white-space:nowrap;box-shadow:0 4px 12px rgba(0,0,0,.4)}
+.l1{background:#F5F3EF;color:#0D0D0D}.l2{background:#E4B15E;color:#0D0D0D}.l3{background:#0D0D0D;color:#F5F3EF;border:1.5px solid #F5F3EF}
+.fan .lines{position:absolute;left:10%;right:10%;bottom:4px;width:80%;height:30px;opacity:.6}
+@keyframes rise1{from{opacity:0;transform:translateX(-50%) translateY(90px) rotate(0) scale(.8)}to{opacity:1;transform:translateX(-128%) rotate(-11deg) scale(.9)}}
+@keyframes rise3{from{opacity:0;transform:translateX(-50%) translateY(90px) rotate(0) scale(.8)}to{opacity:1;transform:translateX(28%) rotate(11deg) scale(.9)}}
+@keyframes rise2{from{opacity:0;transform:translateX(-50%) translateY(120px)}to{opacity:1;transform:translateX(-50%)}}
+@keyframes float2{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-8px)}}
+@keyframes pulse{0%,100%{opacity:.85}50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.fan *{animation:none!important}}
 </style></head><body><div class="app">
 <img src="/east-indies/img/logo-sidco-w.png" alt="Spice Islands" style="height:56px;margin-bottom:22px">
 <p class="tag">Spice Islands · demo</p>
 <h1>Justin, here's your <span>3-in-1</span> app.</h1>
 <p class="lead">Tap a door to see what each person sees.</p>
+<div class="fan" aria-hidden="true"><div class="glow"></div>
+<a class="ph p1" href="/east-indies/insider/"><img src="/east-indies/img/app-bar.jpg" alt=""><span class="lb l1">Bar</span></a>
+<a class="ph p3" href="/east-indies/team/#office"><img src="/east-indies/img/app-off.jpg" alt=""><span class="lb l3">Office</span></a>
+<a class="ph p2" href="/east-indies/team/#rep"><img src="/east-indies/img/app-rep.jpg" alt=""><span class="lb l2">Sales rep</span></a>
+<svg class="lines" viewBox="0 0 340 40" preserveAspectRatio="none"><path d="M60 8 Q170 44 280 8" fill="none" stroke="#E4B15E" stroke-width="2" stroke-dasharray="4 6"/></svg>
+</div>
 <a class="t t1" href="/east-indies/insider/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14l-7 9z"/><path d="M12 12v8M8 21h8"/><path d="M16 3l3-2"/></svg></span><div><small>1 · YOUR BARS</small><b>Bar</b><p>Reorder, news wall, chat with the rep</p></div><span class="ar">→</span></a>
 <a class="t t2" href="/east-indies/team/#rep"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><div><small>2 · YOUR REPS</small><b>Sales rep</b><p>Route, check-in, take orders</p></div><span class="ar">→</span></a>
 <a class="t t3" href="/east-indies/team/#office"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><div><small>3 · YOUR OFFICE</small><b>Office</b><p>Live board, approvals, insights</p></div><span class="ar">→</span></a>
