@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Spice Islands Distilling Co. · Raising Indonesian Spirits · Keramas, Bali</title>
+<meta name="description" content="Award-winning East Indies Gin, Maluku Rum and Nusantara Cold Brew, distilled on Keramas Beach, Bali. Visit the distillery, shop online or stock it at your bar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#14110E">
+<link rel="preload" href="/boyncow/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Inter;src:url(/boyncow/fonts/inter-latin-wght-normal.woff2) format('woff2');font-weight:100 900;font-display:swap}
+:root{--bg:#14110E;--bg2:#1C1814;--card:#241F1A;--ink:#F4EFE6;--mut:rgba(244,239,230,.66);--line:#332C25;--cu:#D08A4B;--teal:#9FCBC5;--pink:#E98BAE}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.5}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{max-width:1200px;margin:0 auto;padding:0 22px}
+.kick{font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--cu)}
+h2{font-size:clamp(38px,6vw,76px);font-weight:800;letter-spacing:-.045em;line-height:.98;margin:12px 0 16px}
+.lede{font-size:18px;color:var(--mut);max-width:620px}
+section.sec{padding:92px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:16px;border-radius:999px;padding:16px 26px;white-space:nowrap;transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.b-cu{background:var(--cu);color:#1A120B}
+.b-cream{background:var(--ink);color:#14110E}
+.b-line{border:1.5px solid rgba(244,239,230,.55)}
+
+/* top bar */
+.top{position:fixed;inset:0 0 auto;z-index:30;display:flex;align-items:center;gap:26px;padding:16px 22px;transition:background .25s,padding .25s}
+.top.on{background:rgba(20,17,14,.94);backdrop-filter:blur(10px);padding:10px 22px}
+.top .lg img{height:48px;width:auto}
+.top nav{display:flex;gap:26px;margin-left:auto;font-size:15px;font-weight:600}
+.top nav a{opacity:.85}.top nav a:hover{opacity:1}
+.top .btn{padding:11px 20px;font-size:14px}
+.burger{display:none;margin-left:auto;width:46px;height:46px;border-radius:50%;background:rgba(20,17,14,.55);align-items:center;justify-content:center}
+.burger i,.burger i:before,.burger i:after{display:block;width:20px;height:2px;background:var(--ink);border-radius:2px;position:relative}
+.burger i:before,.burger i:after{content:"";position:absolute;left:0}.burger i:before{top:-6px}.burger i:after{top:6px}
+.menu{position:fixed;inset:0;z-index:40;background:var(--bg);display:flex;flex-direction:column;padding:90px 28px 40px;gap:6px;transform:translateY(-100%);transition:transform .3s}
+.menu.on{transform:none}
+.menu a{font-size:38px;font-weight:800;letter-spacing:-.04em;padding:6px 0;border-bottom:1px solid var(--line)}
+.menu .x{position:absolute;top:18px;right:20px;width:46px;height:46px;font-size:24px}
+.menu .btn{margin-top:26px;font-size:18px;border:0}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 40%}
+.hero .dim{position:absolute;inset:0;background:rgba(14,11,8,.42)}
+.hero .dim2{position:absolute;inset:auto 0 0 0;height:62%;background:linear-gradient(rgba(14,11,8,0),rgba(14,11,8,.88))}
+.hero .hc{position:relative;z-index:2;padding:0 22px 64px;max-width:1200px;margin:0 auto;width:100%}
+.pill{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.04em;background:rgba(20,17,14,.7);border:1px solid rgba(208,138,75,.6);color:#F2C79E;padding:8px 14px;border-radius:999px}
+.hero h1{font-size:clamp(58px,11vw,150px);font-weight:800;letter-spacing:-.055em;line-height:.9;margin:20px 0 18px}
+.hero h1 em{font-style:normal;color:var(--cu)}
+.hero p{font-size:clamp(18px,2vw,22px);max-width:560px;color:rgba(244,239,230,.86)}
+.hero .cta{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+
+/* proof strip */
+.proof{background:var(--bg2);border-block:1px solid var(--line)}
+.proof .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.proof div{padding:26px 18px;border-right:1px solid var(--line)}
+.proof div:last-child{border:0}
+.proof b{display:block;font-size:26px;font-weight:800;letter-spacing:-.03em}
+.proof span{font-size:14px;color:var(--mut)}
+
+/* range */
+.rowhead{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:26px 22px 10px;scrollbar-width:none;max-width:1244px;margin:0 auto}
+.rail::-webkit-scrollbar{display:none}
+.bot{flex:0 0 min(78vw,290px);scroll-snap-align:start;background:var(--card);border-radius:26px;overflow:hidden;display:flex;flex-direction:column}
+.bot .ph{height:330px;display:flex;align-items:flex-end;justify-content:center;padding-top:22px}
+.bot .ph img{height:300px;width:auto;filter:drop-shadow(0 18px 24px rgba(0,0,0,.35))}
+.bot .tx{padding:20px 22px 24px}
+.bot small{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+.bot b{display:block;font-size:24px;font-weight:800;letter-spacing:-.03em;line-height:1.1;margin:6px 0 8px}
+.bot p{font-size:15px;color:var(--mut)}
+.bot .aw{margin-top:12px;font-size:13px;font-weight:700;color:#F2C79E}
+.railnav{display:flex;gap:10px}
+.railnav button{width:48px;height:48px;border-radius:50%;border:1.5px solid rgba(244,239,230,.35);font-size:22px}
+
+/* distillery */
+.dgrid{display:grid;grid-template-columns:1.15fr 1fr;gap:18px;margin-top:34px}
+.dcard{position:relative;border-radius:28px;overflow:hidden;min-height:520px}
+.dcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dcard .sh{position:absolute;inset:auto 0 0 0;padding:26px;background:rgba(14,11,8,.72)}
+.dcard .big{font-size:clamp(44px,6vw,80px);font-weight:800;letter-spacing:-.05em;line-height:.95;color:var(--cu)}
+.dcard b{display:block;font-size:24px;font-weight:800;letter-spacing:-.03em;margin:6px 0}
+.dcard p{font-size:15px;color:rgba(244,239,230,.82);max-width:440px}
+.dside{display:grid;gap:18px}
+.dside .dcard{min-height:250px}
+.visit{margin-top:18px;border-radius:28px;background:var(--cu);color:#1A120B;padding:34px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.visit b{display:block;font-size:clamp(28px,3.6vw,44px);font-weight:800;letter-spacing:-.04em;line-height:1}
+.visit p{margin-top:8px;font-size:16px;max-width:560px}
+.visit .btn{background:#14110E;color:var(--ink)}
+
+/* cocktails */
+.cgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:30px}
+.cc{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:3/4;text-align:left}
+.cc img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.cc:hover img{transform:scale(1.04)}
+.cc span{position:absolute;left:12px;bottom:12px;background:rgba(20,17,14,.82);padding:8px 13px;border-radius:999px;font-size:14px;font-weight:700}
+
+/* trade */
+.trade{background:var(--bg2)}
+.tgrid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.tphoto{border-radius:28px;overflow:hidden;aspect-ratio:4/5}
+.tphoto img{width:100%;height:100%;object-fit:cover}
+.tlist{display:grid;gap:12px;margin:26px 0 30px}
+.tlist>div{display:flex;gap:14px;align-items:flex-start;background:var(--card);border-radius:18px;padding:16px 18px}
+.tlist i{flex:0 0 40px;height:40px;border-radius:12px;background:rgba(208,138,75,.16);color:var(--cu);display:flex;align-items:center;justify-content:center}
+.tlist i svg{width:20px;height:20px}
+.tlist b{display:block;font-size:17px}
+.tlist span{font-size:14px;color:var(--mut)}
+
+/* competition */
+.comp{position:relative;border-radius:30px;overflow:hidden;min-height:560px;display:flex;align-items:flex-end}
+.comp>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.comp .sh{position:relative;padding:34px;background:rgba(14,11,8,.74);width:100%}
+.comp h2{margin-top:8px}
+.comp p{color:rgba(244,239,230,.84);max-width:620px;font-size:17px}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:14px}
+.strip img{border-radius:18px;aspect-ratio:1;object-fit:cover;width:100%;cursor:pointer}
+
+/* gallery */
+.gal{display:flex;gap:12px;overflow-x:auto;padding:26px 22px 0;scrollbar-width:none;max-width:1244px;margin:0 auto}
+.gal::-webkit-scrollbar{display:none}
+.gal img{flex:0 0 auto;height:300px;width:auto;border-radius:20px;cursor:pointer}
+
+/* shop / find */
+.find{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px}
+.fc{background:var(--card);border-radius:24px;padding:26px;display:flex;flex-direction:column;gap:10px}
+.fc b{font-size:22px;font-weight:800;letter-spacing:-.03em}
+.fc p{color:var(--mut);font-size:15px;flex:1}
+.fc .lnk{font-weight:700;color:var(--cu)}
+
+/* footer */
+footer{padding:70px 0 120px;border-top:1px solid var(--line)}
+.flogos{display:flex;gap:34px;align-items:center;flex-wrap:wrap;opacity:.9}
+.flogos img{height:34px;width:auto}
+.fcols{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;margin-top:36px;color:var(--mut);font-size:14px}
+.fcols b{color:var(--ink);display:block;margin-bottom:6px;font-size:15px}
+.legal{margin-top:34px;font-size:12px;color:rgba(244,239,230,.45)}
+
+/* whatsapp float + lightbox */
+.waf{position:fixed;right:18px;bottom:18px;z-index:25;width:62px;height:62px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.waf svg{width:32px;height:32px;fill:#fff}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(10,8,6,.95);display:none;align-items:center;justify-content:center;padding:20px}
+.lb.on{display:flex}
+.lb img{max-height:88vh;border-radius:16px}
+.lb .x{position:absolute;top:16px;right:16px;width:48px;height:48px;border-radius:50%;background:rgba(244,239,230,.12);font-size:22px}
+
+@media (max-width:900px){
+  .top nav,.top .btn{display:none}.burger{display:flex}
+  .top .lg img{height:44px}
+  .comp{min-height:680px}.comp>img{object-position:50% 20%}
+  .proof .wrap{grid-template-columns:1fr 1fr;padding:0}
+  .proof div:nth-child(2){border-right:0}.proof div:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .dgrid,.tgrid{grid-template-columns:1fr}
+  .dcard{min-height:460px}
+  .cgrid{grid-template-columns:1fr 1fr}
+  .strip{grid-template-columns:1fr 1fr}
+  .find{grid-template-columns:1fr}
+  .tphoto{aspect-ratio:4/3}
+  .railnav{display:none}
+  section.sec{padding:72px 0}
+  .gal img{height:230px}
+  .hero .cta .btn{flex:1}
+}
+</style>
+</head>
+<body>
+
+<header class="top" id="top">
+  <a class="lg" href="#"><img src="/east-indies/img/logo-sidco-w.png" alt="Spice Islands Distilling Co."></a>
+  <nav><a href="#range">Our spirits</a><a href="#distillery">Distillery</a><a href="#cocktails">Cocktails</a><a href="#trade">For bars</a><a href="#competition">Competition</a></nav>
+  <a class="btn b-cu" href="https://www.yourdrinkystore.com/" target="_blank" rel="noopener">Shop</a>
+  <button class="burger" id="burger" aria-label="Menu"><i></i></button>
+</header>
+
+<div class="menu" id="menu">
+  <button class="x" aria-label="Close">✕</button>
+  <a href="#range">Our spirits</a><a href="#distillery">Distillery</a><a href="#cocktails">Cocktails</a><a href="#trade">For bars</a><a href="#competition">Competition</a><a href="#find">Shop &amp; find us</a>
+  <a class="btn b-cu" href="https://wa.me/6281138882020?text=Hi%20Spice%20Islands%2C%20I%27d%20like%20to%20book%20a%20distillery%20visit" target="_blank" rel="noopener">Book a distillery visit</a>
+</div>
+
+<section class="hero">
+  <img src="/east-indies/img/hero.jpg" alt="Bartender pouring an East Indies Gin cocktail">
+  <div class="dim"></div><div class="dim2"></div>
+  <div class="hc">
+    <span class="pill">★ Double Gold · Asia World Spirits Competition 2026</span>
+    <h1>Raising Indonesian <em>spirits.</em></h1>
+    <p>Award-winning gin, rum and coffee liqueur, distilled in small batches on Keramas Beach, Bali.</p>
+    <div class="cta">
+      <a class="btn b-cu" href="#range">See our spirits</a>
+      <a class="btn b-line" href="https://wa.me/6281138882020?text=Hi%20Spice%20Islands%2C%20I%27d%20like%20to%20book%20a%20distillery%20visit" target="_blank" rel="noopener">Visit the distillery</a>
+    </div>
+  </div>
+</section>
+
+<div class="proof"><div class="wrap">
+  <div><b>550L</b><span>Copper still, hand made in Germany</span></div>
+  <div><b>Most awarded</b><span>Gin in Indonesia</span></div>
+  <div><b>Zero</b><span>Artificial flavouring, ever</span></div>
+  <div><b>Keramas</b><span>Distilled on the beach, Bali</span></div>
+</div></div>
+
+<section class="sec" id="range">
+  <div class="wrap rowhead">
+    <div><div class="kick">Our spirits</div><h2>Indonesia,<br>in a bottle.</h2><p class="lede">Botanicals from across the archipelago: torch ginger, Batak pepper, Bali pomelo, Banda nutmeg. Swipe to see the range.</p></div>
+    <div class="railnav"><button data-d="-1" aria-label="Back">‹</button><button data-d="1" aria-label="Next">›</button></div>
+  </div>
+  <div class="rail" id="rail">
+    <div class="bot"><div class="ph" style="background:#2A3A3A"><img src="/east-indies/img/b/archipelago.png" alt="East Indies Archipelago Dry Gin" loading="lazy"></div><div class="tx"><small>East Indies Gin</small><b>Archipelago Dry</b><p>Torch ginger flower and Batak pepper. Bright, citrusy and lightly floral. Made for a G&amp;T.</p><div class="aw">Gold · World Spirits Awards</div></div></div>
+    <div class="bot"><div class="ph" style="background:#4A2A36"><img src="/east-indies/img/b/pomelo.png" alt="East Indies Bali Pomelo Pink Gin" loading="lazy"></div><div class="tx"><small>East Indies Gin</small><b>Bali Pomelo Pink</b><p>Ripe Bali pomelo, grapefruit, hibiscus and Bedugul strawberries.</p><div class="aw">Double Gold · Bartender Spirits Awards</div></div></div>
+    <div class="bot"><div class="ph" style="background:#4A2420"><img src="/east-indies/img/b/banda.png" alt="East Indies Banda Fine Spiced Negroni Gin" loading="lazy"></div><div class="tx"><small>East Indies Gin</small><b>Banda Fine Spiced</b><p>Mace and nutmeg from Banda. Built for negronis. Not for the faint of heart.</p><div class="aw">Gold · World Spirits Awards</div></div></div>
+    <div class="bot"><div class="ph" style="background:#2C3350"><img src="/east-indies/img/b/london.png" alt="East Indies London Dry Gin" loading="lazy"></div><div class="tx"><small>East Indies Gin</small><b>London Dry</b><p>Classic and juniper-forward, lifted with Indonesian citrus and spice.</p><div class="aw">Double Gold · Asia World Spirits 2026</div></div></div>
+    <div class="bot"><div class="ph" style="background:#5A3A14"><img src="/east-indies/img/b/matahari.png" alt="East Indies Matahari Orange Gin" loading="lazy"></div><div class="tx"><small>East Indies Gin</small><b>Matahari Orange</b><p>Kintamani and Lumajang oranges with calamansi. Bright and sunny.</p></div></div>
+    <div class="bot"><div class="ph" style="background:#2E2218"><img src="/east-indies/img/b/nusantara.png" alt="Nusantara Cold Brew coffee liqueur" loading="lazy"></div><div class="tx"><small>Coffee liqueur</small><b>Nusantara Cold Brew</b><p>Indonesia's first premium coffee liqueur, made with Arabica from across the archipelago.</p></div></div>
+    <div class="bot"><div class="ph" style="background:#3A3428"><img src="/east-indies/img/b/luli.png" alt="Maluku Rum Luli" loading="lazy"></div><div class="tx"><small>Maluku Rum</small><b>Luli</b><p>Rum from the Spice Islands, distilled in Bali.</p></div></div>
+    <div class="bot"><div class="ph" style="background:#4A2C16"><img src="/east-indies/img/b/tavu.png" alt="Maluku Rum Tavu" loading="lazy"></div><div class="tx"><small>Maluku Rum</small><b>Tavu</b><p>Rum from the Spice Islands, distilled in Bali.</p></div></div>
+  </div>
+</section>
+
+<section class="sec" id="distillery" style="padding-top:20px">
+  <div class="wrap">
+    <div class="kick">The distillery</div>
+    <h2>Between the rice fields and the black sand.</h2>
+    <p class="lede">A stone's throw from Keramas Beach, with two stills, a team that never cuts corners, and a door that's always open (just book first).</p>
+    <div class="dgrid">
+      <div class="dcard"><img src="/east-indies/img/gede.jpg" alt="Gede, the 550 litre copper still" loading="lazy"><div class="sh"><div class="big">Gede.</div><b>Our 550-litre copper still</b><p>Hand made by CARL in Germany, with a 7-plate column. In Bali, Gede is the name for the first born. She makes pretty much everything.</p></div></div>
+      <div class="dside">
+        <div class="dcard"><img src="/east-indies/img/still-pour.jpg" alt="Distiller at work on the still" loading="lazy"><div class="sh"><b>Small batches, no shortcuts</b><p>Macedonian juniper, French oak and Indonesian botanicals. Never artificial flavouring.</p></div></div>
+        <div class="dcard"><img src="/east-indies/img/agung.jpg" alt="Agung, the 5 litre trial still" loading="lazy" style="object-position:50% 40%"><div class="sh"><b>Agung, the little one</b><p>Our 5-litre trial still, where every new recipe starts.</p></div></div>
+      </div>
+    </div>
+    <div class="visit"><div><b>Come and taste it where it's made.</b><p>See Gede in action, learn how we make our spirits and try the full range at the distillery in Keramas.</p></div><a class="btn" href="https://wa.me/6281138882020?text=Hi%20Spice%20Islands%2C%20I%27d%20like%20to%20book%20a%20distillery%20visit" target="_blank" rel="noopener">Book a visit on WhatsApp</a></div>
+  </div>
+</section>
+
+<section class="sec" id="cocktails" style="padding-top:40px">
+  <div class="wrap">
+    <div class="kick">Cocktails</div>
+    <h2>What to mix tonight.</h2>
+    <div class="cgrid">
+      <button class="cc" data-lb><img src="/east-indies/img/c-spritz.jpg" alt="Matahari Spritz" loading="lazy"><span>Matahari Spritz</span></button>
+      <button class="cc" data-lb><img src="/east-indies/img/c-negroni.jpg" alt="Spiced Negroni" loading="lazy"><span>Spiced Negroni</span></button>
+      <button class="cc" data-lb><img src="/east-indies/img/c-gt.jpg" alt="London G&amp;T" loading="lazy"><span>London G&amp;T</span></button>
+      <button class="cc" data-lb><img src="/east-indies/img/c-orange.jpg" alt="Orange Martini" loading="lazy"><span>Orange Martini</span></button>
+      <button class="cc" data-lb><img src="/east-indies/img/c-cosmo.jpg" alt="Cosmo Orange" loading="lazy"><span>Cosmo Orange</span></button>
+      <button class="cc" data-lb><img src="/east-indies/img/c-aviation.jpg" alt="Aviation" loading="lazy"><span>Aviation</span></button>
+      <button class="cc" data-lb><img src="/east-indies/img/c-southside.jpg" alt="South Side" loading="lazy"><span>South Side</span></button>
+      <button class="cc" data-lb><img src="/east-indies/img/c-breakfast.jpg" alt="Breakfast Martini" loading="lazy"><span>Breakfast Martini</span></button>
+    </div>
+  </div>
+</section>
+
+<section class="sec trade" id="trade">
+  <div class="wrap tgrid">
+    <div class="tphoto"><img src="/east-indies/img/g3.jpg" alt="Bartender at an East Indies night" loading="lazy"></div>
+    <div>
+      <div class="kick">For bars &amp; restaurants</div>
+      <h2>Pour East Indies at your bar.</h2>
+      <p class="lede">Already on the shelves of Bali's top bars, from independent cocktail spots to five-star hotels.</p>
+      <div class="tlist">
+        <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></i><div><b>Your own rep</b><span>Someone who visits, knows your bar and looks after your orders.</span></div></div>
+        <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 22h8M12 15v7M5 3h14l-7 12z"/></svg></i><div><b>Training for your team</b><span>Bartender sessions on the range and the cocktails that sell.</span></div></div>
+        <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3a3 3 0 0 1-3 4M7 5H4a3 3 0 0 0 3 4"/></svg></i><div><b>The cocktail competition</b><span>Your bartenders can compete with Indonesia's best every year.</span></div></div>
+        <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l18-8-8 18-2-8z"/></svg></i><div><b>Bottles collected and recycled</b><span>We take the empties back around Bali.</span></div></div>
+      </div>
+      <a class="btn b-cu" href="https://wa.me/6281138882020?text=Hi%20Spice%20Islands%2C%20I%27d%20like%20to%20stock%20East%20Indies%20at%20my%20venue" target="_blank" rel="noopener">Become a stockist</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="competition">
+  <div class="wrap">
+    <div class="comp">
+      <img src="/east-indies/img/comp5.jpg" alt="Spice Islands Cocktail Competition winners" loading="lazy">
+      <div class="sh"><div class="kick">Spice Islands Cocktail Competition</div><h2>The future in every pour.</h2><p>Every year, bartenders from across Indonesia bring their best ideas to the glass, round after round, all the way to a live grand final on stage.</p></div>
+    </div>
+    <div class="strip">
+      <img src="/east-indies/img/comp1.jpg" alt="" loading="lazy" data-lb><img src="/east-indies/img/comp3.jpg" alt="" loading="lazy" data-lb><img src="/east-indies/img/comp4.jpg" alt="" loading="lazy" data-lb><img src="/east-indies/img/comp6.jpg" alt="" loading="lazy" data-lb>
+    </div>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:20px">
+  <div class="wrap rowhead"><div><div class="kick">Happenings</div><h2>Raise a glass with us.</h2></div><a class="btn b-line" href="https://instagram.com/spiceislandsdistillingco" target="_blank" rel="noopener">@spiceislandsdistillingco</a></div>
+  <div class="gal">
+    <img src="/east-indies/img/g1.jpg" alt="" loading="lazy" data-lb><img src="/east-indies/img/g4.jpg" alt="" loading="lazy" data-lb><img src="/east-indies/img/g2.jpg" alt="" loading="lazy" data-lb><img src="/east-indies/img/g6.jpg" alt="" loading="lazy" data-lb><img src="/east-indies/img/g5.jpg" alt="" loading="lazy" data-lb><img src="/east-indies/img/comp2.jpg" alt="" loading="lazy" data-lb><img src="/east-indies/img/g7.jpg" alt="" loading="lazy" data-lb><img src="/east-indies/img/team.jpg" alt="" loading="lazy" data-lb>
+  </div>
+</section>
+
+<section class="sec" id="find">
+  <div class="wrap">
+    <div class="kick">Shop &amp; find us</div>
+    <h2>Get a bottle.</h2>
+    <div class="find">
+      <div class="fc"><b>Shop online</b><p>Order the full range online and have it delivered.</p><a class="lnk" href="https://www.yourdrinkystore.com/" target="_blank" rel="noopener">Go to the shop →</a></div>
+      <div class="fc"><b>At the bar</b><p>Poured at top bars and restaurants across Bali, Jakarta and Singapore.</p><a class="lnk" href="https://instagram.com/spiceislandsdistillingco" target="_blank" rel="noopener">See where on Instagram →</a></div>
+      <div class="fc"><b>At the distillery</b><p>Taste the range where it's made, on Keramas Beach. Visits by booking only.</p><a class="lnk" href="https://wa.me/6281138882020?text=Hi%20Spice%20Islands%2C%20I%27d%20like%20to%20book%20a%20distillery%20visit" target="_blank" rel="noopener">Book on WhatsApp →</a></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="flogos"><img src="/east-indies/img/logo-sidco-w.png" alt="Spice Islands Distilling Co."><img src="/east-indies/img/logo-ei.png" alt="East Indies Gin"><img src="/east-indies/img/logo-nusantara.png" alt="Nusantara Cold Brew"><img src="/east-indies/img/logo-maluku.png" alt="Maluku Rum" style="height:46px"></div>
+    <div class="fcols">
+      <div><b>Visit</b>Spice Islands Distillery<br>Keramas Beach, Gianyar, Bali</div>
+      <div><b>Talk to us</b><a href="https://wa.me/6281138882020" target="_blank" rel="noopener">WhatsApp +62 811 3888 2020</a></div>
+      <div><b>Follow</b><a href="https://instagram.com/spiceislandsdistillingco" target="_blank" rel="noopener">Instagram</a></div>
+    </div>
+    <div class="legal">© 2027 PT. Pulau Rempah Indonesia. For adults 21+. Please enjoy responsibly.</div>
+  </div>
+</footer>
+
+<a class="waf" href="https://wa.me/6281138882020?text=Hi%20Spice%20Islands" target="_blank" rel="noopener" aria-label="WhatsApp us"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg></a>
+
+<div class="lb" id="lb"><button class="x" aria-label="Close">✕</button><img id="lbi" alt=""></div>
+
+<script>
+(function(){
+  var top=document.getElementById('top');
+  function sc(){top.classList.toggle('on',scrollY>40)} addEventListener('scroll',sc,{passive:true}); sc();
+  // layers (menu, lightbox): the phone's back button closes them and never leaves the page
+  var open=null;
+  function show(el){ if(open) return; open=el; el.classList.add('on'); document.body.style.overflow='hidden'; history.pushState({layer:1},''); }
+  function shut(){ if(!open) return; open.classList.remove('on'); open=null; document.body.style.overflow=''; }
+  function closeBtn(){ if(open) history.back(); }
+  addEventListener('popstate',shut);
+  var menu=document.getElementById('menu');
+  document.getElementById('burger').onclick=function(){show(menu)};
+  menu.querySelector('.x').onclick=closeBtn;
+  menu.querySelectorAll('a[href^="#"]').forEach(function(a){a.onclick=function(e){e.preventDefault();var t=a.getAttribute('href');history.back();setTimeout(function(){document.querySelector(t).scrollIntoView({behavior:'smooth'})},60)}});
+  var lb=document.getElementById('lb'),lbi=document.getElementById('lbi');
+  document.querySelectorAll('[data-lb]').forEach(function(el){el.addEventListener('click',function(){var i=el.tagName==='IMG'?el:el.querySelector('img');lbi.src=i.src;show(lb)})});
+  lb.addEventListener('click',function(e){if(e.target!==lbi)closeBtn()});
+  var rail=document.getElementById('rail');
+  document.querySelectorAll('.railnav button').forEach(function(b){b.onclick=function(){rail.scrollBy({left:+b.dataset.d*310,behavior:'smooth'})}});
+  try{navigator.sendBeacon('/api/hit',new Blob([JSON.stringify({p:location.pathname})],{type:'application/json'}))}catch(e){}
+})();
+</script>
+</body>
+</html>
