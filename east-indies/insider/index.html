@@ -124,7 +124,7 @@ body.chat .typebar{display:flex}
 .rc div{padding:14px 16px}
 .rc b{font-size:19px;font-weight:800}
 .rc ul{list-style:none;margin-top:8px;font-size:14px;color:var(--mut);line-height:1.6}
-.nav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:480px;background:rgba(13,13,13,.97);backdrop-filter:blur(10px);border-top:1px solid #222;display:grid;grid-template-columns:repeat(5,1fr);padding:8px 6px calc(10px + env(safe-area-inset-bottom));z-index:12}
+.nav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:480px;background:rgba(13,13,13,.97);backdrop-filter:blur(10px);border-top:1px solid #222;display:grid;grid-template-columns:repeat(4,1fr);padding:8px 6px calc(10px + env(safe-area-inset-bottom));z-index:12}
 .nav button{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;font-weight:700;color:rgba(245,243,239,.45);position:relative;padding:4px 0}
 .nav button.on{color:var(--wh)}
 .nav .dot{top:0;right:22%}
@@ -170,22 +170,16 @@ textarea{width:100%;min-height:90px;background:var(--card);border:0;border-radiu
       <button data-open="support"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l18-8-8 18-2-8z"/></svg></i>Events</button>
       <button data-open="comp"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3a3 3 0 0 1-3 4M7 5H4a3 3 0 0 0 3 4"/></svg></i>Compete</button>
     </div>
-    <div class="sec">Latest on the wall <a href="#" data-tab="wall">See all</a></div>
-    <div class="post" data-tab="wall" style="cursor:pointer"><div class="ph"><span class="av si"><img src="/east-indies/img/logo-sidco.png" alt=""></span><div><b>Spice Islands</b><small>2h</small></div><em class="g">DOUBLE GOLD</em></div><p class="ptx">London Dry just took Double Gold at the Asia World Spirits Competition 2026. Thank you to every bar pouring it 🥂</p></div>
-    <button class="sw" data-tab="wall" style="width:100%;text-align:left"><img src="/east-indies/img/g4.jpg" alt=""><div><small>SHARE &amp; WIN · THIS MONTH</small><b>Post your East Indies serve</b><p>Best post wins a bottle of every gin. Tap to enter.</p></div></button>
-  </div>
-</section>
-
-<section class="tab" id="t-wall">
-  <div class="topbar"><b>Wall</b><img src="/east-indies/img/logo-sidco-w.png" alt=""></div>
-  <div class="wrap">
-    <div class="compose" data-open="share"><span class="av">YB</span><span class="t">Share your serve for Share &amp; Win…</span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="12" cy="12" r="3.5"/></svg></span></div>
+    <div class="sec" id="feed">The wall</div>
+    <div class="compose" style="margin-top:0" data-open="share"><span class="av">YB</span><span class="t">Share your serve for Share &amp; Win…</span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="12" cy="12" r="3.5"/></svg></span></div>
     <div class="post"><div class="ph"><span class="av si"><img src="/east-indies/img/logo-sidco.png" alt=""></span><div><b>Spice Islands</b><small>2h</small></div><em class="g">DOUBLE GOLD</em></div><p class="ptx">London Dry just took Double Gold at the Asia World Spirits Competition 2026. Thank you to every bar pouring it 🥂</p><img class="pimg bt" src="/east-indies/img/b/london.png" alt=""><div class="pact"><button class="like"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg><span>64</span></button><span>12 comments</span></div><div class="cm"><span class="av">PB</span><div><b>Partner bar · Canggu</b><p>Congrats team! Our guests love it in a martini.</p></div></div></div>
     <div class="post"><div class="ph"><span class="av si"><img src="/east-indies/img/logo-sidco.png" alt=""></span><div><b>Spice Islands</b><small>Yesterday</small></div><em>NEW</em></div><p class="ptx">Matahari Orange is here. Ask your rep for a tasting bottle this week.</p><img class="pimg" src="/east-indies/img/c-spritz.jpg" alt=""><div class="pact"><button class="like"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg><span>41</span></button><span>6 comments</span></div></div>
     <div class="post"><div class="ph"><span class="av"><img src="/east-indies/img/g4.jpg" alt=""></span><div><b>Partner bar · Seminyak</b><small>2 days ago · Share &amp; Win entry</small></div><em>ENTRY</em></div><p class="ptx">Friday night, Banda Negronis all round.</p><img class="pimg" src="/east-indies/img/g4.jpg" alt=""><div class="pact"><button class="like"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg><span>38</span></button><span>4 comments</span></div></div>
     <div class="post"><div class="ph"><span class="av si"><img src="/east-indies/img/logo-sidco.png" alt=""></span><div><b>Spice Islands</b><small>Last week</small></div><em>COMPETITION</em></div><p class="ptx">What a final. Thank you to every bartender who entered the Spice Islands Cocktail Competition. Next year's dates coming soon.</p><img class="pimg" src="/east-indies/img/comp5.jpg" alt="" style="object-position:50% 25%"><div class="pact"><button class="like"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg><span>112</span></button><span>23 comments</span></div></div>
   </div>
 </section>
+
+
 
 <section class="tab" id="t-order">
   <div class="topbar"><b>Reorder</b><img src="/east-indies/img/logo-sidco-w.png" alt=""></div>
@@ -231,7 +225,6 @@ textarea{width:100%;min-height:90px;background:var(--card);border:0;border-radiu
 
 <nav class="nav">
   <button class="on" data-tab="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</button>
-  <button data-tab="wall"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M3 9h18M9 21V9"/></svg>Wall</button>
   <button data-tab="order"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6 5 3H2"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg>Order</button>
   <button data-tab="chat"><span class="dot">2</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.8 7L4 20l1.2-4.6A8 8 0 1 1 21 12z"/></svg>Chat</button>
   <button data-tab="learn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 22h8M12 15v7M5 3h14l-7 12z"/></svg>Academy</button>
