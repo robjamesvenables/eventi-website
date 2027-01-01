@@ -153,9 +153,12 @@ canvas{touch-action:none;display:block}
 .vbar small{font-size:11px;color:var(--mut);margin-top:6px}
 .vbar .tgt{height:0!important;position:absolute;left:0;right:0;border-top:2px dashed rgba(0,0,0,.45);pointer-events:none;z-index:2}
 .wa{background:#25D366;color:#fff}
+.demo-strip{position:fixed;top:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;height:38px;z-index:200;background:#E4B15E;color:#0D0D0D;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 14px;font-family:Inter,system-ui,sans-serif;font-weight:800;font-size:13px;text-decoration:none}.demo-strip span{display:flex;align-items:center;gap:6px}.demo-strip em{font-style:normal;font-size:11px;letter-spacing:.08em;text-transform:uppercase;background:rgba(0,0,0,.14);padding:4px 9px;border-radius:999px}body{padding-top:38px}
+.ov{top:38px}.sheet{max-height:calc(100vh - 60px)}
 </style>
 </head>
 <body>
+<a class="demo-strip" href="/east-indies/app/" aria-label="Home: all 3 views"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home · 3-in-1 app</span><em id="stripv">Rep view</em></a>
 <div class="app">
 
 <section class="scr on" id="login"><div>
@@ -585,14 +588,14 @@ function popL(){var el=stack.pop();if(!el)return;el.classList.remove('on');if(el
 function show(id){if(id===cur)return;$(cur).classList.remove('on');$(id).classList.add('on');cur=id;scrollTo(0,0);
   document.querySelectorAll('.nav button').forEach(function(b){b.classList.toggle('on',b.dataset.scr===id)});
   $('nav-rep').classList.toggle('on',id.indexOf('r-')===0);$('nav-office').classList.toggle('on',id.indexOf('o-')===0);
-  document.querySelector('meta[name=theme-color]').content=id==='login'?'#0D0D0D':'#F5F3EF';stampNow();}
+  document.querySelector('meta[name=theme-color]').content=id==='login'?'#0D0D0D':'#F5F3EF';$('stripv').textContent=id.indexOf('o-')===0?'Office view':(id.indexOf('r-')===0?'Rep view':'Team');stampNow();}
 function go(id){if(id===cur)return;show(id);history.pushState({scr:id,l:stack.length},'');}
-addEventListener('popstate',function(e){var st=e.state||{scr:'login',l:0};while(stack.length>(st.l||0))popL();if(st.scr&&st.scr!==cur)show(st.scr);});
+addEventListener('popstate',function(e){var st=e.state||{scr:'login',l:0};if(st.scr==='login'&&!stack.length){location.href='/east-indies/app/';return;}while(stack.length>(st.l||0))popL();if(st.scr&&st.scr!==cur)show(st.scr);});
 history.replaceState({scr:'login',l:0},'');
 document.addEventListener('click',function(e){
   var t=e.target.closest('[data-scr]');if(t){e.preventDefault();go(t.dataset.scr);return;}
   t=e.target.closest('[data-back],[data-close]');if(t){history.back();return;}
-  t=e.target.closest('[data-logout]');if(t){go('login');return;}
+  t=e.target.closest('[data-logout]');if(t){location.href='/east-indies/app/';return;}
   t=e.target.closest('[data-outlet]');if(t){openOutlet(t.dataset.outlet);return;}
   t=e.target.closest('[data-toast]');if(t){say(t.dataset.toast);}
   t=e.target.closest('[data-tog]');if(t){t.classList.toggle('on');}
@@ -818,6 +821,7 @@ $('entries').innerHTML=ENT.map(function(e,i){return '<button data-ent="'+i+'" cl
 $('entries').addEventListener('click',function(e){var b=e.target.closest('[data-ent]');if(!b)return;$('entries').querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});$('crown').textContent='👑 Crown '+ENT[+b.dataset.ent][1];});
 $('crown').onclick=function(){var b=$('entries').querySelector('.on');var n=ENT[+b.dataset.ent][1];this.textContent='✓ '+n+' crowned';say(n+' wins · posted to every bar\'s wall');};
 
+(function(){var h=location.hash.replace('#','');if(h==='rep'||h==='office'){var b=document.querySelector('[data-login='+h+']');cur='login';b.click();history.replaceState({scr:cur,l:stack.length},'');}else{location.replace('/east-indies/app/');}})();
 try{navigator.sendBeacon('/api/hit',new Blob([JSON.stringify({p:location.pathname})],{type:'application/json'}))}catch(e){}
 })();
 </script>
