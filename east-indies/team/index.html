@@ -172,7 +172,7 @@ canvas{touch-action:none;display:block}
   <button class="btn wt" data-login="rep">Log in as a rep · Agung</button>
   <button class="btn ol" data-login="office" style="margin-top:10px;border-color:#fff;color:#fff">Log in as office · Audrey</button>
   <p style="text-align:center;font-size:12px;color:rgba(255,255,255,.55);margin-top:16px">A rep's location is shared only while on shift</p>
-  <a href="/east-indies/insider/" style="display:block;text-align:center;font-size:13px;color:rgba(255,255,255,.75);margin-top:22px;text-decoration:underline">← Back to the bars' app</a>
+  <a href="/east-indies/insider/" style="display:block;text-align:center;font-size:13px;color:rgba(255,255,255,.75);margin-top:22px;text-decoration:underline">← Back to the customer app</a>
 </div></section>
 
 <section class="scr" id="r-today">
@@ -204,7 +204,7 @@ canvas{touch-action:none;display:block}
 </section>
 
 <section class="scr" id="r-chats">
-  <div class="hd"><div><p class="tag">From the bars' Insider app</p><p class="h" style="margin-top:6px">Bar chats</p></div><button class="av" data-scr="r-me" aria-label="My profile"><img src="/east-indies/img/rep-agung.jpg" alt=""></button></div>
+  <div class="hd"><div><p class="tag">From the bars' Insider app</p><p class="h" style="margin-top:6px">Customer chats</p></div><button class="av" data-scr="r-me" aria-label="My profile"><img src="/east-indies/img/rep-agung.jpg" alt=""></button></div>
   <div class="w"><div class="tile l" id="clist"></div>
   <p style="font-size:12px;color:var(--mut);text-align:center;margin-top:12px">Orders, event requests and messages from bars land here, in one place.</p></div>
 </section>
@@ -362,7 +362,7 @@ canvas{touch-action:none;display:block}
 <nav class="nav" id="nav-rep">
   <button class="on" data-scr="r-today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 20l-5-2V4l5 2 6-2 5 2v14l-5-2z"/><path d="M9 6v14M15 4v14"/></svg>Today</button>
   <button data-scr="r-outlets"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6"/></svg>Outlets</button>
-  <button data-scr="r-chats"><span class="bdg" id="chatbdg">3</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.8 7L4 20l1.2-4.6A8 8 0 1 1 21 12z"/></svg>Bar chats</button>
+  <button data-scr="r-chats"><span class="bdg" id="chatbdg">3</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.8 7L4 20l1.2-4.6A8 8 0 1 1 21 12z"/></svg>Chats</button>
   <button data-scr="r-me"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Me</button>
 </nav>
 <nav class="nav" id="nav-office">
@@ -446,7 +446,7 @@ canvas{touch-action:none;display:block}
 
 <div class="ov" id="chat" style="padding-bottom:0">
   <div style="min-height:100%;display:flex;flex-direction:column">
-  <div class="hd" style="border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:2;justify-content:flex-start"><button class="back" data-back aria-label="Back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button><span class="av" id="chav">TD</span><div style="flex:1;min-width:0"><b style="font-size:17px;display:block" id="chname">Potato Head</b><small style="font-size:12px;color:var(--green)">Insider partner bar</small></div><button class="chip" id="chprof">Profile</button></div>
+  <div class="hd" style="border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:2;justify-content:flex-start"><button class="back" data-back aria-label="Back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button><span class="av" id="chav">TD</span><div style="flex:1;min-width:0"><b style="font-size:17px;display:block" id="chname">Potato Head</b><small style="font-size:12px;color:var(--green)">Insider customer</small></div><button class="chip" id="chprof">Profile</button></div>
   <div style="padding:16px 14px;display:flex;flex-direction:column;gap:8px;flex:1" id="cmsgs"></div>
   <div class="typebar"><input placeholder="Message the bar…" id="chin" aria-label="Message"><button id="chsend" aria-label="Send"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
   </div>
